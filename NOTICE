@@ -1,0 +1,40 @@
+morphstage
+Copyright (c) 2026 proofgauge
+
+This product is licensed under the MIT License. See LICENSE.
+
+Third-party assets and optional data sources
+-------------------------------------------
+
+1. Google GNM Body / GNM Head runtime weights and exported meshes
+   Source: https://github.com/google/GNM
+   License: Apache License 2.0
+   Used by: tools/export_gnm.py, assets/gnm/, packages/studio/public/gnm/
+   morphstage vendors the exported runtime pack (body.bin, parts.bin, JSON, GLB)
+   and the Apache-2.0 license text. It does not vendor SMPL / SMPL-X.
+
+2. Poly Haven HDRIs (https://polyhaven.com)
+   License: CC0 1.0 Universal (public domain dedication)
+   Fetched by: tools/fetch_assets.py
+   Destination: assets/hdri/
+
+3. MakeHuman / MPFB community base meshes and targets, when a user supplies
+   a local CC0 asset pack to tools/bake_assets.py
+   License of the mesh data: CC0 1.0 Universal
+   morphstage does not copy, vendor, or link MPFB2 / MakeHuman GPL program
+   code. The bake tool only reads exported mesh data.
+
+4. Anny parametric body assets, when a user supplies a local checkout
+   License: Apache License 2.0
+   morphstage does not vendor Anny sources.
+
+Explicitly excluded
+-------------------
+
+- SMPL, SMPL-X, SMPL+H, STAR, and other MPI body models: non-commercial
+  research licenses. morphstage does not use, download, or convert them.
+- MPFB2 / MakeHuman application source: GPL. morphstage does not copy that
+  code. Optional mesh data, if supplied by the user, must be CC0.
+
+If you redistribute baked GLB files produced from GNM or optional third-party
+packs, keep this NOTICE and the upstream license texts with those files.

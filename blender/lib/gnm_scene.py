@@ -1,0 +1,310 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+
+from .character import cast_members, evaluate_character
+from .looks import LOOKS, canonical_look
+from .materials import hex_to_rgb, principled
+from .stage import STAGE_LOOK, resolve_stage
+from .wardrobe import FABRICS
+
+
+def _clear_scene() -> None:
+    import bpy
+
+    bpy.ops.object.select_all(action="SELECT")
+    bpy.ops.object.delete(use_global=False)
+    for block in (bpy.data.meshes, bpy.data.materials, bpy.data.cameras, bpy.data.lights, bpy.data.curves):
+        for item in list(block):
+            block.remove(item)
+
+
+def _yup_to_blender(positions: np.ndarray) -> list[tuple[float, float, float]]:
+    # Studio / GNM are Y-up. Blender is Z-up: (x, y, z) -> (x, -z, y)
+    return [(float(p[0]), float(-p[2]), float(p[1])) for p in positions]
+
+
+def _make_mesh(name: str, positions: np.ndarray, indices: np.ndarray, material, colors: np.ndarray | None = None):
+    import bpy
+
+    mesh = bpy.data.meshes.new(name)
+    verts = _yup_to_blender(positions)
+    faces = [tuple(indices[i : i + 3]) for i in range(0, len(indices), 3)]
+    mesh.from_pydata(verts, [], faces)
+    mesh.update()
+    if colors is not None and len(colors) == len(positions):
+        attr = mesh.color_attributes.new(name="Anatomy", type="FLOAT_COLOR", domain="POINT")
+        for i, col in enumerate(colors):
+            attr.data[i].color = (float(col[0]), float(col[1]), float(col[2]), 1.0)
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    if material is not None:
+        obj.data.materials.append(material)
+    for poly in mesh.polygons:
+        poly.use_smooth = True
+    obj["morphstage_part"] = name
+    return obj
+
+
+def _update_mesh(obj, positions: np.ndarray) -> None:
+    verts = _yup_to_blender(positions)
+    mesh = obj.data
+    if len(mesh.vertices) != len(verts):
+        return
+    for i, co in enumerate(verts):
+        mesh.vertices[i].co = co
+    mesh.update()
+
+
+def _fabric_material(name: str, color: str, fabric: str):
+    spec = FABRICS.get(fabric, FABRICS["cotton"])
+    return principled(name, color, float(spec["roughness"]), float(spec["metalness"]), 0.0)
+
+
+def _skin_material(color: str, look: str):
+    import bpy
+
+    if look == "ecorche":
+        mat = bpy.data.materials.new("MS_Ecorche")
+        mat.use_nodes = True
+        nodes = mat.node_tree.nodes
+        links = mat.node_tree.links
+        nodes.clear()
+        output = nodes.new("ShaderNodeOutputMaterial")
+        bsdf = nodes.new("ShaderNodeBsdfPrincipled")
+        attr = nodes.new("ShaderNodeVertexColor")
+        attr.layer_name = "Anatomy"
+        bsdf.inputs["Roughness"].default_value = 0.46
+        links.new(attr.outputs["Color"], bsdf.inputs["Base Color"])
+        links.new(bsdf.outputs["BSDF"], output.inputs["Surface"])
+        return mat
+    return principled("MS_Skin", color, 0.42, 0.0, 0.18)
+
+
+def _anatomy_colors(asset: dict, look: str) -> np.ndarray | None:
+    if look != "ecorche":
+        return None
+    anatomy = asset["anatomy"]
+    n = asset["positions"].shape[0]
+    colors = np.zeros((n, 3), dtype=np.float32)
+    bone = anatomy["bone"]
+    muscle = anatomy["muscle"]
+    for key in ("pectoralis", "deltoid", "rectus", "oblique", "biceps", "triceps", "quadriceps", "gastrocnemius", "trapezius", "scm"):
+        if key in anatomy:
+            muscle = np.maximum(muscle, anatomy[key])
+    fat = anatomy["fat"]
+    # Classical écorché: ivory bone, crimson muscle, warm fat, residual skin.
+    colors[:, 0] = 0.72 * muscle + 0.86 * bone + 0.78 * fat + 0.55 * (1.0 - np.clip(bone + muscle + fat, 0, 1))
+    colors[:, 1] = 0.22 * muscle + 0.80 * bone + 0.62 * fat + 0.38 * (1.0 - np.clip(bone + muscle + fat, 0, 1))
+    colors[:, 2] = 0.18 * muscle + 0.70 * bone + 0.38 * fat + 0.30 * (1.0 - np.clip(bone + muscle + fat, 0, 1))
+    # Accent landmarks
+    landmark = anatomy["landmark"]
+    colors[:, 0] = colors[:, 0] * (1 - 0.25 * landmark) + 0.93 * 0.25 * landmark
+    colors[:, 1] = colors[:, 1] * (1 - 0.25 * landmark) + 0.90 * 0.25 * landmark
+    colors[:, 2] = colors[:, 2] * (1 - 0.25 * landmark) + 0.82 * 0.25 * landmark
+    return np.clip(colors, 0, 1)
+
+
+def _part_indices(asset: dict, part: str) -> np.ndarray:
+    parts = asset["parts"]
+    if part in parts:
+        return parts[part]
+    return parts[f"idx_{part}"]
+
+
+def _rain_cards(pairs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    verts = []
+    faces = []
+    cursor = 0
+    width = 0.004
+    for i in range(0, pairs.shape[0], 2):
+        a = pairs[i]
+        b = pairs[i + 1]
+        side = np.array([width, 0.0, 0.0], dtype=np.float32)
+        verts.extend([a - side, a + side, b + side, b - side])
+        faces.extend([cursor, cursor + 1, cursor + 2, cursor, cursor + 2, cursor + 3])
+        cursor += 4
+    return np.asarray(verts, dtype=np.float32), np.asarray(faces, dtype=np.uint32)
+
+
+class GnmScene:
+    def __init__(self):
+        self.objects = {}
+        self.look = "photoreal"
+        self.cast = []
+
+    def _prefix(self, member_id: str, name: str) -> str:
+        return name if member_id == "hero" and len(self.cast) <= 1 else f"{member_id}_{name}"
+
+    def _build_member(self, evaluated: dict) -> None:
+        asset = evaluated["asset"]
+        colors = evaluated["colors"]
+        member_id = evaluated.get("id") or "hero"
+        hide_clothes = self.look in {"ecorche", "sculpture_marble", "sculpture_bronze"}
+        wet_skin = evaluated.get("wet_skin") or {}
+        wet_hair = evaluated.get("wet_hair") or {}
+        wet_fabric = evaluated.get("wet_fabric") or {}
+        skin_mat = _skin_material(colors["skin"], self.look)
+        tag = member_id
+        if self.look == "sculpture_marble":
+            skin_mat = principled(f"MS_Marble_{tag}", "#e6e1d6", 0.38, 0.02, 0.08)
+        elif self.look == "sculpture_bronze":
+            skin_mat = principled(f"MS_Bronze_{tag}", "#6e7a62", 0.42, 0.78, 0.0)
+        elif self.look != "ecorche" and wet_skin:
+            skin_mat = principled(
+                f"MS_Skin_{tag}",
+                colors["skin"],
+                float(wet_skin.get("roughness", 0.42)),
+                0.0,
+                0.18,
+                float(wet_skin.get("clearcoat", 0.0)),
+            )
+        eye_mat = principled(f"MS_Eye_{tag}", "#f4f1ea", 0.18, 0.0, 0.05)
+        iris_mat = principled(f"MS_Iris_{tag}", colors["iris"], 0.22, 0.0, 0.0)
+        cornea_mat = principled(f"MS_Cornea_{tag}", "#dfe7ef", 0.04, 0.0, 0.0)
+        if hasattr(cornea_mat, "blend_method"):
+            cornea_mat.blend_method = "BLEND"
+        teeth_mat = principled(f"MS_Teeth_{tag}", "#f3efe4", 0.28, 0.0, 0.04)
+        tongue_mat = principled(f"MS_Tongue_{tag}", "#b85b62", 0.4, 0.0, 0.12)
+
+        body = evaluated["body"]
+        anatomy = _anatomy_colors(asset, self.look)
+        self.objects[self._prefix(member_id, "skin")] = _make_mesh(f"MS_Skin_{tag}", body, _part_indices(asset, "skin"), skin_mat, anatomy)
+        self.objects[self._prefix(member_id, "eye")] = _make_mesh(
+            f"MS_Eye_{tag}", body, _part_indices(asset, "eye"), iris_mat if self.look != "ecorche" else eye_mat
+        )
+        self.objects[self._prefix(member_id, "cornea")] = _make_mesh(f"MS_Cornea_{tag}", body, _part_indices(asset, "cornea"), cornea_mat)
+        self.objects[self._prefix(member_id, "teeth")] = _make_mesh(f"MS_Teeth_{tag}", body, _part_indices(asset, "teeth"), teeth_mat)
+        self.objects[self._prefix(member_id, "tongue")] = _make_mesh(f"MS_Tongue_{tag}", body, _part_indices(asset, "tongue"), tongue_mat)
+
+        if evaluated["hair"].shape[0] and not hide_clothes:
+            hair_mat = principled(f"MS_Hair_{tag}", colors["hair"], float(wet_hair.get("roughness", 0.48)), 0.04, 0.0, float(wet_hair.get("clearcoat", 0.0)))
+            self.objects[self._prefix(member_id, "hair")] = _make_mesh(f"MS_Hair_{tag}", evaluated["hair"], evaluated["hair_indices"], hair_mat)
+        if evaluated["beard"].shape[0] and not hide_clothes:
+            beard_mat = principled(f"MS_Beard_{tag}", colors["beard"], float(wet_hair.get("roughness", 0.55)), 0.03, 0.0, float(wet_hair.get("clearcoat", 0.0)))
+            self.objects[self._prefix(member_id, "beard")] = _make_mesh(f"MS_Beard_{tag}", evaluated["beard"], evaluated["beard_indices"], beard_mat)
+
+        if not hide_clothes:
+            for layer in evaluated["layers"]:
+                key = layer["color_key"]
+                color = colors.get(key, colors["primary"])
+                layer_name = self._prefix(member_id, layer["name"])
+                if layer["material"] == "metal":
+                    mat = principled(f"MS_{layer_name}", color, 0.28, 0.9)
+                elif layer["material"] == "leather":
+                    mat = principled(f"MS_{layer_name}", colors["leather"], 0.42, 0.08)
+                else:
+                    spec = FABRICS.get(layer["fabric"], FABRICS["cotton"])
+                    marble = layer["fabric"] == "marble"
+                    mat = principled(
+                        f"MS_{layer_name}",
+                        color,
+                        float(wet_fabric.get("roughness", spec["roughness"])),
+                        float(spec["metalness"]),
+                        0.16 if marble else 0.0,
+                        float(wet_fabric.get("clearcoat", 0.0)),
+                    )
+                self.objects[layer_name] = _make_mesh(f"MS_{layer_name}", layer["posed"], layer["indices"], mat)
+
+    def build(self, scene: dict, time: float = 0.0):
+        import bpy
+
+        _clear_scene()
+        self.objects = {}
+        self.look = canonical_look(scene.get("look") or scene.get("character", {}).get("look") or scene.get("render", {}).get("look") or "photoreal")
+        if self.look not in LOOKS:
+            self.look = "photoreal"
+        self.cast = cast_members(scene)
+        first = None
+        for member in self.cast:
+            evaluated = evaluate_character(scene, time, member)
+            if first is None:
+                first = evaluated
+            self._build_member(evaluated)
+
+        rain_pos, _rain_idx = (first or {}).get("rain") or (None, None)
+        if rain_pos is not None and getattr(rain_pos, "shape", (0,))[0] > 0:
+            rain_mat = principled("MS_Rain", "#c5d7ea", 0.12, 0.0, 0.0, 0.4)
+            cards, card_idx = _rain_cards(rain_pos)
+            self.objects["rain"] = _make_mesh("MS_Rain", cards, card_idx, rain_mat)
+
+        root = bpy.data.objects.new("morphstage_character", None)
+        bpy.context.collection.objects.link(root)
+        for obj in self.objects.values():
+            obj.parent = root
+            obj.pass_index = 1
+        return root, list(self.objects.values()), first
+
+    def update(self, scene: dict, time: float) -> None:
+        self.cast = cast_members(scene)
+        first = None
+        for member in self.cast:
+            evaluated = evaluate_character(scene, time, member)
+            if first is None:
+                first = evaluated
+            member_id = evaluated.get("id") or "hero"
+            body = evaluated["body"]
+            for key in ("skin", "eye", "cornea", "teeth", "tongue"):
+                obj = self.objects.get(self._prefix(member_id, key))
+                if obj is not None:
+                    _update_mesh(obj, body)
+            hair = self.objects.get(self._prefix(member_id, "hair"))
+            if hair is not None and evaluated["hair"].shape[0] == len(hair.data.vertices):
+                _update_mesh(hair, evaluated["hair"])
+            beard = self.objects.get(self._prefix(member_id, "beard"))
+            if beard is not None and evaluated["beard"].shape[0] == len(beard.data.vertices):
+                _update_mesh(beard, evaluated["beard"])
+            for layer in evaluated["layers"]:
+                obj = self.objects.get(self._prefix(member_id, layer["name"]))
+                if obj is not None and layer["posed"].shape[0] == len(obj.data.vertices):
+                    _update_mesh(obj, layer["posed"])
+        rain_pos, _rain_idx = (first or {}).get("rain") or (None, None)
+        if "rain" in self.objects and rain_pos is not None and rain_pos.shape[0] > 0:
+            cards, _idx = _rain_cards(rain_pos)
+            if cards.shape[0] == len(self.objects["rain"].data.vertices):
+                _update_mesh(self.objects["rain"], cards)
+
+
+def add_ground(scene: dict | None = None) -> None:
+    import bpy
+
+    bpy.ops.mesh.primitive_cylinder_add(radius=16.0, depth=0.02, location=(0.0, 0.0, -0.01))
+    ground = bpy.context.active_object
+    ground.name = "MS_Ground"
+    mat = bpy.data.materials.new("MS_Ground")
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    stage = resolve_stage(scene or {})
+    color = STAGE_LOOK.get(stage, STAGE_LOOK["clean_studio"])["ground"]
+    wet = stage == "rainy_cobblestone"
+    if bsdf:
+        bsdf.inputs["Base Color"].default_value = (color[0], color[1], color[2], 1.0)
+        bsdf.inputs["Roughness"].default_value = 0.28 if wet else 0.9
+    ground.data.materials.append(mat)
+    ground.pass_index = 0
+    stage_doc = (scene or {}).get("stage") or {}
+    if stage_doc.get("background"):
+        ground.is_shadow_catcher = True
+        if hasattr(ground, "cycles"):
+            ground.cycles.is_shadow_catcher = True
+    presentation = stage_doc.get("presentation") or "normal"
+    if presentation in {"shadow_only", "silhouette"}:
+        if presentation == "shadow_only" and bsdf:
+            bsdf.inputs["Base Color"].default_value = (0.62, 0.56, 0.48, 1.0)
+        if presentation == "silhouette" and bsdf:
+            bsdf.inputs["Base Color"].default_value = (0.18, 0.16, 0.14, 1.0)
+        bpy.ops.mesh.primitive_plane_add(size=8.0, location=(0.0, 2.35, 2.05))
+        wall = bpy.context.active_object
+        wall.name = "MS_Wall"
+        wall.rotation_euler = (1.57079632679, 0.0, 0.0)
+        wall_mat = bpy.data.materials.new("MS_Wall")
+        wall_mat.use_nodes = True
+        wall_bsdf = wall_mat.node_tree.nodes.get("Principled BSDF")
+        wall_color = (0.94, 0.90, 0.82) if presentation == "silhouette" else (0.86, 0.80, 0.70)
+        if wall_bsdf:
+            wall_bsdf.inputs["Base Color"].default_value = (wall_color[0], wall_color[1], wall_color[2], 1.0)
+            wall_bsdf.inputs["Roughness"].default_value = 0.92
+        wall.data.materials.append(wall_mat)
+        wall.pass_index = 0

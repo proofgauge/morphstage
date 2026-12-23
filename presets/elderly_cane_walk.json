@@ -1,0 +1,94 @@
+{
+  "schema": "morphstage.scene.v1",
+  "name": "Elderly cane walk",
+  "look": "photoreal",
+  "character": {
+    "morphs": {
+      "weight": 0.42,
+      "muscle": 0.22,
+      "height": 0.46,
+      "age": 0.82,
+      "gender": 0.28,
+      "shoulder": 0.46,
+      "hip": 0.48,
+      "belly": 0.4,
+      "chest_volume": 0.5,
+      "bust_size": 0.5,
+      "pectoral_definition": 0.5,
+      "ribcage_width": 0.5,
+      "waist_hip_ratio": 0.5,
+      "limb_length": 0.48,
+      "posture_slouch": 0.28,
+      "face_depth": 0.5,
+      "brow_depth": 0.5,
+      "nose_projection": 0.5,
+      "cheek_prominence": 0.5,
+      "jaw_sharpness": 0.5
+    },
+    "outfit": "overcoat",
+    "outfit_color": "#4a4036",
+    "skin": "light",
+    "hair": "short_textured",
+    "hair_color": "#c8c2b8",
+    "beard": "stubble",
+    "beard_color": "#b7b1a8",
+    "posture": {
+      "lumbar_bend": 0.42,
+      "thoracic_stoop": 0.38,
+      "pelvic_tilt": 0.58,
+      "knee_flex_l": 0.16,
+      "knee_flex_r": 0.22
+    },
+    "gait": {
+      "limp_side": "right",
+      "limp_bias": 0.58,
+      "hip_drop": 0.46,
+      "stride_compensation": 0.62,
+      "cane_hand": "left"
+    },
+    "wardrobe": {
+      "accessories": [
+        "cane",
+        "boots"
+      ]
+    }
+  },
+  "camera": {
+    "focal_mm": 50,
+    "fstop": 2.8,
+    "dof": false,
+    "focus": 4.2,
+    "move": [
+      {
+        "t": 0.0,
+        "orbit_deg": 22,
+        "elevation_deg": 6,
+        "distance": 4.2
+      },
+      {
+        "t": 4.0,
+        "orbit_deg": 28,
+        "elevation_deg": 6,
+        "distance": 4.2
+      }
+    ]
+  },
+  "lighting": {
+    "preset": "soft_daylight",
+    "hdri": null,
+    "hdri_strength": 0.7
+  },
+  "animation": {
+    "clip": "walk_cane",
+    "fps": 24,
+    "duration": 4.0
+  },
+  "render": {
+    "engine": "cycles",
+    "device": "CPU",
+    "samples": 32,
+    "width": 1280,
+    "height": 720,
+    "format": "png_seq"
+  }
+}

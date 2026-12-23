@@ -1,0 +1,411 @@
+{
+  "jointNames": [
+    "hips",
+    "spine_1",
+    "spine_2",
+    "spine_3",
+    "neck",
+    "head",
+    "left_eye",
+    "right_eye",
+    "right_shoulder",
+    "right_arm",
+    "right_elbow",
+    "right_hand",
+    "right_hand_thumb_1",
+    "right_hand_thumb_2",
+    "right_hand_thumb_3",
+    "right_hand_thumb_4",
+    "right_hand_index_1",
+    "right_hand_index_2",
+    "right_hand_index_3",
+    "right_hand_index_4",
+    "right_hand_middle_1",
+    "right_hand_middle_2",
+    "right_hand_middle_3",
+    "right_hand_middle_4",
+    "right_hand_ring_1",
+    "right_hand_ring_2",
+    "right_hand_ring_3",
+    "right_hand_ring_4",
+    "right_hand_pinky_1",
+    "right_hand_pinky_2",
+    "right_hand_pinky_3",
+    "right_hand_pinky_4",
+    "left_shoulder",
+    "left_arm",
+    "left_elbow",
+    "left_hand",
+    "left_hand_thumb_1",
+    "left_hand_thumb_2",
+    "left_hand_thumb_3",
+    "left_hand_thumb_4",
+    "left_hand_index_1",
+    "left_hand_index_2",
+    "left_hand_index_3",
+    "left_hand_index_4",
+    "left_hand_middle_1",
+    "left_hand_middle_2",
+    "left_hand_middle_3",
+    "left_hand_middle_4",
+    "left_hand_ring_1",
+    "left_hand_ring_2",
+    "left_hand_ring_3",
+    "left_hand_ring_4",
+    "left_hand_pinky_1",
+    "left_hand_pinky_2",
+    "left_hand_pinky_3",
+    "left_hand_pinky_4",
+    "right_leg",
+    "right_knee",
+    "right_foot",
+    "right_toe_base",
+    "left_leg",
+    "left_knee",
+    "left_foot",
+    "left_toe_base"
+  ],
+  "parents": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    3,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    11,
+    16,
+    17,
+    18,
+    11,
+    20,
+    21,
+    22,
+    11,
+    24,
+    25,
+    26,
+    11,
+    28,
+    29,
+    30,
+    3,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    35,
+    40,
+    41,
+    42,
+    35,
+    44,
+    45,
+    46,
+    35,
+    48,
+    49,
+    50,
+    35,
+    52,
+    53,
+    54,
+    0,
+    56,
+    57,
+    58,
+    0,
+    60,
+    61,
+    62
+  ],
+  "rom": {
+    "hips": {
+      "flex": [
+        -25,
+        80
+      ],
+      "yaw": [
+        -40,
+        40
+      ],
+      "roll": [
+        -25,
+        25
+      ]
+    },
+    "spine_1": {
+      "flex": [
+        -15,
+        25
+      ],
+      "yaw": [
+        -20,
+        20
+      ],
+      "roll": [
+        -12,
+        12
+      ]
+    },
+    "spine_2": {
+      "flex": [
+        -15,
+        30
+      ],
+      "yaw": [
+        -25,
+        25
+      ],
+      "roll": [
+        -15,
+        15
+      ]
+    },
+    "spine_3": {
+      "flex": [
+        -12,
+        22
+      ],
+      "yaw": [
+        -20,
+        20
+      ],
+      "roll": [
+        -12,
+        12
+      ]
+    },
+    "neck": {
+      "flex": [
+        -40,
+        45
+      ],
+      "yaw": [
+        -60,
+        60
+      ],
+      "roll": [
+        -30,
+        30
+      ]
+    },
+    "head": {
+      "flex": [
+        -30,
+        35
+      ],
+      "yaw": [
+        -70,
+        70
+      ],
+      "roll": [
+        -25,
+        25
+      ]
+    },
+    "left_shoulder": {
+      "flex": [
+        -20,
+        25
+      ],
+      "yaw": [
+        -20,
+        25
+      ],
+      "roll": [
+        -15,
+        30
+      ]
+    },
+    "right_shoulder": {
+      "flex": [
+        -20,
+        25
+      ],
+      "yaw": [
+        -25,
+        20
+      ],
+      "roll": [
+        -30,
+        15
+      ]
+    },
+    "left_arm": {
+      "flex": [
+        -50,
+        170
+      ],
+      "yaw": [
+        -90,
+        60
+      ],
+      "roll": [
+        -80,
+        90
+      ]
+    },
+    "right_arm": {
+      "flex": [
+        -50,
+        170
+      ],
+      "yaw": [
+        -60,
+        90
+      ],
+      "roll": [
+        -90,
+        80
+      ]
+    },
+    "left_elbow": {
+      "flex": [
+        0,
+        150
+      ],
+      "yaw": [
+        -5,
+        5
+      ],
+      "roll": [
+        -80,
+        80
+      ]
+    },
+    "right_elbow": {
+      "flex": [
+        0,
+        150
+      ],
+      "yaw": [
+        -5,
+        5
+      ],
+      "roll": [
+        -80,
+        80
+      ]
+    },
+    "left_leg": {
+      "flex": [
+        -20,
+        120
+      ],
+      "yaw": [
+        -35,
+        40
+      ],
+      "roll": [
+        -30,
+        40
+      ]
+    },
+    "right_leg": {
+      "flex": [
+        -20,
+        120
+      ],
+      "yaw": [
+        -40,
+        35
+      ],
+      "roll": [
+        -40,
+        30
+      ]
+    },
+    "left_knee": {
+      "flex": [
+        0,
+        150
+      ],
+      "yaw": [
+        -5,
+        5
+      ],
+      "roll": [
+        -8,
+        8
+      ]
+    },
+    "right_knee": {
+      "flex": [
+        0,
+        150
+      ],
+      "yaw": [
+        -5,
+        5
+      ],
+      "roll": [
+        -8,
+        8
+      ]
+    },
+    "left_foot": {
+      "flex": [
+        -40,
+        30
+      ],
+      "yaw": [
+        -20,
+        20
+      ],
+      "roll": [
+        -15,
+        15
+      ]
+    },
+    "right_foot": {
+      "flex": [
+        -40,
+        30
+      ],
+      "yaw": [
+        -20,
+        20
+      ],
+      "roll": [
+        -15,
+        15
+      ]
+    }
+  },
+  "scapulohumeral": {
+    "onset_deg": 30,
+    "ratio": 0.33
+  },
+  "support": {
+    "stand": [
+      "left_foot",
+      "right_foot",
+      "left_toe_base",
+      "right_toe_base"
+    ],
+    "kneel": [
+      "left_knee",
+      "right_knee",
+      "left_foot",
+      "right_foot"
+    ],
+    "sit": [
+      "hips",
+      "left_foot",
+      "right_foot"
+    ]
+  }
+}

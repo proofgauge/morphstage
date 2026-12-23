@@ -1,0 +1,779 @@
+{
+  "schema": "morphstage.gnm.v1",
+  "source": "google/GNM Body v4",
+  "license": "Apache-2.0",
+  "vertexCount": 37105,
+  "triangleCount": 74000,
+  "jointCount": 64,
+  "jointNames": [
+    "hips",
+    "spine_1",
+    "spine_2",
+    "spine_3",
+    "neck",
+    "head",
+    "left_eye",
+    "right_eye",
+    "right_shoulder",
+    "right_arm",
+    "right_elbow",
+    "right_hand",
+    "right_hand_thumb_1",
+    "right_hand_thumb_2",
+    "right_hand_thumb_3",
+    "right_hand_thumb_4",
+    "right_hand_index_1",
+    "right_hand_index_2",
+    "right_hand_index_3",
+    "right_hand_index_4",
+    "right_hand_middle_1",
+    "right_hand_middle_2",
+    "right_hand_middle_3",
+    "right_hand_middle_4",
+    "right_hand_ring_1",
+    "right_hand_ring_2",
+    "right_hand_ring_3",
+    "right_hand_ring_4",
+    "right_hand_pinky_1",
+    "right_hand_pinky_2",
+    "right_hand_pinky_3",
+    "right_hand_pinky_4",
+    "left_shoulder",
+    "left_arm",
+    "left_elbow",
+    "left_hand",
+    "left_hand_thumb_1",
+    "left_hand_thumb_2",
+    "left_hand_thumb_3",
+    "left_hand_thumb_4",
+    "left_hand_index_1",
+    "left_hand_index_2",
+    "left_hand_index_3",
+    "left_hand_index_4",
+    "left_hand_middle_1",
+    "left_hand_middle_2",
+    "left_hand_middle_3",
+    "left_hand_middle_4",
+    "left_hand_ring_1",
+    "left_hand_ring_2",
+    "left_hand_ring_3",
+    "left_hand_ring_4",
+    "left_hand_pinky_1",
+    "left_hand_pinky_2",
+    "left_hand_pinky_3",
+    "left_hand_pinky_4",
+    "right_leg",
+    "right_knee",
+    "right_foot",
+    "right_toe_base",
+    "left_leg",
+    "left_knee",
+    "left_foot",
+    "left_toe_base"
+  ],
+  "morphs": [
+    "weight",
+    "muscle",
+    "height",
+    "age",
+    "gender",
+    "shoulder",
+    "hip",
+    "belly",
+    "chest_volume",
+    "bust_size",
+    "pectoral_definition",
+    "ribcage_width",
+    "waist_hip_ratio",
+    "limb_length",
+    "posture_slouch",
+    "face_depth",
+    "brow_depth",
+    "nose_projection",
+    "cheek_prominence",
+    "jaw_sharpness"
+  ],
+  "correctives": [
+    "flex_elbow_l",
+    "flex_elbow_r",
+    "flex_knee_l",
+    "flex_knee_r",
+    "raise_arm_l",
+    "raise_arm_r",
+    "crouch_compress",
+    "jaw_open",
+    "smile",
+    "blink"
+  ],
+  "anatomy": [
+    "bone",
+    "muscle",
+    "fat",
+    "landmark",
+    "clavicle",
+    "sternum",
+    "ribcage",
+    "scapula",
+    "iliac",
+    "spine",
+    "zygomatic",
+    "brow",
+    "mandible",
+    "scm",
+    "trapezius",
+    "deltoid",
+    "pectoralis",
+    "rectus",
+    "oblique",
+    "biceps",
+    "triceps",
+    "quadriceps",
+    "gastrocnemius",
+    "facial"
+  ],
+  "chunks": {
+    "positions": {
+      "offset": 0,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "normals": {
+      "offset": 445260,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "uvs": {
+      "offset": 890520,
+      "bytes": 296840,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        2
+      ]
+    },
+    "indices": {
+      "offset": 1187360,
+      "bytes": 888000,
+      "dtype": "uint32",
+      "shape": [
+        222000
+      ]
+    },
+    "skinIndex": {
+      "offset": 2075360,
+      "bytes": 296840,
+      "dtype": "uint16",
+      "shape": [
+        37105,
+        4
+      ]
+    },
+    "skinWeight": {
+      "offset": 2372200,
+      "bytes": 593680,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        4
+      ]
+    },
+    "jointBind": {
+      "offset": 2965880,
+      "bytes": 768,
+      "dtype": "float32",
+      "shape": [
+        64,
+        3
+      ]
+    },
+    "jointParent": {
+      "offset": 2966648,
+      "bytes": 128,
+      "dtype": "int16",
+      "shape": [
+        64
+      ]
+    },
+    "boneOrient": {
+      "offset": 2966776,
+      "bytes": 2304,
+      "dtype": "float32",
+      "shape": [
+        64,
+        3,
+        3
+      ]
+    },
+    "morph_weight": {
+      "offset": 2969080,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_muscle": {
+      "offset": 3414340,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_height": {
+      "offset": 3859600,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_age": {
+      "offset": 4304860,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_gender": {
+      "offset": 4750120,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_shoulder": {
+      "offset": 5195380,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_hip": {
+      "offset": 5640640,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_belly": {
+      "offset": 6085900,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_chest_volume": {
+      "offset": 6531160,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_bust_size": {
+      "offset": 6976420,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_pectoral_definition": {
+      "offset": 7421680,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_ribcage_width": {
+      "offset": 7866940,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_waist_hip_ratio": {
+      "offset": 8312200,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_limb_length": {
+      "offset": 8757460,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_posture_slouch": {
+      "offset": 9202720,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_face_depth": {
+      "offset": 9647980,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_brow_depth": {
+      "offset": 10093240,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_nose_projection": {
+      "offset": 10538500,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_cheek_prominence": {
+      "offset": 10983760,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "morph_jaw_sharpness": {
+      "offset": 11429020,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_flex_elbow_l": {
+      "offset": 11874280,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_flex_elbow_r": {
+      "offset": 12319540,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_flex_knee_l": {
+      "offset": 12764800,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_flex_knee_r": {
+      "offset": 13210060,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_raise_arm_l": {
+      "offset": 13655320,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_raise_arm_r": {
+      "offset": 14100580,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_crouch_compress": {
+      "offset": 14545840,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_jaw_open": {
+      "offset": 14991100,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_smile": {
+      "offset": 15436360,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "corr_blink": {
+      "offset": 15881620,
+      "bytes": 445260,
+      "dtype": "float32",
+      "shape": [
+        37105,
+        3
+      ]
+    },
+    "anat_bone": {
+      "offset": 16326880,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_muscle": {
+      "offset": 16475300,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_fat": {
+      "offset": 16623720,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_landmark": {
+      "offset": 16772140,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_clavicle": {
+      "offset": 16920560,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_sternum": {
+      "offset": 17068980,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_ribcage": {
+      "offset": 17217400,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_scapula": {
+      "offset": 17365820,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_iliac": {
+      "offset": 17514240,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_spine": {
+      "offset": 17662660,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_zygomatic": {
+      "offset": 17811080,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_brow": {
+      "offset": 17959500,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_mandible": {
+      "offset": 18107920,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_scm": {
+      "offset": 18256340,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_trapezius": {
+      "offset": 18404760,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_deltoid": {
+      "offset": 18553180,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_pectoralis": {
+      "offset": 18701600,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_rectus": {
+      "offset": 18850020,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_oblique": {
+      "offset": 18998440,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_biceps": {
+      "offset": 19146860,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_triceps": {
+      "offset": 19295280,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_quadriceps": {
+      "offset": 19443700,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_gastrocnemius": {
+      "offset": 19592120,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "anat_facial": {
+      "offset": 19740540,
+      "bytes": 148420,
+      "dtype": "float32",
+      "shape": [
+        37105
+      ]
+    },
+    "mask_skin": {
+      "offset": 19888960,
+      "bytes": 37105,
+      "dtype": "uint8",
+      "shape": [
+        37105
+      ]
+    },
+    "mask_eye": {
+      "offset": 19926068,
+      "bytes": 37105,
+      "dtype": "uint8",
+      "shape": [
+        37105
+      ]
+    },
+    "mask_cornea": {
+      "offset": 19963176,
+      "bytes": 37105,
+      "dtype": "uint8",
+      "shape": [
+        37105
+      ]
+    },
+    "mask_teeth": {
+      "offset": 20000284,
+      "bytes": 37105,
+      "dtype": "uint8",
+      "shape": [
+        37105
+      ]
+    },
+    "mask_tongue": {
+      "offset": 20037392,
+      "bytes": 37105,
+      "dtype": "uint8",
+      "shape": [
+        37105
+      ]
+    },
+    "mask_iris": {
+      "offset": 20074500,
+      "bytes": 37105,
+      "dtype": "uint8",
+      "shape": [
+        37105
+      ]
+    },
+    "mask_head": {
+      "offset": 20111608,
+      "bytes": 37105,
+      "dtype": "uint8",
+      "shape": [
+        37105
+      ]
+    }
+  },
+  "parts": {
+    "idx_skin": {
+      "offset": 0,
+      "bytes": 761952,
+      "dtype": "uint32",
+      "shape": [
+        190488
+      ]
+    },
+    "idx_eye": {
+      "offset": 761952,
+      "bytes": 17856,
+      "dtype": "uint32",
+      "shape": [
+        4464
+      ]
+    },
+    "idx_cornea": {
+      "offset": 779808,
+      "bytes": 18432,
+      "dtype": "uint32",
+      "shape": [
+        4608
+      ]
+    },
+    "idx_teeth": {
+      "offset": 798240,
+      "bytes": 67872,
+      "dtype": "uint32",
+      "shape": [
+        16968
+      ]
+    },
+    "idx_tongue": {
+      "offset": 866112,
+      "bytes": 21888,
+      "dtype": "uint32",
+      "shape": [
+        5472
+      ]
+    }
+  },
+  "height_m": 1.7080919742584229,
+  "up": "Y",
+  "forward": "+Z"
+}

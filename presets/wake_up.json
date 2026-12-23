@@ -1,0 +1,78 @@
+{
+  "schema": "morphstage.scene.v1",
+  "name": "Wake up",
+  "character": {
+    "morphs": {
+      "weight": 0.45,
+      "muscle": 0.35,
+      "height": 0.5,
+      "age": 0.28,
+      "gender": 0.5,
+      "shoulder": 0.5,
+      "hip": 0.5,
+      "belly": 0.32,
+      "chest_volume": 0.5,
+      "bust_size": 0.5,
+      "pectoral_definition": 0.5,
+      "ribcage_width": 0.5,
+      "waist_hip_ratio": 0.5,
+      "limb_length": 0.5,
+      "posture_slouch": 0.08,
+      "face_depth": 0.5,
+      "brow_depth": 0.5,
+      "nose_projection": 0.5,
+      "cheek_prominence": 0.5,
+      "jaw_sharpness": 0.5
+    },
+    "outfit": "casual_tee_jeans",
+    "outfit_color": "#3d5a80",
+    "skin": "medium"
+  },
+  "camera": {
+    "focal_mm": 50,
+    "fstop": 2.8,
+    "dof": false,
+    "focus": 4.5,
+    "move": [
+      {
+        "t": 0.0,
+        "orbit_deg": 36,
+        "elevation_deg": 12,
+        "distance": 3.8
+      },
+      {
+        "t": 8.0,
+        "orbit_deg": 18,
+        "elevation_deg": 8,
+        "distance": 3.6
+      }
+    ]
+  },
+  "lighting": {
+    "preset": "three_point",
+    "hdri": null,
+    "hdri_strength": 0.6
+  },
+  "animation": {
+    "clip": "wake_up",
+    "fps": 24,
+    "duration": 8.0,
+    "life": {
+      "blink": true,
+      "saccade": true,
+      "breath": true
+    }
+  },
+  "render": {
+    "engine": "cycles",
+    "device": "CPU",
+    "samples": 64,
+    "width": 1280,
+    "height": 720,
+    "format": "mp4"
+  },
+  "stage": {
+    "preset": "clean_studio",
+    "presentation": "normal"
+  }
+}

@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+packages/studio/node_modules/
+.pnpm-store/
+
+# Build
+packages/studio/dist/
+packages/studio/.vite/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Renders and caches
+out/
+renders/
+*.blend1
+assets/hdri/*.hdr
+assets/hdri/*.exr
+assets/baked/*.glb
+assets/baked/*.fbx
+!assets/hdri/.gitkeep
+!assets/baked/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+.env
+.env.*
