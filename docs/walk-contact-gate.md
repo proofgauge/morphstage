@@ -118,3 +118,54 @@ multi-cycle motion, feet, shoes and garments at normal playback speed in
 Studio and authorized Blender output, matching speed/step size in reference
 footage. Watch for toe drag, loss of natural heel rise, sliding, stuttering
 and garment clipping. No real result or production-quality gait is claimed.
+
+## Long-cycle and playback-time gates
+
+The rolling correction carries history, which can accumulate travel error or
+respond differently to different frame sampling. A separate actual GNM
+foot-only test evaluates eight cycles on a fixed 24-samples-per-cycle phase
+lattice, comparing each measured stride, total forward advance and lateral
+same-phase drift with the legacy reference. Keep each stride and total
+within the existing 10% advancement band, and do not increase cumulative
+phase-matched lateral drift by over 2% leg length. No global re-alignment
+or later normalization removes the error from these measurements.
+
+Another test evaluates the contact-only and combined profiles at actual
+24, 30 and 60 FPS for two cycles, comparing pelvis and ankle world positions
+at common timestamps (multiples of 1/6 s) and the same sole gaps. A short
+forward skip across a support transition also compares at identical later
+timestamps, without resetting or aligning the output. The provisional
+tolerance is 2% bind leg length for world pelvis/ankle differences and 0.5%
+for sole gap discrepancies. Missing samples or accumulated drift reject
+the experiment; they are not a justification for averaging away a failure.
+Neither comparison establishes state-independent pose rendering for every
+possible seek, nor is the current history-based approximation an IK solver.
+
+## If contact remains incompatible: deterministic two-leg IK (design only)
+
+A horizontal root correction and a single vertical sole constraint cannot
+satisfy two incompatible foot heights. Stop rather than relax the clearance
+or lower the entire scene. Use fixed phase-defined heel/forefoot contact
+intervals at matched speed, with the heel rising while the forefoot remains
+planted during terminal stance, followed by release into swing. Determine
+absolute world contact targets from the stride schedule and the authored
+foot roll, not the first frame any player happens to sample.
+
+For each active contact, calculate the ankle target from the correct heel or
+forefoot vertex region, foot orientation and ankle-to-contact offset in the
+actual GNM geometry. Solve the hip–knee–ankle chain retaining its bend plane,
+leg lengths and ROM. Handle unreachable targets by limiting the correction
+and adjusting the pelvis or step timing explicitly; do not manufacture a
+second floor contact via whole-body translation. In double support solve both
+chains under the same continuous pelvis position, verify both contact
+residuals, and blend the knee/ankle solution through toe-off toward the
+unconstrained swing without discontinuities. Geometry, placement and both
+runtime paths must use the corrected joint transforms before skinning.
+
+Build and compare this as a further isolated implementation. Determine
+real symmetric and asymmetric contact residuals, normalized stride timing,
+sole gaps/slide, velocity/jerk and phase-consistent playback/rewind on the
+same real-GNM traces and actual side-view motion. Keep fixed authored
+posture, run/limp/cane and existing regression tests. A failed constraint
+or unreachable target is an explicit unaccepted state, not a successful
+natural walk. This design has not yet been implemented or exercised.
