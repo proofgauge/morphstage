@@ -1,0 +1,17 @@
+# Fail-closed research clearance input contract
+
+2026-12-25 JST. Independent quality review of [e417431](https://github.com/proofgauge/morphstage/commit/e41743105eb565da6ec1c2e3cb929143ffa116d2) found malformed-input holes despite passing the exact valid geometric fixtures: empty mapping/string could be mistaken for an empty batch; truthy non-boolean self_mode could silently switch semantics; numeric-key mapping masqueraded as a coordinate vertex; passing one aliased generator as both cross sets destructively consumed it twice, losing candidate IDs. These are genuine failures in validation, not evidence of a geometric formula failure. Do not use the older input contract on unknown geometry.
+
+This research-only revision changes validation at entry points, not geometric predicates, body/layer offsets, material limits or production runtime. The batch, 3-element record, triangle (3 vertices) and each vertex (3 coordinates) must have **exact concrete list or tuple types**. Coordinates must be exact int or Fraction (not bool, float, mappings, generators, NumPy proxy, or subclasses); IDs and 6/8 offset exact int; self_mode exact bool. A self call requires one concrete batch and None as the unused second argument; a cross call requires two concrete batches. A malformed record anywhere causes HOLD of the whole batch with pairs=None, never a partial candidate list. Narrow verify likewise returns HOLD with zero samples on malformed geometry. No iterators are consumed to infer a shape. Aliased ordinary concrete lists are valid cross batches because they do not lose records on a second read; separate cross sets may share numeric IDs, while duplicate IDs inside one set remain invalid.
+
+Reproduce without dependencies:
+
+```sh
+python3 tools/probe_clearance_input_contract.py
+python3 tools/probe_triangle_linear_clearance.py
+python3 tools/probe_swept_aabb_broadphase.py
+```
+
+[Dedicated measured result](qa/clearance-input-contract-20261225.json): **46 malformed-input rejections** as expected, whole-batch HOLD; includes generator alias/nonconsumption, empty/nonempty mapping, empty string, invalid self mode, None, numeric-key triangle and vertices, exact types including subclasses, malformed later record, duplicate IDs and float/NaN. Four valid controls cover concrete list alias cross, concrete empty lists/tuples, ordinary one-set self, and list-shaped triangle accepted for real narrow evaluation. The prior complete suites also reran on the corrected source: narrow 24/24 outcomes unchanged (9 clear,10 violation witnesses,5 HOLD, 0.2694 s); swept AABB full small exact reference 64×2 pairs unchanged (6 mm candidates4/violations2/60 discarded all clear; 8 mm candidates6/violations3/58 discarded all clear), synthetic 9216→48 candidates at either gap, all set equalities and controls passed (2.7463 s). Existing results remain visible in earlier branch, not replaced. Independent quality-review rerun invited; this is the author's repeat, not independent approval.
+
+For actual model arrays do not pass raw floats here. An explicitly audited conversion of a finite stored binary value into its exact represented rational, with units and validated shape/IDs, permits a diagnostic of that represented geometry only. It cannot establish uncertainty of real coordinates or nonlinear body/cloth motion between samples. Actual trajectory and all existing material, side, topology, offset and continuous gates remain mandatory. No integration or garment quality claim, no new package or costs.
