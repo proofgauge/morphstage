@@ -107,7 +107,7 @@ def build_chiton_lower(asset: dict, positions: np.ndarray, hem_y: float, drape: 
             b = row * segments + (j + 1) % segments
             c = (row + 1) * segments + j
             d = (row + 1) * segments + (j + 1) % segments
-            faces.extend([a, c, b, b, c, d])
+            faces.extend([a, b, c, b, d, c])
     return (
         np.asarray(vertices, dtype=np.float32), np.asarray(faces, dtype=np.uint32),
         np.asarray(skin_i, dtype=np.uint16), np.asarray(skin_w, dtype=np.float32),
