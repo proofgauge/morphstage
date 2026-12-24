@@ -79,8 +79,18 @@ inside skin/head. Seven actor conditions × three yaw views (0°, ±15°)
 passed the actual prospective-pack aperture gate in a direct in-memory
 harness. For the matched old-camera athletic case the left/right visible
 iris fractions are approximately 0.79–0.82; reported higher muscle,
-weight and age across these three views stay at or above 0.76. Formal
-pack generation, pytest collection, visual rendering and CI are separate. This geometric diagnostic is **not an
+weight and age across these three views stay at or above 0.76. The parent then regenerated the candidate and the unchanged current-main
+exporter separately with the same environment/thread settings and exact
+verified source/weight/license. Fresh baseline vs candidate body chunk
+descriptors are byte equal; the only differing body.bin chunks are
+morph_weight, morph_muscle and morph_age. parts.bin, rig.json and license
+bytes are identical. Fresh baseline compared to the older earlier official
+export has three 3.72529e-9 float32 X-component differences in
+morph_face_depth, also present in the candidate versus that older run;
+this is not a difference between the matched fresh baseline and candidate.
+Official export/license/hash/structural preflight passed. Formal targeted
+pytest for this branch passed 2/2. Full release CI and visual rendering
+remain independent acceptance stages. This geometric diagnostic is **not an
 eye rendering**. Actual outer eye shader is still opaque in Blender and
 the interior uses one iris color on all sclera triangles in both Studio
 and Blender. Also existing peak blink was observed *increasing* aperture
