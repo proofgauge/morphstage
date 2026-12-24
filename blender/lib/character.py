@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .gnm_io import apply_morphs, load_gnm_asset
+from .gnm_io import actor_eye_asset, apply_morphs, load_gnm_asset
 from .lbs import linear_blend_skin, recompute_normals, skin_normals
 from .motion import evaluate_animation, solve_pose
 from .orient import apply_orient_and_plant, orient_points
@@ -57,6 +57,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     asset = get_asset()
     character = character or scene["character"]
     morphs = character["morphs"]
+    asset = actor_eye_asset(asset, morphs)
     animation = dict(scene.get("animation") or {})
     animation["posture"] = character.get("posture")
     animation["gait"] = character.get("gait")

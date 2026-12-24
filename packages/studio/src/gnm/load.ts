@@ -27,6 +27,7 @@ export interface GnmAsset {
   skinIndex: Uint16Array;
   skinWeight: Float32Array;
   jointBind: Float32Array;
+  eyeBind?: { ids: [number, number]; deltas: Float32Array; neutral: Float32Array };
   jointParent: Int16Array;
   morphs: Record<string, Float32Array>;
   correctives: Record<string, Float32Array>;
@@ -182,8 +183,27 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
     }
     masks.pupil = pupil;
   }
+  let eyeBind: GnmAsset['eyeBind'];
+  if (Object.prototype.hasOwnProperty.call(manifest.chunks, 'eyeBindDeltas')) {
+    if ('jointMorphs' in manifest || Object.keys(manifest.chunks).some(k => k.startsWith('joint_morph_'))) {
+      throw new Error('Ambiguous full-rig and ocular bind extensions.');
+    }
+    const ids: [number, number] = [manifest.jointNames.indexOf('left_eye'), manifest.jointNames.indexOf('right_eye')];
+    for (const i of ids) {
+      if (i < 0 || jointParent.includes(i)) throw new Error('Eye pivot must belong to a leaf joint.');
+      let used = false;
+      for (let k = 0; k < skinIndex.length; k++) {
+        if (skinIndex[k] !== i || skinWeight[k] === 0) continue;
+        used = true;
+        if (!masks.eye[k >> 2] && !masks.cornea[k >> 2]) throw new Error('Eye pivot weights affect nonocular geometry.');
+      }
+      if (!used) throw new Error('Eye pivot has no ocular weights.');
+    }
+    eyeBind = { ids, neutral: jointBind, deltas: f32(body, manifest.chunks.eyeBindDeltas, [manifest.morphs.length, 2, 3]) };
+  }
   return {
     manifest,
+    eyeBind,
     positions,
     normals,
     uvs,
@@ -201,24 +221,40 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
   };
 }
 
+const bipolar = new Set([
+  'face_depth',
+  'brow_depth',
+  'nose_projection',
+  'cheek_prominence',
+  'jaw_sharpness',
+  'chest_volume',
+  'bust_size',
+  'pectoral_definition',
+  'ribcage_width',
+  'waist_hip_ratio',
+]);
+
+export function actorEyeAsset(asset: GnmAsset, morphs: Record<string, number>): GnmAsset {
+  if (!asset.eyeBind) return asset;
+  const { ids, deltas } = asset.eyeBind;
+  const bind = asset.eyeBind.neutral.slice();
+  asset.manifest.morphs.forEach((name, m) => {
+    const x = morphs[name] ?? (bipolar.has(name) ? 0.5 : 0);
+    const w = Math.fround(bipolar.has(name) ? (x - 0.5) * 2 : x);
+    if (!w) return;
+    for (let side = 0; side < 2; side++) for (let axis = 0; axis < 3; axis++) {
+      bind[ids[side] * 3 + axis] += Math.fround(deltas[m * 6 + side * 3 + axis] * w);
+    }
+  });
+  return { ...asset, jointBind: bind };
+}
+
 export function applyMorphs(
   asset: GnmAsset,
   morphs: Record<string, number>,
   extras: Record<string, number>,
 ): Float32Array {
   const out = asset.positions.slice();
-  const bipolar = new Set([
-    'face_depth',
-    'brow_depth',
-    'nose_projection',
-    'cheek_prominence',
-    'jaw_sharpness',
-    'chest_volume',
-    'bust_size',
-    'pectoral_definition',
-    'ribcage_width',
-    'waist_hip_ratio',
-  ]);
   for (const [name, delta] of Object.entries(asset.morphs)) {
     const raw = morphs[name] ?? (bipolar.has(name) ? 0.5 : 0);
     const w = bipolar.has(name) ? (raw - 0.5) * 2 : raw;

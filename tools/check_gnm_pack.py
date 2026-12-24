@@ -197,7 +197,20 @@ def check_pack(
             required.update({prefix + name: ("float32", shape) for name in expected_groups[group]})
         for mask in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head"):
             required["mask_" + mask] = ("uint8", [vertices])
-        # Pupil mask is the single optional extension to the v1 runtime.
+        # Optional ocular bind only: rows follow the already validated morph order.
+        if "eyeBindDeltas" in chunks:
+            expected_eye = ("float32", [len(expected_groups["morphs"]), 2, 3])
+            required["eyeBindDeltas"] = expected_eye
+            if ("jointMorphs" in manifest or any(k.startswith("joint_morph_") for k in chunks)
+                    or not isinstance(names, list) or not {"left_eye", "right_eye"}.issubset(names)):
+                errors.append(f"{directory}: ambiguous or invalid ocular bind joint contract")
+            if chunks["eyeBindDeltas"] == expected_eye:
+                with (directory / "body.bin").open("rb") as stream:
+                    stream.seek(manifest["chunks"]["eyeBindDeltas"]["offset"])
+                    data = stream.read(len(expected_groups["morphs"]) * 24)
+                if any(not math.isfinite(v) for (v,) in struct.iter_unpack("<f", data)):
+                    errors.append(f"{directory}: non-finite ocular bind")
+        # Pupil mask is also optional.
         # Old verified packs remain usable; a new claim must be validated.
         has_pupil = isinstance(manifest.get("chunks"), dict) and "mask_pupil" in manifest["chunks"]
         if has_pupil:

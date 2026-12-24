@@ -667,8 +667,40 @@ def write_glb(path: Path, positions, normals, uvs, indices, morphs: dict[str, np
     )
 
 
+def slouch_endpoint(points: np.ndarray) -> np.ndarray:
+    """Exact existing posture_slouch mesh endpoint; blend its delta, not its angle."""
+    pitched = points.copy()
+    pivot_y = 1.05
+    cy, sy = np.cos(0.28), np.sin(0.28)
+    mask = pitched[:, 1] > pivot_y
+    y = pitched[mask, 1] - pivot_y
+    z = pitched[mask, 2]
+    pitched[mask, 1] = pivot_y + y * cy - z * sy
+    pitched[mask, 2] = y * sy + z * cy
+    return pitched
+
+
+def eye_bind_endpoints(model) -> np.ndarray:
+    """Official left/right ocular pivot deltas in the exact runtime morph order."""
+    names = list(map(str, model.joint_names))
+    eyes = [names.index(name) for name in ("left_eye", "right_eye")]
+    neutral = model.joint_positions_bind_pose(np.zeros(model.identity_dim, np.float32))
+    if not np.array_equal(neutral, model.template_joint_positions):
+        raise ValueError("Official neutral bind differs from the exported rig")
+    neutral = np.asarray(neutral[eyes], dtype=np.float32)
+    deltas = []
+    for name in MORPH_NAMES:
+        identity, _ = morph_identity(model, name, 1.0)
+        endpoint = np.asarray(model.joint_positions_bind_pose(identity)[eyes], dtype=np.float32)
+        if name == "posture_slouch":
+            endpoint = slouch_endpoint(endpoint)
+        deltas.append(endpoint - neutral)
+    return np.stack(deltas)
+
+
 def export(
     out_dir: Path, weights: Path = DEFAULT_WEIGHTS, *, license_file: Path | None = None,
+    eye_pivots: bool = False,
 ) -> None:
     # Verify an explicitly supplied license before model evaluation or writes.
     license_bytes = select_export_license(license_file)
@@ -707,16 +739,7 @@ def export(
             posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), body_relief, 0.15, 0.45, 1.0)
         if name == "posture_slouch":
             # Geometric thoracic flexion so the slider remains visible even before pose.
-            pitched = posed.copy()
-            pivot_y = 1.05
-            ang = 0.28
-            cy, sy = np.cos(ang), np.sin(ang)
-            mask = pitched[:, 1] > pivot_y
-            y = pitched[mask, 1] - pivot_y
-            z = pitched[mask, 2]
-            pitched[mask, 1] = pivot_y + y * cy - z * sy
-            pitched[mask, 2] = y * sy + z * cy
-            posed = pitched
+            posed = slouch_endpoint(posed)
         morph_deltas[name] = (posed - basis).astype(np.float32)
         mag = float(np.linalg.norm(morph_deltas[name], axis=1).sum())
         print(f"morph {name}: magnitude {mag:.3f}")
@@ -755,6 +778,8 @@ def export(
     # The official pupil group is a strict subset of the official iris.
     arrays["mask_pupil"] = _group(model, "pupils").astype(np.uint8)
 
+    if eye_pivots:
+        arrays["eyeBindDeltas"] = eye_bind_endpoints(model)
     chunks = write_bin(out_dir / "body.bin", arrays)
     triangles_by_part = {}
     tris = triangles.reshape(-1, 3)
@@ -851,9 +876,11 @@ def main() -> None:
                         help="Local official Body 4.0 NPZ; SHA-256 checked, no automatic download")
     parser.add_argument("--license-file", type=Path, default=None,
                         help="Exact LICENSE from the pinned official GNM source checkout")
+    parser.add_argument("--eye-pivots", action="store_true",
+                        help="Append only the two leaf eye bind endpoints per morph (candidate)")
     args = parser.parse_args()
     out = Path(args.out)
-    export(out, args.weights, license_file=args.license_file)
+    export(out, args.weights, license_file=args.license_file, eye_pivots=args.eye_pivots)
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", LICENSE_NAME):
         shutil.copy2(out / name, STUDIO_DIR / name)
