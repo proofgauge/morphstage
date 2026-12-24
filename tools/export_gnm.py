@@ -752,6 +752,9 @@ def export(
     arrays["mask_tongue"] = _group(model, "tongue").astype(np.uint8)
     arrays["mask_iris"] = _group(model, "irises").astype(np.uint8)
     arrays["mask_head"] = _group(model, "head").astype(np.uint8)
+    # Optional extension at the end preserves every prior chunk offset.
+    # The official pupil group is a strict subset of the official iris.
+    arrays["mask_pupil"] = _group(model, "pupils").astype(np.uint8)
 
     chunks = write_bin(out_dir / "body.bin", arrays)
     triangles_by_part = {}
