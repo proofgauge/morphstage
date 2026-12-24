@@ -20,7 +20,7 @@ DEFAULTS = {
     "double_support_s": .04, "swing_fraction": .75,
     "max_swing_reach_m": 1.45, "max_stance_span_m": .9,
     "max_root_reach_m": .95, "max_foot_yaw_rad": 1.2,
-    "pivot_yaw_rad": .9, "foot_margin_m": .05,
+    "pivot_yaw_rad": .9, "foot_margin_m": .05, "max_walk_speed_mps": 2.,
 }
 
 
@@ -136,6 +136,10 @@ class WorldFootfallPlan:
         self.route = route
         self.settings, next_side = _required(settings)
         c = self.settings
+        peak = max(max(e["v0"], e["v0"]+e["a"]*(e["t1"]-e["t0"]))
+                   for e in route.timeline if e["state"]=="move")
+        if peak > c["max_walk_speed_mps"]+EPS:
+            raise FootfallPlanError("Route exceeds configured walk speed; explicit flight contract required")
         deviation = max((q["deviation_m"] for q in route.corners), default=0.)
         if deviation + c["lateral_m"] + c["foot_margin_m"] > c["foot_corridor_m"] + EPS:
             raise FootfallPlanError("Insufficient explicit corridor for the lateral sole references")
