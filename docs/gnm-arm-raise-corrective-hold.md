@@ -211,3 +211,31 @@ Next research: an explicit official bone-frame and morph-aware source
 binding strategy with strict non-target preservation, isolated from C
 and D, followed by a shoulder-specific anatomically directed shape
 response and genuine temporal fabric verification.
+
+### Follow-up: actual sleeve section widths, same source correspondence
+
+The existing sleeve diagnostic's PCA width pair in a plane normal to the
+posed local arm at the fixed source-progress bins `.2/.5/.9` (±.08) was
+measured for all eight C/D sport poses. In particular the shoulder-root
+bin broadens during reach. Values below are mm, sorted along the
+diagnostic's two principal axes, which may rotate between poses; these
+are section extent proxies, not seam allowances or exact cloth volume.
+
+| Profile | C walk→reach at root .2 | D walk→reach at root .2 |
+| --- | --- | --- |
+| neutral | 154.52/139.72 → 174.46/148.72 | 154.54/139.65 → 174.40/148.06 |
+| athletic | 180.48/149.17 → 185.48/163.72 | 180.50/149.18 → 185.60/163.49 |
+| tall | 180.57/149.88 → 186.48/171.20 | 180.60/149.86 → 186.59/170.71 |
+| heavy | 227.51/168.64 → 232.79/172.30 | 227.51/168.65 → 232.77/172.33 |
+
+Across all 48 section/axis measurements the largest absolute C→D width
+change is 0.6581 mm (neutral reach root second axis). Mid and cuff widths
+change no more than .0032 mm from C to D. But legacy motion's root
+expansion still measures up to 19.86 mm first axis (neutral) and 20.85 mm
+second axis (tall). The user's requirement not to widen a raised sleeve
+therefore remains unfulfilled; the length track alone cannot establish
+that. Preserve this failure; do not call the garment natural.
+
+Elapsed for this independent D research, real full-skin and garment
+trials, source review and record: approximately 11 minutes, including
+shared CPU rendering/tests, excluding earlier C research and no D render.
