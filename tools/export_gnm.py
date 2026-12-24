@@ -21,9 +21,11 @@ import numpy as np
 if __package__:
     from .gnm_license import LICENSE_NAME, license_metadata, select_export_license
     from .gnm_face_controls import FACE_CONTROL_NAMES, face_control_coefficients
+    from .knee_corrective_scope import localize_authored_knees
 else:
     from gnm_license import LICENSE_NAME, license_metadata, select_export_license
     from gnm_face_controls import FACE_CONTROL_NAMES, face_control_coefficients
+    from knee_corrective_scope import localize_authored_knees
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "gnm"
@@ -724,6 +726,12 @@ def export(
             raise SystemExit(f"Morph {name} is too weak; refusing to export a dead control")
 
     correctives = build_pose_correctives(basis, normals, anatomy, model, raw_neutral=raw_neutral)
+    # Only the authored knee bulge is localized. Full official control
+    # weights determine where it can act; other source/mesh arrays stay.
+    correctives = localize_authored_knees(
+        basis, model.template_joint_positions, joints_w, model.joint_names,
+        correctives, trained_pose_correctives=model.pose_correctives_regressor is not None,
+    )
 
     arrays = {
         "positions": basis.astype(np.float32),

@@ -1,0 +1,53 @@
+"""Invented support weights, not a synthetic substitute for GNM."""
+from pathlib import Path
+import sys
+import numpy as np
+import pytest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+from knee_corrective_scope import authored_knee_support,localize_authored_knees
+
+
+def _sample():
+    names=[s+"_"+j for s in ("left","right") for j in ("leg","knee","foot","toe_base")]
+    b=np.array([[.1,1,0],[.1,.5,0],[.1,0,0],[.1,0,.15],
+                [-.1,1,0],[-.1,.5,0],[-.1,0,0],[-.1,0,.15]],dtype=np.float32)
+    p=np.array([[.1,.9,0],[.1,.5,0],[.1,.25,0],[.1,.1875,0],
+                [.1,.125,0],[.1,0,0],[.1,.5,0],[.1,.1875,0],
+                [-.1,.5,0]],dtype=np.float32)
+    w=np.zeros((8,len(p)),dtype=np.float32)
+    for i,k in enumerate([0,1,1,1,1,2,3,1,5]):w[k,i]=1.
+    w[1,7]=.5;w[2,7]=.5
+    return p,b,w,names
+
+
+def test_proxy_has_smooth_distal_and_weight_taper_no_ankle_or_opposite_support():
+    s=authored_knee_support(*_sample(),"left")
+    np.testing.assert_array_equal(s,[1.,1.,1.,.5,0.,0.,0.,.25,0.])
+
+
+def test_localization_preserves_all_other_bytes_and_never_increases_delta():
+    p,b,w,names=_sample()
+    left=np.tile(np.array([.002,-.003,.006],np.float32),(len(p),1))
+    left[8]=[-0.,0.,-0.]
+    right=np.array(left,copy=True);other=np.copy(left)
+    old={"flex_knee_l":left,"flex_knee_r":right,"crouch_compress":other}
+    snapshot={k:v.tobytes() for k,v in old.items()}
+    new=localize_authored_knees(p,b,w,names,old,trained_pose_correctives=False)
+    assert all(old[k].tobytes()==v for k,v in snapshot.items())
+    assert new["crouch_compress"] is other
+    assert left[8].tobytes()==new["flex_knee_l"][8].tobytes()
+    for s in ("flex_knee_l","flex_knee_r"):
+        assert np.all(np.linalg.norm(new[s],axis=1)<=np.linalg.norm(old[s],axis=1))
+    np.testing.assert_array_equal(new["flex_knee_l"][:3],left[:3])
+    np.testing.assert_array_equal(new["flex_knee_l"][4:7],np.zeros((3,3)))
+
+
+def test_reject_trained_or_unknown_source_correction_and_invalid_weights():
+    p,b,w,names=_sample();v=np.zeros_like(p)
+    old={"flex_knee_l":v,"flex_knee_r":v}
+    for trained in (True,None):
+        with pytest.raises(ValueError):
+            localize_authored_knees(p,b,w,names,old,trained_pose_correctives=trained)
+    w[0,0]=2.
+    with pytest.raises(ValueError):authored_knee_support(p,b,w,names,"left")
