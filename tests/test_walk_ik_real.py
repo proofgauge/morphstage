@@ -14,7 +14,8 @@ from lib import motion  # noqa: E402
 from lib.gnm_io import apply_morphs, load_gnm_asset  # noqa: E402
 from lib.lbs import linear_blend_skin  # noqa: E402
 from lib.plant import foot_masks, plant_locomotion, reset_locomotion, shift_xyz, stance_side  # noqa: E402
-from lib.walk_ik import FLOOR, PERIOD, TOE_OFF, foot_geometry, solve_walk  # noqa: E402
+from lib.walk_ik import FLOOR, PERIOD, TOE_OFF, _rx, foot_geometry, solve_walk  # noqa: E402
+from lib.walk_ik_contact import solve_weighted_contacts  # noqa: E402
 
 SAMPLES_PER_CYCLE = 60
 SIDES = ("left", "right")
@@ -54,7 +55,35 @@ def _setup():
     return asset, source, subset, parts, legs, morphs
 
 
-def _trace(setup, times, use_ik):
+def _calibrate(setup):
+    asset, source, subset, parts, legs, morphs = setup
+    bind, joint_bind = subset["positions"], asset["joint_bind"]
+    rest = apply_morphs(subset, morphs)
+    calibrated, flat_reference, side_sources = {}, {}, {}
+    for side, (mask, heel, fore, ids, heel_id, toe_id, length) in parts.items():
+        low = mask & (bind[:,1] <= float(bind[mask,1].min()) + .04)
+        lo, hi = np.quantile(bind[low,2], (.3,.7))
+        mid = np.flatnonzero(low & (bind[:,2] > lo) & (bind[:,2] < hi))
+        mid_id = int(mid[np.argmin(bind[mid,1])])
+        g = legs[side]
+        calibrated[side] = foot_geometry(g["hip"],g["knee"],g["ankle"],g["toe"],
+                                        rest[heel_id],rest[mid_id],rest[toe_id])
+        # Fixed neutral morphed footprint, including the actual source weights.
+        # Future dynamic correctives are evaluated in the callback, never used
+        # to move this scheduled world reference.
+        jj = joint_bind.copy()
+        rr = np.repeat(np.eye(3,dtype=np.float32)[None],len(joint_bind),axis=0)
+        foot, toe = ids[2:]
+        rotation = _rx(calibrated[side]["flat"])
+        rr[foot] = rr[toe] = rotation
+        jj[toe] = joint_bind[foot] + rotation @ (joint_bind[toe]-joint_bind[foot])
+        flat = linear_blend_skin(rest,joint_bind,asset["skin_index"][source],asset["skin_weight"][source],jj,rr)
+        side_sources[side] = np.flatnonzero(mask)
+        flat_reference[side] = flat[side_sources[side]]
+    return calibrated, flat_reference, side_sources
+
+
+def _trace(setup, times, use_ik, *, weighted=False):
     asset, source, subset, parts, legs, morphs = setup
     names, bind, joint_bind = asset["manifest"]["jointNames"], subset["positions"], asset["joint_bind"]
     hip = names.index("hips")
@@ -62,40 +91,56 @@ def _trace(setup, times, use_ik):
     contacts = {side: [] for side in SIDES}
     pelvis = []
     key = "isolated-ik-legacy"
+    if weighted:
+        legs, flat_reference, side_sources = _calibrate(setup)
     reset_locomotion(key)
     try:
         for sample_index, t0 in enumerate(times):
             t = float(t0)
             plans = None
+            selected = None
+            info = {"iterations":0,"residual_m":0.}
             if use_ik:
+                captured = {}
+
+                def evaluate(root, solved):
+                    # Actual GNM leg/foot global transforms; unresolved upper
+                    # body is neutral. All weighted foot sources are evaluated.
+                    jj = (joint_bind + root).astype(np.float32)
+                    rr = np.repeat(np.eye(3, dtype=np.float32)[None], len(names), axis=0)
+                    pose = motion.empty_pose()
+                    for side in SIDES:
+                        _, _, _, ids, _, _, _ = parts[side]
+                        q = solved[side]
+                        for i, key_pos, key_rot in zip(ids, ("hip", "knee", "ankle", "toe_joint"),
+                                                       ("upper_rotation", "lower_rotation", "foot_rotation", "toe_rotation"), strict=True):
+                            jj[i], rr[i] = q[key_pos], q[key_rot]
+                        pose.joint(f"{side}_knee").flex = q["knee_flex"]
+                        a, b = legs[side]["lengths"]
+                        assert abs(np.linalg.norm(q["knee"]-q["hip"])-a) < 1e-7
+                        assert abs(np.linalg.norm(q["ankle"]-q["knee"])-b) < 1e-7
+                    rest = apply_morphs(subset,morphs,motion.pose_corrective_weights(pose))
+                    feet = linear_blend_skin(rest,joint_bind,asset["skin_index"][source],
+                                             asset["skin_weight"][source],jj,rr)
+                    captured.update(joints=jj, pose=pose, feet=feet)
+                    return {side:feet[side_sources[side]] for side in SIDES} if weighted else {}
+
                 try:
-                    root, plans = solve_walk(legs, t)
+                    if weighted:
+                        _, plans, _, selected, info = solve_weighted_contacts(legs,t,flat_reference,evaluate)
+                    else:
+                        root, plans = solve_walk(legs, t)
+                        evaluate(root, plans)
                 except ValueError as err:
-                    print("MORPHSTAGE_WALK_IK_UNREACHABLE " + json.dumps({"time": t, "reason": str(err)}))
+                    print("MORPHSTAGE_WALK_IK_UNREACHABLE " + json.dumps({"time": t, "reason": str(err), "weighted":weighted}))
                     raise
-                # Use the actual GNM leg pivots and only skin the selected foot
-                # vertices. The unresolved upper body is deliberately neutral.
-                joints = (joint_bind + root).astype(np.float32)
-                rotations = np.repeat(np.eye(3, dtype=np.float32)[None], len(names), axis=0)
-                pose = motion.empty_pose()
-                for side in SIDES:
-                    _, _, _, ids, _, _, _ = parts[side]
-                    p = plans[side]
-                    for i, key_pos, key_rot in zip(ids, ("hip", "knee", "ankle", "toe_joint"),
-                                                   ("upper_rotation", "lower_rotation", "foot_rotation", "toe_rotation"), strict=True):
-                        joints[i], rotations[i] = p[key_pos], p[key_rot]
-                    pose.joint(f"{side}_knee").flex = p["knee_flex"]
-                    a, b = legs[side]["lengths"]
-                    assert abs(np.linalg.norm(p["knee"]-p["hip"])-a) < 1e-7
-                    assert abs(np.linalg.norm(p["ankle"]-p["knee"])-b) < 1e-7
-                correctives = motion.pose_corrective_weights(pose)
+                joints, pose, feet = (captured[name] for name in ("joints","pose","feet"))
             else:
                 pose = motion.evaluate_animation({"clip": "walk"}, t)
                 joints, rotations, _, correctives = motion.solve_pose(asset, pose)
-            rest = apply_morphs(subset, morphs, correctives)
-            feet = linear_blend_skin(rest, joint_bind, asset["skin_index"][source],
-                                     asset["skin_weight"][source], joints, rotations)
-            if not use_ik:
+                rest = apply_morphs(subset, morphs, correctives)
+                feet = linear_blend_skin(rest, joint_bind, asset["skin_index"][source],
+                                         asset["skin_weight"][source], joints, rotations)
                 d = plant_locomotion(feet, bind, pose.support, t, key)
                 feet = shift_xyz(feet, d)
                 joints = shift_xyz(joints, d)
@@ -107,8 +152,6 @@ def _trace(setup, times, use_ik):
                     phase = ((sample_index + (SAMPLES_PER_CYCLE//2 if side == "right" else 0)) % SAMPLES_PER_CYCLE)/SAMPLES_PER_CYCLE
                 else:
                     phase = (t/PERIOD + (0.5 if side == "right" else 0.0)) % 1.0
-                # Keep the prior primary-stance proxy in the trace for direct
-                # comparison. The new planned contact labels are separate.
                 records[side].append([
                     phase, float((joints[ankle, 1]-FLOOR)/length),
                     float((joints[ankle, 2]-joints[hip, 2])/length),
@@ -122,14 +165,37 @@ def _trace(setup, times, use_ik):
                     float(joints[ankle,0]/length), float(joints[ankle,2]/length),
                 ])
                 if plans is not None:
-                    p = plans[side]
-                    marker = p["contact"]
+                    q = plans[side]
+                    local = q["lower_rotation"].T @ q["foot_rotation"]
+                    ankle_flex = float(np.degrees(np.arctan2(local[2,1],local[2,2])))
+                    toe_flex = float(np.degrees(q["toe_relative_angle"]))
+                    marker = q["contact"]
                     if marker is None:
-                        contacts[side].append([0., 0., 0., 0.])
+                        contacts[side].append([0.,0.,0.,0.,1.,-1.,ankle_flex,toe_flex,info["residual_m"]])
                     else:
-                        index = heel_id if marker == "heel" else toe_id
-                        gap = (feet[index] - p["target"])/length
-                        contacts[side].append([1. if marker == "heel" else 2., *map(float,gap)])
+                        if weighted:
+                            index = int(side_sources[side][selected[side]["source_index"]])
+                            target = selected[side]["target"]
+                        else:
+                            index = heel_id if marker == "heel" else toe_id
+                            target = q["target"]
+                        gap = (feet[index] - target)/length
+                        # Anatomical-region check is based on authored foot
+                        # pitch and fixed bind weights/position, not on gap.
+                        # Near-flat roll allows either region; heel/toe rolls
+                        # require their respective rear/front component.
+                        physical = source[index]
+                        tilt = float(np.degrees(q["foot_angle"] - legs[side]["flat"]))
+                        fw = float(asset["skin_weight"][physical][asset["skin_index"][physical] == ids[2]].sum())
+                        tw = float(asset["skin_weight"][physical][asset["skin_index"][physical] == ids[3]].sum())
+                        z = float(bind[index,2])
+                        region_ok = True
+                        if tilt < -2:
+                            region_ok = fw >= .5 and z < joint_bind[ids[3],2]
+                        elif tilt > 2:
+                            region_ok = tw >= .5 or z >= joint_bind[ids[3],2]-.03
+                        contacts[side].append([1. if marker == "heel" else 2., *map(float,gap),
+                                               float(region_ok),float(physical),ankle_flex,toe_flex,info["residual_m"]])
     finally:
         reset_locomotion(key)
     average_length = sum(parts[side][-1] for side in SIDES)/2
@@ -187,8 +253,9 @@ def _true_contact_metrics(samples, contact):
     active = contact[:, 0] > 0
     swing = ~active
     mid = swing & (samples[:, 0] >= .70) & (samples[:, 0] <= .84)
-    heel_pairs = (contact[1:, 0] == 1) & (contact[:-1, 0] == 1)
-    toe_pairs = (contact[1:, 0] == 2) & (contact[:-1, 0] == 2)
+    same_source = contact[1:,5] == contact[:-1,5]
+    heel_pairs = (contact[1:, 0] == 1) & (contact[:-1, 0] == 1) & same_source
+    toe_pairs = (contact[1:, 0] == 2) & (contact[:-1, 0] == 2) & same_source
     same = heel_pairs | toe_pairs
     # Anchor world target is constant through each planned heel/toe interval.
     # Changes in residual XZ in consecutive samples measure actual skin slip.
@@ -203,7 +270,7 @@ def _true_contact_metrics(samples, contact):
         "mid_swing_count": int(mid.sum()),
         "heel_contact_pairs": int(heel_pairs.sum()),
         "toe_contact_pairs": int(toe_pairs.sum()),
-        "target_residual_max": float(np.linalg.norm(contact[active, 1:], axis=1).max()) if active.any() else None,
+        "target_residual_max": float(np.linalg.norm(contact[active, 1:4], axis=1).max()) if active.any() else None,
         "anchor_floor_gap_abs_max": float(np.abs(contact[active, 2]).max()) if active.any() else None,
         "stance_sole_gap_abs_max": float(np.abs(samples[active, 4]).max()) if active.any() else None,
         "contact_slip_max": float(slip[same].max()) if same.any() else None,
@@ -212,6 +279,12 @@ def _true_contact_metrics(samples, contact):
         "min_floor_all": float(samples[:, 4].min()),
         "min_true_swing": float(samples[swing, 4].min()) if swing.any() else None,
         "min_mid_swing": float(samples[mid, 4].min()) if mid.any() else None,
+        "wrong_region_count": int(np.count_nonzero(active & (contact[:,4] == 0))),
+        "local_ankle_flex_min": float(contact[:,6].min()),
+        "local_ankle_flex_max": float(contact[:,6].max()),
+        "local_toe_flex_min": float(contact[:,7].min()),
+        "local_toe_flex_max": float(contact[:,7].max()),
+        "max_solver_residual_m": float(contact[:,8].max()),
     }
 
 
@@ -219,13 +292,15 @@ def test_real_gnm_deterministic_ik_contact_and_legacy_comparison(capsys):
     setup = _setup()
     times = np.arange(2*SAMPLES_PER_CYCLE+1)*PERIOD/SAMPLES_PER_CYCLE
     old, _, old_root = _trace(setup, times, False)
-    new, contact, new_root = _trace(setup, times, True)
+    prior, prior_contact, _ = _trace(setup, times, True)
+    new, contact, new_root = _trace(setup, times, True, weighted=True)
     a = {side: _metrics(old[side]) for side in SIDES}
     b = {side: _metrics(new[side]) for side in SIDES}
+    previous = {side: _true_contact_metrics(prior[side], prior_contact[side]) for side in SIDES}
     actual = {side: _true_contact_metrics(new[side], contact[side]) for side in SIDES}
     dual = (contact["left"][:,0]>0) & (contact["right"][:,0]>0)
     dual_count = int(dual.sum())
-    dual_error = max(float(np.linalg.norm(contact[side][dual,1:],axis=1).max()) for side in SIDES) if dual_count else None
+    dual_error = max(float(np.linalg.norm(contact[side][dual,1:4],axis=1).max()) for side in SIDES) if dual_count else None
     dual_anchor_y = max(float(np.abs(contact[side][dual,2]).max()) for side in SIDES) if dual_count else None
     dual_floor = max(float(np.abs(new[side][dual,4]).max()) for side in SIDES) if dual_count else None
     handoff = np.arange(SAMPLES_PER_CYCLE//2,len(times),SAMPLES_PER_CYCLE//2)
@@ -235,14 +310,14 @@ def test_real_gnm_deterministic_ik_contact_and_legacy_comparison(capsys):
     # rather than interpreting genuine secondary support as airborne swing.
     with capsys.disabled():
         print("MORPHSTAGE_WALK_IK_REAL " + json.dumps({
-            "old":a,"ik":b,"true_contact":actual,"double_support_samples":dual_count,
+            "old":a,"ik":b,"prior_rigid_contact":previous,"true_contact":actual,"double_support_samples":dual_count,
             "double_support_target_residual_max":dual_error,
             "double_support_anchor_floor_gap_abs_max":dual_anchor_y,
             "double_support_sole_gap_abs_max":dual_floor,
             "old_handoff":old_jump,"ik_handoff":new_jump,
             "old_samples":{side:np.round(old[side],5).tolist() for side in SIDES},
             "ik_samples":{side:np.round(new[side],5).tolist() for side in SIDES},
-            "ik_contact_columns":["mode_0swing_1heel_2toe","x_residual","y_residual","z_residual"],
+            "ik_contact_columns":["mode_0swing_1heel_2toe","x_residual","y_residual","z_residual","region_eligible","source_id","ankle_local_flex","toe_local_flex","solver_residual_m"],
             "ik_contacts":{side:np.round(contact[side],5).tolist() for side in SIDES},
         }, allow_nan=False,separators=(",",":")))
     assert dual_count >= 4
@@ -258,6 +333,9 @@ def test_real_gnm_deterministic_ik_contact_and_legacy_comparison(capsys):
         # touch the plane. A target within 2% length alone could hover.
         assert real["anchor_floor_gap_abs_max"] < 2e-5 and real["stance_sole_gap_abs_max"] < 2e-5, (side, real)
         assert real["heel_contact_slip_max"] <= .30 and real["toe_contact_slip_max"] <= .30, (side, real)
+        assert real["wrong_region_count"] == 0, (side, real)
+        limits = setup[0]["rig"]["rom"][f"{side}_foot"]["flex"]
+        assert limits[0]-1e-5 <= real["local_ankle_flex_min"] <= real["local_ankle_flex_max"] <= limits[1]+1e-5, (side, real)
         assert min(legacy["rear_sample_count"],ik["rear_sample_count"]) >= 4
         assert ik["rear_ankle_peak"] <= legacy["rear_ankle_peak"]-.015
         assert max(.02,.70*legacy["rear_ankle_distance"]) <= ik["rear_ankle_distance"] <= legacy["rear_ankle_distance"]+.02
@@ -284,20 +362,20 @@ def test_real_gnm_ik_long_stride_and_playback_order(capsys):
     setup = _setup()
     long_times = np.arange(8*24+1)*PERIOD/24
     _, _, a = _trace(setup,long_times,False)
-    _, _, b = _trace(setup,long_times,True)
+    _, _, b = _trace(setup,long_times,True,weighted=True)
     old_stride = np.diff(a[::24,2])
     new_stride = np.diff(b[::24,2])
     common = np.arange(13)/6
     rate = {}
     for fps in (24,30,60):
         ticks = np.arange(int(np.ceil(2*PERIOD*fps))+1)/fps
-        feet, _, pelvis = _trace(setup,ticks,True)
+        feet, _, pelvis = _trace(setup,ticks,True,weighted=True)
         ids = np.arange(len(common))*(fps//6)
         np.testing.assert_allclose(ticks[ids],common,atol=1e-9)
         rate[fps]=(pelvis[ids],{side:feet[side][ids] for side in SIDES})
     # Same requested times in a different order, without integration state.
     scrambled = common[::-1]
-    feet, _, pelvis = _trace(setup,scrambled,True)
+    feet, _, pelvis = _trace(setup,scrambled,True,weighted=True)
     rate["seek"]=(pelvis[::-1],{side:feet[side][::-1] for side in SIDES})
     ref_p,ref_feet=rate[60]
     errors={}
