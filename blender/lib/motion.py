@@ -212,6 +212,11 @@ def _lerp_keys(u: float, keys: list[tuple[float, float]]) -> float:
 # and positive for heel-up plantarflexion on this GNM rig.
 _WALK_LEG = [(0.0, 20.0), (0.10, 16.0), (0.30, 4.0), (0.48, -8.0), (0.62, -16.0), (0.76, 8.0), (0.90, 18.0), (1.0, 20.0)]
 _WALK_KNEE = [(0.0, 5.0), (0.10, 16.0), (0.30, 7.0), (0.48, 26.0), (0.62, 40.0), (0.76, 68.0), (0.90, 24.0), (1.0, 5.0)]
+# Experimental ordinary-walk profile. Keep late-stance knee quieter and move
+# the thigh into forward recovery earlier; do not flatten the ankle/toe roll.
+# Specialized gait and run retain their existing curves.
+_WALK_RECOVERY_LEG = [(0.0, 20.0), (0.10, 16.0), (0.30, 4.0), (0.48, -8.0), (0.55, -12.0), (0.62, -5.0), (0.76, 18.0), (0.90, 18.0), (1.0, 20.0)]
+_WALK_RECOVERY_KNEE = [(0.0, 5.0), (0.10, 16.0), (0.30, 7.0), (0.48, 12.0), (0.55, 20.0), (0.62, 36.0), (0.76, 58.0), (0.90, 24.0), (1.0, 5.0)]
 _WALK_FOOT = [(0.0, -14.0), (0.10, -3.0), (0.30, 1.0), (0.48, 10.0), (0.62, 18.0), (0.76, -8.0), (0.90, -14.0), (1.0, -14.0)]
 _WALK_TOE = [(0.0, -6.0), (0.30, 0.0), (0.48, 8.0), (0.62, 16.0), (0.80, 2.0), (1.0, -6.0)]
 _RUN_LEG = [(0.0, 28.0), (0.12, 18.0), (0.32, 2.0), (0.46, -16.0), (0.58, -26.0), (0.74, -4.0), (0.90, 20.0), (1.0, 28.0)]
@@ -233,9 +238,9 @@ def locomotion_travel(clip: str, time: float) -> tuple[float, float]:
     return 0.0, 0.0
 
 
-def _apply_leg(pose: BodyPose, side: str, u: float, run: bool) -> None:
-    leg = _RUN_LEG if run else _WALK_LEG
-    knee = _RUN_KNEE if run else _WALK_KNEE
+def _apply_leg(pose: BodyPose, side: str, u: float, run: bool, recovery: bool = False) -> None:
+    leg = _RUN_LEG if run else (_WALK_RECOVERY_LEG if recovery else _WALK_LEG)
+    knee = _RUN_KNEE if run else (_WALK_RECOVERY_KNEE if recovery else _WALK_KNEE)
     foot = _RUN_FOOT if run else _WALK_FOOT
     pose.joint(f"{side}_leg").flex = _lerp_keys(u, leg)
     pose.joint(f"{side}_knee").flex = _lerp_keys(u, knee)
@@ -243,13 +248,13 @@ def _apply_leg(pose: BodyPose, side: str, u: float, run: bool) -> None:
     pose.joint(f"{side}_toe_base").flex = _lerp_keys(u, _WALK_TOE) * (1.15 if run else 1.0)
 
 
-def _gait(t: float, run: bool = False) -> BodyPose:
+def _gait(t: float, run: bool = False, recovery: bool = False) -> BodyPose:
     pose = empty_pose()
     period = RUN_PERIOD if run else WALK_PERIOD
     step = RUN_STEP if run else WALK_STEP
     phase = (t / period) % 1.0
-    _apply_leg(pose, "left", phase, run)
-    _apply_leg(pose, "right", phase + 0.5, run)
+    _apply_leg(pose, "left", phase, run, recovery)
+    _apply_leg(pose, "right", phase + 0.5, run, recovery)
     # Arms and shoulders counter-rotate against the legs and pelvis.
     left_swing = math.sin(phase * math.pi * 2.0)
     arm = 34.0 if run else 20.0
@@ -277,7 +282,7 @@ def _gait(t: float, run: bool = False) -> BodyPose:
 
 
 def pose_walk(t: float) -> BodyPose:
-    return _gait(t, False)
+    return _gait(t, recovery=True)
 
 
 def pose_run(t: float) -> BodyPose:
@@ -608,7 +613,7 @@ def pose_limp(t: float, gait: dict | None = None) -> BodyPose:
     bias = float(gait.get("limp_bias", 0.62))
     drop = float(gait.get("hip_drop", 0.5))
     compensate = float(gait.get("stride_compensation", 0.55))
-    pose = pose_walk(t)
+    pose = _gait(t)
     weak = "left" if side == "left" else "right"
     strong = "right" if weak == "left" else "left"
     phase = math.sin(_cycle(t, WALK_PERIOD))
@@ -633,7 +638,7 @@ def pose_limp(t: float, gait: dict | None = None) -> BodyPose:
 def pose_walk_cane(t: float, gait: dict | None = None) -> BodyPose:
     incoming = dict(gait or {})
     gait = resolve_gait(incoming, force_limp=incoming.get("limp_side", "none") not in {None, "none"})
-    pose = pose_limp(t, gait) if gait.get("limp_side", "none") != "none" else pose_walk(t)
+    pose = pose_limp(t, gait) if gait.get("limp_side", "none") != "none" else _gait(t)
     hand = gait.get("cane_hand", "right")
     phase = math.sin(_cycle(t, WALK_PERIOD))
     plant = 0.5 + 0.5 * (phase if hand == "right" else -phase)
@@ -733,6 +738,8 @@ def evaluate_clip(name: str, time: float, gait: dict | None = None) -> BodyPose:
     fn = POSE_FNS.get(key, pose_idle)
     pose = fn(time)
     if gait and gait.get("limp_side", "none") != "none" and key in {"walk", "run"}:
+        if key == "walk":
+            pose = _gait(time)
         limp = pose_limp(time, gait)
         pose = blend_poses(pose, limp, float(gait.get("limp_bias", 0.5)))
     return pose
