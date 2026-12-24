@@ -16,13 +16,17 @@ function hemProbe(): GnmAsset {
   for (let i = 0; i < 6; i++) skinWeight[i * 4] = 1;
   return {
     manifest: {
-      schema: 'fixture', vertexCount: 6, triangleCount: 2, jointCount: 2,
-      jointNames: ['hips', 'spine_3'], morphs: [], correctives: [], anatomy: [], chunks: {}, parts: {},
+      schema: 'fixture', vertexCount: 6, triangleCount: 2, jointCount: 10,
+      jointNames: ['hips', 'spine_3', 'left_shoulder', 'left_arm', 'left_elbow', 'left_hand', 'right_shoulder', 'right_arm', 'right_elbow', 'right_hand'],
+      morphs: [], correctives: [], anatomy: [], chunks: {}, parts: {},
     },
     positions, normals, uvs: new Float32Array(12),
     indices: Uint32Array.from([0, 1, 2, 3, 4, 5]),
     skinIndex: new Uint16Array(24), skinWeight,
-    jointBind: Float32Array.from([0, 1, 0, 0, 1.3, 0]), jointParent: Int16Array.from([-1, 0]),
+    jointBind: Float32Array.from([
+      0, 1, 0, 0, 1.3, 0, .16, 1.3, 0, .25, 1.3, 0, .55, 1.3, 0, .85, 1.3, 0,
+      -.16, 1.3, 0, -.25, 1.3, 0, -.55, 1.3, 0, -.85, 1.3, 0,
+    ]), jointParent: new Int16Array(10).fill(-1),
     morphs: {}, correctives: {}, anatomy: {}, masks: { skin: new Uint8Array(6).fill(1) }, parts: {},
     rig: { rom: {}, scapulohumeral: { onset_deg: 30, ratio: 2 } },
   };

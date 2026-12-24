@@ -71,6 +71,17 @@ Other classical preset trims are unchanged.
 
 `outfit_color` is a hex color applied to the main garment. Optional `wardrobe` sets hem, sleeve, fold depth, fabric, modesty mode, and accessory colors.
 
+For the experimental `business_suit` top only, sleeve length is normalized
+along the neutral upper-arm and forearm bind axes. Source triangles are
+chosen on the neutral GNM topology, independently of current pose correctives;
+their garment positions and skinning still use the morphed, corrected shape.
+Faces with a hand-dominant source vertex are excluded, including mixed faces
+whose other vertices lie on the forearm. This skin-weight rule is a pattern
+approximation, not anatomical segmentation. It does not establish sewn
+sleeve construction, constant sleeve arc length/width after LBS and collision,
+or a correctly simulated shoulder/cloth seam. Other outfit generators and the
+existing collision clearance rules are unchanged.
+
 Accessories include `staff` (classical wood staff) and `cane` (modern cane). Both plant on the ground and follow the chosen hand.
 
 ## character.skin
