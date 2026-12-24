@@ -7,6 +7,7 @@ from .lbs import linear_blend_skin, recompute_normals, skin_normals
 from .motion import evaluate_animation, solve_pose
 from .orient import apply_orient_and_plant, orient_points
 from .collide import couple_shell_wind, resolve_garment_collisions
+from .sport_waist_ease import wind_on_material
 from .wardrobe import build_beard, build_hair, build_wardrobe, plant_staff, resolve_wardrobe, skin_layer
 from .weather import darken_hex, rain_streaks, resolve_weather, wet_surface, wind_damp_factor
 from .wind import apply_wind_to_cards, apply_wind_to_garment, body_velocity, resolve_wind, wind_vector
@@ -103,7 +104,15 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
             hand_i = asset["manifest"]["jointNames"].index(hand_name)
             posed = plant_staff(layer["positions"], posed, joints[hand_i])
         else:
-            posed = apply_wind_to_garment(posed, force, time, wind["turbulence"], layer["name"], hem_bias=0.7 + wardrobe["drape"] * 0.6)
+            def blow(points):
+                return apply_wind_to_garment(points, force, time, wind["turbulence"], layer["name"],
+                                            hem_bias=0.7 + wardrobe["drape"] * 0.6)
+
+            reference = layer.pop("_fit_wind_reference", None)
+            if reference is None:
+                posed = blow(skinned)
+            else:
+                posed, layer["_fit_wind_delta"] = wind_on_material(reference, skinned, bind, joints, rots, blow)
         layers.append({**layer, "posed": posed, "skinned": skinned})
     layers = couple_shell_wind(layers)
 

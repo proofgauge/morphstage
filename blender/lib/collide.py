@@ -244,7 +244,9 @@ def couple_shell_wind(layers: list[dict]) -> list[dict]:
     for outer in shells:
         outer_rank = garment_rank(str(outer.get("name", "")))
         outer_map = {int(source): index for index, source in enumerate(outer["sources"])}
-        outer_delta = np.asarray(outer["posed"], dtype=np.float32) - np.asarray(outer["skinned"], dtype=np.float32)
+        outer_delta = outer.get("_fit_wind_delta")
+        if outer_delta is None:
+            outer_delta = np.asarray(outer["posed"], dtype=np.float32) - np.asarray(outer["skinned"], dtype=np.float32)
         for inner in shells:
             inner_rank = garment_rank(str(inner.get("name", "")))
             if inner_rank is None or outer_rank is None or inner_rank >= outer_rank:
@@ -258,9 +260,12 @@ def couple_shell_wind(layers: list[dict]) -> list[dict]:
                 if outer_index is None:
                     continue
                 posed[index] = skinned[index] + outer_delta[outer_index]
+                if "_fit_wind_delta" in inner:
+                    inner["_fit_wind_delta"][index] = posed[index] - skinned[index]
             inner["posed"] = posed
     for layer in layers:
         layer.pop("skinned", None)
+        layer.pop("_fit_wind_delta", None)
     return layers
 
 

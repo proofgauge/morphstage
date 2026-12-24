@@ -4,7 +4,7 @@ import { linearBlendSkin } from '../gnm/lbs';
 import { businessTopFaces } from './businessSleeve';
 import { sportPatternFaces } from './sportPattern';
 import { fitSportCollar } from './sportCollar';
-import { fitSportWaistEase } from './sportWaistEase';
+import { fitSportWaistEase, materialReference, type FitWindReference } from './sportWaistEase';
 import { buildChitonLower, CHITON_LOWER_SPEC } from './chitonLower';
 
 export type ModestyMode = 'classical' | 'youtube_safe';
@@ -42,6 +42,7 @@ export interface WardrobeState {
 }
 
 export interface GarmentLayer {
+  fitWindReference?: FitWindReference;
   name: string;
   positions: Float32Array;
   indices: Uint32Array;
@@ -561,7 +562,11 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
       if (asset.jointMorphs && Object.keys(asset.jointMorphs).length > 0) {
         const top = layers.find(layer => layer.name === 'top');
         const bottom = layers.find(layer => layer.name === 'bottom');
-        if (top && bottom) top.positions = fitSportWaistEase(asset, rest, top, bottom);
+        if (top && bottom) {
+          const original = top.positions;
+          top.positions = fitSportWaistEase(asset, rest, top, bottom);
+          top.fitWindReference = materialReference(original, top.positions, top.skinIndex, top.skinWeight);
+        }
       }
     } else if (wardrobe.preset === 'skirt_blouse') {
       add(shell((_x, y) => y > hemY && y < 1.02), 'skirt', 'secondary');

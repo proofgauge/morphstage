@@ -97,3 +97,26 @@ def fit_sport_waist_ease(asset, body, top, bottom):
         "shared_rest_gap_min_mm": float(np.einsum("ij,ij->i", out[seeds].astype(np.float64) -
                                                under[bidx], normals[seeds]).min()*1000),
     }
+
+
+def material_reference(original, fitted, skin_index, skin_weight):
+    """Keep original rest and LBS inputs only for rows moved by the rest fit."""
+    rows = np.flatnonzero(np.any(original != fitted, axis=1))
+    if not len(rows):
+        return None
+    return rows, original[rows], skin_index[rows], skin_weight[rows]
+
+
+def wind_on_material(reference, skinned, bind, joints, rotations, wind):
+    """Sample once on pre-fit material; keep unaffected rows bit-exact."""
+    from .lbs import linear_blend_skin
+
+    rows, rest, index, weight = reference
+    source = skinned.copy()
+    source[rows] = linear_blend_skin(rest, bind, index, weight, joints, rotations)
+    blown = wind(source)
+    delta = blown - source
+    moved = blown.copy()
+    moved[rows] = skinned[rows] + delta[rows]
+    # Subtracting skinned from moved again can change the carry by one ULP.
+    return moved, delta

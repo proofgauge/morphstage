@@ -1,3 +1,4 @@
+import { linearBlendSkin } from '../gnm/lbs';
 import type { GnmAsset } from '../gnm/load';
 import type { GarmentLayer } from './build';
 import { SHELL_LAYER_CLEARANCE } from './collide';
@@ -105,4 +106,45 @@ export function fitSportWaistEase(asset: GnmAsset, rest: Float32Array, top: Garm
     for (let c = 0; c < 3; c++) out[p + c] = top.positions[p + c] + asset.normals[s + c] * amount[i];
   }
   return out;
+}
+
+export interface FitWindReference {
+  rows: Uint32Array;
+  positions: Float32Array;
+  index: Uint16Array;
+  weight: Float32Array;
+}
+
+/** Save only changed rest rows, not a second skinned garment. */
+export function materialReference(original: Float32Array, fitted: Float32Array,
+                                  index: Uint16Array, weight: Float32Array): FitWindReference | undefined {
+  const rows: number[] = [];
+  for (let i = 0; i < original.length; i += 3) {
+    if (original[i] !== fitted[i] || original[i+1] !== fitted[i+1] || original[i+2] !== fitted[i+2]) rows.push(i/3);
+  }
+  if (!rows.length) return undefined;
+  const positions = new Float32Array(3*rows.length), si = new Uint16Array(4*rows.length);
+  const sw = new Float32Array(4*rows.length);
+  rows.forEach((row, k) => {
+    positions.set(original.subarray(3*row, 3*row+3), 3*k);
+    si.set(index.subarray(4*row, 4*row+4), 4*k);
+    sw.set(weight.subarray(4*row, 4*row+4), 4*k);
+  });
+  return { rows: Uint32Array.from(rows), positions, index: si, weight: sw };
+}
+
+export function windOnMaterial(ref: FitWindReference, skinned: Float32Array, bind: Float32Array,
+                               joints: Float32Array, rotations: Float32Array[],
+                               wind: (points: Float32Array) => Float32Array) {
+  const source = skinned.slice();
+  const originals = linearBlendSkin(ref.positions, bind, ref.index, ref.weight, joints, rotations);
+  ref.rows.forEach((row, k) => source.set(originals.subarray(3*k, 3*k+3), 3*row));
+  const blown = wind(source), posed = blown.slice();
+  // Studio's shell coupling historically subtracts two float32 values as JS
+  // numbers. Preserve that subtraction exactly; don't round it to float32 first.
+  const delta = Float64Array.from(blown, (v, i) => v - source[i]);
+  for (const row of ref.rows) for (let c = 0; c < 3; c++) {
+    const i = 3*row+c; posed[i] = skinned[i] + delta[i];
+  }
+  return { posed, delta };
 }

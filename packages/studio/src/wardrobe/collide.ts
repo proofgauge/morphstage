@@ -256,6 +256,7 @@ export function staysUnderOuter(name: string): boolean {
 }
 
 export interface WindShell {
+  fitWindDelta?: Float64Array;
   layer: GarmentLayer;
   skinned: Float32Array;
   posed: Float32Array;
@@ -283,9 +284,12 @@ export function coupleShellWind(layers: WindShell[]): WindShell[] {
       for (let i = 0; i < innerSources.length; i += 1) {
         const outerIndex = outerMap.get(innerSources[i]);
         if (outerIndex == null) continue;
-        posed[i * 3] = inner.skinned[i * 3] + (outer.posed[outerIndex * 3] - outer.skinned[outerIndex * 3]);
-        posed[i * 3 + 1] = inner.skinned[i * 3 + 1] + (outer.posed[outerIndex * 3 + 1] - outer.skinned[outerIndex * 3 + 1]);
-        posed[i * 3 + 2] = inner.skinned[i * 3 + 2] + (outer.posed[outerIndex * 3 + 2] - outer.skinned[outerIndex * 3 + 2]);
+        for (let c = 0; c < 3; c++) {
+          const from = outerIndex * 3 + c, to = i * 3 + c;
+          const delta = outer.fitWindDelta?.[from] ?? (outer.posed[from] - outer.skinned[from]);
+          posed[to] = inner.skinned[to] + delta;
+          if (inner.fitWindDelta) inner.fitWindDelta[to] = posed[to] - inner.skinned[to];
+        }
       }
       inner.posed = posed;
     }

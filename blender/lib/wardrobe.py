@@ -10,7 +10,7 @@ import numpy as np
 from .business_sleeve import business_top_faces
 from .sport_pattern import sport_pattern_faces
 from .sport_collar import fit_sport_collar
-from .sport_waist_ease import fit_sport_waist_ease
+from .sport_waist_ease import fit_sport_waist_ease, material_reference
 from .chiton_lower import SPEC as CHITON_LOWER_SPEC, build_chiton_lower
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -508,7 +508,11 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict, *, bind_j
             top = next((layer for layer in layers if layer["name"] == "top"), None)
             bottom = next((layer for layer in layers if layer["name"] == "bottom"), None)
             if top is not None and bottom is not None:
+                original = top["positions"]
                 top["positions"], _ = fit_sport_waist_ease(asset, positions, top, bottom)
+                reference = material_reference(original, top["positions"], top["skin_index"], top["skin_weight"])
+                if reference is not None:
+                    top["_fit_wind_reference"] = reference
     elif preset in {"casual_tee_jeans", "hoodie_joggers", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y
         neck_top = 1.505 if preset in {"hoodie_joggers", "overcoat", "trench_coat"} else 1.488

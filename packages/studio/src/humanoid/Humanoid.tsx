@@ -9,6 +9,7 @@ import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
 import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
 import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
+import { windOnMaterial } from '../wardrobe/sportWaistEase';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
 
@@ -199,6 +200,7 @@ export function Humanoid(props: HumanoidProps) {
       for (const layer of buildWardrobe(asset, rest, wardrobe, bind)) {
         const skinned = skinLayer(layer, asset, fk.joints, fk.rotations, bind);
         let posed = skinned;
+        let fitWindDelta: Float64Array | undefined;
         if (layer.name === 'staff' || layer.name === 'cane' || layer.name === 'cane_crook') {
           const handName = caneHand === 'left' ? 'left_hand' : 'right_hand';
           const hi = asset.manifest.jointNames.indexOf(handName);
@@ -215,9 +217,16 @@ export function Humanoid(props: HumanoidProps) {
             layer.name === 'usekh' ||
             layer.name === 'necklace' ||
             layer.name.startsWith('glasses');
-          posed = applyWindGarment(posed, wetForce, t, wind.turbulence, rigid ? 0.05 : 1);
+          const blow = (points: Float32Array) => applyWindGarment(points, wetForce, t, wind.turbulence, rigid ? 0.05 : 1);
+          if (layer.fitWindReference) {
+            const advected = windOnMaterial(layer.fitWindReference, skinned, bind, fk.joints, fk.rotations, blow);
+            posed = advected.posed;
+            fitWindDelta = advected.delta;
+          } else {
+            posed = blow(skinned);
+          }
         }
-        windLayers.push({ layer, skinned, posed });
+        windLayers.push({ layer, skinned, posed, fitWindDelta });
       }
       const posedLayers = [];
       for (const { layer, posed } of coupleShellWind(windLayers)) {
