@@ -1,0 +1,247 @@
+{
+  "provenance": "FB1 Rudolf et al. 2026 measured stiffness/weight; not sample C and not ancient linen",
+  "fixed_geometry": "same nominal 30cm/18cm support; controlled prescribed modes only",
+  "version": "Blender 4.3.2 NumPy CPU offline; Blender only BVH",
+  "results": [
+    {
+      "resolution": 20,
+      "vertices": 441,
+      "triangles": 800,
+      "rest_area_m2": 0.07061318615506043,
+      "mass_kg": 0.02506203203015405,
+      "nominal_mass_kg": 0.025087816453772012,
+      "mass_polygon_error_relative": 0.0010277667514618193,
+      "lumped_mass_sum_error_relative": 0,
+      "tensile_shear_modes": {
+        "warp": {
+          "energy_J": 0.0003031953680531797,
+          "traction_N_per_m": 12.2649999999981,
+          "expected_N_per_m": 12.265,
+          "force_finite_difference_N": 0.8660707278678729,
+          "force_virtual_work_N": 0.8660707278687054,
+          "max_relative_error": 3.74037946406654e-10,
+          "force_resultant_N": 5.412337245047638e-16
+        },
+        "weft": {
+          "energy_J": 0.0006844894392088255,
+          "traction_N_per_m": 35.77147058823791,
+          "expected_N_per_m": 35.77147058823529,
+          "force_finite_difference_N": 2.525937513794536,
+          "force_virtual_work_N": 2.5259375132839503,
+          "max_relative_error": 8.342283291091588e-10,
+          "force_resultant_N": 1.3156142841808105e-14
+        },
+        "shear": {
+          "energy_J": 0.00010422506276487037,
+          "traction_N_per_m": 1.4760000000000069,
+          "expected_N_per_m": 1.476,
+          "force_finite_difference_N": 0.10422506276487696,
+          "force_virtual_work_N": 0.10422506276168703,
+          "max_relative_error": 3.0531647399656434e-11,
+          "force_resultant_N": 4.658402792260131e-16
+        }
+      },
+      "cylindrical_modes": {
+        "warp": {
+          "energy_J": 0.000028467698837619538,
+          "normalized_energy_Jpm2": 0.0004031498985912764,
+          "expected_energy_Jpm2": 0.00040284,
+          "energy_relative_error": 0.0007692845578304216,
+          "curvature_area_mean_per_m": 2.0007689081375473,
+          "curvature_minmax_per_m": [
+            1.9952943473963596,
+            2.0018662136244187
+          ],
+          "derivative_finite_diff_Jm": 0.00002848960722323375,
+          "derivative_virtual_work_Jm": 0.00002848960722227519,
+          "expected_derivative_Jm": 0.000028445815910704545,
+          "gradient_fd_relative_error": 3.364595636024276e-11,
+          "moment_relative_error": 0.001539464071205107,
+          "resultant_force_N": 1.248162183476721e-18,
+          "static_geometry": {
+            "edge_ratio": [
+              0.9998964717251165,
+              1
+            ],
+            "face_ratio": [
+              0.999957109919395,
+              1.0001737250662617
+            ],
+            "total_area_ratio": 0.9999869002602295,
+            "pin_drift_mm": 0,
+            "fixture_triangle_overlap": 0,
+            "fixture_inside_sample_count": 0,
+            "self_nonadjacent_overlap": 0,
+            "min_z_mm": 2.1,
+            "metric_contact_pass": true
+          },
+          "prescribed_dc_512_percent": 98.09697561854736,
+          "prescribed_dc_256_percent": 98.127574866029
+        },
+        "weft": {
+          "energy_J": 0.000040358213698154294,
+          "normalized_energy_Jpm2": 0.0005715393384109755,
+          "expected_energy_Jpm2": 0.0005711,
+          "energy_relative_error": 0.0007692845578279448,
+          "curvature_area_mean_per_m": 2.0007689081375446,
+          "curvature_minmax_per_m": [
+            1.9952943473963214,
+            2.001866213624419
+          ],
+          "derivative_finite_diff_Jm": 0.00004038927287583515,
+          "derivative_virtual_work_Jm": 0.000040389272874663216,
+          "expected_derivative_Jm": 0.00004032719061315501,
+          "gradient_fd_relative_error": 2.9015983046614408e-11,
+          "moment_relative_error": 0.001539464082775831,
+          "resultant_force_N": 2.99962005749518e-18,
+          "static_geometry": {
+            "edge_ratio": [
+              0.9998964717251165,
+              1
+            ],
+            "face_ratio": [
+              0.999957109919395,
+              1.000173725066261
+            ],
+            "total_area_ratio": 0.9999869002602295,
+            "pin_drift_mm": 0,
+            "fixture_triangle_overlap": 0,
+            "fixture_inside_sample_count": 0,
+            "self_nonadjacent_overlap": 0,
+            "min_z_mm": 2.1,
+            "metric_contact_pass": true
+          },
+          "prescribed_dc_512_percent": 98.09697561854736,
+          "prescribed_dc_256_percent": 98.127574866029
+        }
+      },
+      "elapsed_s": 1.9018278469993675
+    },
+    {
+      "resolution": 40,
+      "vertices": 1681,
+      "triangles": 3200,
+      "rest_area_m2": 0.07066766836632349,
+      "mass_kg": 0.025081368856575532,
+      "nominal_mass_kg": 0.025087816453772012,
+      "mass_polygon_error_relative": 0.00025700113074248723,
+      "lumped_mass_sum_error_relative": 0,
+      "tensile_shear_modes": {
+        "warp": {
+          "energy_J": 0.000303429301047801,
+          "traction_N_per_m": 12.264999999998306,
+          "expected_N_per_m": 12.265,
+          "force_finite_difference_N": 0.8667389521873379,
+          "force_virtual_work_N": 0.8667389521901501,
+          "max_relative_error": 3.756837654969688e-10,
+          "force_resultant_N": 1.3877787807814457e-16
+        },
+        "weft": {
+          "energy_J": 0.0006850175629243497,
+          "traction_N_per_m": 35.77147058823874,
+          "expected_N_per_m": 35.77147058823529,
+          "force_finite_difference_N": 2.527886422216876,
+          "force_virtual_work_N": 2.5278864220022137,
+          "max_relative_error": 6.771547436591166e-10,
+          "force_resultant_N": 2.4341639814906557e-14
+        },
+        "shear": {
+          "energy_J": 0.00010430547850869125,
+          "traction_N_per_m": 1.475999999999984,
+          "expected_N_per_m": 1.476,
+          "force_finite_difference_N": 0.10430547855033062,
+          "force_virtual_work_N": 0.10430547850858002,
+          "max_relative_error": 3.991847087499302e-10,
+          "force_resultant_N": 4.901875505218513e-16
+        }
+      },
+      "cylindrical_modes": {
+        "warp": {
+          "energy_J": 0.000028474723728769604,
+          "normalized_energy_Jpm2": 0.0004029384920578357,
+          "expected_energy_Jpm2": 0.00040284,
+          "energy_relative_error": 0.00024449423551705756,
+          "curvature_area_mean_per_m": 2.000244468264935,
+          "curvature_minmax_per_m": [
+            1.9988220721694934,
+            2.0006165899020734
+          ],
+          "derivative_finite_diff_Jm": 0.00002848168563951599,
+          "derivative_virtual_work_Jm": 0.000028481685638730213,
+          "expected_derivative_Jm": 0.000028467763524689756,
+          "gradient_fd_relative_error": 2.7588799850338584e-11,
+          "moment_relative_error": 0.000489048394278768,
+          "resultant_force_N": 2.2433424146704457e-19,
+          "static_geometry": {
+            "edge_ratio": [
+              0.9999722810472237,
+              1.0000000000000002
+            ],
+            "face_ratio": [
+              0.9999892775796825,
+              1.0000478501297851
+            ],
+            "total_area_ratio": 0.999996919303339,
+            "pin_drift_mm": 0,
+            "fixture_triangle_overlap": 0,
+            "fixture_inside_sample_count": 0,
+            "self_nonadjacent_overlap": 0,
+            "min_z_mm": 2.1,
+            "metric_contact_pass": true
+          },
+          "prescribed_dc_512_percent": 98.21500128740516,
+          "prescribed_dc_256_percent": 98.28494242450607
+        },
+        "weft": {
+          "energy_J": 0.00004036817277703396,
+          "normalized_energy_Jpm2": 0.0005712396306579052,
+          "expected_energy_Jpm2": 0.0005711,
+          "energy_relative_error": 0.00024449423551962685,
+          "curvature_area_mean_per_m": 2.0002444682649405,
+          "curvature_minmax_per_m": [
+            1.9988220721694692,
+            2.0006165899020574
+          ],
+          "derivative_finite_diff_Jm": 0.00004037804257058197,
+          "derivative_virtual_work_Jm": 0.00004037804256927948,
+          "expected_derivative_Jm": 0.00004035830540400734,
+          "gradient_fd_relative_error": 3.225745094283632e-11,
+          "moment_relative_error": 0.0004890484145594858,
+          "resultant_force_N": 2.2997105188476235e-18,
+          "static_geometry": {
+            "edge_ratio": [
+              0.9999722810472237,
+              1.0000000000000002
+            ],
+            "face_ratio": [
+              0.9999892775796823,
+              1.0000478501297845
+            ],
+            "total_area_ratio": 0.999996919303339,
+            "pin_drift_mm": 0,
+            "fixture_triangle_overlap": 0,
+            "fixture_inside_sample_count": 0,
+            "self_nonadjacent_overlap": 0,
+            "min_z_mm": 2.1,
+            "metric_contact_pass": true
+          },
+          "prescribed_dc_512_percent": 98.21500128740516,
+          "prescribed_dc_256_percent": 98.28494242450607
+        }
+      },
+      "elapsed_s": 7.252449698000419
+    }
+  ],
+  "summary": {
+    "status": "MODAL_CONVERGENCE_ONLY_HOLD_FULL_MATERIAL",
+    "exact_prescribed_cylinder_dc_percent": 98.24876695114999,
+    "measured_equilibrium_dc_percent": 91.8,
+    "accepted_equilibrium_dc": null,
+    "modes_converge": true,
+    "geometry_pass_both": true,
+    "full_static_drape_pass": false,
+    "dynamics_ran": false,
+    "elapsed_s": 7.279655921000085
+  },
+  "debug": "Initial implementation incorrectly transposed inverse rest shape matrix and failed measured-domain guard prior to producing any mode result. Fixed to row shape gradients and added exact affine-rest reproduction assertion; measured intervals and tests unchanged."
+}
