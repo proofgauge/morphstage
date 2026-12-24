@@ -120,9 +120,11 @@ def distance2(a,b):
 def rational_tri(tri):
     # Never silently convert floats to exact physical locations. This
     # benchmark has no interval input uncertainty model.
-    if len(tri) != 3 or any(len(v)!=3 for v in tri):
-        raise ValueError("expected three 3D vertices")
-    if not all(type(x) is int or isinstance(x,Q) for v in tri for x in v):
+    if type(tri) not in (list,tuple) or len(tri) != 3:
+        raise ValueError("expected concrete list/tuple of three vertices")
+    if any(type(v) not in (list,tuple) or len(v)!=3 for v in tri):
+        raise ValueError("expected concrete list/tuple 3D vertex")
+    if not all(type(x) in (int,Q) for v in tri for x in v):
         raise ValueError("unbounded input representation: require int/Fraction")
     return tuple(tuple(Q(x) for x in v) for v in tri)
 
