@@ -20,6 +20,7 @@ import type { GuideId } from '../scene/CompositionGuide';
 import type { WardrobeState } from '../wardrobe/build';
 import type { WeatherState, WindState } from '../weather/fx';
 import { resolveHairControls, validateHairRender, type HairDetail } from './hairControls';
+import { inheritFacialFields, resolveFacialControls, validateFacialRender, type FacialControlFields } from './facialControls';
 
 export interface CameraKey {
   t: number;
@@ -44,7 +45,7 @@ export interface SceneDocument {
   schema: 'morphstage.scene.v1';
   name?: string;
   look?: LookId;
-  character: {
+  character: FacialControlFields & {
     morphs: MorphState;
     outfit: OutfitId;
     outfit_color: string;
@@ -212,10 +213,12 @@ export function parseScene(raw: unknown): SceneDocument {
   const look = canonicalLook(data.look ?? character.look ?? render.look);
   const groomRender={engine:render.engine==='eevee'?'eevee':'cycles',format:render.format??'mp4'};
   validateHairRender(resolveHairControls(character),groomRender);
+  validateFacialRender(resolveFacialControls(character),groomRender);
   const parsedCast=data.characters?.map(member=>{
     // New optional hair controls inherit the primary actor just as offline.
     // Explicit legacy mode removes an inherited native-only length.
     const merged={...DEFAULT_SCENE.character,...member,
+      ...inheritFacialFields(character,member),
       hair:member.hair??character.hair,
       hair_color:member.hair_color??character.hair_color,
       hair_density:member.hair_density??character.hair_density,
@@ -227,7 +230,10 @@ export function parseScene(raw: unknown): SceneDocument {
     for(const key of ['hair_density','hair_present','hair_detail','hair_length_m'] as const)
       if(Object.prototype.hasOwnProperty.call(member,key)&&member[key]===null) throw new Error(key+' cannot be null');
     validateHairRender(resolveHairControls(merged),groomRender);
-    return merged;
+    validateFacialRender(resolveFacialControls(merged),groomRender);
+    // Keep optional cast fields authored rather than baking inherited facial
+    // values into the saved member; primary edits can still be inherited.
+    return {...merged,...inheritFacialFields({},member)};
   });
   return {
     schema: 'morphstage.scene.v1',
@@ -246,6 +252,7 @@ export function parseScene(raw: unknown): SceneDocument {
       hair_present: character.hair_present,
       hair_detail: character.hair_detail,
       hair_length_m: character.hair_length_m,
+      ...inheritFacialFields({},character),
       beard: character.beard ?? 'none',
       beard_color: character.beard_color ?? character.hair_color ?? '#1b1410',
       beard_density: character.beard_density ?? 0.7,
