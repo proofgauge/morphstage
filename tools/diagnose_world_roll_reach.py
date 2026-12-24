@@ -50,7 +50,7 @@ def legacy_height_band(asset,morphs,bind,scene):
     return min(height)-float(bind[hips,1]),max(height)-float(bind[hips,1])
 
 
-def roll_geometry(asset,g,bind):
+def roll_geometry(asset,g,bind,*,include_semantics=False):
     """Actual neutral source region membership; actual morphed landmarks."""
     neutral=asset["positions"][g["ids"]]
     low=neutral[:,1]<=float(neutral[:,1].min())+.04
@@ -79,12 +79,17 @@ def roll_geometry(asset,g,bind):
     sole=flat[:,1]<=float(flat[:,1].min())+.016
     base=flat[sole].mean(axis=0);base[1]=flat[:,1].min()
 
+    toe_weight=np.sum(np.where(g["skin_index"]==g["chain"][3],g["skin_weight"],0.),axis=1)
     def ankle_offset(pitch,toe_relative):
         points=skin(pitch,toe_relative)
         i=int(np.argmin(points[:,1]))
         offset=(g["ankle"]-points[i])+(flat[i]-base)
         offset[1]=FLOOR+g["ankle"][1]-points[i,1]
         region=next((key for key,mask in regions.items() if mask[i]),"other")
+        if include_semantics:
+            return offset,region,{"toe_weight":float(toe_weight[i]),
+                                  "actual_distal_to_toe_m":float(g["rest_points"][i,2]-g["toe"][2]),
+                                  "fore_gap_m":float(points[regions["toe"],1].min()-points[i,1])}
         return offset,region
     return ankle_offset
 
