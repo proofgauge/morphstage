@@ -1,4 +1,4 @@
-"""Isolated local simultaneous panel-contact repair; not a production caller.
+"""Isolated local simultaneous panel-contact and strain repair; not a production caller.
 
 This experiment retains the existing sampled body and layer oracles.  The
 linearised inequalities only propose displacements; acceptance is always
@@ -144,8 +144,11 @@ def repair_panel_contacts(inner,outer,indices,spine,surface,inner_indices=None,
     samples=collide._inner_samples(np.asarray(inner,dtype=np.float32),inner_indices)
     if not len(original) or not len(tris) or spine is None or not len(samples):
         return Repair(False,original,(),"missing contact geometry")
+    from .panel_contact_constraints import edge_constraint_rows,body_gap_target,layer_signed_target
+
     out=original.copy()
     m=_measure(samples,out,tris,surface,spine)
+    baseline=m
     history=[_summary(m)]
     if not len(m["pokes"])+len(m["vbad"])+len(m["cbad"]):
         return Repair(True,original,tuple(history),"already meets sampled gates")
@@ -164,20 +167,43 @@ def repair_panel_contacts(inner,outer,indices,spine,surface,inner_indices=None,
     if np.any(edge_lengths<=1e-8) or np.any(np.linalg.norm(face_norms,axis=1)<2e-8):
         return Repair(False,original,tuple(history),"degenerate input panel")
     history[0]["patch_vertices"]=int(len(patch))
+    near_previous=(baseline["cover"]>=0)&np.isin(baseline["cover"],incident)
+    valid_previous=(baseline["cover"]>=0)&(baseline["signed"]<=.0005)
+    def neighbor_metrics(candidate):
+        # A fixed original valid gap may not become a worse gap just to
+        # eliminate an existing positive poke. Missing near cover is not a
+        # free success. All original sampled contact rows remain evaluated.
+        vg_valid=np.isfinite(baseline["vg"])&(baseline["vg"]>=.001-collide.SLACK)
+        cg_valid=np.isfinite(baseline["cg"])&(baseline["cg"]>=-collide.SLACK)
+        both=valid_previous & (candidate["cover"]>=0)
+        layer_loss=float(np.maximum(candidate["signed"][both]-baseline["signed"][both],0).max()) if both.any() else 0.
+        # Values with no current nearby body surface have infinite distance;
+        # they are not a reduced signed clearance.
+        v_loss=float(np.maximum(baseline["vg"][vg_valid]-candidate["vg"][vg_valid],0).max()) if vg_valid.any() else 0.
+        c_loss=float(np.maximum(baseline["cg"][cg_valid]-candidate["cg"][cg_valid],0).max()) if cg_valid.any() else 0.
+        # Closest points can legitimately swap triangles, but do not hide a
+        # previously near valid inner sample by moving it outside the reach.
+        near_valid=near_previous & valid_previous & (baseline["signed"]>-.02)
+        lost=int(np.count_nonzero(near_valid & (candidate["cover"]<0)))
+        return {"valid_vertex_clearance_loss_m":v_loss,
+                "valid_center_clearance_loss_m":c_loss,
+                "valid_layer_clearance_loss_m":layer_loss,
+                "lost_near_valid_cover":lost}
     for _ in range(max_iterations):
-        rows=[]
+        rows=edge_constraint_rows(out,edges,edge_lengths,movable)
         # The body's nearest vertex normals constrain both movable vertices
         # and incident triangle centroids. Keep even inactive near contacts.
         for i in patch:
             if np.isfinite(m["vg"][i]):
-                rows.append(ContactRow(np.array([i]),np.array([1.]),m["vn"][i],
-                                       collide.BODY_CLEARANCE-float(m["vg"][i])))
+                target=body_gap_target(float(baseline["vg"][i]),float(m["vg"][i]),.001)
+                rows.append(ContactRow(np.array([i]),np.array([1.]),m["vn"][i],target-float(m["vg"][i])))
         for j in incident:
             if not np.isfinite(m["cg"][j]):
                 continue
             ids=tris[j]; inside=movable[ids]
+            target=body_gap_target(float(baseline["cg"][j]),float(m["cg"][j]),0.)
             rows.append(ContactRow(ids[inside],np.full(int(inside.sum()),1./3),
-                                   m["cn"][j],collide.BODY_CLEARANCE-float(m["cg"][j])))
+                                   m["cn"][j],target-float(m["cg"][j])))
         # Existing covering contacts, including near inactive rows, constrain
         # the same patch. No violating sample or incident triangle is omitted
         # from the final full-panel oracle.
@@ -190,7 +216,8 @@ def repair_panel_contacts(inner,outer,indices,spine,surface,inner_indices=None,
             away=collide._spine_away(points.mean(axis=0),spine,surface).astype(np.float64)
             closest,_=collide._closest_points(samples[selected],*points)
             for i,p in zip(selected,closest,strict=True):
-                rhs=collide.LAYER_CLEARANCE+float(m["signed"][i])
+                target=layer_signed_target(float(baseline["signed"][i]),float(m["signed"][i]),bool(baseline["cover"][i]>=0))
+                rhs=float(m["signed"][i])-target
                 if rhs<-.035:
                     continue
                 w=_barycentric(p,points)
@@ -200,20 +227,35 @@ def repair_panel_contacts(inner,outer,indices,spine,surface,inner_indices=None,
         # A physically bounded line search; no accepted step with a new
         # face reversal, excessive edge strain or displacement.
         accepted_step=False
+        rejected=[]
         for scale in (1.,.5,.25,.125):
             proposal=(out.astype(np.float64)+scale*delta).astype(np.float32)
             if not _feasible_shape(proposal,original,tris,edges,edge_lengths,face_norms):
+                rejected.append({"scale":scale,"reason":"nonlinear shape bound"})
                 continue
             candidate=_measure(samples,proposal,tris,surface,spine)
-            if candidate["merit"]+1e-10 < m["merit"]:
+            neighbors=neighbor_metrics(candidate)
+            # Do not allow neighbor clearance regression as a hidden bargain.
+            # The 1um is numerical comparison tolerance, not a change to
+            # body/garment acceptance, movement, or strain thresholds.
+            good_neighbor=(neighbors["lost_near_valid_cover"]==0 and
+                           max(neighbors[k] for k in ("valid_vertex_clearance_loss_m",
+                                                      "valid_center_clearance_loss_m",
+                                                      "valid_layer_clearance_loss_m"))<=1e-6)
+            if candidate["merit"]+1e-10 < m["merit"] and good_neighbor:
                 out,m=proposal,candidate
                 history.append({**_summary(m),"scale":scale,
                                 "linear_residual_m":float(residual),
-                                "max_displacement_m":float(np.linalg.norm(out-original,axis=1).max())})
+                                "max_displacement_m":float(np.linalg.norm(out-original,axis=1).max()),
+                                **neighbors})
                 accepted_step=True
                 break
+            rejected.append({"scale":scale,"reason":"neighbor or merit",
+                             **_summary(candidate),**neighbors})
         if not accepted_step:
-            return Repair(False,original,tuple(history),"no bounded improving step")
+            history.append({"rejected_trials":rejected,"linear_residual_m":float(residual),
+                            "row_count":len(rows)})
+            return Repair(False,original,tuple(history),"no bounded improving nondegrading step")
         if not len(m["pokes"])+len(m["vbad"])+len(m["cbad"]):
             # Reconfirm byte-exact unaffected vertices and independent oracles.
             if not np.array_equal(out[~movable],original[~movable]):
