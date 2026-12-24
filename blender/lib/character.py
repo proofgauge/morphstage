@@ -96,7 +96,17 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     force = force * damp
 
     layers = []
-    for layer in build_wardrobe(asset, rest, wardrobe, bind_joints=bind):
+    if wardrobe["preset"] == "greek_chiton" and asset.get("joint_morphs"):
+        # Cut the independent lower panel once conceptually from the
+        # identity fit, not the corrective pose's changing dimensions.
+        # Body, upper garments, skinning, wind and collision still use
+        # the actual corrected pose and its existing bind skeleton.
+        material_rest = apply_morphs(asset, morphs)
+        wardrobe_layers = build_wardrobe(asset, rest, wardrobe, bind_joints=bind,
+                                        chiton_material_rest=material_rest)
+    else:
+        wardrobe_layers = build_wardrobe(asset, rest, wardrobe, bind_joints=bind)
+    for layer in wardrobe_layers:
         posed = skin_layer(layer, bind, joints, rots)
         skinned = posed
         if layer["name"] in {"staff", "cane", "cane_crook"}:

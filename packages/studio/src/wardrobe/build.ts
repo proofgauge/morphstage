@@ -452,7 +452,7 @@ function businessBottomSkinMask(asset: GnmAsset): Uint8Array {
   return mask;
 }
 
-export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: WardrobeState & { cane_hand?: 'left' | 'right' }, bind = asset.jointBind): GarmentLayer[] {
+export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: WardrobeState & { cane_hand?: 'left' | 'right' }, bind = asset.jointBind, chitonMaterialRest?: Float32Array): GarmentLayer[] {
   const layers: GarmentLayer[] = [];
   const names = asset.manifest.jointNames;
   const hips = names.indexOf('hips');
@@ -494,7 +494,7 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
         // The independent lower mesh has its own coherent folds already.
         // Bypass add() so the old free-form fold pass is not applied twice.
         layers.push(buildChitonLower({
-          bindPositions: asset.positions, morphedPositions: rest, skinMask: asset.masks.skin,
+          bindPositions: asset.positions, morphedPositions: chitonMaterialRest ?? rest, skinMask: asset.masks.skin,
           skinIndex: asset.skinIndex, skinWeight: asset.skinWeight, jointBind: asset.jointBind, fittedJointBind: bind,
           jointNames: names,
         }, hemY, wardrobe.drape, offset));

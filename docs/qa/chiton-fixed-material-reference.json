@@ -1,0 +1,1510 @@
+{
+  "parent": "08bf940100872acc4e07b89a1f9b09e1ba3e651d",
+  "decision": "HOLD: identity material reference exact, actual garment regressions",
+  "scope": "Verified joint-aware GNM pack only; lower chiton only; body and all other pre-collision garment source arrays unchanged. Candidate passed material invariant but not physics.",
+  "python_neutral_reference": {
+    "neutral_source_all_layers_exact": true,
+    "lower_vertices": 520,
+    "material_reference_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+    "index_sha": "f04c0af12dd032662b68e259725b6c59a3673f52d244605822e3236b38a3d571",
+    "skin_i_sha": "632ce78e8900d6dfb343be8899771386138aea3b33496b0739b71551ecb31d4c",
+    "skin_w_sha": "6b1fbcafacbecce40d2ba74b1e66d038da618858cde2e8f254143123361eb8d2"
+  },
+  "python_stand_source": [
+    {
+      "clip": "none",
+      "pose_corrective_nonzero": {},
+      "lower_reference_equals": true,
+      "max_difference_mm": 0
+    },
+    {
+      "clip": "stand",
+      "pose_corrective_nonzero": {
+        "flex_elbow_l": 0.05714285714285714,
+        "flex_elbow_r": 0.05714285714285714
+      },
+      "lower_reference_equals": true,
+      "max_difference_mm": 0
+    },
+    {
+      "clip": "walk_cycle",
+      "pose_corrective_nonzero": {
+        "flex_elbow_l": 0.11428571428571428,
+        "flex_elbow_r": 0.11428571428571428,
+        "flex_knee_l": 0.03571428571428571,
+        "flex_knee_r": 0.19125364431486883,
+        "crouch_compress": 0.02464073129251701
+      },
+      "lower_reference_equals": false,
+      "max_difference_mm": 4.4887871742248535
+    }
+  ],
+  "python_source_regression": "PASS fixed neutral identity, actual source corrections, arbitrary seek, other presets, two morphs and hem control",
+  "python_target_samples": [
+    {
+      "case": "ordered_0",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 4.45981878957881,
+      "old_rest_sha": "6af0825aca8dac97c729d3551ef75a5c0a7a4ace94888755744e59c193fa1378",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 296,
+            "new_deficits": 304,
+            "introduced_deficits": 22,
+            "old_crossings": 90,
+            "new_crossings": 90,
+            "introduced_crossings": 6,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 26,
+              "new_deficits": 26,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 2.866628236802199,
+              "new_min_if_near_mm": 2.8576077239003497
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 5,
+          "self_after": 5,
+          "introduced_self": 0,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 2960,
+        "near": 0,
+        "far_certified": 2960,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.010329898965052204,
+        "new_p95": 0.008558290658063603,
+        "old_max": 1.2926535728356738,
+        "new_max": 1.330627239106672,
+        "old_with_common_reference_p95": 0.04093457164992385,
+        "old_with_common_reference_max": 1.2971978380967089,
+        "max_individual_increase": 0.05284163019442656,
+        "old_area_p95": 0.02878707106194935,
+        "new_area_p95": 0.031583339223149064,
+        "old_area_max": 1.9535045574421634,
+        "new_area_max": 2.011018380101869
+      },
+      "rest_hem_perimeter_mm": [
+        1957.1463275029143,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1976.255685016407,
+        1975.3909482759502
+      ],
+      "no_new_safety_failures": false
+    },
+    {
+      "case": "ordered_2",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 6.239307746427003,
+      "old_rest_sha": "e8533efba751b5494929c7baf8e48d8d65fe5da0ada57aeb5defe6cc934dbd33",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 207,
+            "new_deficits": 212,
+            "introduced_deficits": 12,
+            "old_crossings": 80,
+            "new_crossings": 80,
+            "introduced_crossings": 5,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 14,
+              "new_deficits": 14,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 3.252725272746182,
+              "new_min_if_near_mm": 3.24361386193567
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 13,
+          "self_after": 15,
+          "introduced_self": 2,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 2960,
+        "near": 1,
+        "far_certified": 2959,
+        "old_deficit": 1,
+        "new_deficit_total": 1,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 7.82271483393436,
+        "new_min_exact_subset_mm": 7.8426791007845456
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.009652351238380012,
+        "new_p95": 0.009700231460179115,
+        "old_max": 1.466044672318768,
+        "new_max": 1.466504135744687,
+        "old_with_common_reference_p95": 0.05680581485664804,
+        "old_with_common_reference_max": 1.5164000010060241,
+        "max_individual_increase": 0.13392106573961432,
+        "old_area_p95": 0.00739731642775033,
+        "new_area_p95": 0.007402310879896918,
+        "old_area_max": 2.348787833452156,
+        "new_area_max": 2.391996206760983
+      },
+      "rest_hem_perimeter_mm": [
+        1957.3485162243587,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1957.2347530769707,
+        1956.8587360498852
+      ],
+      "no_new_safety_failures": false
+    },
+    {
+      "case": "ordered_13",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 4.321277158461187,
+      "old_rest_sha": "17409dc0f508cfef9564627ef985a1d9dc324b1ce29162c41f5fa72a6eec84a9",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 317,
+            "new_deficits": 279,
+            "introduced_deficits": 23,
+            "old_crossings": 90,
+            "new_crossings": 92,
+            "introduced_crossings": 19,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 231,
+              "new_deficits": 227,
+              "introduced_deficits": 6,
+              "old_crossings": 12,
+              "new_crossings": 12,
+              "introduced_crossings": 1,
+              "old_min_if_near_mm": 0,
+              "new_min_if_near_mm": 0
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 11,
+              "new_deficits": 11,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 4.309075141041087,
+              "new_min_if_near_mm": 4.254041731718833
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 12,
+          "self_after": 12,
+          "introduced_self": 4,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 2960,
+        "near": 0,
+        "far_certified": 2960,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.03808022619157387,
+        "new_p95": 0.036918214760292854,
+        "old_max": 1.722625832646661,
+        "new_max": 1.7074628779434102,
+        "old_with_common_reference_p95": 0.06045811903361502,
+        "old_with_common_reference_max": 1.7287018662710756,
+        "max_individual_increase": 0.06263605655728582,
+        "old_area_p95": 0.07729143079645204,
+        "new_area_p95": 0.07896335126187717,
+        "old_area_max": 2.475939444669379,
+        "new_area_max": 2.3919365017080927
+      },
+      "rest_hem_perimeter_mm": [
+        1957.0766430338126,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1962.4576989732432,
+        1961.665067775129
+      ],
+      "no_new_safety_failures": false
+    },
+    {
+      "case": "ordered_20",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 9.912588324493932,
+      "old_rest_sha": "857c1f0ea20feda9edabbd2f0fd1eff813d934d42750f85cc62a5d3ad33cf9f9",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 303,
+            "new_deficits": 337,
+            "introduced_deficits": 161,
+            "old_crossings": 86,
+            "new_crossings": 85,
+            "introduced_crossings": 66,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 12,
+              "new_deficits": 12,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 4.4909617083521995,
+              "new_min_if_near_mm": 4.494929862338151
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 32,
+              "new_deficits": 32,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 2.682241621075516,
+              "new_min_if_near_mm": 2.665572935775859
+            },
+            "sandals_l": {
+              "old_deficits": 147,
+              "new_deficits": 181,
+              "introduced_deficits": 48,
+              "old_crossings": 25,
+              "new_crossings": 28,
+              "introduced_crossings": 5,
+              "old_min_if_near_mm": 0,
+              "new_min_if_near_mm": 0
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 4,
+          "self_after": 1,
+          "introduced_self": 0,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 2960,
+        "near": 5,
+        "far_certified": 2955,
+        "old_deficit": 1,
+        "new_deficit_total": 1,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 7.933861222650572,
+        "new_min_exact_subset_mm": 7.8156546278550145
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.019848157478848997,
+        "new_p95": 0.021047706486725448,
+        "old_max": 0.8913738301731643,
+        "new_max": 1.4206059310104913,
+        "old_with_common_reference_p95": 0.07909386049877926,
+        "old_with_common_reference_max": 0.8581225705146642,
+        "max_individual_increase": 0.591264035310851,
+        "old_area_p95": 0.003815852311332247,
+        "new_area_p95": 0.0041258760623938025,
+        "old_area_max": 1.3343873097370702,
+        "new_area_max": 1.4069093318989763
+      },
+      "rest_hem_perimeter_mm": [
+        1957.5409290966713,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1959.5154066239716,
+        1958.8034133720114
+      ],
+      "no_new_safety_failures": false
+    },
+    {
+      "case": "seek_seek_2",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 6.239307746427003,
+      "old_rest_sha": "e8533efba751b5494929c7baf8e48d8d65fe5da0ada57aeb5defe6cc934dbd33",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 219,
+            "new_deficits": 213,
+            "introduced_deficits": 8,
+            "old_crossings": 81,
+            "new_crossings": 79,
+            "introduced_crossings": 8,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 22,
+              "new_deficits": 23,
+              "introduced_deficits": 1,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 2.9926071017526485,
+              "new_min_if_near_mm": 2.975273344882534
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 13,
+          "self_after": 15,
+          "introduced_self": 2,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 2960,
+        "near": 0,
+        "far_certified": 2960,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.009873638732060252,
+        "new_p95": 0.009682317270548779,
+        "old_max": 1.4269734913225058,
+        "new_max": 1.5753363208705349,
+        "old_with_common_reference_p95": 0.056990404080834056,
+        "old_with_common_reference_max": 1.477328820009762,
+        "max_individual_increase": 0.19371712464499846,
+        "old_area_p95": 0.0011004478690713427,
+        "new_area_p95": 0.0010896219044265873,
+        "old_area_max": 2.324698283818844,
+        "new_area_max": 2.3679258672436614
+      },
+      "rest_hem_perimeter_mm": [
+        1957.3485162243587,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1957.3484853460782,
+        1956.972368964455
+      ],
+      "no_new_safety_failures": false
+    },
+    {
+      "case": "seek_seek_20",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 9.912588324493932,
+      "old_rest_sha": "857c1f0ea20feda9edabbd2f0fd1eff813d934d42750f85cc62a5d3ad33cf9f9",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 286,
+            "new_deficits": 299,
+            "introduced_deficits": 22,
+            "old_crossings": 91,
+            "new_crossings": 91,
+            "introduced_crossings": 7,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 36,
+              "new_deficits": 38,
+              "introduced_deficits": 2,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 2.397764616462946,
+              "new_min_if_near_mm": 2.2456285384674697
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 1,
+          "self_after": 1,
+          "introduced_self": 0,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 2960,
+        "near": 0,
+        "far_certified": 2960,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.019609589565958378,
+        "new_p95": 0.019867164850909794,
+        "old_max": 0.8033379213295675,
+        "new_max": 0.8547517096760244,
+        "old_with_common_reference_p95": 0.07540098361553192,
+        "old_with_common_reference_max": 0.8721604865063934,
+        "max_individual_increase": 0.06277607325204443,
+        "old_area_p95": 0.0024648600334237656,
+        "new_area_p95": 0.0024378710445117297,
+        "old_area_max": 1.3550659593873868,
+        "new_area_max": 1.3856881470509326
+      },
+      "rest_hem_perimeter_mm": [
+        1957.5409290966713,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1957.5408663515948,
+        1956.9724223666656
+      ],
+      "no_new_safety_failures": false
+    },
+    {
+      "case": "strong_seek_2",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 6.239307746427003,
+      "old_rest_sha": "e8533efba751b5494929c7baf8e48d8d65fe5da0ada57aeb5defe6cc934dbd33",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 226,
+            "new_deficits": 244,
+            "introduced_deficits": 47,
+            "old_crossings": 80,
+            "new_crossings": 79,
+            "introduced_crossings": 12,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 124,
+              "new_deficits": 120,
+              "introduced_deficits": 1,
+              "old_crossings": 32,
+              "new_crossings": 29,
+              "introduced_crossings": 1,
+              "old_min_if_near_mm": 0,
+              "new_min_if_near_mm": 0
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 12,
+              "new_deficits": 12,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 4.092234541628295,
+              "new_min_if_near_mm": 4.028123218235601
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 19,
+          "self_after": 15,
+          "introduced_self": 5,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 2960,
+        "near": 2,
+        "far_certified": 2958,
+        "old_deficit": 1,
+        "new_deficit_total": 2,
+        "introduced_deficit": 1,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 7.846037213087466,
+        "new_min_exact_subset_mm": 7.31343591568366
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.05228576149746775,
+        "new_p95": 0.05369776623443028,
+        "old_max": 1.6702673941385313,
+        "new_max": 1.5587196056681802,
+        "old_with_common_reference_p95": 0.07339847497724519,
+        "old_with_common_reference_max": 1.6759095268138917,
+        "max_individual_increase": 0.10857124138013663,
+        "old_area_p95": 0.07784286444021492,
+        "new_area_p95": 0.07807617986898796,
+        "old_area_max": 2.2543652102661187,
+        "new_area_max": 2.1788565803995037
+      },
+      "rest_hem_perimeter_mm": [
+        1957.3485162243587,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1955.9396115977297,
+        1955.5501299361483
+      ],
+      "no_new_safety_failures": false
+    }
+  ],
+  "studio_full_geometry_diagnostic": [
+    {
+      "neutral_reference_all_layers_exact": true,
+      "vertices": 520,
+      "material_sha": "b5f4f91b77b83ec30940b0c9d46632b620e29f707b627cbb35b378a829ecd61e"
+    },
+    {
+      "frame": 0,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0
+      },
+      "material_exact": true,
+      "nonTargetSourceChanged": {},
+      "nonTargetPreChanged": [],
+      "nonTargetResolvedChanged": [
+        "belt"
+      ],
+      "old_material_sha": "62bce1fd07a72fbc5a2c5824c7d85d16999d3dc06c48a1efa9b08f34a17b8c00",
+      "fixed_material_sha": "b5f4f91b77b83ec30940b0c9d46632b620e29f707b627cbb35b378a829ecd61e",
+      "resolved_lower_equal": false
+    },
+    {
+      "frame": 2,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0
+      },
+      "material_exact": true,
+      "nonTargetSourceChanged": {},
+      "nonTargetPreChanged": [],
+      "nonTargetResolvedChanged": [
+        "belt"
+      ],
+      "old_material_sha": "98f25bd2863449f762103638c426e8630d79ee12f8048b47d03fba8fed724738",
+      "fixed_material_sha": "b5f4f91b77b83ec30940b0c9d46632b620e29f707b627cbb35b378a829ecd61e",
+      "resolved_lower_equal": false
+    },
+    {
+      "frame": 2,
+      "wind": {
+        "strength": 0.8,
+        "gust": 0.35,
+        "turbulence": 0.25
+      },
+      "material_exact": true,
+      "nonTargetSourceChanged": {},
+      "nonTargetPreChanged": [],
+      "nonTargetResolvedChanged": [
+        "belt"
+      ],
+      "old_material_sha": "98f25bd2863449f762103638c426e8630d79ee12f8048b47d03fba8fed724738",
+      "fixed_material_sha": "b5f4f91b77b83ec30940b0c9d46632b620e29f707b627cbb35b378a829ecd61e",
+      "resolved_lower_equal": false
+    },
+    {
+      "frame": 13,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0
+      },
+      "material_exact": true,
+      "nonTargetSourceChanged": {},
+      "nonTargetPreChanged": [],
+      "nonTargetResolvedChanged": [
+        "belt"
+      ],
+      "old_material_sha": "5e065cefaf4bfa24735e43ab3c7be4e2dfa902a4350634168fb80f067d421d8f",
+      "fixed_material_sha": "b5f4f91b77b83ec30940b0c9d46632b620e29f707b627cbb35b378a829ecd61e",
+      "resolved_lower_equal": false
+    },
+    {
+      "frame": 20,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0
+      },
+      "material_exact": true,
+      "nonTargetSourceChanged": {},
+      "nonTargetPreChanged": [],
+      "nonTargetResolvedChanged": [
+        "belt"
+      ],
+      "old_material_sha": "c52da6e8b8ef069d53e3137b635d6749ef8873ed272f195d262849bb1b0ae411",
+      "fixed_material_sha": "b5f4f91b77b83ec30940b0c9d46632b620e29f707b627cbb35b378a829ecd61e",
+      "resolved_lower_equal": false
+    },
+    {
+      "different_identity_changes_material": true,
+      "existing_hem_control_changes_material": true
+    }
+  ],
+  "studio_typecheck": {
+    "roots": 48,
+    "diagnostics": []
+  }
+}

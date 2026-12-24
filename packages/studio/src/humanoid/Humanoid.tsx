@@ -198,7 +198,12 @@ export function Humanoid(props: HumanoidProps) {
     parts.garments.clear();
     if (!hideClothes) {
       const windLayers = [];
-      for (const layer of buildWardrobe(asset, rest, wardrobe, bind)) {
+      // Correctives still shape the actually posed body and every other
+      // garment. The independent chiton pattern is cut from identity.
+      const chitonMaterialRest = wardrobe.preset === 'greek_chiton' &&
+        asset.jointMorphs && Object.keys(asset.jointMorphs).length > 0
+        ? applyMorphs(asset, props.morphs, {}) : undefined;
+      for (const layer of buildWardrobe(asset, rest, wardrobe, bind, chitonMaterialRest)) {
         const skinned = skinLayer(layer, asset, fk.joints, fk.rotations, bind);
         let posed = skinned;
         let fitWindDelta: Float64Array | undefined;
