@@ -21,27 +21,62 @@ def authored_knee_support(positions, joints, weights, names, side):
     between half and three-quarter knee-to-ankle axis length (ours).
     This geometric support is independent of foot-floor test thresholds.
     """
-    p=np.asarray(positions);b=np.asarray(joints);w=np.asarray(weights)
+    p0=np.asarray(positions);b0=np.asarray(joints);w0=np.asarray(weights)
     names=tuple(str(n) for n in names)
     if (side not in ("left","right") or len(set(names))!=len(names)
-            or p.ndim!=2 or p.shape[1]!=3 or b.shape!=(len(names),3)
-            or w.shape!=(len(names),len(p)) or not np.isfinite(p).all()
-            or not np.isfinite(b).all() or not np.isfinite(w).all()
-            or np.any(w<0.) or np.max(np.abs(w.sum(axis=0)-1.))>1e-5):
+            or p0.ndim!=2 or p0.shape[1]!=3 or not len(p0)
+            or b0.shape!=(len(names),3) or w0.shape!=(len(names),len(p0))
+            or any(a.dtype.kind not in "fiu" for a in (p0,b0,w0))):
         raise ValueError("invalid complete control skinning layout")
+    try:
+        with np.errstate(over="raise",invalid="raise",divide="raise"):
+            p=p0.astype(np.float64);b=b0.astype(np.float64);w=w0.astype(np.float64)
+            if (not all(np.isfinite(a).all() for a in (p,b,w))
+                    or np.any(w<0.) or np.any(w>1.00001)
+                    or np.max(np.abs(w.sum(axis=0)-1.))>1e-5):
+                raise ValueError("invalid complete control skinning layout")
+    except FloatingPointError as exc:
+        raise ValueError("nonfinite source numeric conversion") from exc
     lookup={n:i for i,n in enumerate(names)}
     try:h,k,f,t=[lookup[side+"_"+j] for j in ("leg","knee","foot","toe_base")]
     except KeyError as exc:raise ValueError("missing rated lower chain") from exc
-    axis=(b[f]-b[k]).astype(np.float64)
-    if np.linalg.norm(axis)<1e-6:raise ValueError("degenerate lower shank")
-    position=((p.astype(np.float64)-b[k])@axis)/float(axis@axis)
-    distal=1.-_smooth01((position-.50)/.25)
-    # Exclude pelvis, opposite leg, ankle and toes unless they mix with
-    # the relevant thigh/shank controls. A pure foot/toe weight cannot
-    # receive this proxy; the separately smooth distal taper also protects
-    # mixed distal ankle skin. No arbitrary world-Y foot mask is used.
-    support=_smooth01(w[h].astype(np.float64)+w[k].astype(np.float64))*distal
-    return support.astype(np.float32)
+    try:
+        with np.errstate(over="raise",invalid="raise",divide="raise"):
+            # Cast before subtraction. Never silently accept an axis whose
+            # difference was not representable in the declared source dtype.
+            axis=b[f]-b[k]
+            if (not np.isfinite(axis).all() or
+                    (b0.dtype.kind=="f" and np.max(np.abs(axis))>np.finfo(b0.dtype).max)):
+                raise ValueError("nonfinite or unrepresentable shank axis")
+            # Preserve the already-reviewed finite source-axis rounding
+            # for float32 (and narrower) inputs, *after* computing/checking
+            # the exact difference in float64. This avoids changing existing
+            # valid GNM arrays merely from precision of the subtraction.
+            if b0.dtype.kind=="f" and b0.dtype.itemsize<8:
+                axis=axis.astype(b0.dtype).astype(np.float64)
+                if not np.isfinite(axis).all():
+                    raise ValueError("nonfinite representable shank axis")
+            denom=float(axis@axis)
+            if not np.isfinite(denom) or denom<1e-12:
+                raise ValueError("invalid lower shank squared length")
+            delta=p-b[k]
+            projection=delta@axis
+            position=projection/denom
+            taper_coordinate=(position-.50)/.25
+            relevant=w[h]+w[k]
+            if not all(np.isfinite(a).all() for a in
+                       (delta,projection,position,taper_coordinate,relevant)):
+                raise ValueError("nonfinite knee locality intermediate")
+            distal=1.-_smooth01(taper_coordinate)
+            # Exclude pelvis, opposite leg, ankle and toes unless they mix with
+            # the relevant thigh/shank controls. The independent distal taper
+            # protects mixed ankle skin; no arbitrary world-Y foot mask.
+            support=_smooth01(relevant)*distal
+            if not np.isfinite(support).all() or np.any((support<0.)|(support>1.)):
+                raise ValueError("nonfinite or invalid knee locality support")
+            return support.astype(np.float32)
+    except FloatingPointError as exc:
+        raise ValueError("nonfinite knee locality intermediate") from exc
 
 
 def localize_authored_knees(positions, joints, weights, names, correctives, *,
@@ -65,5 +100,7 @@ def localize_authored_knees(positions, joints, weights, names, correctives, *,
         # Preserve unchanged rows including their exact signed zeros.
         v[changed]=a[changed]*s[changed,None]
         v[changed&(s==0.)]=0.
+        if not np.isfinite(v).all():
+            raise ValueError("nonfinite authored corrective result")
         result[name]=v
     return result

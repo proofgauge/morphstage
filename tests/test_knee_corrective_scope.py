@@ -51,3 +51,36 @@ def test_reject_trained_or_unknown_source_correction_and_invalid_weights():
             localize_authored_knees(p,b,w,names,old,trained_pose_correctives=trained)
     w[0,0]=2.
     with pytest.raises(ValueError):authored_knee_support(p,b,w,names,"left")
+
+def test_malformed_finite_float32_axis_overflow_is_rejected_before_clipping():
+    p,b,w,names=_sample()
+    huge=np.finfo(np.float32).max
+    b[1,1]=huge
+    b[2,1]=-huge
+    with pytest.raises(ValueError,match="unrepresentable"):
+        authored_knee_support(p,b,w,names,"left")
+    v=np.ones_like(p,dtype=np.float32)
+    with pytest.raises(ValueError):
+        localize_authored_knees(p,b,w,names,{"flex_knee_l":v,"flex_knee_r":v},
+                                 trained_pose_correctives=False)
+
+
+def test_finite_float64_axis_length_and_projection_overflow_fail_closed():
+    p,b,w,names=_sample()
+    p=p.astype(np.float64);b=b.astype(np.float64)
+    extreme=np.finfo(np.float64).max
+    b1=b.copy();b1[1,1]=extreme;b1[2,1]=-extreme
+    with pytest.raises(ValueError):authored_knee_support(p,b1,w,names,"left")
+    b2=b.copy();b2[2,1]=-1e200
+    with pytest.raises(ValueError):authored_knee_support(p,b2,w,names,"left")
+    b3=b.copy();b3[2,1]=-100.
+    p3=p.copy();p3[0,1]=extreme
+    with pytest.raises(ValueError):authored_knee_support(p3,b3,w,names,"left")
+
+
+def test_nan_empty_and_unsupported_numeric_input_fail_closed():
+    p,b,w,names=_sample()
+    p[0,0]=np.nan
+    with pytest.raises(ValueError):authored_knee_support(p,b,w,names,"left")
+    with pytest.raises(ValueError):authored_knee_support(p[:0],b,w[:,:0],names,"left")
+    with pytest.raises(ValueError):authored_knee_support(p.astype(str),b,w,names,"left")
