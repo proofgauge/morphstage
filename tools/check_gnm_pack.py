@@ -197,9 +197,27 @@ def check_pack(
             required.update({prefix + name: ("float32", shape) for name in expected_groups[group]})
         for mask in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head"):
             required["mask_" + mask] = ("uint8", [vertices])
+        # Pupil mask is the single optional extension to the v1 runtime.
+        # Old verified packs remain usable; a new claim must be validated.
+        has_pupil = isinstance(manifest.get("chunks"), dict) and "mask_pupil" in manifest["chunks"]
+        if has_pupil:
+            required["mask_pupil"] = ("uint8", [vertices])
         for name, expected in required.items():
             if chunks.get(name) != expected:
                 errors.append(f"{directory}: missing or wrong dtype/shape for {name}")
+        if has_pupil and all(chunks.get("mask_" + n) == ("uint8", [vertices]) for n in ("eye", "iris", "pupil")):
+            values = {}
+            with (directory / "body.bin").open("rb") as stream:
+                for n in ("eye", "iris", "pupil"):
+                    spec = manifest["chunks"]["mask_" + n]
+                    stream.seek(spec["offset"])
+                    values[n] = stream.read(vertices)
+            eye, iris, pupil = (values[n] for n in ("eye", "iris", "pupil"))
+            if (any(v not in (0, 1) for mask in (eye, iris, pupil) for v in mask)
+                or not any(pupil) or any((i and not e) or (p and not i) for e, i, p in zip(eye, iris, pupil, strict=True))):
+                errors.append(f"{directory}: invalid optional pupil/iris/eye source mask containment")
+            elif expected_counts == EXPECTED_COUNTS and sum(pupil) != 98:
+                errors.append(f"{directory}: pupil mask must contain 98 source vertices for official BODY 4.0")
         unexpected_chunks = sorted(set(chunks) - set(required))
         if unexpected_chunks:
             errors.append(f"{directory}: unexpected body chunks: {unexpected_chunks}")
