@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"blender"))
 from lib import character
 from lib.scene import load_scene,validate_scene_dict
-from lib.gnm_io import load_gnm_asset
+from lib.gnm_io import FACIAL_GROUP_SPEC,load_gnm_asset
 from lib.gnm_scene import GnmScene,add_ground
 from lib.lighting import setup_lighting,apply_view_grade
 from lib.render import configure_render
@@ -30,7 +30,7 @@ def render(directory,out):
     if hashlib.sha256((directory/"body.bin").read_bytes()).hexdigest()!="14c1b091200c310652e0b6f0d837099438bc54a79ee5a3043e2b2358725b47d8":
         raise ValueError("Requires the verified calibrated head with the facial group extension")
     a=load_gnm_asset(directory)
-    if a["manifest"]["sourceWeightsSha256"]!="262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353" or len(a.get("facial_groom_groups",{}))!=20:
+    if a["manifest"]["sourceWeightsSha256"]!="262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353" or set(a.get("facial_groom_groups",{}))!=set(FACIAL_GROUP_SPEC["groups"]):
         raise ValueError("Missing expected official source or optional facial semantic groups")
     character._ASSET=a
     sc=load_scene(ROOT/"presets"/"athletic_walk.json")
