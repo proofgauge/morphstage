@@ -1,0 +1,298 @@
+{
+  "counts": {
+    "CERTIFIED_CLEAR": 9,
+    "HOLD": 5,
+    "VIOLATION_WITNESS": 10
+  },
+  "results": {
+    "common_translation_exact_6": {
+      "certified_intervals": 1,
+      "gap_mm": "6",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "36",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "common_translation_exact_8": {
+      "certified_intervals": 1,
+      "gap_mm": "8",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "64",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "conservative_depth_limit": {
+      "area_certified": true,
+      "certified_intervals": 0,
+      "endpoint_min_sq_mm2": "64",
+      "gap_mm": "8",
+      "intervals": 4,
+      "reason": "cannot certify interval under depth budget",
+      "relative_speed_upper_mm_per_step": "2",
+      "required_endpoint_sq_mm2": "4225/64",
+      "samples": 6,
+      "status": "HOLD",
+      "unresolved_interval": [
+        "0",
+        "1/8"
+      ]
+    },
+    "conservative_node_limit": {
+      "certified_intervals": 0,
+      "gap_mm": "8",
+      "intervals": 1,
+      "reason": "interval budget exhausted",
+      "relative_speed_upper_mm_per_step": "2",
+      "samples": 3,
+      "status": "HOLD",
+      "unresolved_interval": [
+        "0",
+        "1/2"
+      ]
+    },
+    "coplanar_boundary_touch": {
+      "certified_intervals": 0,
+      "feature": "vertex_face",
+      "gap_mm": "6",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "0",
+      "witness_ee_sq_mm2": "0",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "0"
+    },
+    "coplanar_crossing_edges": {
+      "certified_intervals": 0,
+      "feature": "edge_edge",
+      "gap_mm": "8",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "0",
+      "witness_ee_sq_mm2": "0",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "361"
+    },
+    "coplanar_disjoint": {
+      "certified_intervals": 1,
+      "gap_mm": "8",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "100",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "coplanar_identical_overlap": {
+      "certified_intervals": 0,
+      "feature": "vertex_face",
+      "gap_mm": "6",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "0",
+      "witness_ee_sq_mm2": "0",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "0"
+    },
+    "degenerate_point_contact": {
+      "certified_intervals": 0,
+      "feature": "vertex_face",
+      "gap_mm": "8",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "0",
+      "witness_ee_sq_mm2": "80",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "0"
+    },
+    "degenerate_separated_line": {
+      "certified_intervals": 0,
+      "gap_mm": "8",
+      "intervals": 0,
+      "reason": "sampled degenerate face; clearance alone cannot validate cloth",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "HOLD",
+      "witness_distance_sq_mm2": "81",
+      "witness_t": "0"
+    },
+    "edge_edge_gap_7_9_at_6": {
+      "certified_intervals": 1,
+      "gap_mm": "6",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "6241/100",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "edge_edge_gap_7_9_at_8": {
+      "certified_intervals": 0,
+      "feature": "edge_edge",
+      "gap_mm": "8",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "6241/100",
+      "witness_ee_sq_mm2": "6241/100",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "42341/100"
+    },
+    "edge_through_face_missed_by_disjoint_formula": {
+      "certified_intervals": 0,
+      "feature": "edge_face",
+      "gap_mm": "8",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "0",
+      "witness_ee_sq_mm2": "225",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "144"
+    },
+    "exact_rational_above_6": {
+      "certified_intervals": 1,
+      "gap_mm": "6",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "36000000000012000000000001/1000000000000000000000000",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "exact_rational_above_8": {
+      "certified_intervals": 1,
+      "gap_mm": "8",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "64000000000016000000000001/1000000000000000000000000",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "exact_rational_below_6": {
+      "certified_intervals": 0,
+      "feature": "vertex_face",
+      "gap_mm": "6",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "35999999999988000000000001/1000000000000000000000000",
+      "witness_ee_sq_mm2": "35999999999988000000000001/1000000000000000000000000",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "35999999999988000000000001/1000000000000000000000000"
+    },
+    "exact_rational_below_8": {
+      "certified_intervals": 0,
+      "feature": "vertex_face",
+      "gap_mm": "8",
+      "intervals": 0,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 1,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "63999999999984000000000001/1000000000000000000000000",
+      "witness_ee_sq_mm2": "63999999999984000000000001/1000000000000000000000000",
+      "witness_t": "0",
+      "witness_vf_sq_mm2": "63999999999984000000000001/1000000000000000000000000"
+    },
+    "independent_xyz_deformation": {
+      "certified_intervals": 2,
+      "gap_mm": "8",
+      "intervals": 3,
+      "min_sampled_sq_mm2": "560079556/3523925",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "11",
+      "samples": 5,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "interior_area_collapse": {
+      "certified_intervals": 0,
+      "gap_mm": "8",
+      "intervals": 1,
+      "reason": "sampled degenerate face; clearance alone cannot validate cloth",
+      "relative_speed_upper_mm_per_step": "60",
+      "samples": 3,
+      "status": "HOLD",
+      "witness_distance_sq_mm2": "900",
+      "witness_t": "1/2"
+    },
+    "parallel_static_9mm_6": {
+      "certified_intervals": 1,
+      "gap_mm": "6",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "81",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "parallel_static_9mm_8": {
+      "certified_intervals": 1,
+      "gap_mm": "8",
+      "intervals": 1,
+      "min_sampled_sq_mm2": "81",
+      "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+      "relative_speed_upper_mm_per_step": "0",
+      "samples": 3,
+      "status": "CERTIFIED_CLEAR"
+    },
+    "tunneling_6": {
+      "certified_intervals": 0,
+      "feature": "vertex_face",
+      "gap_mm": "6",
+      "intervals": 2,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "40",
+      "samples": 4,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "0",
+      "witness_ee_sq_mm2": "0",
+      "witness_t": "1/4",
+      "witness_vf_sq_mm2": "0"
+    },
+    "tunneling_8": {
+      "certified_intervals": 0,
+      "feature": "vertex_face",
+      "gap_mm": "8",
+      "intervals": 2,
+      "reason": "exact sampled finite distance below offset",
+      "relative_speed_upper_mm_per_step": "40",
+      "samples": 4,
+      "status": "VIOLATION_WITNESS",
+      "witness_distance_sq_mm2": "0",
+      "witness_ee_sq_mm2": "0",
+      "witness_t": "1/4",
+      "witness_vf_sq_mm2": "0"
+    },
+    "unknown_float_representation": {
+      "reason": "unbounded input representation: require int/Fraction",
+      "samples": 0,
+      "status": "HOLD"
+    }
+  },
+  "scope": "exact rational linear triangular convex-hull clearance; ours; mm",
+  "seconds": 0.4546574120031437,
+  "static_invariance_controls": "PASS"
+}
