@@ -1,0 +1,494 @@
+{
+  "status": "initial_same_walk_material_static_PASS; physical_continuous_HOLD",
+  "baseline": "6f23cdc618f56454963be80ccc22bb1dd08aeaec",
+  "fixed_runtime": "Blender 4.3.2, CPU; embedded SciPy 1.15.3, exact verified bd97 source and authorized GNM",
+  "body_source_blob_guards": {
+    "blender/lib/motion.py": "486238afd07a3807cb420040c82500217c7a44b7",
+    "blender/lib/lbs.py": "43e508675bd640c1645156ac80e3928d3a02ea44",
+    "blender/lib/orient.py": "e321d467ed69b65f028c8f8c7bfc0477cebe0775",
+    "blender/lib/gnm_io.py": "6fa52bcc3c03ef945218371d1923e5942b95acd0"
+  },
+  "initial_probe_run": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "STATIC",
+      "tag": "same_walk_material_idle_setup",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "SEED",
+      "proper_det": 0.9999999999999999,
+      "rigid_pin_max_error_m": 0.003447551116696197,
+      "harmonic_max_correction_m": 0.003447551116696197,
+      "harmonic_equation_residual": 4.40619762898109e-16,
+      "ko": 0,
+      "runtime_material_from_walk": true,
+      "walk_material_area_m2": 1.1405492159516082,
+      "same_idle_own_rest": false,
+      "same_idle_own_pos": false,
+      "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+      "seed_support_pose": "idle @ .36",
+      "target_support_pose": "walk_cycle @ 0",
+      "elapsed_s": 1.4752880499981984
+    }
+  ],
+  "first_continuity_attempt": "Same setup and knot1 numerical results; original index identity assertion stopped. Blender can return exit0 on Python exception; no continuation claimed. Final bounded re-evaluation adds explicit whole-obstacle topology mismatch diagnostics, not a new material/shape candidate.",
+  "final_run": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "STATIC",
+      "tag": "same_walk_material_idle_setup",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "SEED",
+      "proper_det": 0.9999999999999999,
+      "rigid_pin_max_error_m": 0.003447551116696197,
+      "harmonic_max_correction_m": 0.003447551116696197,
+      "harmonic_equation_residual": 4.40619762898109e-16,
+      "ko": 0,
+      "runtime_material_from_walk": true,
+      "walk_material_area_m2": 1.1405492159516082,
+      "same_idle_own_rest": false,
+      "same_idle_own_pos": false,
+      "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+      "seed_support_pose": "idle @ .36",
+      "target_support_pose": "walk_cycle @ 0",
+      "elapsed_s": 2.710261604999687
+    },
+    {
+      "phase": "INITIAL_EXACT",
+      "material": {
+        "edges_certified": true,
+        "faces_certified": true,
+        "total_area_certified": true,
+        "pass_all": true
+      },
+      "self_contact": {
+        "static": true,
+        "possible": 5769,
+        "classes": {
+          "shared_certified": 5440,
+          "unrelated_CLEAR": 329
+        },
+        "pass_all": true
+      }
+    },
+    {
+      "phase": "STATIC",
+      "tag": "body_pose_knot_1",
+      "material": {
+        "edge_min": 0.9482703740800852,
+        "edge_max": 1.0626981548721393,
+        "edge_bad": 0,
+        "area_min": 0.9481823577619773,
+        "area_max": 1.062649447051202,
+        "area_bad": 0,
+        "total_area_ratio": 1.0000230599255904,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "KNOT",
+      "k": 1,
+      "u": 0.125,
+      "support": "stand",
+      "fit": {
+        "proper_det": 1,
+        "rigid_pin_max_error_m": 0.0033262363654316613,
+        "harmonic_max_correction_m": 0.0033262363654316613,
+        "harmonic_equation_residual": 6.800116025829084e-16
+      },
+      "body_max_knot_displacement_m": 0.017366083338856697,
+      "pin_max_knot_displacement_m": 0.0026451749727129936,
+      "same_rest_fixed": true,
+      "actual_endpoint_target": false
+    },
+    {
+      "phase": "CHORD",
+      "k": 1,
+      "material": {
+        "edges_certified": true,
+        "faces_certified": true,
+        "total_area_certified": true,
+        "pass_all": true
+      },
+      "external": [
+        {
+          "name": "chiton_fold",
+          "reason": "unequal obstacle correspondence",
+          "vertices": [
+            2247,
+            2248
+          ],
+          "triangles": [
+            4210,
+            4211
+          ],
+          "same_index_array": false,
+          "different_face_rows": null,
+          "pass_all": false
+        }
+      ],
+      "self_contact": null,
+      "linear_only": true
+    },
+    {
+      "phase": "RESULT",
+      "reason": "linear_chord_HOLD_or_violation",
+      "accepted_linear_chords": 0,
+      "requested_chords": 8,
+      "physical_continuous_path_certified": false,
+      "adopt": false,
+      "wind_arms_executed": 0,
+      "elapsed_s": 11.443398630999582
+    }
+  ],
+  "synthetic_controls": {
+    "passed": 21,
+    "controls": [
+      "shared_edge_coplanar_opposite",
+      "shared_edge_coplanar_overlap",
+      "shared_edge_noncoplanar",
+      "shared_vertex_disjoint_coplanar",
+      "shared_vertex_overlap_coplanar",
+      "shared_vertex_overlap_noncoplanar",
+      "shared_vertex_disjoint_noncoplanar",
+      "shared_edge_chord_translate",
+      "shared_edge_overlap_HOLD",
+      "shared_vertex_chord_translate",
+      "shared_vertex_overlap_HOLD",
+      "exact_material_static",
+      "exact_material_translation",
+      "material_stretch_rejected",
+      "endpoint_good_mid_degenerate_rejected",
+      "sweep_all_exact_oracle",
+      "sweep_self_exact_oracle",
+      "tube_9mm_clear",
+      "tube_band_tie_hold",
+      "tube_below_8_violation",
+      "tube_hidden_cross_violation"
+    ],
+    "elapsed": 0.2827602610013855
+  },
+  "scope": {
+    "material_vertices": 400,
+    "material_faces": 720,
+    "material_edges": 1120,
+    "exact_pins": 40,
+    "self_connected_vertices": 520,
+    "self_connected_faces": 960,
+    "skin_faces": 63496,
+    "planned_chords": 8,
+    "initial_self_exact_pairs": 5769
+  },
+  "numeric": {
+    "exact_stored_binary": true,
+    "body_mm": 8,
+    "layer_mm": 6,
+    "numerical_band_mm": 0.01,
+    "edge_ratio": [
+      0.92,
+      1.08
+    ],
+    "face_area_ratio": [
+      0.92,
+      1.08
+    ],
+    "total_ratio": [
+      0.999,
+      1.001
+    ],
+    "narrow_per_mesh_cap": 160,
+    "initial_nonshared_cap": 1024,
+    "interval_depth": 5,
+    "search_time_limit_s": 180,
+    "whole_process_timeout_s": 220
+  },
+  "raw_coordinates_exported": false,
+  "rendered": false
+}
