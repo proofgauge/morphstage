@@ -1,0 +1,1539 @@
+{
+  "format": "morphstage-xpbd-cover-order-reference-v1",
+  "fixture": "bd97aae1537e3a8d0f2148bd6bfaa051378fae8f",
+  "prior_area_reference": "95060fd1c17046e89c3f054896b89862f17cc097",
+  "prior_metric_reference": "4c64ac46d9b162800daa285270da47d500eb922c",
+  "scope": "exact checkpoint diagnostic replay, no new physical solver setting",
+  "source_normals": {
+    "original_covered": 21611,
+    "invalid_source_normals": 0,
+    "vertex_sources": 7204,
+    "face_center_sources": 14407
+  },
+  "replay": [
+    {
+      "variant": "old",
+      "wind": false,
+      "step": 90,
+      "elapsed_s": 9.917,
+      "checkpoint_exact_scalar_match": true,
+      "trace": {
+        "contact_projections": 0,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "skin_regions": {},
+        "min_signed_m": null,
+        "mean_projection_vs_outward_normal_dot": null,
+        "min_projection_vs_outward_normal_dot": null
+      }
+    },
+    {
+      "variant": "old",
+      "wind": true,
+      "step": 90,
+      "elapsed_s": 10.129,
+      "checkpoint_exact_scalar_match": true,
+      "trace": {
+        "contact_projections": 664,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          285,
+          181,
+          118,
+          35
+        ],
+        "skin_regions": {
+          "right_knee_shin": 594,
+          "left_knee_shin": 70
+        },
+        "min_signed_m": 0.0038191056810319424,
+        "mean_projection_vs_outward_normal_dot": 0.9989754820087096,
+        "min_projection_vs_outward_normal_dot": 0.9762431045456184
+      }
+    },
+    {
+      "variant": "old",
+      "wind": true,
+      "step": 120,
+      "elapsed_s": 16.864,
+      "checkpoint_exact_scalar_match": true,
+      "trace": {
+        "contact_projections": 958,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          352,
+          206,
+          252,
+          103
+        ],
+        "skin_regions": {
+          "right_knee_shin": 692,
+          "left_knee_shin": 266
+        },
+        "min_signed_m": 0.0038191056810319424,
+        "mean_projection_vs_outward_normal_dot": 0.9987232725944313,
+        "min_projection_vs_outward_normal_dot": 0.9641012879011142
+      }
+    },
+    {
+      "variant": "metric",
+      "wind": false,
+      "step": 90,
+      "elapsed_s": 13.271,
+      "checkpoint_exact_scalar_match": true,
+      "trace": {
+        "contact_projections": 0,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "skin_regions": {},
+        "min_signed_m": null,
+        "mean_projection_vs_outward_normal_dot": null,
+        "min_projection_vs_outward_normal_dot": null
+      }
+    },
+    {
+      "variant": "metric",
+      "wind": true,
+      "step": 90,
+      "elapsed_s": 12.807,
+      "checkpoint_exact_scalar_match": true,
+      "trace": {
+        "contact_projections": 1607,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          210,
+          548,
+          398,
+          255,
+          196
+        ],
+        "skin_regions": {
+          "right_knee_shin": 1283,
+          "left_knee_shin": 324
+        },
+        "min_signed_m": 0.0030736378394067287,
+        "mean_projection_vs_outward_normal_dot": 0.9985663622527428,
+        "min_projection_vs_outward_normal_dot": 0.9756067138222559
+      }
+    },
+    {
+      "variant": "metric",
+      "wind": true,
+      "step": 120,
+      "elapsed_s": 21.989,
+      "checkpoint_exact_scalar_match": true,
+      "trace": {
+        "contact_projections": 2748,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          42,
+          290,
+          867,
+          598,
+          428,
+          523
+        ],
+        "skin_regions": {
+          "right_knee_shin": 2276,
+          "left_knee_shin": 472
+        },
+        "min_signed_m": 0.0030736378394067287,
+        "mean_projection_vs_outward_normal_dot": 0.9986033705613341,
+        "min_projection_vs_outward_normal_dot": 0.9690473840797277
+      }
+    }
+  ],
+  "baseline_ray": {
+    "normal": {
+      "uncovered_within_reach": 6643,
+      "target_cloth": 8388,
+      "body_blocked": 868,
+      "other_garment_blocked": 5712,
+      "indeterminate": 0
+    },
+    "source_radial": {
+      "uncovered_within_reach": 4611,
+      "target_cloth": 5581,
+      "body_blocked": 5993,
+      "other_garment_blocked": 5426,
+      "indeterminate": 0
+    }
+  },
+  "baseline_pixels": {
+    "0": {
+      "body_visible_without_target": 3391,
+      "target_body_pixels": 1416
+    },
+    "90": {
+      "body_visible_without_target": 2074,
+      "target_body_pixels": 727
+    },
+    "180": {
+      "body_visible_without_target": 3360,
+      "target_body_pixels": 1425
+    },
+    "-90": {
+      "body_visible_without_target": 2079,
+      "target_body_pixels": 729
+    },
+    "-35": {
+      "body_visible_without_target": 3289,
+      "target_body_pixels": 1417
+    }
+  },
+  "material_orientation": {
+    "global_winding_sign": 1,
+    "initial_faces_opposed_to_spine": 0,
+    "total_faces": 720
+  },
+  "reports": [
+    {
+      "variant": "old",
+      "wind": false,
+      "time_s": 0.75,
+      "old_proxy_reproduced_pokes": 0,
+      "old_proxy_retained_fraction": 1,
+      "actual_triangle_body_overlap": 0,
+      "actual_nonadjacent_self_overlap": 0,
+      "actual_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_winner_normal_audit": {
+        "flag_count": 0
+      },
+      "source_ray_order": {
+        "normal": {
+          "counts": {
+            "uncovered_within_reach": 6474,
+            "target_cloth": 8557,
+            "body_blocked": 868,
+            "other_garment_blocked": 5712,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 8388,
+          "retained_prior_confirmed_target": 8361,
+          "prior_target_retention_fraction": 0.9967811158798283,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 27,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 0,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 0,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 27,
+          "actual_newly_uncovered_source_regions": {
+            "left_foot": 16,
+            "left_knee_shin": 11
+          }
+        },
+        "source_radial": {
+          "counts": {
+            "uncovered_within_reach": 4562,
+            "target_cloth": 5630,
+            "body_blocked": 5993,
+            "other_garment_blocked": 5426,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 5581,
+          "retained_prior_confirmed_target": 5581,
+          "prior_target_retention_fraction": 1,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 0,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 0,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 0,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 0,
+          "actual_newly_uncovered_source_regions": {}
+        }
+      },
+      "exact_view_order": {
+        "0": {
+          "prior_actual_body_pixels_covered": 1416,
+          "candidate_actual_body_pixels_covered": 1425,
+          "retained": 1416,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 9,
+          "retention_fraction": 1
+        },
+        "90": {
+          "prior_actual_body_pixels_covered": 727,
+          "candidate_actual_body_pixels_covered": 731,
+          "retained": 727,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 4,
+          "retention_fraction": 1
+        },
+        "180": {
+          "prior_actual_body_pixels_covered": 1425,
+          "candidate_actual_body_pixels_covered": 1425,
+          "retained": 1425,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 1
+        },
+        "-90": {
+          "prior_actual_body_pixels_covered": 729,
+          "candidate_actual_body_pixels_covered": 732,
+          "retained": 729,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 3,
+          "retention_fraction": 1
+        },
+        "-35": {
+          "prior_actual_body_pixels_covered": 1417,
+          "candidate_actual_body_pixels_covered": 1419,
+          "retained": 1417,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 2,
+          "retention_fraction": 1
+        }
+      },
+      "actual_contact_projection_trace": {
+        "contact_projections": 0,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "skin_regions": {},
+        "min_signed_m": null,
+        "mean_projection_vs_outward_normal_dot": null,
+        "min_projection_vs_outward_normal_dot": null
+      }
+    },
+    {
+      "variant": "old",
+      "wind": true,
+      "time_s": 0.75,
+      "old_proxy_reproduced_pokes": 1004,
+      "old_proxy_retained_fraction": 1,
+      "actual_triangle_body_overlap": 0,
+      "actual_nonadjacent_self_overlap": 0,
+      "actual_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_winner_normal_audit": {
+        "flag_count": 1004,
+        "flag_anatomical_regions": {
+          "left_foot": 11,
+          "left_knee_shin": 161,
+          "right_foot": 612,
+          "right_knee_shin": 220
+        },
+        "old_winner_material_rows": {
+          "9": 40,
+          "10": 161,
+          "11": 803
+        },
+        "old_signed_mm_quantiles": [
+          0.5059682130813599,
+          1.3501603603363037,
+          7.753934621810913,
+          20.46724052429199,
+          26.927276611328125
+        ],
+        "old_winner_distance_mm_quantiles": [
+          35.88198471069336,
+          39.86997318267822,
+          113.78169250488281,
+          179.22881927490235,
+          206.7942352294922
+        ],
+        "winner_delta_dot_actual_source_normal_mm": [
+          -163.16628891584082,
+          -101.72669189725055,
+          -27.757516778374466,
+          126.87994234681253,
+          164.89300441848715
+        ],
+        "winner_delta_dot_oriented_material_normal_mm": [
+          -105.95568041089292,
+          -86.34087700031554,
+          -24.572217294903055,
+          27.442681549384318,
+          74.11846092107793
+        ],
+        "actual_source_normal_vs_old_spine_direction_dot": [
+          -0.9913502151978945,
+          -0.9741400815381139,
+          0.25790645998153056,
+          0.9361756430577619,
+          0.9970511793459278
+        ],
+        "material_normal_vs_old_spine_direction_dot": [
+          -0.29074339002345945,
+          -0.29074339002345945,
+          0.7586142670197086,
+          0.7586142670197086,
+          0.9299193937193369
+        ],
+        "positive_old_sign_but_cloth_outward_along_actual_source_normal_count": 628,
+        "positive_old_sign_but_inside_oriented_winner_material_face_count": 939,
+        "old_winner_material_normal_reversed_to_spine_count": 380,
+        "exact_bvh_nearest_face_differs_count": 92,
+        "actual_nearest_distance_mm_quantiles": [
+          35.881996154785156,
+          39.8699726909399,
+          113.59401419758797,
+          127.60957777500153,
+          134.91995632648468
+        ]
+      },
+      "source_ray_order": {
+        "normal": {
+          "counts": {
+            "uncovered_within_reach": 6729,
+            "target_cloth": 8347,
+            "body_blocked": 823,
+            "other_garment_blocked": 5712,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 8388,
+          "retained_prior_confirmed_target": 7923,
+          "prior_target_retention_fraction": 0.9445636623748211,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 465,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 511,
+            "target_cloth": 149,
+            "body_blocked": 32,
+            "other_garment_blocked": 312,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 87,
+          "old_flag_hovered_baseline_target_now_uncovered": 12,
+          "old_nonflag_baseline_target_now_uncovered": 453,
+          "actual_newly_uncovered_source_regions": {
+            "left_foot": 30,
+            "left_knee_shin": 76,
+            "pelvis_torso": 1,
+            "right_foot": 3,
+            "right_knee_shin": 275,
+            "right_thigh": 80
+          }
+        },
+        "source_radial": {
+          "counts": {
+            "uncovered_within_reach": 4620,
+            "target_cloth": 5572,
+            "body_blocked": 5993,
+            "other_garment_blocked": 5426,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 5581,
+          "retained_prior_confirmed_target": 5537,
+          "prior_target_retention_fraction": 0.9921161082243326,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 44,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 242,
+            "target_cloth": 0,
+            "body_blocked": 397,
+            "other_garment_blocked": 365,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 0,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 44,
+          "actual_newly_uncovered_source_regions": {
+            "right_knee_shin": 44
+          }
+        }
+      },
+      "exact_view_order": {
+        "0": {
+          "prior_actual_body_pixels_covered": 1416,
+          "candidate_actual_body_pixels_covered": 1411,
+          "retained": 1408,
+          "newly_visible_old_body_pixels": 8,
+          "newly_covered_body_pixels": 3,
+          "retention_fraction": 0.9943502824858758
+        },
+        "90": {
+          "prior_actual_body_pixels_covered": 727,
+          "candidate_actual_body_pixels_covered": 732,
+          "retained": 727,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 5,
+          "retention_fraction": 1
+        },
+        "180": {
+          "prior_actual_body_pixels_covered": 1425,
+          "candidate_actual_body_pixels_covered": 1419,
+          "retained": 1419,
+          "newly_visible_old_body_pixels": 6,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 0.9957894736842106
+        },
+        "-90": {
+          "prior_actual_body_pixels_covered": 729,
+          "candidate_actual_body_pixels_covered": 722,
+          "retained": 722,
+          "newly_visible_old_body_pixels": 7,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 0.99039780521262
+        },
+        "-35": {
+          "prior_actual_body_pixels_covered": 1417,
+          "candidate_actual_body_pixels_covered": 1405,
+          "retained": 1405,
+          "newly_visible_old_body_pixels": 12,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 0.9915314043754411
+        }
+      },
+      "actual_contact_projection_trace": {
+        "contact_projections": 664,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          285,
+          181,
+          118,
+          35
+        ],
+        "skin_regions": {
+          "right_knee_shin": 594,
+          "left_knee_shin": 70
+        },
+        "min_signed_m": 0.0038191056810319424,
+        "mean_projection_vs_outward_normal_dot": 0.9989754820087096,
+        "min_projection_vs_outward_normal_dot": 0.9762431045456184
+      }
+    },
+    {
+      "variant": "old",
+      "wind": true,
+      "time_s": 1,
+      "old_proxy_reproduced_pokes": 655,
+      "old_proxy_retained_fraction": 1,
+      "actual_triangle_body_overlap": 0,
+      "actual_nonadjacent_self_overlap": 0,
+      "actual_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_winner_normal_audit": {
+        "flag_count": 655,
+        "flag_anatomical_regions": {
+          "left_foot": 5,
+          "left_knee_shin": 422,
+          "right_foot": 228
+        },
+        "old_winner_material_rows": {
+          "9": 1,
+          "10": 14,
+          "11": 640
+        },
+        "old_signed_mm_quantiles": [
+          0.5060275793075562,
+          0.827894139289856,
+          4.093608379364014,
+          25.230817604064928,
+          44.311737060546875
+        ],
+        "old_winner_distance_mm_quantiles": [
+          4.423803329467773,
+          17.859011268615724,
+          87.18061828613281,
+          121.11538848876953,
+          171.71539306640625
+        ],
+        "winner_delta_dot_actual_source_normal_mm": [
+          -166.5187103819706,
+          -71.0637513957792,
+          26.35940836983069,
+          96.43487739833883,
+          121.6449354904595
+        ],
+        "winner_delta_dot_oriented_material_normal_mm": [
+          -97.00985259165196,
+          -84.77611587644188,
+          -32.30379519695018,
+          -12.388858354053657,
+          -4.423803201322895
+        ],
+        "actual_source_normal_vs_old_spine_direction_dot": [
+          -0.9831446537676549,
+          -0.7528114512688203,
+          0.6876428450920922,
+          0.9894187644530382,
+          0.9998121008457526
+        ],
+        "material_normal_vs_old_spine_direction_dot": [
+          -0.13727716712985327,
+          -0.1232448141295936,
+          0.017298079976422576,
+          0.7937213034369366,
+          0.9697530902312037
+        ],
+        "positive_old_sign_but_cloth_outward_along_actual_source_normal_count": 227,
+        "positive_old_sign_but_inside_oriented_winner_material_face_count": 655,
+        "old_winner_material_normal_reversed_to_spine_count": 311,
+        "exact_bvh_nearest_face_differs_count": 112,
+        "actual_nearest_distance_mm_quantiles": [
+          4.423803184181452,
+          17.161819152534008,
+          84.71446484327316,
+          121.06679901480675,
+          123.0405941605568
+        ]
+      },
+      "source_ray_order": {
+        "normal": {
+          "counts": {
+            "uncovered_within_reach": 6431,
+            "target_cloth": 8609,
+            "body_blocked": 859,
+            "other_garment_blocked": 5712,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 8388,
+          "retained_prior_confirmed_target": 8246,
+          "prior_target_retention_fraction": 0.9830710538865045,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 142,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 213,
+            "target_cloth": 312,
+            "body_blocked": 11,
+            "other_garment_blocked": 119,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 269,
+          "old_flag_hovered_baseline_target_now_uncovered": 5,
+          "old_nonflag_baseline_target_now_uncovered": 137,
+          "actual_newly_uncovered_source_regions": {
+            "left_foot": 8,
+            "left_knee_shin": 32,
+            "right_foot": 2,
+            "right_knee_shin": 100
+          }
+        },
+        "source_radial": {
+          "counts": {
+            "uncovered_within_reach": 4602,
+            "target_cloth": 5590,
+            "body_blocked": 5993,
+            "other_garment_blocked": 5426,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 5581,
+          "retained_prior_confirmed_target": 5560,
+          "prior_target_retention_fraction": 0.9962372334707041,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 21,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 185,
+            "target_cloth": 234,
+            "body_blocked": 87,
+            "other_garment_blocked": 149,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 234,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 21,
+          "actual_newly_uncovered_source_regions": {
+            "right_knee_shin": 21
+          }
+        }
+      },
+      "exact_view_order": {
+        "0": {
+          "prior_actual_body_pixels_covered": 1416,
+          "candidate_actual_body_pixels_covered": 1420,
+          "retained": 1416,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 4,
+          "retention_fraction": 1
+        },
+        "90": {
+          "prior_actual_body_pixels_covered": 727,
+          "candidate_actual_body_pixels_covered": 732,
+          "retained": 727,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 5,
+          "retention_fraction": 1
+        },
+        "180": {
+          "prior_actual_body_pixels_covered": 1425,
+          "candidate_actual_body_pixels_covered": 1417,
+          "retained": 1417,
+          "newly_visible_old_body_pixels": 8,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 0.9943859649122807
+        },
+        "-90": {
+          "prior_actual_body_pixels_covered": 729,
+          "candidate_actual_body_pixels_covered": 726,
+          "retained": 724,
+          "newly_visible_old_body_pixels": 5,
+          "newly_covered_body_pixels": 2,
+          "retention_fraction": 0.9931412894375857
+        },
+        "-35": {
+          "prior_actual_body_pixels_covered": 1417,
+          "candidate_actual_body_pixels_covered": 1419,
+          "retained": 1417,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 2,
+          "retention_fraction": 1
+        }
+      },
+      "actual_contact_projection_trace": {
+        "contact_projections": 958,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          45,
+          352,
+          206,
+          252,
+          103
+        ],
+        "skin_regions": {
+          "right_knee_shin": 692,
+          "left_knee_shin": 266
+        },
+        "min_signed_m": 0.0038191056810319424,
+        "mean_projection_vs_outward_normal_dot": 0.9987232725944313,
+        "min_projection_vs_outward_normal_dot": 0.9641012879011142
+      }
+    },
+    {
+      "variant": "metric",
+      "wind": false,
+      "time_s": 0.75,
+      "old_proxy_reproduced_pokes": 30,
+      "old_proxy_retained_fraction": 1,
+      "actual_triangle_body_overlap": 0,
+      "actual_nonadjacent_self_overlap": 0,
+      "actual_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_winner_normal_audit": {
+        "flag_count": 30,
+        "flag_anatomical_regions": {
+          "left_foot": 30
+        },
+        "old_winner_material_rows": {
+          "11": 30
+        },
+        "old_signed_mm_quantiles": [
+          0.5189465880393982,
+          0.6002627432346344,
+          0.9740809202194214,
+          1.4811213076114653,
+          1.693236231803894
+        ],
+        "old_winner_distance_mm_quantiles": [
+          102.98429107666016,
+          103.87424240112304,
+          107.44102478027344,
+          110.57956047058106,
+          111.3053970336914
+        ],
+        "winner_delta_dot_actual_source_normal_mm": [
+          -58.60595923367398,
+          -46.304907965427105,
+          -2.854338061923779,
+          41.34137760498888,
+          56.574190554533075
+        ],
+        "winner_delta_dot_oriented_material_normal_mm": [
+          -3.6012909876337384,
+          -3.43067839110805,
+          1.7380809224270353,
+          2.2697815033432076,
+          2.4927448666596277
+        ],
+        "actual_source_normal_vs_old_spine_direction_dot": [
+          0.8264618167669908,
+          0.8589264629478371,
+          0.9594066536911086,
+          0.9963708714490616,
+          0.9989654844629418
+        ],
+        "material_normal_vs_old_spine_direction_dot": [
+          0.8790474643247511,
+          0.8790474643247511,
+          0.9998909513438025,
+          0.9998909513438025,
+          0.9998909513438025
+        ],
+        "positive_old_sign_but_cloth_outward_along_actual_source_normal_count": 16,
+        "positive_old_sign_but_inside_oriented_winner_material_face_count": 9,
+        "old_winner_material_normal_reversed_to_spine_count": 0,
+        "exact_bvh_nearest_face_differs_count": 0,
+        "actual_nearest_distance_mm_quantiles": [
+          102.98429429531097,
+          103.8742396980524,
+          107.44102671742439,
+          110.57955957949162,
+          111.30539327859879
+        ]
+      },
+      "source_ray_order": {
+        "normal": {
+          "counts": {
+            "uncovered_within_reach": 6375,
+            "target_cloth": 8656,
+            "body_blocked": 868,
+            "other_garment_blocked": 5712,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 8388,
+          "retained_prior_confirmed_target": 8330,
+          "prior_target_retention_fraction": 0.9930853600381497,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 58,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 11,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 19,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 0,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 58,
+          "actual_newly_uncovered_source_regions": {
+            "left_foot": 46,
+            "left_knee_shin": 4,
+            "right_foot": 8
+          }
+        },
+        "source_radial": {
+          "counts": {
+            "uncovered_within_reach": 4556,
+            "target_cloth": 5636,
+            "body_blocked": 5993,
+            "other_garment_blocked": 5426,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 5581,
+          "retained_prior_confirmed_target": 5581,
+          "prior_target_retention_fraction": 1,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 0,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 7,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 23,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 0,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 0,
+          "actual_newly_uncovered_source_regions": {}
+        }
+      },
+      "exact_view_order": {
+        "0": {
+          "prior_actual_body_pixels_covered": 1416,
+          "candidate_actual_body_pixels_covered": 1425,
+          "retained": 1416,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 9,
+          "retention_fraction": 1
+        },
+        "90": {
+          "prior_actual_body_pixels_covered": 727,
+          "candidate_actual_body_pixels_covered": 732,
+          "retained": 727,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 5,
+          "retention_fraction": 1
+        },
+        "180": {
+          "prior_actual_body_pixels_covered": 1425,
+          "candidate_actual_body_pixels_covered": 1425,
+          "retained": 1425,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 1
+        },
+        "-90": {
+          "prior_actual_body_pixels_covered": 729,
+          "candidate_actual_body_pixels_covered": 732,
+          "retained": 729,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 3,
+          "retention_fraction": 1
+        },
+        "-35": {
+          "prior_actual_body_pixels_covered": 1417,
+          "candidate_actual_body_pixels_covered": 1419,
+          "retained": 1417,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 2,
+          "retention_fraction": 1
+        }
+      },
+      "actual_contact_projection_trace": {
+        "contact_projections": 0,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "skin_regions": {},
+        "min_signed_m": null,
+        "mean_projection_vs_outward_normal_dot": null,
+        "min_projection_vs_outward_normal_dot": null
+      }
+    },
+    {
+      "variant": "metric",
+      "wind": true,
+      "time_s": 0.75,
+      "old_proxy_reproduced_pokes": 3053,
+      "old_proxy_retained_fraction": 1,
+      "actual_triangle_body_overlap": 0,
+      "actual_nonadjacent_self_overlap": 0,
+      "actual_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_winner_normal_audit": {
+        "flag_count": 3053,
+        "flag_anatomical_regions": {
+          "left_foot": 84,
+          "left_knee_shin": 309,
+          "right_foot": 1837,
+          "right_knee_shin": 800,
+          "right_thigh": 23
+        },
+        "old_winner_material_rows": {
+          "6": 7,
+          "7": 40,
+          "8": 99,
+          "9": 163,
+          "10": 305,
+          "11": 2439
+        },
+        "old_signed_mm_quantiles": [
+          0.5045589208602905,
+          1.5062224388122558,
+          14.544232368469238,
+          44.024871826171875,
+          91.93002319335938
+        ],
+        "old_winner_distance_mm_quantiles": [
+          6.075436592102051,
+          15.741554260253906,
+          118.30900573730469,
+          149.103857421875,
+          232.83265686035156
+        ],
+        "winner_delta_dot_actual_source_normal_mm": [
+          -156.58009248732023,
+          -100.61470365722724,
+          -16.659541000995734,
+          136.8198105937702,
+          178.846434331937
+        ],
+        "winner_delta_dot_oriented_material_normal_mm": [
+          -166.8619107655474,
+          -55.1570453923452,
+          35.17007317573807,
+          92.41235176665299,
+          110.93846717649203
+        ],
+        "actual_source_normal_vs_old_spine_direction_dot": [
+          -0.9996495374120621,
+          -0.9744187506959721,
+          0.053483567646131255,
+          0.9308553670525199,
+          0.9999657182809003
+        ],
+        "material_normal_vs_old_spine_direction_dot": [
+          -0.8138957018016922,
+          -0.6484782621894954,
+          0.2535279726720887,
+          0.7650119250915519,
+          0.9950771929688846
+        ],
+        "positive_old_sign_but_cloth_outward_along_actual_source_normal_count": 1980,
+        "positive_old_sign_but_inside_oriented_winner_material_face_count": 1155,
+        "old_winner_material_normal_reversed_to_spine_count": 983,
+        "exact_bvh_nearest_face_differs_count": 318,
+        "actual_nearest_distance_mm_quantiles": [
+          6.075436715036631,
+          15.741554275155067,
+          116.69998615980148,
+          147.96405732631683,
+          153.3687710762024
+        ]
+      },
+      "source_ray_order": {
+        "normal": {
+          "counts": {
+            "uncovered_within_reach": 6749,
+            "target_cloth": 8447,
+            "body_blocked": 703,
+            "other_garment_blocked": 5712,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 8388,
+          "retained_prior_confirmed_target": 7728,
+          "prior_target_retention_fraction": 0.9213161659513591,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 660,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 1351,
+            "target_cloth": 693,
+            "body_blocked": 59,
+            "other_garment_blocked": 950,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 385,
+          "old_flag_hovered_baseline_target_now_uncovered": 104,
+          "old_nonflag_baseline_target_now_uncovered": 556,
+          "actual_newly_uncovered_source_regions": {
+            "left_foot": 69,
+            "left_knee_shin": 63,
+            "right_foot": 168,
+            "right_knee_shin": 282,
+            "right_thigh": 78
+          }
+        },
+        "source_radial": {
+          "counts": {
+            "uncovered_within_reach": 4590,
+            "target_cloth": 5602,
+            "body_blocked": 5993,
+            "other_garment_blocked": 5426,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 5581,
+          "retained_prior_confirmed_target": 5556,
+          "prior_target_retention_fraction": 0.9955205160365526,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 25,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 739,
+            "target_cloth": 90,
+            "body_blocked": 1350,
+            "other_garment_blocked": 874,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 90,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 25,
+          "actual_newly_uncovered_source_regions": {
+            "right_knee_shin": 25
+          }
+        }
+      },
+      "exact_view_order": {
+        "0": {
+          "prior_actual_body_pixels_covered": 1416,
+          "candidate_actual_body_pixels_covered": 1407,
+          "retained": 1406,
+          "newly_visible_old_body_pixels": 10,
+          "newly_covered_body_pixels": 1,
+          "retention_fraction": 0.9929378531073446
+        },
+        "90": {
+          "prior_actual_body_pixels_covered": 727,
+          "candidate_actual_body_pixels_covered": 732,
+          "retained": 727,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 5,
+          "retention_fraction": 1
+        },
+        "180": {
+          "prior_actual_body_pixels_covered": 1425,
+          "candidate_actual_body_pixels_covered": 1420,
+          "retained": 1420,
+          "newly_visible_old_body_pixels": 5,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 0.9964912280701754
+        },
+        "-90": {
+          "prior_actual_body_pixels_covered": 729,
+          "candidate_actual_body_pixels_covered": 726,
+          "retained": 724,
+          "newly_visible_old_body_pixels": 5,
+          "newly_covered_body_pixels": 2,
+          "retention_fraction": 0.9931412894375857
+        },
+        "-35": {
+          "prior_actual_body_pixels_covered": 1417,
+          "candidate_actual_body_pixels_covered": 1405,
+          "retained": 1405,
+          "newly_visible_old_body_pixels": 12,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 0.9915314043754411
+        }
+      },
+      "actual_contact_projection_trace": {
+        "contact_projections": 1607,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          210,
+          548,
+          398,
+          255,
+          196
+        ],
+        "skin_regions": {
+          "right_knee_shin": 1283,
+          "left_knee_shin": 324
+        },
+        "min_signed_m": 0.0030736378394067287,
+        "mean_projection_vs_outward_normal_dot": 0.9985663622527428,
+        "min_projection_vs_outward_normal_dot": 0.9756067138222559
+      }
+    },
+    {
+      "variant": "metric",
+      "wind": true,
+      "time_s": 1,
+      "old_proxy_reproduced_pokes": 2763,
+      "old_proxy_retained_fraction": 1,
+      "actual_triangle_body_overlap": 0,
+      "actual_nonadjacent_self_overlap": 0,
+      "actual_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_winner_normal_audit": {
+        "flag_count": 2763,
+        "flag_anatomical_regions": {
+          "left_foot": 9,
+          "left_knee_shin": 610,
+          "right_foot": 1929,
+          "right_knee_shin": 215
+        },
+        "old_winner_material_rows": {
+          "7": 14,
+          "8": 72,
+          "9": 105,
+          "10": 274,
+          "11": 2298
+        },
+        "old_signed_mm_quantiles": [
+          0.501483678817749,
+          1.3026611924171447,
+          33.12509536743164,
+          75.3031982421875,
+          99.7827377319336
+        ],
+        "old_winner_distance_mm_quantiles": [
+          11.871500968933105,
+          29.155995178222653,
+          138.1124267578125,
+          167.06101837158204,
+          203.2867889404297
+        ],
+        "winner_delta_dot_actual_source_normal_mm": [
+          -132.27462997407713,
+          -94.31709887952722,
+          -13.837749602761598,
+          150.5590642845269,
+          194.04095687994587
+        ],
+        "winner_delta_dot_oriented_material_normal_mm": [
+          -104.757221609315,
+          -69.73109201420012,
+          63.60355113889338,
+          117.94602141358966,
+          142.35548494295702
+        ],
+        "actual_source_normal_vs_old_spine_direction_dot": [
+          -0.9993323869854547,
+          -0.9609775482975172,
+          0.11308330422585908,
+          0.9138597602692305,
+          0.9980901438807944
+        ],
+        "material_normal_vs_old_spine_direction_dot": [
+          -0.7786301237000312,
+          -0.6901349380795969,
+          0.6217747621018592,
+          0.8559722997896048,
+          0.8963586108883611
+        ],
+        "positive_old_sign_but_cloth_outward_along_actual_source_normal_count": 1552,
+        "positive_old_sign_but_inside_oriented_winner_material_face_count": 871,
+        "old_winner_material_normal_reversed_to_spine_count": 738,
+        "exact_bvh_nearest_face_differs_count": 286,
+        "actual_nearest_distance_mm_quantiles": [
+          11.871500872075558,
+          29.12573292851448,
+          136.2585723400116,
+          165.9683719277382,
+          169.43711042404175
+        ]
+      },
+      "source_ray_order": {
+        "normal": {
+          "counts": {
+            "uncovered_within_reach": 6497,
+            "target_cloth": 8641,
+            "body_blocked": 761,
+            "other_garment_blocked": 5712,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 8388,
+          "retained_prior_confirmed_target": 8070,
+          "prior_target_retention_fraction": 0.9620886981402003,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 318,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 1170,
+            "target_cloth": 654,
+            "body_blocked": 21,
+            "other_garment_blocked": 918,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 471,
+          "old_flag_hovered_baseline_target_now_uncovered": 59,
+          "old_nonflag_baseline_target_now_uncovered": 259,
+          "actual_newly_uncovered_source_regions": {
+            "left_foot": 20,
+            "left_knee_shin": 2,
+            "right_foot": 172,
+            "right_knee_shin": 124
+          }
+        },
+        "source_radial": {
+          "counts": {
+            "uncovered_within_reach": 4567,
+            "target_cloth": 5625,
+            "body_blocked": 5993,
+            "other_garment_blocked": 5426,
+            "indeterminate": 0
+          },
+          "prior_confirmed_target": 5581,
+          "retained_prior_confirmed_target": 5577,
+          "prior_target_retention_fraction": 0.9992832825658484,
+          "prior_confirmed_coverage_loss_by_state": {
+            "uncovered_within_reach": 4,
+            "target_cloth": 0,
+            "body_blocked": 0,
+            "other_garment_blocked": 0,
+            "indeterminate": 0
+          },
+          "old_flag_state_counts": {
+            "uncovered_within_reach": 712,
+            "target_cloth": 126,
+            "body_blocked": 1019,
+            "other_garment_blocked": 906,
+            "indeterminate": 0
+          },
+          "old_flags_actual_target_ray_hit_different_face": 126,
+          "old_flag_hovered_baseline_target_now_uncovered": 0,
+          "old_nonflag_baseline_target_now_uncovered": 4,
+          "actual_newly_uncovered_source_regions": {
+            "right_knee_shin": 4
+          }
+        }
+      },
+      "exact_view_order": {
+        "0": {
+          "prior_actual_body_pixels_covered": 1416,
+          "candidate_actual_body_pixels_covered": 1413,
+          "retained": 1412,
+          "newly_visible_old_body_pixels": 4,
+          "newly_covered_body_pixels": 1,
+          "retention_fraction": 0.9971751412429378
+        },
+        "90": {
+          "prior_actual_body_pixels_covered": 727,
+          "candidate_actual_body_pixels_covered": 732,
+          "retained": 727,
+          "newly_visible_old_body_pixels": 0,
+          "newly_covered_body_pixels": 5,
+          "retention_fraction": 1
+        },
+        "180": {
+          "prior_actual_body_pixels_covered": 1425,
+          "candidate_actual_body_pixels_covered": 1421,
+          "retained": 1421,
+          "newly_visible_old_body_pixels": 4,
+          "newly_covered_body_pixels": 0,
+          "retention_fraction": 0.9971929824561403
+        },
+        "-90": {
+          "prior_actual_body_pixels_covered": 729,
+          "candidate_actual_body_pixels_covered": 730,
+          "retained": 727,
+          "newly_visible_old_body_pixels": 2,
+          "newly_covered_body_pixels": 3,
+          "retention_fraction": 0.9972565157750343
+        },
+        "-35": {
+          "prior_actual_body_pixels_covered": 1417,
+          "candidate_actual_body_pixels_covered": 1412,
+          "retained": 1410,
+          "newly_visible_old_body_pixels": 7,
+          "newly_covered_body_pixels": 2,
+          "retention_fraction": 0.995059985885674
+        }
+      },
+      "actual_contact_projection_trace": {
+        "contact_projections": 2748,
+        "cloth_material_rows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          42,
+          290,
+          867,
+          598,
+          428,
+          523
+        ],
+        "skin_regions": {
+          "right_knee_shin": 2276,
+          "left_knee_shin": 472
+        },
+        "min_signed_m": 0.0030736378394067287,
+        "mean_projection_vs_outward_normal_dot": 0.9986033705613341,
+        "min_projection_vs_outward_normal_dot": 0.9690473840797277
+      }
+    }
+  ],
+  "raster_hash": {
+    "shape": [
+      1200,
+      880,
+      3
+    ],
+    "png_sha256": "45f555320a14a68b88346372d4dd9e0c08a1e2d7ade621f0f736875049670d23",
+    "rows": [
+      [
+        "old",
+        false,
+        90
+      ],
+      [
+        "old",
+        true,
+        90
+      ],
+      [
+        "old",
+        true,
+        120
+      ],
+      [
+        "metric",
+        false,
+        90
+      ],
+      [
+        "metric",
+        true,
+        90
+      ],
+      [
+        "metric",
+        true,
+        120
+      ]
+    ],
+    "views": [
+      0,
+      90,
+      -90,
+      180,
+      -35
+    ],
+    "colors": {
+      "baseline_target_retained": "#2a9b73",
+      "newly_visible_old_body": "#dc5053",
+      "newly_covered_body": "#336db3",
+      "other_eligible_body": "#3f434c"
+    }
+  }
+}
