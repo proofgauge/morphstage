@@ -1,10 +1,20 @@
 import * as THREE from 'three';
 import { opticalCosEdges, type EyeOptics } from './eyeOptics';
 
+const opticalMaterials = new WeakSet<THREE.Material>();
+
+/** The standard diffuse color is a presentation tint, never the authored iris. */
+export function resetOpticalEyeTint(material: THREE.Material | THREE.Material[]): void {
+  if (!Array.isArray(material) && opticalMaterials.has(material)) {
+    (material as THREE.MeshStandardMaterial).color.setRGB(1,1,1);
+  }
+}
+
 // Only boundary mixing changes. The endpoint palette and roughness are
 // the existing MeshStandard materials, not a new iris texture.
 export function makeEyeOpticalMaterial(optics: EyeOptics, irisColor: string): THREE.MeshStandardMaterial {
   const material=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.22});
+  opticalMaterials.add(material);
   const e=opticalCosEdges(optics.angles);
   const replace=(source:string,anchor:string,code:string)=>{
     if(source.split(anchor).length!==2)throw new Error('Unsupported Studio optical shader anchor');
@@ -31,11 +41,11 @@ export function makeEyeOpticalMaterial(optics: EyeOptics, irisColor: string): TH
       float msEyeZ=normalize(msEyeLocal).z;
       float msPupil=msEyeWeight(msEyeZ,msEyeEdges.x,msEyeEdges.y);
       float msIris=msEyeWeight(msEyeZ,msEyeEdges.z,msEyeEdges.w);
-      diffuseColor.rgb=mix(mix(msEyeSclera,msEyeIris,msIris),msEyePupil,msPupil);
+      diffuseColor.rgb*=mix(mix(msEyeSclera,msEyeIris,msIris),msEyePupil,msPupil);
     `);
     shader.fragmentShader=replace(shader.fragmentShader,'#include <roughnessmap_fragment>',
       'roughnessFactor=mix(mix(0.18,0.22,msIris),0.28,msPupil);');
   };
-  material.customProgramCacheKey=()=> 'morphstage-optical-boundary-v1';
+  material.customProgramCacheKey=()=> 'morphstage-optical-boundary-v2';
   return material;
 }

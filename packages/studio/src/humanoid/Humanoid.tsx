@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { actorEyeAsset, applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
 import { eyeMaterialGroups } from '../gnm/eyeMaterials';
 import { expandedEyeDirections } from '../gnm/eyeOptics';
-import { makeEyeOpticalMaterial } from '../gnm/eyeOpticalMaterial';
+import { makeEyeOpticalMaterial, resetOpticalEyeTint } from '../gnm/eyeOpticalMaterial';
 import { skinSurface } from '../gnm/skinReflectance';
 import { forwardKinematics, linearBlendSkin, recomputeNormals, skinNormals } from '../gnm/lbs';
 import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLocal, type GaitState, type JointOverrides, type PostureState } from '../motion/engine';
@@ -347,6 +347,9 @@ export function Humanoid(props: HumanoidProps) {
 
     if (group.current) {
       group.current.rotation.y = props.clip === 'turntable' ? t * 0.7 : 0;
+      // Optional eye tint is neutral each frame; the existing presentation
+      // pass applies its dark factor once, without replacing iris color.
+      resetOpticalEyeTint(parts.eye.material);
       applyPresentation(group.current, props.presentation);
     }
   });
