@@ -447,9 +447,11 @@ def _business_bottom_skin_mask(asset: dict) -> np.ndarray:
     return np.asarray(asset["masks"]["skin"], dtype=bool) & (weight < 0.5)
 
 
-def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[dict]:
+def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict, *, bind_joints: np.ndarray | None = None) -> list[dict]:
     names = asset["manifest"]["jointNames"]
-    bind = asset["joint_bind"]
+    # Fitted geometry uses the identity-matched skeleton. The asset itself
+    # retains its neutral bind for topology/material source selectors.
+    bind = asset["joint_bind"] if bind_joints is None else bind_joints
     skin_index = asset["skin_index"]
     skin_weight = asset["skin_weight"]
     indices = asset["indices"]
@@ -575,7 +577,7 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
                 & ~((p[:, 1] > 1.455) & (np.abs(p[:, 0]) < 0.07) & (p[:, 2] > -0.01)),
             )
             if independent:
-                cloth, idx, si, sw = build_chiton_lower(asset, positions, hem_y, drape, offset)
+                cloth, idx, si, sw = build_chiton_lower(asset, positions, hem_y, drape, offset, bind_joints=bind)
                 # The lower panel's own coherent folds are already present.
                 # No body sources or independent left/right leg weights.
                 layers.append(_layer("chiton_lower", cloth, idx, si, sw, "fabric", "primary", fabric))

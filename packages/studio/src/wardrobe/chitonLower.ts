@@ -14,6 +14,7 @@ export interface ChitonProfileInput {
   skinIndex: Uint16Array;
   skinWeight: Float32Array;
   jointBind: Float32Array;
+  fittedJointBind?: Float32Array;
   jointNames: string[];
 }
 
@@ -30,7 +31,9 @@ export function buildChitonLower(input: ChitonProfileInput, hemY: number, drape:
   if (Math.min(hips, spine, lk, rk) < 0) throw new Error('Chiton profile needs hip, spine and knee joints');
   if (morphedPositions.length !== bindPositions.length) throw new Error('Chiton profile needs corresponding vertices');
   const lower = new Set(LOWER_JOINTS.map(name => jointNames.indexOf(name)).filter(id => id >= 0));
-  const centerX = jointBind[hips * 3], centerZ = jointBind[hips * 3 + 2], hipY = jointBind[hips * 3 + 1];
+  const fitted = input.fittedJointBind ?? jointBind;
+  const centerX = fitted[hips * 3], centerZ = fitted[hips * 3 + 2], hipY = fitted[hips * 3 + 1];
+  const neutralHipY = jointBind[hips * 3 + 1];
   const samples: { x: number; z: number; y: number; bindY: number }[] = [];
   for (let i = 0; i < skinMask.length; i++) {
     if (!skinMask[i]) continue;
@@ -74,7 +77,7 @@ export function buildChitonLower(input: ChitonProfileInput, hemY: number, drape:
   const leftKneeY = jointBind[lk * 3 + 1], rightKneeY = jointBind[rk * 3 + 1];
   for (let i = 0; i < samples.length; i++) {
     const y = samples[i].bindY;
-    if (Math.abs(y - hipY) <= spec.hip_bind_halfspan_m) hipSamples.push(i);
+    if (Math.abs(y - neutralHipY) <= spec.hip_bind_halfspan_m) hipSamples.push(i);
     if (Math.min(Math.abs(y - leftKneeY), Math.abs(y - rightKneeY)) <= spec.knee_bind_halfspan_m) kneeSamples.push(i);
   }
   if (!hipSamples.length || !kneeSamples.length) throw new Error('Chiton profile needs genuine hip and knee section samples');

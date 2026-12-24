@@ -909,7 +909,8 @@ def balance_root(pose: BodyPose, posed_joints: np.ndarray, joint_names: list[str
     return shift
 
 
-def solve_pose(asset: dict, pose: BodyPose) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, float]]:
+def solve_pose(asset: dict, pose: BodyPose, bind_joints: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, float]]:
+    bind = asset["joint_bind"] if bind_joints is None else bind_joints
     rig = asset["rig"]
     pose = apply_spine_coupling(pose)
     pose = apply_scapulohumeral(pose, rig["scapulohumeral"]["onset_deg"], rig["scapulohumeral"]["ratio"])
@@ -918,10 +919,10 @@ def solve_pose(asset: dict, pose: BodyPose) -> tuple[np.ndarray, np.ndarray, np.
     local = pose_to_local_eulers(pose, names)
     from .lbs import forward_kinematics
 
-    joints, rots = forward_kinematics(asset["joint_bind"], asset["joint_parent"], local, pose.root)
+    joints, rots = forward_kinematics(bind, asset["joint_parent"], local, pose.root)
     balanced = balance_root(pose, joints, names)
     if not np.allclose(balanced, pose.root):
-        joints, rots = forward_kinematics(asset["joint_bind"], asset["joint_parent"], local, balanced)
+        joints, rots = forward_kinematics(bind, asset["joint_parent"], local, balanced)
         pose.root = balanced
     return joints, rots, local, pose_corrective_weights(pose)
 

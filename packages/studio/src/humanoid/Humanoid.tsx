@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
+import { applyJointMorphs, applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
 import { forwardKinematics, linearBlendSkin, recomputeNormals, skinNormals } from '../gnm/lbs';
 import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLocal, type GaitState, type JointOverrides, type PostureState } from '../motion/engine';
 import { applyLife, type LifeState } from '../motion/life';
@@ -143,12 +143,13 @@ export function Humanoid(props: HumanoidProps) {
     pose = applyRom(pose, asset.rig.rom);
     const extras = correctiveWeights(pose);
     const rest = applyMorphs(asset, props.morphs, extras);
+    const bind = applyJointMorphs(asset, props.morphs);
     const local = poseToLocal(pose, asset.manifest.jointNames);
-    const fk = forwardKinematics(asset.jointBind, asset.jointParent, local, pose.root);
+    const fk = forwardKinematics(bind, asset.jointParent, local, pose.root);
     const hips = Math.max(0, asset.manifest.jointNames.indexOf('hips'));
     const pivot: [number, number, number] = [fk.joints[hips * 3], fk.joints[hips * 3 + 1], fk.joints[hips * 3 + 2]];
     const orient = (points: Float32Array) => orientPoints(points, pivot, pose.orient);
-    let body = orient(linearBlendSkin(rest, asset.jointBind, asset.skinIndex, asset.skinWeight, fk.joints, fk.rotations));
+    let body = orient(linearBlendSkin(rest, bind, asset.skinIndex, asset.skinWeight, fk.joints, fk.rotations));
     let minY = Infinity;
     for (let i = 1; i < body.length; i += 3) minY = Math.min(minY, body[i]);
     const dy = shouldPlant(pose.support, minY) ? plantOffset(body) : 0;
@@ -195,8 +196,8 @@ export function Humanoid(props: HumanoidProps) {
     parts.garments.clear();
     if (!hideClothes) {
       const windLayers = [];
-      for (const layer of buildWardrobe(asset, rest, wardrobe)) {
-        const skinned = skinLayer(layer, asset, fk.joints, fk.rotations);
+      for (const layer of buildWardrobe(asset, rest, wardrobe, bind)) {
+        const skinned = skinLayer(layer, asset, fk.joints, fk.rotations, bind);
         let posed = skinned;
         if (layer.name === 'staff' || layer.name === 'cane' || layer.name === 'cane_crook') {
           const handName = caneHand === 'left' ? 'left_hand' : 'right_hand';
@@ -264,7 +265,7 @@ export function Humanoid(props: HumanoidProps) {
           skinWeight[i * 4 + k] = asset.skinWeight[src * 4 + k];
         }
       });
-      let posed = linearBlendSkin(hair.positions, asset.jointBind, skinIndex, skinWeight, fk.joints, fk.rotations);
+      let posed = linearBlendSkin(hair.positions, bind, skinIndex, skinWeight, fk.joints, fk.rotations);
       posed = applyWindCards(posed, wetForce, t, wind.turbulence);
       posed = shiftXYZ(shiftY(orient(posed), dy), plant);
       parts.hair.geometry.dispose();

@@ -172,3 +172,27 @@ def test_checker_rejects_incompatible_claimed_official_digest(tmp_path):
     manifest.write_text(json.dumps(body), encoding="utf-8")
     _, errors = _check_fixture(directory)
     assert any("sourceWeightsSha256 differs" in error for error in errors)
+
+
+def test_checker_optional_complete_joint_morph_extension(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    manifest = directory / "body.json"
+    body = json.loads(manifest.read_text(encoding="utf-8"))
+    body_file = directory / "body.bin"
+    original = body_file.read_bytes()
+    pad = (-len(original)) % 4
+    body_file.write_bytes(original + bytes(pad) + bytes(12))
+    body["chunks"]["joint_morph_fixture"] = {
+        "offset": len(original) + pad, "bytes": 12, "dtype": "float32", "shape": [1, 3],
+    }
+    manifest.write_text(json.dumps(body), encoding="utf-8")
+    _, undeclared_errors = _check_fixture(directory)
+    assert any("unexpected body chunks" in error for error in undeclared_errors)
+    body["jointMorphs"] = ["fixture"]
+    manifest.write_text(json.dumps(body), encoding="utf-8")
+    assert _check_fixture(directory)[1] == []
+    assert body_file.read_bytes()[:len(original)] == original
+    body["jointMorphs"] = ["missing"]
+    manifest.write_text(json.dumps(body), encoding="utf-8")
+    assert any("jointMorphs must match" in error for error in _check_fixture(directory)[1])

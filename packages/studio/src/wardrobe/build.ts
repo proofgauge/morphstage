@@ -449,12 +449,12 @@ function businessBottomSkinMask(asset: GnmAsset): Uint8Array {
   return mask;
 }
 
-export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: WardrobeState & { cane_hand?: 'left' | 'right' }): GarmentLayer[] {
+export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: WardrobeState & { cane_hand?: 'left' | 'right' }, bind = asset.jointBind): GarmentLayer[] {
   const layers: GarmentLayer[] = [];
   const names = asset.manifest.jointNames;
   const hips = names.indexOf('hips');
   const spine = names.indexOf('spine_3');
-  const hipY = asset.jointBind[hips * 3 + 1];
+  const hipY = bind[hips * 3 + 1];
   const hemY = hipY - 0.08 - wardrobe.hem_length * (hipY - 0.12);
   const offset = 0.018 + wardrobe.drape * 0.016;
   const add = (layer: GarmentLayer | null, name: string, colorKey: GarmentLayer['colorKey'] = 'primary', material: GarmentLayer['material'] = 'fabric') => {
@@ -492,7 +492,7 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
         // Bypass add() so the old free-form fold pass is not applied twice.
         layers.push(buildChitonLower({
           bindPositions: asset.positions, morphedPositions: rest, skinMask: asset.masks.skin,
-          skinIndex: asset.skinIndex, skinWeight: asset.skinWeight, jointBind: asset.jointBind,
+          skinIndex: asset.skinIndex, skinWeight: asset.skinWeight, jointBind: asset.jointBind, fittedJointBind: bind,
           jointNames: names,
         }, hemY, wardrobe.drape, offset));
       }
@@ -503,7 +503,7 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
         'deity_drape',
       );
       add(
-        skinToNearestJoints(panel(-0.05, 0.2, 1.46, hemY, 10, 14, wardrobe.drape, 0.1, spine, 0.04), asset.jointBind, names, ['left_shoulder', 'spine_3', 'spine_2', 'hips']),
+        skinToNearestJoints(panel(-0.05, 0.2, 1.46, hemY, 10, 14, wardrobe.drape, 0.1, spine, 0.04), bind, names, ['left_shoulder', 'spine_3', 'spine_2', 'hips']),
         'deity_fall',
         'secondary',
       );
@@ -512,7 +512,7 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
       add(cloakWrap(preset === 'renaissance_drape' ? 1.5 : 1.48, hemY, wardrobe.drape, spine, hips, preset === 'renaissance_drape'), preset === 'renaissance_drape' ? 'renaissance_cloak' : 'cloak');
     } else if (preset === 'roman_toga' || preset === 'greek_himation') {
       add(
-        skinToNearestJoints(panel(-0.2, 0.18, 1.48, hemY, 14, 16, wardrobe.drape, 0.1, spine), asset.jointBind, names, ['left_shoulder', 'left_arm', 'spine_3', 'spine_2', 'hips']),
+        skinToNearestJoints(panel(-0.2, 0.18, 1.48, hemY, 14, 16, wardrobe.drape, 0.1, spine), bind, names, ['left_shoulder', 'left_arm', 'spine_3', 'spine_2', 'hips']),
         preset === 'roman_toga' ? 'toga' : 'himation',
       );
       if (preset === 'roman_toga') {
@@ -571,7 +571,7 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     if (item === 'belt' || item === 'sash') {
       add(ring(0, hipY, 0.01, 0.155, 0.115, hipY - 0.02, hipY + 0.03, 24, 1, hips, item === 'sash' ? 0.4 : 0), item, 'trim');
     } else if (item === 'usekh' || item === 'necklace') {
-      const neckY = asset.jointBind[neck * 3 + 1];
+      const neckY = bind[neck * 3 + 1];
       const layer = item === 'usekh'
         ? extractShell(
             rest,
@@ -590,7 +590,7 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     } else if (item === 'circlet' || item === 'headband') {
       let crown = 0;
       for (let i = 1; i < rest.length; i += 3) crown = Math.max(crown, rest[i]);
-      const headY = asset.jointBind[head * 3 + 1];
+      const headY = bind[head * 3 + 1];
       const y = item === 'circlet' ? crown - 0.036 : headY + 0.08;
       const fit = bandExtents(rest, (x, py) => Math.abs(py - y) <= 0.016 && Math.abs(x) <= 0.14, 0.014);
       const layer = item === 'circlet'
@@ -600,16 +600,16 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     } else if (item === 'armband') {
       for (const side of ['left_arm', 'right_arm'] as const) {
         const ji = names.indexOf(side);
-        const jx = asset.jointBind[ji * 3];
-        const y = asset.jointBind[ji * 3 + 1];
-        const jz = asset.jointBind[ji * 3 + 2];
+        const jx = bind[ji * 3];
+        const y = bind[ji * 3 + 1];
+        const jz = bind[ji * 3 + 2];
         const layer = extractShell(rest, asset.indices, asset.masks.skin, (x, py, z) => Math.hypot(x - jx, py - y, z - jz) < 0.09 && Math.abs(py - y) < 0.03, 0.012, asset.skinIndex, asset.skinWeight, asset.normals);
         if (layer) layers.push({ ...layer, name: side === 'left_arm' ? 'armband_l' : 'armband_r', colorKey: 'accessory', material: 'metal' });
       }
     } else if (item === 'staff' || item === 'cane') {
       const handName = wardrobe.cane_hand === 'left' ? 'left_hand' : 'right_hand';
       const hand = names.indexOf(handName);
-      const wrist = [asset.jointBind[hand * 3], asset.jointBind[hand * 3 + 1], asset.jointBind[hand * 3 + 2]];
+      const wrist = [bind[hand * 3], bind[hand * 3 + 1], bind[hand * 3 + 2]];
       const top = wrist[1] + (item === 'staff' ? 0.22 : 0.05);
       const radius = item === 'staff' ? 0.017 : 0.011;
       const layer = ring(wrist[0], 0, wrist[2] + 0.05, radius, radius, 0, top, 12, 10, hand, 0);
@@ -635,8 +635,8 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
   return layers;
 }
 
-export function skinLayer(layer: GarmentLayer, asset: GnmAsset, joints: Float32Array, rotations: Float32Array[]): Float32Array {
-  return linearBlendSkin(layer.positions, asset.jointBind, layer.skinIndex, layer.skinWeight, joints, rotations);
+export function skinLayer(layer: GarmentLayer, asset: GnmAsset, joints: Float32Array, rotations: Float32Array[], bind = asset.jointBind): Float32Array {
+  return linearBlendSkin(layer.positions, bind, layer.skinIndex, layer.skinWeight, joints, rotations);
 }
 
 export function plantStaff(bind: Float32Array, posed: Float32Array, hand: [number, number, number]): Float32Array {

@@ -111,6 +111,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
             ):
                 raise ValueError(f"Invalid GNM names: {group}")
         morphs = {name: check(f"morph_{name}", "float32", (vertices, 3)) for name in manifest["morphs"]}
+        joint_morphs = _read_joint_morphs(manifest, chunks, joints, check)
         correctives = {name: check(f"corr_{name}", "float32", (vertices, 3)) for name in manifest["correctives"]}
         anatomy = {name: check(f"anat_{name}", "float32", (vertices,)) for name in manifest["anatomy"]}
         masks = {
@@ -136,6 +137,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
         "skin_index": skin_index,
         "skin_weight": skin_weight,
         "joint_bind": joint_bind,
+        "joint_morphs": joint_morphs,
         "joint_parent": joint_parent,
         "bone_orient": bone_orient,
         "morphs": morphs,
@@ -146,17 +148,45 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
         "root": root,
     }
 
+def _read_joint_morphs(manifest, chunks, joints, check):
+    """All-or-none optional endpoint table; legacy packs have neither marker nor chunks."""
+    present = {key for key in chunks if key.startswith("joint_morph_")}
+    if "jointMorphs" not in manifest:
+        if present:
+            raise ValueError("Undeclared joint morph chunks")
+        return {}
+    names = manifest["jointMorphs"]
+    if names != manifest["morphs"] or present != {f"joint_morph_{name}" for name in manifest["morphs"]}:
+        raise ValueError("Incomplete or incompatible joint morph endpoint table")
+    return {name: check(f"joint_morph_{name}", "float32", (joints, 3)) for name in names}
+
+
 FACE_RELIEF = {"face_depth", "brow_depth", "nose_projection", "cheek_prominence", "jaw_sharpness"}
 TORSO_BIPOLAR = {"chest_volume", "bust_size", "pectoral_definition", "ribcage_width", "waist_hip_ratio"}
 BIPOLAR = FACE_RELIEF | TORSO_BIPOLAR
 
 
+def morph_weight(name: str, morphs: dict[str, float]) -> float:
+    """The existing signed/one-sided coefficient convention, shared by both bases."""
+    weight = float(morphs.get(name, 0.5 if name in BIPOLAR else 0.0))
+    return (weight - 0.5) * 2.0 if name in BIPOLAR else weight
+
+
+def apply_joint_morphs(asset: dict, morphs: dict[str, float]) -> np.ndarray:
+    """Identity-matched bind skeleton; pose correctives are deliberately excluded."""
+    bind = asset["joint_bind"].astype(np.float32).copy()
+    # Old packs and the zero coefficient state retain exactly the old bind.
+    for name, delta in asset.get("joint_morphs", {}).items():
+        weight = morph_weight(name, morphs)
+        if weight:
+            bind += delta * np.float32(weight)
+    return bind
+
+
 def apply_morphs(asset: dict, morphs: dict[str, float], extras: dict[str, float] | None = None) -> np.ndarray:
     posed = asset["positions"].astype(np.float32).copy()
     for name, delta in asset["morphs"].items():
-        weight = float(morphs.get(name, 0.5 if name in BIPOLAR else 0.0))
-        # Facial relief and torso proportion sliders are bipolar around the exported mean.
-        signed = (weight - 0.5) * 2.0 if name in BIPOLAR else weight
+        signed = morph_weight(name, morphs)
         if signed:
             posed += delta * signed
     if extras:
