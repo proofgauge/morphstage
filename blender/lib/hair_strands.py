@@ -92,8 +92,26 @@ def prepare_scalp_binding(asset, density=1.0) -> ScalpBinding:
     all_ids = np.arange(FULL_COUNT, dtype=np.int32)
     count = _strand_count(density)
     ids = all_ids[np.argsort(_random(all_ids, 0x4172B4E3))[:count]]
-    area_sample = (ids + _random(ids, 0x91A5D8AB)) / FULL_COUNT * cdf[-1]
-    root_faces = np.searchsorted(cdf, area_sample, side="right").astype(np.int32)
+    # Form the complete immutable pool before taking a density prefix. The
+    # restored source head has one tiny admitted face that can fall between
+    # strata. Keep at least one root on each authentic face without changing
+    # the budget, order, random attributes, or the <2 per-face error bound.
+    area_sample = (all_ids + _random(all_ids, 0x91A5D8AB)) / FULL_COUNT * cdf[-1]
+    full_faces = np.searchsorted(cdf, area_sample, side="right").astype(np.int32)
+    counts = np.bincount(full_faces, minlength=len(faces))
+    area_target = area * FULL_COUNT / cdf[-1]
+    for absent in np.flatnonzero(counts == 0):
+        donor_ok = (counts > 1) & (counts > area_target) & (np.abs(counts - 1 - area_target) < 2.)
+        if not np.any(donor_ok) or abs(1. - area_target[absent]) >= 2.:
+            raise ValueError("Unable to keep every source face represented within the area stratum bound")
+        donor = int(np.argmax(np.where(donor_ok, counts-area_target, -np.inf)))
+        transfer_id = int(np.flatnonzero(full_faces == donor)[-1])
+        full_faces[transfer_id] = absent
+        counts[donor] -= 1
+        counts[absent] += 1
+    if np.any(counts == 0) or np.max(np.abs(counts-area_target)) >= 2.:
+        raise ValueError("Native scalp source area stratification failed")
+    root_faces = full_faces[ids]
     r = np.sqrt(_random(ids, 0xB3E4A28A))
     t = _random(ids, 0x165667B1)
     bary = np.column_stack((1.-r, r*(1.-t), r*t)).astype(np.float32)
