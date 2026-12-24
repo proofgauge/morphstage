@@ -203,3 +203,11 @@ corrective's interaction with the restored source. The temporary diagnostic
 subtractions are not a proposed runtime setting or acceptance shortcut.
 No corrective is changed by C. A separately validated localized corrective
 reconstruction is the next pose-side task, with all off-target bytes intact.
+
+
+### Independent actual matched rendering (25 December 2026 JST)
+Root regenerated the exact C source view from the pinned official Body 4.0 weights. For private Blender inspection only, the changed positions, normals and twenty arm-source morph arrays replaced their existing binary chunks locally; no raw or derived asset was committed. The resulting body.bin SHA-256 independently matched `c8082e759d18659407215d3abd6ee993c0ae3e256f26d371957c89d6c1d8da3f`. All exterior source bytes, parts, original pose corrective arrays and bind rig were preserved. The old and C actual evaluated athletic neutral rest position hashes matched the independent measurements. All posed joints and 27,249 unchanged body rows were byte-identical.
+
+Actual four CPU 1200×900, 24 sample Blender pictures used identical explicit static pose, skin color, hidden diagnostic hair, old sports short-sleeve style, camera scale, light and seed (front and side). Root directly inspected all pictures: the legacy fingers curl and collapse together even in this neutral source pose, while C preserves much more separated, extended hand geometry and smoother forearm silhouette. This is a visible source-shape correction rather than an animation or bone-angle change. Total actual four-view renderer elapsed 5m20.898s (concurrent CPU, three render threads). A preceding narrow framing attempt was stopped because it cropped hands and showed distracting legacy hair; it was not used as an acceptance comparison.
+
+Worst remaining visual/technical faults: (1) shoulder transition and actual reaching motion still cause residual or new crossings in some cases; (2) static neutral hands/arms do not establish natural motion, grip, wrist anatomy, or sleeve invariance across poses; (3) other retained old clothing/skin/face defects remain visible; this study intentionally did not mix the separate smooth-hem or eye/skin candidates. No independent human art pass or production adoption. HOLD unchanged. Comparison images are private; no source/model/picture is committed.
