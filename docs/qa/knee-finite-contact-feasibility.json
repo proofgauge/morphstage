@@ -1,0 +1,210 @@
+{
+  "date_local": "2026-12-25",
+  "decision": "HOLD, local conservative support-plane infeasibility with exact body/self/contact failure",
+  "parent": "ea376cb346b2c20949462996462a7499c18d5333",
+  "condition": {
+    "shape": "athletic",
+    "outfit": "greek_chiton",
+    "hem_length": 0.88,
+    "frames_ordered": [
+      0,
+      1,
+      2
+    ],
+    "fps": 24,
+    "external_wind": "strength/gust/turbulence zero, unmodified relative-air term"
+  },
+  "constraints": {
+    "body_clearance_m": 0.008,
+    "other_layer_clearance_m": 0.006,
+    "comparison_distance_numeric_tolerance_m": 0.00001,
+    "aggregate_log_strain_no_regression": 0.00001,
+    "additional_individual_edge_and_area_log_no_regression": 0.00001,
+    "material_reference_unchanged": true,
+    "fixed_boundary_one_ring": true,
+    "universal_infeasibility_claim": false
+  },
+  "phase_I": {
+    "active_material_rows": 19,
+    "protected_material_rows": 501,
+    "target_cloth_faces": 6,
+    "all_changed_face_envelope": 54,
+    "incident_edges": 72,
+    "contact_constraints": 18,
+    "existing_right_knee_crossings": 63,
+    "existing_right_knee_deficits": 169,
+    "initial_slack_mm": 142.63021241730272,
+    "remaining_slack_mm": 104.1226019302322,
+    "max_unmet_support_mm": 104.12260193023221,
+    "numerical_success": true,
+    "optimizer_message": "Optimization terminated successfully",
+    "iterations": 42,
+    "solve_seconds": 4.788799615002063,
+    "maximum_vertex_displacement_mm": 48.983873312935735,
+    "edge_log_excess": 1.6564818093589562e-12,
+    "area_log_excess": 2.689484458707689e-12,
+    "local_old_max_edge_ratio": 4.33206646716577,
+    "local_new_max_edge_ratio": 3.924271062209048,
+    "local_old_abs_log_p95": 1.1693439857185486,
+    "local_new_abs_log_p95": 1.0738743381229838,
+    "local_old_abs_log_max": 1.466044672318768,
+    "local_new_abs_log_max": 1.3671806173522647,
+    "local_old_area_log_max": 2.348787833452156,
+    "local_new_area_log_max": 2.1525211514331803,
+    "path_certificate_max_margin_mm": 82.71388872386896,
+    "path_bound_witness_count": 1,
+    "strongest_path_proof": {
+      "face": 614,
+      "vertex": 308,
+      "path_upper_projection_mm": 163.61726374320935,
+      "impossible_margin_mm": 82.71388872386896,
+      "required_reach_from_fixed_mm": 354.18564205996995,
+      "allowed_path_upper_mm": 271.47175333610096,
+      "fixed_row": 311,
+      "path_rows": [
+        308,
+        309,
+        310,
+        311
+      ]
+    },
+    "support_witnesses": [
+      {
+        "cloth_face": 535,
+        "body_triangle_count": 58,
+        "minimum_original_signed_support_margin_mm": -35.81177180596143
+      },
+      {
+        "cloth_face": 536,
+        "body_triangle_count": 2,
+        "minimum_original_signed_support_margin_mm": 7.784773989691516
+      },
+      {
+        "cloth_face": 537,
+        "body_triangle_count": 2,
+        "minimum_original_signed_support_margin_mm": 7.784773989691516
+      },
+      {
+        "cloth_face": 614,
+        "body_triangle_count": 75,
+        "minimum_original_signed_support_margin_mm": -134.6292124173027
+      },
+      {
+        "cloth_face": 615,
+        "body_triangle_count": 30,
+        "minimum_original_signed_support_margin_mm": -51.08501411032262
+      },
+      {
+        "cloth_face": 616,
+        "body_triangle_count": 2,
+        "minimum_original_signed_support_margin_mm": 7.784773989691516
+      }
+    ]
+  },
+  "exact_pair_check": {
+    "target_min_before_mm": 0,
+    "target_min_after_mm": 0,
+    "target_deficits_before": 169,
+    "target_deficits_after": 140,
+    "target_cross_before": 63,
+    "target_cross_after": 47,
+    "target_new_deficits": 65,
+    "target_new_cross": 30,
+    "full_right_knee_clearance_before_mm": 0,
+    "full_right_knee_clearance_after_mm": 0,
+    "full_right_knee_deficits_before": 169,
+    "full_right_knee_deficits_after": 140,
+    "full_right_knee_cross_before": 63,
+    "full_right_knee_cross_after": 47,
+    "global_body_on_affected_faces": {
+      "old_deficits": 207,
+      "new_deficits": 215,
+      "introduced_deficits": 109,
+      "old_cross": 80,
+      "new_cross": 82,
+      "introduced_cross": 61,
+      "reviewed_pairs_old": 1434,
+      "reviewed_pairs_new": 1508
+    },
+    "other_layers": {
+      "chiton": {
+        "old_deficits": 0,
+        "new_deficits": 0,
+        "introduced_deficits": 0,
+        "old_cross": 0,
+        "new_cross": 0,
+        "introduced_cross": 0,
+        "reviewed_pairs_old": 0,
+        "reviewed_pairs_new": 0
+      },
+      "chiton_fold": {
+        "old_deficits": 0,
+        "new_deficits": 0,
+        "introduced_deficits": 0,
+        "old_cross": 0,
+        "new_cross": 0,
+        "introduced_cross": 0,
+        "reviewed_pairs_old": 0,
+        "reviewed_pairs_new": 0
+      },
+      "belt": {
+        "old_deficits": 0,
+        "new_deficits": 0,
+        "introduced_deficits": 0,
+        "old_cross": 0,
+        "new_cross": 0,
+        "introduced_cross": 0,
+        "reviewed_pairs_old": 0,
+        "reviewed_pairs_new": 0
+      },
+      "sandals_l": {
+        "old_deficits": 0,
+        "new_deficits": 0,
+        "introduced_deficits": 0,
+        "old_cross": 0,
+        "new_cross": 0,
+        "introduced_cross": 0,
+        "reviewed_pairs_old": 0,
+        "reviewed_pairs_new": 0
+      },
+      "sandals_r": {
+        "old_deficits": 0,
+        "new_deficits": 0,
+        "introduced_deficits": 0,
+        "old_cross": 0,
+        "new_cross": 0,
+        "introduced_cross": 0,
+        "reviewed_pairs_old": 0,
+        "reviewed_pairs_new": 0
+      }
+    },
+    "signed_body_sample_gate": {
+      "samples": 181,
+      "near": 7,
+      "far_certified": 174,
+      "old_deficit": 1,
+      "new_deficit_total": 2,
+      "introduced_deficit": 2,
+      "introduced_inside": 1,
+      "missing": 0,
+      "old_min_exact_subset_mm": 7.82271483393436,
+      "new_min_exact_subset_mm": 3.6164429914409544
+    },
+    "strict_self_before": 13,
+    "strict_self_after": 13,
+    "introduced_self": 1,
+    "reversed": 0,
+    "max_original_rest_edge_ratio": 4.33206646716577,
+    "max_candidate_rest_edge_ratio": 3.9242711548859717,
+    "global_strain_p95_old": 0.009652351238380012,
+    "global_strain_p95_new": 0.009652351238380012,
+    "global_strain_max_old": 1.466044672318768,
+    "global_strain_max_new": 1.3671806409686054,
+    "hem_perimeter_before_mm": 1957.2347530769707,
+    "hem_perimeter_after_mm": 1957.2347530769707,
+    "max_rest_edge_log_increase": 0.000010339766847477713,
+    "max_triangle_area_log_increase": 0.000010326931451763331,
+    "max_meridian_absolute_length_change_mm": 42.18161004272325,
+    "max_meridian_rest_log_increase": 0.00000414933768387582
+  }
+}
