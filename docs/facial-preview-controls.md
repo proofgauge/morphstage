@@ -1,10 +1,13 @@
 # Experimental Studio semantic facial groom controls
 
 This isolated Studio-only candidate preserves legacy scene defaults, prior
-scalp controls and the existing legacy beard fields. It requires the optional
+scalp controls and the existing legacy beard fields (the legacy offline beard
+preset is not actually drawn in Studio). It requires the optional
 verified semantic selection extension (`tools/export_gnm.py --facial-groom-masks`,
 with the official local weights and license as documented in the separate
-facial-group-pack candidate). The TypeScript optional loader and shared group
+facial-group-pack candidate). Loader validation establishes structural and
+source-label compatibility, not independent authentication of the loaded
+pack; the verified local exporter is still necessary. The TypeScript optional loader and shared group
 list are the exact extension from `c766d673`; no new source weight or geometry
 data is committed. An absent old pack leaves the regular body/legacy scene
 available; it does not invent facial hairs from coarse anatomy masks.
