@@ -119,5 +119,25 @@
       "hem_mean_move_mm": 0
     }
   ],
-  "decision": "No-go in both conditions at frame 1"
+  "decision": "No-go in both conditions at frame 1",
+  "ordered_seek_without_any_force": [
+    {
+      "frame": 0,
+      "relative_incoming_max_mm": 0,
+      "relative_resolved_max_mm": 0,
+      "force_norm": 0
+    },
+    {
+      "frame": 2,
+      "relative_incoming_max_mm": 0.00001666000456312975,
+      "relative_resolved_max_mm": 0.0006399263566378554,
+      "force_norm": 0
+    },
+    {
+      "frame": 6,
+      "relative_incoming_max_mm": 0.000009313225749031412,
+      "relative_resolved_max_mm": 0.0012744849061385082,
+      "force_norm": 0
+    }
+  ]
 }

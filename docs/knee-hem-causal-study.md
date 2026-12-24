@@ -48,6 +48,69 @@ actual athletic frame at 0 s took 372.57 s through collision; all knee,
 hem and edge metrics exactly match the accelerated isolated measurement.
 No claim that this speed is a renderer or full simulator benchmark.
 
+## Actual scope, result and causal separation
+
+All production-profile sequences use 25 ordered samples over one second at
+24 fps, carrying the real wind/plant state. Distinct clothing and shapes
+are not pooled. Reported gaps/crossings are local knee-skin-to-lower-cloth
+triangle pairs, not a global body clearance certificate.
+
+| Actual state | Frames with strict crossings | Frames with <8 mm pairs |
+|---|---:|---:|
+| Athletic Greek chiton, authored .88 | 4/25 | 13/25 |
+| Tall-feminine Greek chiton, authored .88 | 7/25 | 8/25 |
+| Athletic Greek chiton, existing .50 length control | 0/25 | 5/25 |
+| Athletic Roman tunica, authored .70 | 0/25 | 22/25 |
+
+The .50 setting is a separate observation of the existing hem-length
+control, not the proposed fix or a recommendation to shorten the
+original garment. At athletic frame 0 the .88 chiton's actual left
+knee clearance improves 3.95670→8.49445 mm in the same frame, i.e.
+genuine contact correction is present. At frame 2 the right knee still
+has 63 strict crossing pairs; the unchanged independent
+`strict_crossing_pairs` oracle reproduces all pair identities. Across
+25 frames the total counts for athletic and tall-feminine longer
+chiton are 241 and 385 crossing-pair occurrences (not unique injuries
+or real-world measurements).
+
+### Apparent lag is not a cloth dynamics measurement
+
+In the same local pelvic frame, compare fixed knee and lower cloth
+material marker series over candidate lags -6..+6 samples. Positive
+lag means the hem follows the knee. Pearson correlation maximizes on
+the overlap of each shift; the full curve and match count remain in
+the QA record. The Roman tunica has a high position correlation and
+peak at +1 frame, but it is almost identical *before and after* the
+collision, e.g. athletic left .9857→.9856, right .9824→.9821.
+The velocity series peaks at zero lag. This is consistent with
+skin/pose-driven hem movement, not proof of contact-driven material
+inertia or a valid 41.7-ms target. For the longer chiton, the left
+position peak is at the negative boundary (-6, r=.4240), right +4
+(r=.3685); neither is a stable bilateral delay. On the same left
+side collision correction changes sagittal hem average by at most
+4.414 mm, while the overall hem moves by 50.885 mm.
+
+The existing engine has no previous-cloth position or velocity in
+its garment solve. It *does* generate apparent wind equal to
+-0.35 times recent root velocity even when external wind, gust and
+turbulence are zero. In the unaltered path the ordered sample vs a
+fresh seek at 2/24 and 6/24 differ by up to 23.6572 and 58.0358 mm
+respectively on lower cloth (hip-relative). This is not necessarily cloth
+history. With the diagnostic force ablation, those same comparisons
+differ by just .000640 and .001274 mm, and pre-collision differences
+are at most .000017 mm. That is strong evidence the current
+path-dependent signal is not physical contact inertia. The new
+trial below therefore keeps actual collision correction and does not
+alter either normal or controlled airflow.
+
+The next valid experiment should distinguish a real knee intervention
+from an independently moving pose by controlling identical initial
+cloth/body state, same subsequent trajectory, and local surface
+contact and strain, following the separately documented [causality
+protocol](https://github.com/proofgauge/morphstage/blob/3c660e247cf88d833e3173302f32b939433a2bdc/docs/hem-causality-and-outline-validation-20261225.md).
+A measured time constant would require actual synchronized cloth
+and knee reference motion, rather than inventing one from an animation.
+
 ## Single rejected trial
 
 The only trial holds *one preceding sampled frame* of an actual knee
@@ -95,6 +158,9 @@ python tools/diagnose_knee_hem.py --hem-length .5 --frames 25 --fps 24
 python tools/diagnose_knee_hem.py --force-free --frames 25 --fps 24
 python tools/probe_knee_contact_carry.py  # intentional NO-GO
 python tools/probe_knee_contact_carry.py --force-free  # same trial, intentional NO-GO
+python tools/verify_knee_hem_diagnostics.py --mode scope
+python tools/verify_knee_hem_diagnostics.py --mode history
+python tools/summarize_knee_hem.py local-diagnostics.jsonl
 ```
 
 For the lower-only measurement, add `--isolated-exact-rank`. With SciPy
