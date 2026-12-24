@@ -1,0 +1,63 @@
+# Civilian gaitwalk audit for Morphstage — reference only
+
+Date 2026-12-25 JST. User's existing **[proofgauge/gaitwalk](https://github.com/proofgauge/gaitwalk)** at exact public main [62f18d8d16705902f0904570af8badd9b902d09a](https://github.com/proofgauge/gaitwalk/tree/62f18d8d16705902f0904570af8badd9b902d09a), MIT license. Tree contains README, license, Python package, tests and demo images; no AGENTS.md. Only *casual-stroll*, *sprint-dash* and *cloak-wanderer* were examined/executed. No unrelated presets, audio, network service, install, paid action, or gaitwalk edits. Existing CPU NumPy 2.3.5, Pillow 13.0.0, pytest 9.2.0. Exact source Git blob SHA verification; read-only, in-memory civilian allowlist harness excludes unrelated entries/functions and preserves the original executed shared function bodies. Not a full package/CLI/HTTP test.
+
+## 1. What the original code actually implements
+
+- **Analytic two-bone IK:** [rig.py lines61–98](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/rig.py#L61-L98) law-of-cosines knee/elbow side selection and reachable-target clamp. [259–269](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/rig.py#L259-L269) computes leg from intended foot, clamps its ankle, shifts the **whole actual foot** by that clamp, then solves the knee. This is genuine kinematic bone-length preservation in tested poses, not full force-balance or world-ground contact.
+- **Gait schedule:** [rig.py 158–196](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/rig.py#L158-L196) stance reference travels exactly opposite nominal root speed; duty determines contact flag; swing uses cubic interpolation and raised arc. Heel/toe pitch has explicit eased phases. However fixed swing endpoint coefficient k=.30 does not generally match stance velocity: derivative match requires k=(1-duty)/duty for this normalized polynomial and linear stance definition. No matching acceleration/force profile or terrain.
+- **Pelvis/torso/arms:** [rig.py 303–346](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/rig.py#L303-L346) two bob cycles per gait cycle, constant torso forward lean, phase offset half cycle, opposing cosine arms with forward flex. Local pelvis x is zero: no actual world root motion, balance or center-of-mass solver. [render.py 448–480](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/render.py#L448-L480) keeps figure screen x and scrolls the background/crowd styling. The flight phase is a duty-based tag, not ballistic dynamics.
+- **Foot drawing and shadows:** [rig.py 202–215](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/rig.py#L202-L215) estimates intended lowest sole, whereas [figure.py 115–137](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/figure.py#L115-L137) draws rotated, spline-shaped sole/toe/heel and ankle bridge. The later clamp can change actual ground geometry while LegPose.sole_y retains requested lift. [render.py 341–357](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/render.py#L341-L357) uses blurred Gaussian contact shadows from that nominal lift/contact flag: visually useful, not independent ground evidence.
+- **Secondary motion:** [cloth.py 10–53](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/cloth.py#L10-L53) stateful Verlet positions previous/current, damping, gravity/wind, pinned anchor, iterative segment distances and floor clamp only. [wardrobe.py 28–78](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/wardrobe.py#L28-L78) attaches real trailing chain to shoulder and applies apparent wind. Display leading edge, forced width/backward direction, sinusoidal ripple and Catmull-Rom hem are separate shape construction; no seam/sheet area, finite body, layer or self-contact constraint. [render.py 428–445](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/render.py#L428-L445) uses 120 Hz substeps and 2.5 s warmup that advances actual time. The cloak slider enters wind scaling at both call site and flutter multiplication, so this is aesthetic control rather than a calibrated wind coefficient.
+- **Image:** [figure.py 34–137](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/figure.py#L34-L137) tapered spline capsules and profile polygons, supersampled raster masks; [render.py 299–338](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/src/gaitwalk/render.py#L299-L338) near/far compositing and directional rim approximated by image-space shifted masks. Purpose is attractive 2D silhouette, not anatomy-resolved 3D surface, material transport or geometric collision.
+
+## 2. Real CPU tests and dense gait measurements
+
+23 selected original civilian test cases pass (direct calls of original selected test bodies, including civilian presets, Walk/Sprint parameters, existing Verlet tests and small RGB render tests; no whole-suite claim). Important coverage gap: [existing ground test](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/tests/test_gaitwalk.py#L90-L96) checks loose range -0.03 < lowest heel/toe < 0.06, not actual shoe spline ground gap, world drift or continuity. [Coincident test](https://github.com/proofgauge/gaitwalk/blob/62f18d8d16705902f0904570af8badd9b902d09a/tests/test_gaitwalk.py#L62-L65) asserts only finite. Public two_bone_ik explicitly requires reachable target; at invalid coincident target the middle-joint distance is **244,999,999.99999997 stature** rather than 0.245, while finite-only test still passes. Leg caller pre-clamps; transfer must validate API reachability/zero vector rather than assume the standalone test proves a valid degenerate solution.
+
+720 equally spaced phases per case, both legs and arms. Actual foot drawing instrumented at its original polygon fill function, collecting both sole contour and ankle bridge vertices; not reducing to nominal lift. Reconstruct a hypothetical translating world frame at declared speed to measure fixed flat-contact material heel marker drift, excluding roll-marker switches. Observational foot penetration/floating counts use 0.001 stature only as measurement band, not a proposed biomechanical tolerance.
+
+| Measurement | Casual stroll | Cloak wanderer | Sprint dash |
+|---|---:|---:|---:|
+| Max actual limb bone length error (stature) | 1.67e-16 | 1.67e-16 | 1.39e-16 |
+| Pelvis height peak-to-peak (stature) | .0300 | .0260 | .0560 |
+| Near-vs-far sagittal arm/leg correlation | -.9326 | -.9309 | -.8434 |
+| Tagged flight fraction | 0 | 0 | .4 |
+| Stance clamped samples | 476/894 | 454/894 | 206/432 |
+| Largest actual foot clamp displacement (stature) | .05313 | .03706 | .04793 |
+| Actual drawn sole minimum (stature) | -.001073 | -.001073 | -.001073 |
+| Actual drawn stance maximum height (stature) | .04245 | .03278 | .04232 |
+| Observational >.001 floating samples | 464 | 440 | 248 |
+| Observational <-.001 penetrating samples | 290 | 312 | 162 |
+| Actual flat heel world drift (stature) | .007908 | .005490 | .008980 |
+| Nominal flat heel world drift (stature) | <5e-16 | <5e-16 | <5e-16 |
+| Toe-off ref velocity before→after (statures/s) | -.760→-.372 | -.660→-.323 | -2.600→-.334 |
+| Highest measured rear swing sole (stature) | .06451 | .05511 | .12958 |
+
+The locomotion IK and phase coordination succeed at their kinematic role. The reported "planted feet never slide" is valid for the nominal linear reference only, **not** the actual clamped and drawn heel/sole. Do not treat stats from original test as commercial/physical motion quality.
+
+## 3. Real cloak state and display difference
+
+Actual cloak-wanderer after renderer warmup, 360 steps at 120 Hz:
+
+- Raw trailing chain segment-length ratio 1.000000–1.019759; anchor error 0. Genuine state.
+- Display trailing-edge segment ratio **0.781762–1.218725** relative to those chain segment lengths; max display-to-chain offset .045 stature; displayed polygon area range .060907–.107924 stature². This is not invariant cloth material length/area; display effects are substantial.
+- Two identical cloned states with different wind during a short pulse yield .043260 stature tip difference; after returning both to identical wind for .25 s, .086227 difference remains. Real memory is demonstrable, not contact causality nor calibrated fabric.
+- Change only the legs of an otherwise identical pose with same anchor/state/force: chain **and** rendered cloak polygon stay byte-identical. The cloak response does not observe knees. This directly rules out transferring this solver as the requested causal knee-pushing fabric solution.
+- Requested still phase vs actual main gait phase: casual .02→.265, sprint .80→.910833, cloak .05→.130333. Warmup time advances pose before rendering; no exact user-specified seek identity.
+
+## 4. Actual silent visual trial
+
+[Original renderer civilian contact sheet](qa/gaitwalk-civilian-cloak-review.jpg), actual four 640×360 RGB frames at gait phases .075, .324, .573, .822, composed without altering the four frames into a 1280×720 JPEG. Exact RGB hashes and JPEG hash in the QA record. No generated music or audio.
+
+Observed: controlled monochrome silhouette, well-balanced backlight/rim, soft ground shadow and readable foreground/far legs deliver a polished **graphic** illustration. It remains side-view, dark and largely textureless; the cape has a broad wedge/triangular silhouette and a straight-ish projected leading edge, not a materially detailed fabric drape. Occlusion and lighting make the body/ground overlap less conspicuous; actual contact measurements above disqualify interpreting the shadow or profile as proof of planted feet. No photographic anatomy/3D contact acceptance.
+
+## 5. Transfer principles, not a transplant
+
+1. **Keep phase/event design separate from actual geometry.** Duty/flight and heel-flat-toe events, opposing arms and smooth torso timing are useful as initialization/animation design. A label is not a ground constraint. Use measured GNM anatomy and actual actor bind, not silhouette proportions and cosine bob as physical truth.
+2. **World anchor priority.** The existing Morphstage route/world-footfall plan should set immutable support anchors from actual finite sole geometry. Solve pelvis/root reachability and joint limits *before* limb IK; when unreachable, fail or adjust motion plan, never shift a declared support foot invisibly. Verify actual shoe/sole material markers and finite surface clearance through roll and stance, not nominal tag/lift. Harden invalid-reach/coincident inputs. C1 velocity matching requires duration-aware endpoint tangents; sprint requires a real support/flight center-of-mass path rather than purely cosmetic tags.
+3. **Stateful fixed-step secondary dynamics.** Pinned anchors, relative wind, explicit integration time and deterministic substeps/seek-replay are good principles. Keep actual fabric source material fixed, enforce length/area and finite body/layer/self-contact with actual deformation; do not copy the single-chain body-independent width/ripple/polygon as physical cloth. A knee perturbation must causally change the cloth before lag can be judged. A renderer should not silently advance the requested phase.
+4. **Art layer distinct from physics.** Smooth capsules, clear near/far silhouettes and directional rim are useful for an optional intentional 2D diagram/art style and diagnostics, not a substitute for Morphstage anatomical 3D realism. Actual cloth deformation and contact remain independent gates.
+5. **Evidence gates:** dense actual post-IK contact drift, actual finite shoe geometry, transition derivatives, strict invalid-target semantics, repeatable frame seek and state, and independent spatial cloth material/contact tests, all with actual body and source assets. Retain original no-regressions. No gaitwalk code or aesthetic constants integrated here.
+
+Reproduce: `python tools/audit_gaitwalk_civilian.py --repo /path/to/exact/gaitwalk --mode audit`; `--mode review` emits metadata and JPEG base64 for the original-renderer contact sheet. Requires only already used declared Python dependencies; hash checks ensure reviewed exact source. QA: `docs/qa/gaitwalk-civilian-audit.json`. No production change anywhere.

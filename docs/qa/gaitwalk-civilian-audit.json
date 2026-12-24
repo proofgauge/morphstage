@@ -1,0 +1,343 @@
+{
+  "gaitwalk_commit": "62f18d8d16705902f0904570af8badd9b902d09a",
+  "gaitwalk_tree": "4a4a7ec020b54e6afedc7593e7bb31b2334d7684",
+  "morphstage_base": "6dbea3ac5936777a7155c223e513bf612f831d08",
+  "scope": "Civilian casual-stroll, sprint-dash, cloak-wanderer only; exact source shared function bodies, filtered allowlist harness; no full-package test, no military/weapon preset, no audio or package installation.",
+  "records": [
+    {
+      "phase": "selected_existing_tests",
+      "case_count": 23,
+      "passed": 23,
+      "full_suite_not_run": true,
+      "results": [
+        {
+          "test": "test_two_bone_ik_preserves_bone_lengths",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0017
+        },
+        {
+          "test": "test_knee_bends_forward_and_elbow_bends_back",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0001
+        },
+        {
+          "test": "test_ik_handles_coincident_target",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0001
+        },
+        {
+          "test": "test_arm_ik_reaches_target_within_limits",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0002
+        },
+        {
+          "test": "test_leg_bones_keep_length_through_cycle",
+          "case": "walk",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0629
+        },
+        {
+          "test": "test_leg_bones_keep_length_through_cycle",
+          "case": "sprint",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0482
+        },
+        {
+          "test": "test_stance_foot_stays_on_ground",
+          "case": "walk",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0085
+        },
+        {
+          "test": "test_stance_foot_stays_on_ground",
+          "case": "sprint",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0045
+        },
+        {
+          "test": "test_swing_foot_lifts_off_ground",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0003
+        },
+        {
+          "test": "test_heel_strike_and_toe_off_pitch",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0001
+        },
+        {
+          "test": "test_planted_foot_moves_backward_relative_to_hip",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0004
+        },
+        {
+          "test": "test_gait_cycle_is_periodic",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0008
+        },
+        {
+          "test": "test_arms_counter_rotate_against_legs",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0025
+        },
+        {
+          "test": "test_sprint_has_flight_phase_and_walk_does_not",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0262
+        },
+        {
+          "test": "test_style_scaled_changes_tempo_and_lean",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.0001
+        },
+        {
+          "test": "test_verlet_chain_keeps_segment_lengths_and_anchor",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.086
+        },
+        {
+          "test": "test_verlet_chain_is_blown_by_wind",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.4455
+        },
+        {
+          "test": "test_render_still_shape_and_content",
+          "case": "casual-stroll",
+          "pass_test": true,
+          "error": null,
+          "seconds": 2.166
+        },
+        {
+          "test": "test_render_still_shape_and_content",
+          "case": "cloak-wanderer",
+          "pass_test": true,
+          "error": null,
+          "seconds": 0.6983
+        },
+        {
+          "test": "test_render_still_shape_and_content",
+          "case": "sprint-dash",
+          "pass_test": true,
+          "error": null,
+          "seconds": 1.6788
+        },
+        {
+          "test": "test_phase_changes_pose",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 4.5227
+        },
+        {
+          "test": "test_crowd_option_changes_frame",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 1.08
+        },
+        {
+          "test": "test_render_frames_count",
+          "case": "",
+          "pass_test": true,
+          "error": null,
+          "seconds": 1.597
+        }
+      ]
+    },
+    {
+      "phase": "ik_invalid_target_boundary",
+      "coincident_target_finite": true,
+      "actual_middle_distance": 244999999.99999997,
+      "required_thigh": 0.245,
+      "contract": "two_bone_ik requires reachable target; existing leg caller clamps before IK; finite-only degenerate test is not a valid bone solution"
+    },
+    {
+      "phase": "civilian_kinematics",
+      "preset": "casual-stroll",
+      "stature_units": true,
+      "phases": 720,
+      "stance_samples": 894,
+      "bone_length_max_error": 1.6653345369377348e-16,
+      "speed": 0.76,
+      "cadence": 1.8,
+      "duty": 0.62,
+      "pelvis_height_range": 0.029999817229733716,
+      "nominal_tag_flight_fraction": 0,
+      "arm_vs_leg_sagittal_correlation": -0.9325577183616441,
+      "toe_off_reference_velocity_left": -0.7599999999330365,
+      "toe_off_reference_velocity_right": -0.37196182114396237,
+      "touchdown_reference_velocity_left": -0.3719618210440423,
+      "touchdown_reference_velocity_right": -0.7599999999829965,
+      "stance_clamped_count": 476,
+      "stance_clamp_max": 0.05313369145468492,
+      "stance_actual_drawn_sole_min": -0.0010729166666666665,
+      "stance_actual_drawn_sole_max": 0.04244920058221073,
+      "stance_unclamped_drawn_sole_min": -0.0010729166666666665,
+      "stance_unclamped_drawn_sole_max": 0.007795815051101778,
+      "stance_actual_penetrating_below_minus_point001": 290,
+      "stance_actual_floating_above_point001": 464,
+      "stance_nominal_sole_y_always_zero": true,
+      "flat_contact_actual_heel_world_max_drift": 0.007907722998155009,
+      "flat_contact_nominal_heel_world_max_drift": 4.440892098500626e-16,
+      "swing_actual_sole_height_max": 0.06451441066965584,
+      "rear_swing_actual_sole_height_max": 0.06451441066965584,
+      "note": "Observed stature fractions, 0.001 observational screen geometry threshold only, not a biomechanical acceptance threshold"
+    },
+    {
+      "phase": "civilian_kinematics",
+      "preset": "cloak-wanderer",
+      "stature_units": true,
+      "phases": 720,
+      "stance_samples": 894,
+      "bone_length_max_error": 1.6653345369377348e-16,
+      "speed": 0.66,
+      "cadence": 1.66,
+      "duty": 0.62,
+      "pelvis_height_range": 0.025999841599102513,
+      "nominal_tag_flight_fraction": 0,
+      "arm_vs_leg_sagittal_correlation": -0.9309031897384747,
+      "toe_off_reference_velocity_left": -0.6599999999434836,
+      "toe_off_reference_velocity_right": -0.3230194762565697,
+      "touchdown_reference_velocity_left": -0.32301947616442117,
+      "touchdown_reference_velocity_right": -0.6600000000010764,
+      "stance_clamped_count": 454,
+      "stance_clamp_max": 0.03706271409113979,
+      "stance_actual_drawn_sole_min": -0.0010729166666666665,
+      "stance_actual_drawn_sole_max": 0.03278389359800292,
+      "stance_unclamped_drawn_sole_min": -0.0010729166666666665,
+      "stance_unclamped_drawn_sole_max": 0.007795815051101778,
+      "stance_actual_penetrating_below_minus_point001": 312,
+      "stance_actual_floating_above_point001": 440,
+      "stance_nominal_sole_y_always_zero": true,
+      "flat_contact_actual_heel_world_max_drift": 0.005490284780952481,
+      "flat_contact_nominal_heel_world_max_drift": 3.3306690738754696e-16,
+      "swing_actual_sole_height_max": 0.055109418241952854,
+      "rear_swing_actual_sole_height_max": 0.055109418241952854,
+      "note": "Observed stature fractions, 0.001 observational screen geometry threshold only, not a biomechanical acceptance threshold"
+    },
+    {
+      "phase": "civilian_kinematics",
+      "preset": "sprint-dash",
+      "stature_units": true,
+      "phases": 720,
+      "stance_samples": 432,
+      "bone_length_max_error": 1.3877787807814457e-16,
+      "speed": 2.6,
+      "cadence": 4.1,
+      "duty": 0.3,
+      "pelvis_height_range": 0.055999658828836285,
+      "nominal_tag_flight_fraction": 0.4,
+      "arm_vs_leg_sagittal_correlation": -0.843360739356513,
+      "toe_off_reference_velocity_left": -2.6000000001247243,
+      "toe_off_reference_velocity_right": -0.3342670897993338,
+      "touchdown_reference_velocity_left": -0.33426708991313164,
+      "touchdown_reference_velocity_right": -2.6000000000038144,
+      "stance_clamped_count": 206,
+      "stance_clamp_max": 0.04792826858344816,
+      "stance_actual_drawn_sole_min": -0.0010729166666666665,
+      "stance_actual_drawn_sole_max": 0.042320548663670125,
+      "stance_unclamped_drawn_sole_min": -0.0010729166666666665,
+      "stance_unclamped_drawn_sole_max": 0.007788332875706232,
+      "stance_actual_penetrating_below_minus_point001": 162,
+      "stance_actual_floating_above_point001": 248,
+      "stance_nominal_sole_y_always_zero": true,
+      "flat_contact_actual_heel_world_max_drift": 0.008979746305219916,
+      "flat_contact_nominal_heel_world_max_drift": 3.3306690738754696e-16,
+      "swing_actual_sole_height_max": 0.1295763517467754,
+      "rear_swing_actual_sole_height_max": 0.1295763517467754,
+      "note": "Observed stature fractions, 0.001 observational screen geometry threshold only, not a biomechanical acceptance threshold"
+    },
+    {
+      "phase": "cloak_civilian_secondary_motion",
+      "sample_frames_120hz": 360,
+      "raw_chain_segment_ratio_min": 0.9999999999999988,
+      "raw_chain_segment_ratio_max": 1.0197585131000597,
+      "display_trailing_segment_ratio_min": 0.781762467052469,
+      "display_trailing_segment_ratio_max": 1.2187253564415423,
+      "max_anchor_error": 0,
+      "max_display_trail_difference_stature": 0.045,
+      "displayed_polygon_area_stature2_range": [
+        0.060906753552130044,
+        0.10792445588914279
+      ],
+      "pulse_tip_difference_stature": 0.04326047725158872,
+      "same_wind_after_point25s_tip_difference_stature": 0.08622680719645297,
+      "isolated_leg_change_same_chain": true,
+      "isolated_leg_change_same_display_polygon": true,
+      "still_phase_actual_vs_requested": {
+        "casual-stroll": {
+          "requested": 0.02,
+          "actual_main_phase": 0.26499999999999435
+        },
+        "sprint-dash": {
+          "requested": 0.8,
+          "actual_main_phase": 0.9108333333333176
+        },
+        "cloak-wanderer": {
+          "requested": 0.05,
+          "actual_main_phase": 0.13033333333332786
+        }
+      },
+      "notes": "2D chain, anchor and floor; no finite body/layer/self-contact or physical sheet area preservation"
+    }
+  ],
+  "review": {
+    "phase": "civilian_contact_sheet",
+    "preset": "cloak-wanderer",
+    "frames": 4,
+    "frame_size": [
+      640,
+      360
+    ],
+    "actual_phase": [
+      0.07499999999999485,
+      0.3239999999999936,
+      0.5729999999999928,
+      0.8219999999999921
+    ],
+    "raw_rgb_sha256": [
+      "1788208b0105d4b0ca129894f8721d09b870a2424589b09644d9564858e88fcf",
+      "a8e60586b8eaa1e87a08d85e2dabafff47a55c7edd1e78d2e99c16f5ba36a99b",
+      "f53fc153de0318d6cae80fece906f85fad2c7df6998f5cf10abcd78fedf8ad23",
+      "4f52b90420df550d2fc4aabd0cc918f21d137ea145941cab963ea2675ad4391e"
+    ],
+    "jpeg_sha256": "ce7497ea5124d314542ab0e23db5bf498d6fe92759f02d7a0641c20c3c350021",
+    "sheet_size": [
+      1280,
+      720
+    ],
+    "silent": true,
+    "existing_renderer": true
+  },
+  "observed_visual": "Strong readable 2D rimlit silhouettes and rear cape distinction, simple broad wedge-shaped planar cloth silhouette and modest overlap/folding; surface material, real anatomy and collision not demonstrated.",
+  "disposition": "Reference only, no direct implementation transfer or production change."
+}
