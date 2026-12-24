@@ -1,0 +1,377 @@
+{
+  "trial": {
+    "pool_id": 610,
+    "retained": true,
+    "shape": {
+      "all_other_authored_knots_bits": true,
+      "near_root_through_knot2_bits": true,
+      "outside_end_from_knot6_bits": true,
+      "root_and_radii_bits": true,
+      "max_control_delta_mm": 0.15680459089444404,
+      "max_shift_mm": 0.15680459089444404,
+      "arc_ratio": 0.997894658549125,
+      "max_added_turn_deg": 0.6470231462042539,
+      "total_turn_pass": true,
+      "proximal_end_mm": 10.270996316981416,
+      "mid_shaft_start_mm": 30.478732150780544,
+      "curvature_guards": [
+        {
+          "support": [
+            24,
+            72
+          ],
+          "old_min_m": 0.000553048481494547,
+          "new_min_m": 0.0005704385703294783,
+          "floor_m": 0.00036719487980008125,
+          "pass_gate": true
+        },
+        {
+          "support": [
+            24,
+            36
+          ],
+          "old_min_m": 0.03508024151377081,
+          "new_min_m": 0.03410894473352151,
+          "floor_m": 0.001,
+          "pass_gate": true
+        },
+        {
+          "support": [
+            36,
+            48
+          ],
+          "old_min_m": 0.0012870516683158256,
+          "new_min_m": 0.0012988592455576388,
+          "floor_m": 0.0006435258341579128,
+          "pass_gate": true
+        },
+        {
+          "support": [
+            48,
+            60
+          ],
+          "old_min_m": 0.0005741629995673531,
+          "new_min_m": 0.0005704385703294783,
+          "floor_m": 0.00035005017707590014,
+          "pass_gate": true
+        },
+        {
+          "support": [
+            60,
+            72
+          ],
+          "old_min_m": 0.0033412261617145637,
+          "new_min_m": 0.003444773969707111,
+          "floor_m": 0.001,
+          "pass_gate": true
+        }
+      ],
+      "actual_vs_native_cardinal_prediction_max_um": 0.1946532440340741
+    },
+    "failed": [],
+    "amplitude_mm": 0.1567676838653762,
+    "limiting_witness": {
+      "link": 45,
+      "kind": "projected_true_facet",
+      "arc_mm": 34.93730545434834,
+      "projected_gap_um": -78.17370124030276,
+      "needed_um": 114.47227352817333,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.7302032581311597
+    },
+    "before_radius": [
+      80,
+      0,
+      4
+    ],
+    "after_radius": [
+      84,
+      0,
+      0
+    ],
+    "before_root": "source_inside_then_out",
+    "after_root": "source_inside_then_out",
+    "root_crossings_unchanged": true,
+    "before_strict_H": true,
+    "after_strict_H": true,
+    "before_centerline_intersection": 2,
+    "after_centerline_intersection": 0,
+    "before_old": [
+      4,
+      2,
+      16,
+      4,
+      0
+    ],
+    "after_old": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "new_legacy_slots": [],
+    "before_eight": {
+      "controls": 0,
+      "root_departure": 0,
+      "root_segments": 0,
+      "other_segments": 0,
+      "radius_samples": 0
+    },
+    "after_eight": {
+      "controls": 0,
+      "root_departure": 0,
+      "root_segments": 0,
+      "other_segments": 0,
+      "radius_samples": 0
+    },
+    "new_eight_slots": [],
+    "before_bad_spans": {
+      "43": [
+        "collision",
+        -0.000035227020519083286
+      ],
+      "44": [
+        "collision",
+        -0.000018472378703122364
+      ],
+      "46": [
+        "collision",
+        -0.000026832251436872777
+      ],
+      "47": [
+        "collision",
+        -0.00003505956276527449
+      ]
+    },
+    "after_bad_spans": {}
+  },
+  "final": {
+    "applied": 1,
+    "other_162_actual_native_rows_bit_exact": true,
+    "all_roots_radii_bits_exact": true,
+    "groups": {
+      "historical_retained": {
+        "n": 65,
+        "radius_clear": 61,
+        "radius_collisions": 4,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          5447,
+          0,
+          9
+        ],
+        "hard_HOLD": 39,
+        "root_HOLD": 36,
+        "old_fail_rows": 51,
+        "old_counts": [
+          5,
+          2,
+          30,
+          61,
+          0
+        ]
+      },
+      "migration_strata": {
+        "n": 54,
+        "radius_clear": 53,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          4535,
+          1,
+          0
+        ],
+        "hard_HOLD": 28,
+        "root_HOLD": 28,
+        "old_fail_rows": 39,
+        "old_counts": [
+          0,
+          0,
+          0,
+          50,
+          0
+        ]
+      },
+      "historical_relocated": {
+        "n": 6,
+        "radius_clear": 6,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          504,
+          0,
+          0
+        ],
+        "hard_HOLD": 3,
+        "root_HOLD": 3,
+        "old_fail_rows": 4,
+        "old_counts": [
+          0,
+          0,
+          0,
+          6,
+          0
+        ]
+      },
+      "new_edge_faces": {
+        "n": 45,
+        "radius_clear": 41,
+        "radius_collisions": 4,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          3760,
+          0,
+          15
+        ],
+        "hard_HOLD": 22,
+        "root_HOLD": 19,
+        "old_fail_rows": 8,
+        "old_counts": [
+          10,
+          4,
+          54,
+          6,
+          0
+        ]
+      },
+      "historical_source_drift": {
+        "n": 0,
+        "radius_clear": 0,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          0,
+          0,
+          0
+        ],
+        "hard_HOLD": 0,
+        "root_HOLD": 0,
+        "old_fail_rows": 0,
+        "old_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stable": {
+        "n": 94,
+        "radius_clear": 89,
+        "radius_collisions": 5,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          7881,
+          0,
+          10
+        ],
+        "hard_HOLD": 54,
+        "root_HOLD": 50,
+        "old_fail_rows": 54,
+        "old_counts": [
+          5,
+          2,
+          31,
+          64,
+          0
+        ]
+      },
+      "relocated": {
+        "n": 69,
+        "radius_clear": 66,
+        "radius_collisions": 2,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          5784,
+          1,
+          8
+        ],
+        "hard_HOLD": 34,
+        "root_HOLD": 33,
+        "old_fail_rows": 43,
+        "old_counts": [
+          5,
+          2,
+          26,
+          53,
+          0
+        ]
+      },
+      "all": {
+        "n": 163,
+        "radius_clear": 155,
+        "radius_collisions": 7,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          13665,
+          1,
+          18
+        ],
+        "hard_HOLD": 88,
+        "root_HOLD": 83,
+        "old_fail_rows": 97,
+        "old_counts": [
+          10,
+          4,
+          57,
+          117,
+          0
+        ]
+      },
+      "target": {
+        "n": 1,
+        "radius_clear": 1,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          84,
+          0,
+          0
+        ],
+        "hard_HOLD": 1,
+        "root_HOLD": 1,
+        "old_fail_rows": 0,
+        "old_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "transition": {
+      "pool_id": 610,
+      "modified": true,
+      "before_radius": [
+        80,
+        0,
+        4
+      ],
+      "after_radius": [
+        84,
+        0,
+        0
+      ],
+      "before_rootH": true,
+      "after_rootH": true,
+      "before_strict_H": true,
+      "after_strict_H": true,
+      "before_old": [
+        4,
+        2,
+        16,
+        4,
+        0
+      ],
+      "after_old": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
