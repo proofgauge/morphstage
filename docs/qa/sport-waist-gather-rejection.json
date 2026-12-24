@@ -1,0 +1,523 @@
+{
+  "parent": "eaf1b191ed791578d8f05abb21663d7ab0109818",
+  "decision": "NO-GO; rest-only tests and a failing strong-wind snapshot; no render/adoption",
+  "weak_four_shapes": [
+    {
+      "shape": "athletic",
+      "amp": 1.5,
+      "diagonal": 1,
+      "alpha": 0.001,
+      "material_sections": [
+        {
+          "y": 15,
+          "width_x_mm": 0.196,
+          "depth_z_mm": 0.416,
+          "length_mm": -0.055
+        },
+        {
+          "y": 30,
+          "width_x_mm": -0.472,
+          "depth_z_mm": -0.387,
+          "length_mm": -0.389
+        },
+        {
+          "y": 45,
+          "width_x_mm": -0.38,
+          "depth_z_mm": -0.661,
+          "length_mm": -0.342
+        },
+        {
+          "y": 65,
+          "width_x_mm": -0.192,
+          "depth_z_mm": -0.912,
+          "length_mm": -0.092
+        },
+        {
+          "y": 90,
+          "width_x_mm": 0.057,
+          "depth_z_mm": -0.034,
+          "length_mm": 0.042
+        },
+        {
+          "y": 120,
+          "width_x_mm": 0,
+          "depth_z_mm": 0,
+          "length_mm": 0
+        }
+      ],
+      "total_axial_span_change_mm": -0.8172392845153809,
+      "mean_perimeter_compensation_mm": 1.0319038038142023,
+      "cut_perimeter_delta_mm": -0.13835036782516852,
+      "physical_hem_delta_mm": -0.11622905731201172,
+      "cut_mean_height_diff_mm": -0.07265533199740659,
+      "cut_width_depth_change_mm": [
+        0.358,
+        -0.331
+      ],
+      "shared_gap_min_mm": 13.99997,
+      "shared_gap_max_drift_mm": 0.00001,
+      "top": {
+        "local_edge_abs_strain_pct": [
+          0.021,
+          0.093,
+          0.338
+        ],
+        "local_edges": 1530,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.089
+      },
+      "bottom": {
+        "local_edge_abs_strain_pct": [
+          0.033,
+          0.135,
+          0.347
+        ],
+        "local_edges": 1336,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.058
+      }
+    },
+    {
+      "shape": "tall_feminine",
+      "amp": 1.5,
+      "diagonal": 1,
+      "alpha": 0.001,
+      "material_sections": [
+        {
+          "y": 15,
+          "width_x_mm": 0.371,
+          "depth_z_mm": -0.684,
+          "length_mm": 0.113
+        },
+        {
+          "y": 30,
+          "width_x_mm": -0.247,
+          "depth_z_mm": -0.34,
+          "length_mm": -0.229
+        },
+        {
+          "y": 45,
+          "width_x_mm": -0.361,
+          "depth_z_mm": -0.479,
+          "length_mm": -0.332
+        },
+        {
+          "y": 65,
+          "width_x_mm": -0.38,
+          "depth_z_mm": -0.051,
+          "length_mm": -0.376
+        },
+        {
+          "y": 90,
+          "width_x_mm": -0.029,
+          "depth_z_mm": -0.025,
+          "length_mm": -0.044
+        },
+        {
+          "y": 120,
+          "width_x_mm": 0,
+          "depth_z_mm": 0,
+          "length_mm": 0
+        }
+      ],
+      "total_axial_span_change_mm": -1.1206865310668945,
+      "mean_perimeter_compensation_mm": 0.7807275722734631,
+      "cut_perimeter_delta_mm": 0.1657224157347592,
+      "physical_hem_delta_mm": 0.316619873046875,
+      "cut_mean_height_diff_mm": -0.049821293081064866,
+      "cut_width_depth_change_mm": [
+        1.029,
+        -0.732
+      ],
+      "shared_gap_min_mm": 13.99997,
+      "shared_gap_max_drift_mm": 0.00002,
+      "top": {
+        "local_edge_abs_strain_pct": [
+          0.02,
+          0.103,
+          0.42
+        ],
+        "local_edges": 1530,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.072
+      },
+      "bottom": {
+        "local_edge_abs_strain_pct": [
+          0.03,
+          0.125,
+          0.428
+        ],
+        "local_edges": 1336,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.067
+      }
+    },
+    {
+      "shape": "short_heavy",
+      "amp": 1.5,
+      "diagonal": 1,
+      "alpha": 0.001,
+      "material_sections": [
+        {
+          "y": 15,
+          "width_x_mm": -0.624,
+          "depth_z_mm": -0.627,
+          "length_mm": -0.177
+        },
+        {
+          "y": 30,
+          "width_x_mm": -0.679,
+          "depth_z_mm": -0.621,
+          "length_mm": -0.408
+        },
+        {
+          "y": 45,
+          "width_x_mm": -0.133,
+          "depth_z_mm": -0.84,
+          "length_mm": -0.105
+        },
+        {
+          "y": 65,
+          "width_x_mm": -0.52,
+          "depth_z_mm": -0.975,
+          "length_mm": -0.329
+        },
+        {
+          "y": 90,
+          "width_x_mm": -0.185,
+          "depth_z_mm": -0.074,
+          "length_mm": 0.08
+        },
+        {
+          "y": 120,
+          "width_x_mm": 0,
+          "depth_z_mm": 0,
+          "length_mm": 0
+        }
+      ],
+      "total_axial_span_change_mm": -0.4443526268005371,
+      "mean_perimeter_compensation_mm": 1.0144144459627567,
+      "cut_perimeter_delta_mm": -0.033914557006298196,
+      "physical_hem_delta_mm": 0.02193450927734375,
+      "cut_mean_height_diff_mm": 0.04542738426727144,
+      "cut_width_depth_change_mm": [
+        -0.584,
+        -0.856
+      ],
+      "shared_gap_min_mm": 13.99997,
+      "shared_gap_max_drift_mm": 0.00001,
+      "top": {
+        "local_edge_abs_strain_pct": [
+          0.023,
+          0.108,
+          0.311
+        ],
+        "local_edges": 1530,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.097
+      },
+      "bottom": {
+        "local_edge_abs_strain_pct": [
+          0.027,
+          0.12,
+          0.387
+        ],
+        "local_edges": 1336,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.076
+      }
+    },
+    {
+      "shape": "broad_muscular",
+      "amp": 1.5,
+      "diagonal": 1,
+      "alpha": 0.001,
+      "material_sections": [
+        {
+          "y": 15,
+          "width_x_mm": -0.282,
+          "depth_z_mm": 0.071,
+          "length_mm": -0.108
+        },
+        {
+          "y": 30,
+          "width_x_mm": -0.567,
+          "depth_z_mm": -0.346,
+          "length_mm": -0.506
+        },
+        {
+          "y": 45,
+          "width_x_mm": -0.235,
+          "depth_z_mm": -0.49,
+          "length_mm": -0.427
+        },
+        {
+          "y": 65,
+          "width_x_mm": -0.113,
+          "depth_z_mm": -0.746,
+          "length_mm": -0.092
+        },
+        {
+          "y": 90,
+          "width_x_mm": 0.077,
+          "depth_z_mm": -0.087,
+          "length_mm": 0.022
+        },
+        {
+          "y": 120,
+          "width_x_mm": 0,
+          "depth_z_mm": 0,
+          "length_mm": 0
+        }
+      ],
+      "total_axial_span_change_mm": -0.1627802848815918,
+      "mean_perimeter_compensation_mm": 0.9605063055641949,
+      "cut_perimeter_delta_mm": -0.0019123938881371316,
+      "physical_hem_delta_mm": -0.06103515625,
+      "cut_mean_height_diff_mm": 0.024686787874594884,
+      "cut_width_depth_change_mm": [
+        -0.184,
+        -0.442
+      ],
+      "shared_gap_min_mm": 13.99997,
+      "shared_gap_max_drift_mm": 0.00001,
+      "top": {
+        "local_edge_abs_strain_pct": [
+          0.021,
+          0.104,
+          0.288
+        ],
+        "local_edges": 1530,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.076
+      },
+      "bottom": {
+        "local_edge_abs_strain_pct": [
+          0.032,
+          0.136,
+          0.461
+        ],
+        "local_edges": 1336,
+        "over_1pct": 0,
+        "max_edge_change_mm": 0.069
+      }
+    }
+  ],
+  "first_failure": [
+    {
+      "case": "strong",
+      "stage": "fit",
+      "summary": {
+        "amp": 1.5,
+        "diagonal": 1,
+        "alpha": 0.001,
+        "material_sections": [
+          {
+            "y": 15,
+            "width_x_mm": 0.196,
+            "depth_z_mm": 0.416,
+            "length_mm": -0.055
+          },
+          {
+            "y": 30,
+            "width_x_mm": -0.472,
+            "depth_z_mm": -0.387,
+            "length_mm": -0.389
+          },
+          {
+            "y": 45,
+            "width_x_mm": -0.38,
+            "depth_z_mm": -0.661,
+            "length_mm": -0.342
+          },
+          {
+            "y": 65,
+            "width_x_mm": -0.192,
+            "depth_z_mm": -0.912,
+            "length_mm": -0.092
+          },
+          {
+            "y": 90,
+            "width_x_mm": 0.057,
+            "depth_z_mm": -0.034,
+            "length_mm": 0.042
+          },
+          {
+            "y": 120,
+            "width_x_mm": 0,
+            "depth_z_mm": 0,
+            "length_mm": 0
+          }
+        ],
+        "total_axial_span_change_mm": -0.8172392845153809,
+        "mean_perimeter_compensation_mm": 1.0319038038142023,
+        "cut_perimeter_delta_mm": -0.13835036782516852,
+        "physical_hem_delta_mm": -0.11622905731201172,
+        "cut_mean_height_diff_mm": -0.07265533199740659,
+        "cut_width_depth_change_mm": [
+          0.358,
+          -0.331
+        ],
+        "shared_gap_min_mm": 13.99997,
+        "shared_gap_max_drift_mm": 0.00001,
+        "top": {
+          "local_edge_abs_strain_pct": [
+            0.021,
+            0.093,
+            0.338
+          ],
+          "local_edges": 1530,
+          "over_1pct": 0,
+          "max_edge_change_mm": 0.089
+        },
+        "bottom": {
+          "local_edge_abs_strain_pct": [
+            0.033,
+            0.135,
+            0.347
+          ],
+          "local_edges": 1336,
+          "over_1pct": 0,
+          "max_edge_change_mm": 0.058
+        }
+      }
+    },
+    {
+      "case": "strong",
+      "stage": "positions",
+      "garment": "top",
+      "changed": 516,
+      "body_gap": {
+        "samples": 3184,
+        "near": 0,
+        "far_certified": 3184,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "new_self": 0,
+      "new_body": 0,
+      "reversed": 0
+    },
+    {
+      "case": "strong",
+      "stage": "positions",
+      "garment": "bottom",
+      "changed": 449,
+      "body_gap": {
+        "samples": 2800,
+        "near": 0,
+        "far_certified": 2800,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "new_self": 0,
+      "new_body": 0,
+      "reversed": 0
+    },
+    {
+      "case": "strong",
+      "stage": "layer/positions",
+      "old": 0,
+      "new": 0,
+      "introduced": 0
+    },
+    {
+      "case": "strong",
+      "stage": "posed",
+      "garment": "top",
+      "changed": 516,
+      "body_gap": {
+        "samples": 3184,
+        "near": 89,
+        "far_certified": 3095,
+        "old_deficit": 88,
+        "new_deficit_total": 87,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 5.5045461205589605,
+        "new_min_exact_subset_mm": 5.4981090133475465
+      },
+      "new_self": 0,
+      "new_body": 0,
+      "reversed": 0
+    },
+    {
+      "case": "strong",
+      "stage": "posed",
+      "garment": "bottom",
+      "changed": 449,
+      "body_gap": {
+        "samples": 2800,
+        "near": 257,
+        "far_certified": 2543,
+        "old_deficit": 244,
+        "new_deficit_total": 243,
+        "introduced_deficit": 7,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 4.847870072341162,
+        "new_min_exact_subset_mm": 4.825529861511884
+      },
+      "new_self": 0,
+      "new_body": 0,
+      "reversed": 0
+    }
+  ],
+  "affected_points": {
+    "strict_8mm_1e_5m_numeric_witnesses": [
+      {
+        "type": "edge midpoint",
+        "old_mm": 8.02622,
+        "new_mm": 7.88586,
+        "move_mm": 0.16035
+      },
+      {
+        "type": "edge midpoint",
+        "old_mm": 8.01197,
+        "new_mm": 7.86988,
+        "move_mm": 0.14794
+      },
+      {
+        "type": "edge midpoint",
+        "old_mm": 7.99104,
+        "new_mm": 7.87486,
+        "move_mm": 0.4869
+      },
+      {
+        "type": "edge midpoint",
+        "old_mm": 8.01507,
+        "new_mm": 7.98584,
+        "move_mm": 0.14227
+      },
+      {
+        "type": "face center",
+        "old_mm": 8.00145,
+        "new_mm": 7.90679,
+        "move_mm": 0.09567
+      },
+      {
+        "type": "face center",
+        "old_mm": 8.02025,
+        "new_mm": 7.83227,
+        "move_mm": 0.19209
+      },
+      {
+        "type": "face center",
+        "old_mm": 8.09642,
+        "new_mm": 7.97611,
+        "move_mm": 0.5065
+      }
+    ]
+  }
+}
