@@ -80,3 +80,33 @@ def test_scheduled_contact_is_order_independent_and_continuous():
         a = plan_foot(legs["left"], PERIOD*(u-1e-5), "left")
         b = plan_foot(legs["left"], PERIOD*(u+1e-5), "left")
         assert np.linalg.norm(a["ankle"]-b["ankle"]) < 1e-4
+
+
+def test_weighted_contact_callback_converges_and_keeps_fixed_targets():
+    from lib.walk_ik_contact import solve_weighted_contacts
+    legs = _legs()
+    order = ("heel", "forefoot", "toe")
+    # Independent, deterministic measurement perturbations stand in for the
+    # sole's real vertex callback, not for a human mesh.
+    perturb = np.array([[.003,-.002,0.], [0.,-.0005,0.], [-.002,-.001,0.]])
+    reference = {side: np.stack([g["heel"],g["forefoot"],g["toe_tip"]])+perturb
+                 for side,g in legs.items()}
+
+    def evaluate(root, solved):
+        return {side:np.stack([q["landmarks"][name] for name in order])+perturb
+                for side,q in solved.items()}
+
+    for phase in (0., .05, .25, .55, .60, .8, 1.):
+        _, _, posed, contacts, info = solve_weighted_contacts(legs, PERIOD*phase, reference,evaluate)
+        assert info["residual_m"]<=1e-6
+        for side,c in contacts.items():
+            assert posed[side][:,1].min()>=FLOOR-1e-6
+            if c["mode"]:
+                np.testing.assert_allclose(c["actual"],c["target"],atol=1e-6)
+    _, first, _, _, _ = solve_weighted_contacts(legs,.8,reference,evaluate)
+    solve_weighted_contacts(legs,3.,reference,evaluate)
+    _, repeat, _, _, _ = solve_weighted_contacts(legs,.8,reference,evaluate)
+    for side in legs:
+        np.testing.assert_array_equal(first[side]["ankle"],repeat[side]["ankle"])
+    with pytest.raises(ValueError,match="did not converge|Unreachable"):
+        solve_weighted_contacts(legs,.25,reference,lambda *_: reference)
