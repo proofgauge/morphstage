@@ -61,14 +61,14 @@ function footPoints(g: FootGeometry,angle: number,toeAngle: number) {
   return {r,tr,toe,points};
 }
 export type Side = 'left'|'right';
-export function planFoot(g: FootGeometry,time: number,side: Side,period=PERIOD,step=STEP,floor=FLOOR,clearance=CLEARANCE) {
-  if ((side!=='left'&&side!=='right')||![time,period,step,floor,clearance].every(Number.isFinite)||time<0||Math.min(period,step,clearance)<=0) throw new Error('Invalid direct walk time or parameters');
+export function planFoot(g: FootGeometry,time: number,side: Side,period=PERIOD,step=STEP,floor=FLOOR,clearance=CLEARANCE,toeRollDeg=20) {
+  if ((side!=='left'&&side!=='right')||![time,period,step,floor,clearance,toeRollDeg].every(Number.isFinite)||time<0||Math.min(period,step,clearance)<=0||toeRollDeg<=0||toeRollDeg>60) throw new Error('Invalid direct walk time or parameters');
   const offset=side==='left'?0:.5, absolute=time/period+offset, slot=Math.floor(absolute+1e-10), phase=Math.max(0,absolute-slot);
   const neutral=g.flat, flat=footPoints(g,neutral,0).points;
   function stance(cycle: number,u: number) {
     let tilt=0,toeAngle=0,contact:'heel'|'toe'='heel';
     if(u<=HEEL_FLAT) tilt=-12*Math.PI/180*(1-smooth(u/HEEL_FLAT));
-    else if(u>=HEEL_RISE) { tilt=20*Math.PI/180*smooth((u-HEEL_RISE)/(TOE_OFF-HEEL_RISE)); toeAngle=-tilt; contact='toe'; }
+    else if(u>=HEEL_RISE) { tilt=toeRollDeg*Math.PI/180*smooth((u-HEEL_RISE)/(TOE_OFF-HEEL_RISE)); toeAngle=-tilt; contact='toe'; }
     const angle=neutral+tilt;
     const shape=footPoints(g,angle,toeAngle);
     const target=add(add(g.ankle,[0,0,2*step*(cycle-offset)+step/2]),flat[contact]);
@@ -114,7 +114,7 @@ export function solveWalkTargets(legs:Record<Side,FootGeometry>,time:number,plan
   return {root,legs:{left:leg('left'),right:leg('right')}};
 }
 
-export function solveWalk(legs:Record<Side,FootGeometry>,time:number,period=PERIOD,step=STEP,floor=FLOOR,clearance=CLEARANCE) {
-  const plans={left:planFoot(legs.left,time,'left',period,step,floor,clearance),right:planFoot(legs.right,time,'right',period,step,floor,clearance)};
+export function solveWalk(legs:Record<Side,FootGeometry>,time:number,period=PERIOD,step=STEP,floor=FLOOR,clearance=CLEARANCE,toeRollDeg=20) {
+  const plans={left:planFoot(legs.left,time,'left',period,step,floor,clearance,toeRollDeg),right:planFoot(legs.right,time,'right',period,step,floor,clearance,toeRollDeg)};
   return solveWalkTargets(legs,time,plans,{left:plans.left.ankle,right:plans.right.ankle},period,step);
 }
