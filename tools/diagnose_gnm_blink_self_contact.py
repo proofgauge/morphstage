@@ -12,7 +12,9 @@ from collections import defaultdict
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 baseline_only = "--baseline-only" in sys.argv
 sparse_only = "--sparse-only" in sys.argv
-sys.argv = [arg for arg in sys.argv if arg not in ("--baseline-only", "--sparse-only")]
+verify_index = "--verify-index" in sys.argv
+use_index = "--index" in sys.argv or verify_index
+sys.argv = [arg for arg in sys.argv if arg not in ("--baseline-only", "--sparse-only", "--index", "--verify-index")]
 if "--no-visibility" not in sys.argv:
     sys.argv.append("--no-visibility")
 cache = runpy.run_path(str(ROOT / "tools" / "diagnose_gnm_blink_cache.py"), run_name="__main__")
@@ -55,9 +57,9 @@ tri=a['parts']['skin'].reshape(-1,3).astype(np.int64)
 active=movable[tri].any(1);all_faces=np.ones(len(tri),bool)
 # Exact same closed AABB + nonadjacent + strict segment tests, processed in batches.
 # Only local cells, explicit oversized fallback.
-def fast_pairs(g,det_threshold=1e-12):
- pos=g[tri].astype(np.float64)-g[0];lower,upper=pos.min(1),pos.max(1)
- ids=np.flatnonzero(active);rlo=lower[ids].min(0);rhi=upper[ids].max(0)
+def candidate_pairs(lower,upper,limited=False):
+ ids=np.flatnonzero(active)
+ rlo=lower[ids].min(0);rhi=upper[ids].max(0)
  second=np.flatnonzero(((lower<=rhi)&(upper>=rlo)).all(1))
  buckets=defaultdict(list);large=[]
  for face in second:
@@ -65,32 +67,65 @@ def fast_pairs(g,det_threshold=1e-12):
   if cells is None:large.append(int(face))
   else:
    for cell in cells:buckets[cell].append(int(face))
- chunks=[]
- for c,faces in buckets.items():
+ chunks=[];n=0
+ for faces in buckets.values():
   faces=np.array(faces,np.int64);lhs=faces[active[faces]]
   if not len(lhs):continue
+  # Bound allocations. Refuse indexing huge envelope cells and use the
+  # original complete search; never silently truncate.
+  if limited and len(lhs)*len(faces)>2_000_000:return None
   fi=np.repeat(lhs,len(faces));fj=np.tile(faces,len(lhs))
   valid=(fi!=fj)&((lower[fi]<=upper[fj])&(upper[fi]>=lower[fj])).all(1)
   fi,fj=fi[valid],fj[valid]
-  if len(fi):chunks.append(np.minimum(fi,fj)*len(tri)+np.maximum(fi,fj))
+  if len(fi):chunks.append(np.minimum(fi,fj)*len(tri)+np.maximum(fi,fj));n+=len(fi)
+  if limited and n>8_000_000:return None
  for face in large:
   candidates=second if active[face] else ids
   candidates=candidates[(candidates!=face)&((lower[candidates]<=upper[face])&(upper[candidates]>=lower[face])).all(1)]
-  if len(candidates):chunks.append(np.minimum(candidates,face)*len(tri)+np.maximum(candidates,face))
- if not chunks:return []
+  if len(candidates):chunks.append(np.minimum(candidates,face)*len(tri)+np.maximum(candidates,face));n+=len(candidates)
+  if limited and n>8_000_000:return None
+ if not chunks:return np.empty(0,dtype=np.int64),np.empty(0,dtype=np.int64)
  pairs=np.unique(np.concatenate(chunks));fi,fj=pairs//len(tri),pairs%len(tri)
- # all nine vertex comparisons, shared vertex exclusion.
- valid=~(tri[fi,:,None]==tri[fj,None,:]).any((1,2));fi,fj=fi[valid],fj[valid]
+ keep=~(tri[fi,:,None]==tri[fj,None,:]).any((1,2))
+ return fi[keep],fj[keep]
+
+def full_pairs(g,threshold=1e-12):
+ pos=g[tri].astype(np.float64)-g[0]
+ fi,fj=candidate_pairs(pos.min(1),pos.max(1))
+ return exact_hits(g,fi,fj,threshold)
+def make_envelope(poses,pad=.00025):
+ lo=np.min(poses,axis=0)-pad;hi=np.max(poses,axis=0)+pad
+ lower=lo[tri].min(1);upper=hi[tri].max(1)
+ # Translate once to fixed source origin so cell coordinates remain local.
+ hits=candidate_pairs(lower-base[0],upper-base[0],limited=True)
+ return lo,hi,hits
+def exact_hits(g,fi,fj,threshold=1e-12):
+ pos=g[tri].astype(np.float64)-g[0];lower,upper=pos.min(1),pos.max(1)
+ keep=((lower[fi]<=upper[fj])&(upper[fi]>=lower[fj])).all(1);fi,fj=fi[keep],fj[keep]
  def segment(start,end,t):
   e1,e2=t[:,1]-t[:,0],t[:,2]-t[:,0];d=end-start;cross=np.cross(d,e2);det=np.einsum('ij,ij->i',e1,cross)
-  ok=np.abs(det)>det_threshold;inv=np.divide(1.,det,out=np.zeros_like(det),where=ok)
+  ok=np.abs(det)>threshold;inv=np.divide(1.,det,out=np.zeros_like(det),where=ok)
   off=start-t[:,0];u=np.einsum('ij,ij->i',off,cross)*inv;q=np.cross(off,e1);v=np.einsum('ij,ij->i',q,d)*inv;u_t=np.einsum('ij,ij->i',e2,q)*inv
   eps=1.e-6;return ok&(u>eps)&(v>eps)&(u+v<1-eps)&(u_t>eps)&(u_t<1-eps)
- hits=np.zeros(len(fi),bool);p,q=pos[fi],pos[fj]
+ found=np.zeros(len(fi),bool);p,q=pos[fi],pos[fj]
  for x,y in ((0,1),(1,2),(2,0)):
-  hits|=segment(p[:,x],p[:,y],q);hits|=segment(q[:,x],q[:,y],p)
- return list(zip(fi[hits].tolist(),fj[hits].tolist()))
+  found|=segment(p[:,x],p[:,y],q);found|=segment(q[:,x],q[:,y],p)
+ return list(zip(fi[found].tolist(),fj[found].tolist()))
 
+index=None
+index_stats={"inside":0,"fallback":0,"seconds":[]}
+
+def indexed_hits(g,index,threshold=1e-12):
+ lo,hi,hits=index
+ if hits is None or np.any(g<lo) or np.any(g>hi):return full_pairs(g,threshold),False
+ return exact_hits(g,hits[0],hits[1],threshold),True
+
+def fast_pairs(g,det_threshold=1e-12):
+ if index is None:return full_pairs(g,det_threshold)
+ st=time.perf_counter();result,inside=indexed_hits(g,index,det_threshold)
+ index_stats["inside" if inside else "fallback"]+=1
+ index_stats["seconds"].append(time.perf_counter()-st)
+ return result
 values,slopes,step=setup_keys([0.,.25,.5,.75,1.])
 
 def path_distance(points,path):
@@ -179,17 +214,41 @@ for phase in keys:
  print('DENSE_KEY',args.actor,float(phase),len(pairs),sum(metrics[4:]),contact,'max corr mm',np.max(np.linalg.norm(g-raw,axis=1))*1000,'passes',passes,flush=True)
  if pairs or any(metrics[4:]) or contact[1] or contact[0]>1e-7:raise RuntimeError("Invalid key, do not continue")
  solved.append(g);rawkeys.append(raw);corr.append((g-raw)[active_ids]);prev=g;prevraw=raw
+
+if use_index:
+ st=time.perf_counter();index=make_envelope(np.array(solved+rawkeys))
+ print("INDEX_BUILD","candidate_pairs",None if index[2] is None else len(index[2][0]),"seconds",time.perf_counter()-st,"bytes",index[0].nbytes+index[1].nbytes+(0 if index[2] is None else sum(x.nbytes for x in index[2])),flush=True)
+ if verify_index:
+  for phase in np.linspace(0,1,9):
+   raw,_,_=cache_dirty_solve(values,slopes,step,float(phase),'pchip')
+   original=full_pairs(raw);accelerated,inside=indexed_hits(raw,index)
+   if original!=accelerated:raise RuntimeError("Index pair mismatch")
+   print("INDEX_RAW_EQUAL",args.actor,float(phase),len(original),inside,flush=True)
+  outside=rawkeys[-1]+np.array([.1,0.,0.])
+  original=full_pairs(outside);accelerated,inside=indexed_hits(outside,index)
+  if original!=accelerated or inside:raise RuntimeError("Expected complete fallback")
+  print("INDEX_FALLBACK_EQUAL",len(original),flush=True)
 corr=np.asarray(corr);sl=pchip_slopes(corr,1/16)
 def corr_interp(phase):
  t=float(phase)*16;idx=min(15,int(t));u=t-idx
  return (2*u**3-3*u**2+1)*corr[idx]+(u**3-2*u**2+u)*sl[idx]/16+(-2*u**3+3*u**2)*corr[idx+1]+(u**3-u**2)*sl[idx+1]/16
-direct_bad=0;max_direct_pairs=0;bad=[];poses=[];rawposes=[];takes=[];maxextra=0;maxpasses=0;vis=[]
+direct_bad=0;max_direct_pairs=0;bad=[];poses=[];rawposes=[];takes=[];paired_full_times=[];paired_index_times=[];rounded_bad=[];rounded_sensitive=[];rounded_max_radial=0.;maxextra=0;maxpasses=0;vis=[]
 for phase in (keys if sparse_only else np.linspace(0,1,61)):
  raw,_,_=cache_dirty_solve(values,slopes,step,float(phase),'pchip');g=raw.copy();g[active_ids]+=corr_interp(phase)
  st=time.perf_counter();initial=fast_pairs(g);max_direct_pairs=max(max_direct_pairs,len(initial))
  if initial or any(fullmetrics(base,g)[4:]) or contact_errors(g)[1]:direct_bad+=1
  idx=min(16,int(np.floor(float(phase)*16+1e-12)))
  final,passes,pairs,metrics,contact=solve_with_prior(g,solved[idx]);takes.append(time.perf_counter()-st);maxpasses=max(maxpasses,passes)
+ 
+ if verify_index:
+  st=time.perf_counter();accelerated,inside=indexed_hits(final,index);paired_index_times.append(time.perf_counter()-st)
+  st=time.perf_counter();original=full_pairs(final);paired_full_times.append(time.perf_counter()-st)
+  if original!=accelerated or original!=pairs:raise RuntimeError("Final sample pair mismatch")
+  rounded=final.astype(np.float32).astype(np.float64)
+  rs=fast_pairs(rounded,1e-15);ct=contact_errors(rounded);rm=fullmetrics(base,rounded)
+  rounded_max_radial=max(rounded_max_radial,ct[0])
+  if rs:rounded_sensitive.append((float(phase),len(rs)))
+  if rs or any(rm[4:]) or ct[1] or ct[0]>1e-7 or np.any(rounded[~movable]!=base[~movable]):rounded_bad.append(float(phase))
  extra=np.max(np.linalg.norm(final-g,axis=1))*1000;maxextra=max(maxextra,float(extra))
  if pairs or any(metrics[4:]) or contact[1] or contact[0]>1e-7 or np.any(final[~movable]!=base[~movable]):
   bad.append(float(phase));print('DENSE_BAD',args.actor,float(phase),len(pairs),sum(metrics[4:]),contact,'extra mm',extra,flush=True)
@@ -200,7 +259,9 @@ def motion_metric(pp):
  pp=np.asarray(pp);return np.max(np.linalg.norm(np.diff(pp,axis=0),axis=2))*1000,np.max(np.linalg.norm(np.diff(pp,n=2,axis=0),axis=2))*1000
 print('DENSE_SUMMARY',args.actor,'direct_bad',direct_bad,'max_direct_pairs',max_direct_pairs,'bad final',bad,'max extra mm',maxextra,'raw motion mm',motion_metric(rawposes),'solved motion mm',motion_metric(poses),'max passes',maxpasses,'median/p95 s',np.quantile(takes,[.5,.95]).tolist(),'peak_visibility',vis,flush=True)
 
-self_contact_sample_gate = not bad and not sparse_only
+if verify_index:
+ print("INDEX_RESULT",args.actor,"inside",index_stats["inside"],"fallback",index_stats["fallback"],"paired full median/p95 s",np.quantile(paired_full_times,[.5,.95]).tolist(),"paired index median/p95 s",np.quantile(paired_index_times,[.5,.95]).tolist(),"rounded_bad",rounded_bad,"rounded_sensitive",rounded_sensitive,"rounded_max_radial_m",rounded_max_radial,flush=True)
+self_contact_sample_gate = not bad and not sparse_only and not rounded_bad
 self_contact_closed_visibility = vis
 self_contact_peak_closed = bool(vis) and all(not any(counts) for _, counts in vis)
 
