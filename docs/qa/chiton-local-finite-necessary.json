@@ -1,0 +1,205 @@
+{
+  "parent": "4bf3e9d7557a92f1d562874aca06dbc0d311d955",
+  "scope": "One local vertex in previously rejected fixed-slot projection, actual Greek chiton athletic ordered frame2; prior candidate replay only for measurement. Old fixed-reference boundary held fixed.",
+  "disposition": "EMPTY local absolute 8 mm clearance model (fixed boundary proof); no global garment impossibility or relative no-new conclusion",
+  "records": [
+    {
+      "phase": "oracles",
+      "positive_full_gap_mm": 24.999999999999996,
+      "negative_edge_interior_hit": 1,
+      "mirrored_same_edges_orientation_rejected": true,
+      "finite_distance_box_rejected": true
+    },
+    {
+      "phase": "actual_previous_witness",
+      "old_crossings": 80,
+      "new_crossings": 76,
+      "new_crossing_pairs": 73,
+      "introduced_8mm": 186,
+      "reversed_faces": 7,
+      "reversed_face_ids": [
+        535,
+        537,
+        611,
+        616,
+        617,
+        690,
+        696
+      ],
+      "overlap_faces": [],
+      "chosen_face": 614,
+      "chosen_face_new_pairs": 48,
+      "chosen_face_reversed": false,
+      "one_free_material_vertex": 307,
+      "chosen_vertex_candidate_displacement_mm": 144.05576603553232,
+      "fixed_boundary_ids": [
+        267,
+        268,
+        306,
+        308,
+        346,
+        347
+      ],
+      "incident_faces": [
+        533,
+        534,
+        535,
+        612,
+        613,
+        614
+      ],
+      "incident_reversed_faces": [
+        535
+      ],
+      "one_vertex_incident_new_crossing_pairs": 73,
+      "material_rest_hash": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "body_clearance_mm": 8,
+      "other_layer_clearance_mm": 6,
+      "source_shell_gap_mm": 14,
+      "target_is_source_shell": false
+    },
+    {
+      "phase": "fixed_material_required_bounds",
+      "edge_count": 6,
+      "face_count": 6,
+      "edge_max_log": 1.4665141357446871,
+      "edge_p95_log": 0.009710231460179115,
+      "at_least_incident_within_p95": 0,
+      "edge_lower_mm_min": 15.788298914745576,
+      "edge_upper_mm_max": 451.7623699116495,
+      "double_area_log_max": 2.392006206760983,
+      "double_area_p95_log": 0.0074123108798969176,
+      "at_least_incident_area_within_p95": 0,
+      "existing_old_center_satisfies_material_and_orientation": true,
+      "rejected_candidate_incident_edge_max_log": 1.7170941872121743,
+      "rejected_candidate_incident_area_max_log": 2.8022568355599486,
+      "old_center_in_box": true,
+      "initial_box_width_mm": [
+        433.73584401366105,
+        395.12510523495024,
+        548.6762329965527
+      ],
+      "baseline_already_failed_absolute_cloth": true
+    },
+    {
+      "phase": "fixed_boundary_finite_body",
+      "segments": [
+        {
+          "edge": [
+            267,
+            268
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            267,
+            306
+          ],
+          "near_pairs": 47,
+          "below": 0,
+          "strict_crossings": 0,
+          "strict_crossing_witnesses": [],
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            268,
+            308
+          ],
+          "near_pairs": 6,
+          "below": 2,
+          "strict_crossings": 0,
+          "strict_crossing_witnesses": [],
+          "min_if_near_mm": 7.84267910078454,
+          "body_face": 14764
+        },
+        {
+          "edge": [
+            306,
+            346
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            308,
+            347
+          ],
+          "near_pairs": 318,
+          "below": 21,
+          "strict_crossings": 2,
+          "strict_crossing_witnesses": [
+            {
+              "body_face": 14693,
+              "segment_fraction": 0.4468334363245075,
+              "minimum_barycentric": 0.06945197594288621,
+              "residual_mm": 0
+            },
+            {
+              "body_face": 14792,
+              "segment_fraction": 0.04244388325250381,
+              "minimum_barycentric": 0.06826973920425633,
+              "residual_mm": 0
+            }
+          ],
+          "min_if_near_mm": 0,
+          "body_face": 14693
+        },
+        {
+          "edge": [
+            346,
+            347
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        }
+      ],
+      "any_fixed_edge_below_8mm": true,
+      "body_triangle_count": 63496,
+      "existing_body_pair_numeric_margin_mm": 0.01,
+      "distinct_boundary_deficient_edges": 2,
+      "strict_edge_interior_hits": 2
+    },
+    {
+      "phase": "necessary_decision",
+      "result": "EMPTY_LOCAL_ABSOLUTE_CLEARANCE_MODEL",
+      "reason": "fixed edge is part of every incident finite triangle and already lies below 8 mm independently of free vertex",
+      "necessary_box_search_needed": false,
+      "at_least_additional_boundary_vertex_count": 1,
+      "minimal_cardinality_release_sets": [
+        [
+          308
+        ]
+      ],
+      "inclusion_minimal_release_sets": [
+        [
+          308
+        ],
+        [
+          268,
+          347
+        ]
+      ],
+      "release_necessary_not_sufficient": true,
+      "only_one_vertex_fixed_boundary_model": true,
+      "other_layers_not_recomputed": true,
+      "source_shell_14mm_not_applicable_to_this_layer": true,
+      "layer6_and_other_shell14_remain_requirements": true,
+      "global_cloth_impossibility_not_inferred": true,
+      "no_new_displacement_or_runtime_solver": true
+    }
+  ]
+}
