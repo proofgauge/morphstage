@@ -50,7 +50,7 @@ def legacy_height_band(asset,morphs,bind,scene):
     return min(height)-float(bind[hips,1]),max(height)-float(bind[hips,1])
 
 
-def roll_geometry(asset,g,bind,*,include_semantics=False):
+def roll_geometry(asset,g,bind,*,include_semantics=False,include_reference=False):
     """Actual neutral source region membership; actual morphed landmarks."""
     neutral=asset["positions"][g["ids"]]
     low=neutral[:,1]<=float(neutral[:,1].min())+.04
@@ -91,6 +91,9 @@ def roll_geometry(asset,g,bind,*,include_semantics=False):
                                   "actual_distal_to_toe_m":float(g["rest_points"][i,2]-g["toe"][2]),
                                   "fore_gap_m":float(points[regions["toe"],1].min()-points[i,1])}
         return offset,region
+    if include_reference:
+        return ankle_offset,{"flat_relative":flat-base,"flat_pitch":float(calibrated["flat"]),
+                             "neutral_regions":regions,"toe_weight":toe_weight}
     return ankle_offset
 
 
