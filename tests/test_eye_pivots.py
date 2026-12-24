@@ -1,5 +1,6 @@
 """Numbers only: these synthetic pivot fixtures are not a body or visual evidence."""
 import numpy as np
+import pytest
 from blender.lib.gnm_io import actor_eye_asset
 
 
@@ -16,13 +17,26 @@ def test_legacy_identity_and_nonaccumulating_actor_eye_bind():
     assert np.array_equal(cache["joint_bind"], np.arange(12).reshape(4, 3))
 
 
+
+def test_finite_eye_endpoints_that_overflow_when_combined_are_rejected():
+    base = np.zeros((3, 3), dtype=np.float32)
+    delta = np.full((2, 2, 3), np.finfo(np.float32).max, dtype=np.float32)
+    asset = {"joint_bind": base, "manifest": {"morphs": ["height", "face_depth"]},
+             "eye_bind": ([1, 2], delta, base)}
+    assert np.isfinite(actor_eye_asset(asset, {"height": 1})["joint_bind"]).all()
+    with pytest.raises(ValueError, match="Non-finite GNM actor eye bind"):
+        actor_eye_asset(asset, {"height": 1, "face_depth": 1})
+    for value in (float("nan"), float("inf"), 1e40):
+        with pytest.raises(ValueError, match="Non-finite GNM eye bind weight"):
+            actor_eye_asset(asset, {"height": value})
+    assert np.array_equal(asset["joint_bind"], np.zeros((3, 3), np.float32))
+
+
 def test_real_pack_optional_eye_contract_rejects_invalid_data(tmp_path):
     """Exercise the actual installed official mesh; only numeric validator data is synthetic."""
     import json
     import shutil
     import struct
-
-    import pytest
 
     from blender.lib.gnm_io import GNM_DIR, load_gnm_asset
 

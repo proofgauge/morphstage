@@ -7,6 +7,8 @@ import shutil
 import struct
 from pathlib import Path
 
+import pytest
+
 from tools import check_gnm_pack as checker
 
 
@@ -206,3 +208,24 @@ def test_optional_pupil_extension_rejects_malformed_containment(tmp_path):
     data_path.write_bytes(data)
     _, errors = _check_fixture(directory)
     assert any("pupil/iris/eye source mask containment" in e for e in errors)
+
+@pytest.mark.parametrize("bad_name", [{"eye": 1}, ["eye"]])
+def test_optional_eye_checker_reports_non_string_joint_names(tmp_path, bad_name):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    manifest_path = directory / "body.json"
+    body = json.loads(manifest_path.read_text(encoding="utf-8"))
+    data_path = directory / "body.bin"
+    data = bytearray(data_path.read_bytes())
+    data.extend(bytes((-len(data)) % 4))
+    offset = len(data)
+    data.extend(bytes(24))
+    body["chunks"]["eyeBindDeltas"] = {
+        "offset": offset, "bytes": 24, "dtype": "float32", "shape": [1, 2, 3],
+    }
+    body["jointNames"] = ["left_eye", bad_name, "right_eye"]
+    manifest_path.write_text(json.dumps(body), encoding="utf-8")
+    data_path.write_bytes(data)
+    _, errors = _check_fixture(directory)
+    assert any("invalid jointNames list" in error for error in errors)
+    assert any("ambiguous or invalid ocular bind joint contract" in error for error in errors)

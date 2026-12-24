@@ -150,11 +150,12 @@ def check_pack(
             errors.append(f"{directory}: mesh counts {counts!r}; expected {expected_counts!r}")
         vertices, triangles, joints = expected_counts
         names = manifest.get("jointNames")
-        if (
-            not isinstance(names, list) or len(names) != joints
-            or any(not isinstance(name, str) or not name for name in names)
-            or len(set(names)) != joints
-        ):
+        valid_joint_names = (
+            isinstance(names, list) and len(names) == joints
+            and all(isinstance(name, str) and name for name in names)
+            and len(set(names)) == joints
+        )
+        if not valid_joint_names:
             errors.append(f"{directory}: invalid jointNames list")
         if rig is not None:
             parents = rig.get("parents")
@@ -202,7 +203,7 @@ def check_pack(
             expected_eye = ("float32", [len(expected_groups["morphs"]), 2, 3])
             required["eyeBindDeltas"] = expected_eye
             if ("jointMorphs" in manifest or any(k.startswith("joint_morph_") for k in chunks)
-                    or not isinstance(names, list) or not {"left_eye", "right_eye"}.issubset(names)):
+                    or not valid_joint_names or not {"left_eye", "right_eye"}.issubset(names)):
                 errors.append(f"{directory}: ambiguous or invalid ocular bind joint contract")
             if chunks["eyeBindDeltas"] == expected_eye:
                 with (directory / "body.bin").open("rb") as stream:

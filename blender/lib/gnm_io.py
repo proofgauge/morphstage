@@ -184,11 +184,17 @@ def actor_eye_asset(asset: dict, morphs: dict[str, float]) -> dict:
         return asset
     ids, deltas, neutral = asset["eye_bind"]
     bind = neutral.copy()
-    for name, delta in zip(asset["manifest"]["morphs"], deltas, strict=True):
-        x = float(morphs.get(name, 0.5 if name in BIPOLAR else 0.0))
-        weight = np.float32((x - 0.5) * 2 if name in BIPOLAR else x)
-        if weight:
-            bind[ids] += delta * weight
+    # Individual finite f32 endpoints can still overflow when combined.
+    with np.errstate(over="ignore", invalid="ignore"):
+        for name, delta in zip(asset["manifest"]["morphs"], deltas, strict=True):
+            x = float(morphs.get(name, 0.5 if name in BIPOLAR else 0.0))
+            weight = np.float32((x - 0.5) * 2 if name in BIPOLAR else x)
+            if not np.isfinite(weight):
+                raise ValueError("Non-finite GNM eye bind weight")
+            if weight:
+                bind[ids] += delta * weight
+    if not np.isfinite(bind).all():
+        raise ValueError("Non-finite GNM actor eye bind")
     return {**asset, "joint_bind": bind}
 
 

@@ -247,11 +247,14 @@ export function actorEyeAsset(asset: GnmAsset, morphs: Record<string, number>): 
   asset.manifest.morphs.forEach((name, m) => {
     const x = morphs[name] ?? (bipolar.has(name) ? 0.5 : 0);
     const w = Math.fround(bipolar.has(name) ? (x - 0.5) * 2 : x);
+    if (!Number.isFinite(w)) throw new Error('Non-finite GNM eye bind weight.');
     if (!w) return;
     for (let side = 0; side < 2; side++) for (let axis = 0; axis < 3; axis++) {
       bind[ids[side] * 3 + axis] += Math.fround(deltas[m * 6 + side * 3 + axis] * w);
     }
   });
+  // Individual finite f32 endpoints can still overflow when combined.
+  if (bind.some(value => !Number.isFinite(value))) throw new Error('Non-finite GNM actor eye bind.');
   return { ...asset, jointBind: bind };
 }
 
