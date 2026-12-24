@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from .business_sleeve import business_top_faces
+from .sport_pattern import sport_pattern_faces
 from .chiton_lower import SPEC as CHITON_LOWER_SPEC, build_chiton_lower
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -489,7 +490,11 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
 
     if preset == "minimal_base":
         add_shell("briefs", lambda p: (p[:, 1] > 0.86) & (p[:, 1] < 1.02) & (np.abs(p[:, 0]) < 0.18), "secondary")
-    elif preset in {"casual_tee_jeans", "hoodie_joggers", "sport_set", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
+    elif preset == "sport_set":
+        top_faces, bottom_faces = sport_pattern_faces(asset, sleeve)
+        add_shell("top", None, face_mask=top_faces)
+        add_shell("bottom", None, "secondary", face_mask=bottom_faces)
+    elif preset in {"casual_tee_jeans", "hoodie_joggers", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y
         neck_top = 1.505 if preset in {"hoodie_joggers", "overcoat", "trench_coat"} else 1.488
         if preset == "business_suit":
@@ -510,8 +515,6 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
             add_shell("skirt", lambda p: (p[:, 1] > hem_y) & (p[:, 1] < 1.02) & (np.abs(p[:, 0]) < 0.22), "secondary")
         elif preset not in {"minimal_base"}:
             pant_hem = 0.10 if hem > 0.7 else (0.48 if hem > 0.4 else 0.62)
-            if preset == "sport_set":
-                pant_hem = 0.58
             bottom_skin = _business_bottom_skin_mask(asset) if preset == "business_suit" else None
             add_shell(
                 "bottom", lambda p, ph=pant_hem: (p[:, 1] > ph) & (p[:, 1] < 1.04),

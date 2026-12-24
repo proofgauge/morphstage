@@ -82,6 +82,17 @@ sleeve construction, constant sleeve arc length/width after LBS and collision,
 or a correctly simulated shoulder/cloth seam. Other outfit generators and the
 existing collision clearance rules are unchanged.
 
+For `sport_set`, the tee and shorts are selected on the neutral source mesh,
+not by the current morphed or pose-corrected Y coordinate. The tee collar
+excludes head/neck-dominant and head-mask sources, while retaining shoulder
+coverage. Sleeve length follows the bind shoulder–elbow–wrist chain; hand
+and finger sources are excluded even if positioned at shirt or shorts
+height. The shorts remain the preset's short style, cut at 80% of the bind
+thigh length, above the knee. A shared bind hips–spine waist band gives an
+overlap between shirt hem and shorts waist across shape changes. These
+source-weight and geometric style rules do not represent sewn clothing,
+a clinical segmentation, or a cloth simulation. Other presets are unchanged.
+
 Accessories include `staff` (classical wood staff) and `cane` (modern cane). Both plant on the ground and follow the chosen hand.
 
 ## character.skin
