@@ -1,6 +1,6 @@
 # CPU free-hem dynamics experiment (not connected to the renderer)
 
-**Unverified tuning candidate.** The current GNM wardrobe path builds, skins, applies
+**Isolated curvature candidate; formal CI pending.** The current GNM wardrobe path builds, skins, applies
 time-dependent wind and projects cloth anew at each sampled time. It does not
 integrate garment velocity or contact history. The real sparse chiton
 observation showed frame-local knee corrections and same-time differences
@@ -10,7 +10,7 @@ or a phase shift cannot fix that structural limitation.
 This branch introduces an independent numeric strip and moving spherical
 contact proxy, not a replacement human mesh. It does not change GNM, existing
 wardrobe or production animation/collision entry points, scene schemas, CI
-workflows or existing quality thresholds. The initial isolated trial was measured in public CI and did not pass its lag gate; the tuning below remains unverified.
+workflows or existing quality thresholds. The initial isolated trial was measured in public CI and did not pass its lag gate. Subsequent numeric read-only experiments measured the curvature candidate below; they are not a production garment or formal CI pass.
 
 ## Model and references
 
@@ -19,7 +19,7 @@ defines a connected 5-by-9 vertex sheet with an open, freely moving lower
 edge. Its top row is pinned. The solver keeps positions and velocities,
 integrates gravity and damping at fixed integer ticks of 1/120 second,
 and projects compliant structural and shear distances plus more compliant
-two-hop bending-distance proxies. The separate stretch/bend treatment is
+three-point bending-curvature proxies. The separate stretch/bend treatment is
 motivated by [Provot (1995)](https://graphicsinterface.org/proceedings/gi1995/gi1995-17/);
 the compliant constraints use the XPBD update principle in
 [Macklin, Müller and Chentanez (2016)](https://mmacklin.com/xpbd.pdf).
@@ -35,7 +35,7 @@ cloth-body and cloth-cloth friction is described by
 [Li et al. (2018)](https://doi.org/10.1145/3197517.3201308); this prototype's
 approximation is not that solver or exact Coulomb friction. Contact checks
 are discrete at fixed substeps, not continuous collision detection.
-Self-contact, full bending/anisotropic material modeling and cloth-layer
+Self-contact, full dihedral bending/anisotropic material modeling and cloth-layer
 interaction are not implemented.
 
 Python and TypeScript use the same topology, settings, constraint traversal,
@@ -45,42 +45,66 @@ again and return copies. Requested display cadence never changes the
 integration step. This deliberately simple replay does not address production
 checkpoint performance or the existing pose/plant/wind sampling state.
 
-## Measured initial trial and isolated tuning hypothesis
+## Measured failure, causal model correction and retained gates
 
-The original coefficient set (`bend_compliance = 0.00025`) was run in
+The original coefficient set (two-hop chord distances, bending compliance
+0.00025) was run in
 [PR #7, Studio CI 51603771021](https://github.com/proofgauge/morphstage/actions/runs/51603771021)
-with the original fixed-duration contact fixture. The two pulse cases failed
-the **unchanged** peak-delay gate; the replay case passed. The logged TypeScript
-measurements were:
+with the original fixed contact pulses. It failed the unchanged 2–18-tick lag
+gate (25/22); the other metric values, including nonpenetration, were within
+their bounds. The first tuning candidate changed bending compliance to
+0.00010 while retaining the same two-hop model. Actual Python 3.12.16/NumPy
+2.3.5 read-only numeric checks on the exact saved solver and JSON agreed with
+TypeScript; this made the lag 27/22, not better.
 
-| Pulse (ticks) | Peak lag (ticks) | Peak hem response (m) | Sampled triangle min gap (m) | Max stretch | Final response / peak |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 48 | 25 | 0.102951 | 0 | 1.034282 | 0.1001 |
-| 72 | 22 | 0.093544 | 0 | 1.027981 | 0.0832 |
+Read-only exploratory calculations using Node 24's built-in TypeScript
+transform and a separate JSON module reproduced the original Studio values.
+Changing only damping from 3.5/s to 7 or 10/s reduced response amplitude and
+tail but not the 48-tick lag (25/21 for both pulses). Correcting uniform
+per-vertex mass to relative lumped triangle area did not improve the lag
+(28/24 at original damping; 28/25 and 29/25 at the two higher damping
+coefficients). Those experiments are not adopted.
 
-Both precontact differences and pin errors were zero. These are observed
-initial-trial metrics, not a successful full acceptance run. The failed lag
-corresponds to approximately 208/183 ms, exceeding the original 150 ms target.
+The straight uniform strip's two-hop **chord length** responds quadratically
+to small transverse middle-vertex deflection. Replace only that proxy with
+a three-point curvature norm
 
-This tuning candidate makes **one** change to the material proxy:
-`bend_compliance = 0.00010`. In the 120 Hz XPBD distance update this changes
-the two-hop bending proxy's scaled compliance from 3.6 to 1.44. The increased
-restoring stiffness is intended to improve the transmission and recovery of
-the contact-driven deformation through the connected sheet. It remains much
-more compliant than structural/shear distances (over 333 times the shear
-compliance). This is an engineering hypothesis for this isolated mechanism,
-not a measured material coefficient, and the actual lag direction and size
-must be tested. The two-hop proxy is not a true dihedral bending model.
+`C = ||x_i - 2 x_m + x_j|| - ||r_i - 2 r_m + r_j||`.
 
-Mass, damping, contact law, topology, forcing trajectory, time convention,
-iterations and all gates remain fixed. No phase offset, forced hem motion,
-post-selection of pulse durations or change to the lag range is introduced.
-Repeat both contact/control pulses, all clearance/stretch/decay/finite/pin
-checks and replay tests in both runtimes on this exact candidate. Report any
-failure instead of weakening the gate. The candidate has not yet been run.
-Even if these tests pass, it is not evidence of inertial motion on the actual
-GNM garment.
+For the original equally spaced flat rest rows, the second term is zero up
+to floating-point round-off. Along the normalized second-difference direction,
+the gradients of the first term are `(n, -2n, n)`: translation invariant,
+rotation invariant, and first-order in a small bend. The XPBD denominator is
+`w_i + 4 w_m + w_j + compliance/dt²`; the corresponding displacements
+preserve the pin inverse-mass convention. The structural/shear constraints,
+masses, damping, contact response, traversal, pulses, topology, fixture and
+all acceptance thresholds are unchanged. This is still a regular-lattice
+curvature proxy, not a calibrated textile or a general curved-rest hinge.
 
+Measured TypeScript numeric trials (not Vitest/typecheck):
+
+| Curvature proxy compliance | 48/72 tick peak lag | 48/72 tick max stretch |
+| ---: | ---: | ---: |
+| .001 | 25 / 21 | 1.03328 / 1.02521 |
+| .0005 | 24 / 20 | 1.03017 / 1.02154 |
+| .00025 | 21 / 17 | 1.02508 / 1.01663 |
+| .00015 | 18 / 14 | 1.02043 / 1.01316 |
+| .00010 | 16 / 11 | 1.01759 / 1.01117 |
+
+Retain .00010: it is the previously chosen hypothesis coefficient, now used
+in the corrected physical proxy, with a margin inside the unchanged target.
+Both pulses gave zero sampled triangle min gap, pin/precontact difference
+zero, peak hem response 0.15637/0.13343m, and final/peak magnitude
+0.0980/0.0808. All other existing numeric gates passed in that exploration.
+No lag result was forced by directly moving the hem.
+
+Python mirrors the same constraint equations and ordering. The focused
+existing Python/Studio tests and byte-identical seek/replay gate remain
+mandatory on this exact code. The actual GNM integration, self-collision,
+material calibration, visual quality, real-body motion and runtime budget
+are still open. Do not adopt a failed gate or extrapolate the synthetic
+pulse lag to an actual chiton.
+ 
 ## Numerical acceptance before any real garment integration
 
 Run the isolated tests only in an authorized environment:
