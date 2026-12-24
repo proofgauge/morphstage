@@ -1,0 +1,211 @@
+{
+  "boundary_and_invalid_controls": {
+    "ambiguous_float_nan_inf": "HOLD whole batch; no partial candidate list",
+    "degenerate_far": "distance-cull is safe but geometry HOLD",
+    "degenerate_near": "HOLD with candidate retained",
+    "duplicate_id": "HOLD",
+    "empty_exact_input": "zero candidates (not physical acceptance)",
+    "midstep_degenerate": "candidate preserved; narrow area HOLD",
+    "self_all_pairs": {
+      "adjacent_shared_edge_retained": true,
+      "brute_set_equal": true,
+      "no_silent_exemption": true,
+      "pairs": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ]
+    },
+    "touch_axis_0_gap_6": "inclusive candidate; narrow clear; exact rational beyond culled",
+    "touch_axis_0_gap_8": "inclusive candidate; narrow clear; exact rational beyond culled",
+    "touch_axis_1_gap_6": "inclusive candidate; narrow clear; exact rational beyond culled",
+    "touch_axis_1_gap_8": "inclusive candidate; narrow clear; exact rational beyond culled",
+    "touch_axis_2_gap_6": "inclusive candidate; narrow clear; exact rational beyond culled",
+    "touch_axis_2_gap_8": "inclusive candidate; narrow clear; exact rational beyond culled"
+  },
+  "scope": "ours linear endpoint triangle paths, exact rational swept AABB, mm, no simulation",
+  "small_full_reference": {
+    "6": {
+      "all_pairs": 64,
+      "brute_aabb_set_equal": true,
+      "candidate_count": 4,
+      "candidate_narrow": {
+        "0:100": {
+          "reason": "exact sampled finite distance below offset",
+          "status": "VIOLATION_WITNESS",
+          "witness_t": "1/4"
+        },
+        "1:101": {
+          "reason": "exact sampled finite distance below offset",
+          "status": "VIOLATION_WITNESS",
+          "witness_t": "0"
+        },
+        "2:102": {
+          "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+          "status": "CERTIFIED_CLEAR",
+          "witness_t": null
+        },
+        "6:106": {
+          "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+          "status": "CERTIFIED_CLEAR",
+          "witness_t": null
+        }
+      },
+      "candidate_pairs": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          6,
+          106
+        ]
+      ],
+      "discarded_narrow_counts": {
+        "CERTIFIED_CLEAR": 60,
+        "HOLD": 0,
+        "VIOLATION_WITNESS": 0
+      },
+      "exact_narrow_all_counts": {
+        "CERTIFIED_CLEAR": 62,
+        "HOLD": 0,
+        "VIOLATION_WITNESS": 2
+      },
+      "input_order_invariant": true,
+      "peak_active": 2,
+      "x_tests": 8
+    },
+    "8": {
+      "all_pairs": 64,
+      "brute_aabb_set_equal": true,
+      "candidate_count": 6,
+      "candidate_narrow": {
+        "0:100": {
+          "reason": "exact sampled finite distance below offset",
+          "status": "VIOLATION_WITNESS",
+          "witness_t": "1/4"
+        },
+        "1:101": {
+          "reason": "exact sampled finite distance below offset",
+          "status": "VIOLATION_WITNESS",
+          "witness_t": "0"
+        },
+        "2:102": {
+          "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+          "status": "CERTIFIED_CLEAR",
+          "witness_t": null
+        },
+        "3:103": {
+          "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+          "status": "CERTIFIED_CLEAR",
+          "witness_t": null
+        },
+        "5:105": {
+          "reason": "exact sampled finite distance below offset",
+          "status": "VIOLATION_WITNESS",
+          "witness_t": "0"
+        },
+        "6:106": {
+          "reason": "entire interval certified by conservative lower bounds; no cloth material claim",
+          "status": "CERTIFIED_CLEAR",
+          "witness_t": null
+        }
+      },
+      "candidate_pairs": [
+        [
+          0,
+          100
+        ],
+        [
+          1,
+          101
+        ],
+        [
+          2,
+          102
+        ],
+        [
+          3,
+          103
+        ],
+        [
+          5,
+          105
+        ],
+        [
+          6,
+          106
+        ]
+      ],
+      "discarded_narrow_counts": {
+        "CERTIFIED_CLEAR": 58,
+        "HOLD": 0,
+        "VIOLATION_WITNESS": 0
+      },
+      "exact_narrow_all_counts": {
+        "CERTIFIED_CLEAR": 61,
+        "HOLD": 0,
+        "VIOLATION_WITNESS": 3
+      },
+      "input_order_invariant": true,
+      "peak_active": 2,
+      "x_tests": 8
+    }
+  },
+  "synthetic_aabb_only_scale": {
+    "cross_6": {
+      "all_pairs": 9216,
+      "brute_aabb_seconds": 0.083829612001864,
+      "candidate_count": 48,
+      "candidate_set_equal": true,
+      "peak_active": 16,
+      "sweep_aabb_seconds": 0.008268227000371553,
+      "x_overlap_checks": 768
+    },
+    "cross_8": {
+      "all_pairs": 9216,
+      "brute_aabb_seconds": 0.03405360900069354,
+      "candidate_count": 48,
+      "candidate_set_equal": true,
+      "peak_active": 16,
+      "sweep_aabb_seconds": 0.005848742002854124,
+      "x_overlap_checks": 768
+    },
+    "self_6": {
+      "all_pairs": 4560,
+      "brute_aabb_seconds": 0.016988131999823963,
+      "candidate_count": 0,
+      "candidate_set_equal": true,
+      "peak_active": 8,
+      "sweep_aabb_seconds": 0.002793404997646576,
+      "x_overlap_checks": 336
+    },
+    "self_8": {
+      "all_pairs": 4560,
+      "brute_aabb_seconds": 0.017814049002481624,
+      "candidate_count": 0,
+      "candidate_set_equal": true,
+      "peak_active": 8,
+      "sweep_aabb_seconds": 0.0024709919998713303,
+      "x_overlap_checks": 336
+    }
+  },
+  "whole_fixture_seconds": 4.882364208999206
+}
