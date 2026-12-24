@@ -1,0 +1,92 @@
+{
+  "all_seconds": 48.735010568998405,
+  "cloth_material_faces_procedural": [
+    535,
+    536,
+    537,
+    614,
+    615,
+    616,
+    880,
+    900,
+    920,
+    940
+  ],
+  "diagnostic_nearest_queries": 1149529,
+  "fps": 24,
+  "frame_eval_seconds": [
+    9.989132194998092,
+    14.32519446600054,
+    12.851227713999833
+  ],
+  "full_limited_chart": {
+    "all_pairs": 7000,
+    "body_knee_faces": 700,
+    "broad_status": "CANDIDATES_ONLY",
+    "brute_seconds": 0.063261715000408,
+    "brute_set_equal": true,
+    "candidate_count": 1718,
+    "cloth_faces": 10,
+    "degenerate_endpoint_counts": [
+      0,
+      0
+    ],
+    "sweep_seconds": 0.11500298899773043,
+    "sweep_x_checks": 2872
+  },
+  "official_license_revision": "69a73d4e70c0daacdb2af9e71cc8e52260868781",
+  "official_source_weights_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "ordered_frames": [
+    0,
+    1,
+    2
+  ],
+  "original_grid_oracle_checks": 4473,
+  "pack_body_sha256": "c1ec9ca8c8fe7735e3b7a1e2b68a61376e4b341823dd3e838e46b638e0cd7fc1",
+  "pack_parts_sha256": "bb435cb223ef68f107b9bc09e11a51221a8f9b504c9097b70408f78a87c322e4",
+  "physical_verdict": "HOLD: actual trajectory between stored frames unknown; no fit/dynamics change",
+  "queried_adjacent_frames": [
+    1,
+    2
+  ],
+  "representation": "exact rational of finite stored float32/64 metres times 1000, LINEAR surrogate only",
+  "runtime_source_blobs_checked": 16,
+  "small_narrow_reference": {
+    "all_pairs": 80,
+    "body_faces": 8,
+    "broad_status": "CANDIDATES_ONLY",
+    "candidate_count": 26,
+    "candidate_linear_proxy_status_counts": {
+      "CERTIFIED_CLEAR": 11,
+      "HOLD": 8,
+      "VIOLATION_WITNESS": 7
+    },
+    "candidate_set_equal": true,
+    "cloth_faces": 10,
+    "discarded_linear_proxy_status_counts": {
+      "CERTIFIED_CLEAR": 54,
+      "HOLD": 0,
+      "VIOLATION_WITNESS": 0
+    },
+    "endpoint_distance_less_7_99_counts_frames_1_2": [
+      0,
+      7
+    ],
+    "endpoint_distance_less_8_counts_frames_1_2": [
+      0,
+      7
+    ],
+    "endpoint_exact_zero_distance_counts_frames_1_2": [
+      0,
+      6
+    ],
+    "linear_proxy_violations_with_clear_endpoints": 0,
+    "narrow_all_pairs_seconds": 8.370072131998313,
+    "narrow_depth_budget": 5,
+    "narrow_interval_budget_per_pair": 63,
+    "selected_endpoint_intersection_body_faces": 4,
+    "selection_cap": 256,
+    "selection_exact_queries": 59
+  },
+  "source_commit": "ea376cb346b2c20949462996462a7499c18d5333"
+}
