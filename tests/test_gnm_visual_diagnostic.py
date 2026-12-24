@@ -13,6 +13,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "blender"))
 from lib.character import evaluate_character  # noqa: E402
+from lib.collide import BODY_CLEARANCE, source_gaps  # noqa: E402
+from lib.lbs import skin_normals  # noqa: E402
+from lib.orient import orient_points  # noqa: E402
 from lib.scene import load_scene  # noqa: E402
 from lib.wardrobe import resolve_wardrobe  # noqa: E402
 
@@ -159,7 +162,19 @@ def _assert_business_trouser_comparison(before, after):
         new_min = float(new_side[:, 1].min())
         assert new_min < old_min - .25
         extents.append((old_min, new_min))
-    return extents, (len(old["sources"]), len(new["sources"]))
+        posed_side = new["posed"][new["positions"][:, 0] * side > .04]
+        assert float(posed_side[:, 1].min()) < .2
+    # Use the existing collision contract on the authentic final shell, including
+    # the newly added calf sources. This is a source-normal gap check, not a
+    # claim that all triangle interiors or all other poses are collision-free.
+    asset = after["asset"]
+    normals = skin_normals(asset["normals"], asset["skin_index"], asset["skin_weight"], after["rotations"])
+    orient = np.asarray(getattr(after["pose"], "orient", np.zeros(3)), dtype=np.float32)
+    normals = orient_points(normals, np.zeros(3, dtype=np.float32), orient)
+    gaps = source_gaps(new["posed"], after["body"], normals, np.asarray(new["sources"]))
+    assert float(gaps.min()) >= BODY_CLEARANCE - 1e-4
+    assert int(np.count_nonzero(gaps < .001)) == 0
+    return extents, (len(old["sources"]), len(new["sources"])), float(gaps.min())
 
 
 def test_authentic_gnm_dressed_geometry_diagnostic(capsys):
@@ -176,7 +191,7 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys):
     classic["character"]["wardrobe"] = {"modesty_mode": "youtube_safe", "fabric": "linen"}
     before = evaluate_character(prior_business, 0.0)
     after = evaluate_character(business, 0.0)
-    extents, counts = _assert_business_trouser_comparison(before, after)
+    extents, counts, min_gap = _assert_business_trouser_comparison(before, after)
     panels = []
     for evaluated in (before, after, evaluate_character(classic, 0.0)):
         assert evaluated["layers"]
@@ -190,6 +205,6 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys):
             "MORPHSTAGE_BUSINESS_HEM "
             f"left={extents[0][0]:.4f}->{extents[0][1]:.4f} "
             f"right={extents[1][0]:.4f}->{extents[1][1]:.4f} "
-            f"source_vertices={counts[0]}->{counts[1]}"
+            f"source_vertices={counts[0]}->{counts[1]} min_source_gap={min_gap:.6f}"
         )
         print("MORPHSTAGE_DRESSED_MESH_DIAGNOSTIC_PNG " + encoded)
