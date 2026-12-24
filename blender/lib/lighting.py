@@ -118,8 +118,23 @@ def blender_from_studio(x: float, y: float, z: float) -> tuple[float, float, flo
     return (x, -z, y)
 
 
+def sun_angular_diameter_deg(lighting: dict | None, *, look: str | None = None) -> float | None:
+    """Validate the optional Blender-only, soft_daylight sun diameter in degrees."""
+    lighting = lighting or {}
+    sun = lighting.get("sun") or {}
+    if "angular_diameter_deg" not in sun:
+        return None
+    value = sun["angular_diameter_deg"]
+    if type(value) not in (int, float) or not 0 <= value <= 180 or not math.isfinite(value):
+        raise ValueError("lighting.sun.angular_diameter_deg must be a finite number in [0, 180]")
+    if lighting.get("preset") != "soft_daylight" or (look is not None and look != "photoreal"):
+        raise ValueError("lighting.sun.angular_diameter_deg requires photoreal soft_daylight")
+    return float(value)
+
+
 def resolve_lighting(lighting: dict | None) -> dict:
     lighting = dict(lighting or {})
+    diameter = sun_angular_diameter_deg(lighting)
     preset = lighting.get("preset") or "three_point"
     base = PRESET_LIGHTING.get(preset, PRESET_LIGHTING["three_point"])
     sun = dict(base["sun"])
@@ -133,6 +148,7 @@ def resolve_lighting(lighting: dict | None) -> dict:
             "elevation_deg": float(sun.get("elevation_deg", 48.0)),
             "intensity": float(sun.get("intensity", 1.0)),
             "temperature_k": float(sun.get("temperature_k", 5600.0)),
+            **({"angular_diameter_deg": diameter} if diameter is not None else {}),
         },
         "exposure": float(lighting.get("exposure", base["exposure"])),
         "shadow_lift": float(lighting.get("shadow_lift", base["shadow_lift"])),
@@ -199,6 +215,8 @@ def _place_sun(name: str, lighting: dict, energy: float, kind: str = "SUN"):
 def setup_lighting(lighting: dict | str, hdri: str | None = None, strength: float = 0.6, look: str = "photoreal") -> dict:
     if isinstance(lighting, str):
         lighting = {"preset": lighting, "hdri": hdri, "hdri_strength": strength}
+    # Fail before creating or replacing any Blender lights/world.
+    diameter = sun_angular_diameter_deg(lighting, look=look)
     resolved = resolve_lighting(lighting)
     hdri = hdri if hdri is not None else resolved.get("hdri")
     world_strength = resolved["world_strength"] + resolved["shadow_lift"] * 0.22
@@ -292,6 +310,8 @@ def setup_lighting(lighting: dict | str, hdri: str | None = None, strength: floa
     if preset == "soft_daylight":
         sun = _place_sun("MS_Sun", resolved, 3.2 * resolved["sun"]["intensity"], "SUN")
         sun.data.color = color
+        if diameter is not None:
+            sun.data.angle = math.radians(diameter)
         _add_light("MS_Sky", "AREA", (-3.0, 2.0, 3.0), 120 + lift * 60, (0.75, 0.84, 1.0), 3.0)
         return resolved
     if preset in {"studio_highkey", "clean_studio"}:
