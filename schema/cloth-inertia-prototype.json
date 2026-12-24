@@ -1,0 +1,36 @@
+{
+  "rows": 9,
+  "columns": 5,
+  "width_m": 0.28,
+  "length_m": 0.42,
+  "top_y_m": 0.6,
+  "step_hz": 120,
+  "iterations": 12,
+  "contact_cleanup_iterations": 6,
+  "gravity_m_s2": 9.81,
+  "damping_per_s": 3.5,
+  "contact_tangent_damping": 0.08,
+  "stretch_compliance": 1e-7,
+  "shear_compliance": 3e-7,
+  "bend_compliance": 0.00025,
+  "pusher_y_m": 0.35,
+  "pusher_base_z_m": -0.14,
+  "pusher_travel_m": 0.125,
+  "pusher_radius_m": 0.065,
+  "clearance_m": 0.008,
+  "pulse_start_tick": 60,
+  "pulse_ticks": [
+    48,
+    72
+  ],
+  "end_tick": 240,
+  "gate": {
+    "precontact_hem_difference_m": 0.0002,
+    "minimum_hem_response_m": 0.006,
+    "minimum_peak_lag_ticks": 2,
+    "maximum_peak_lag_ticks": 18,
+    "minimum_triangle_gap_m": -0.0015,
+    "maximum_stretch_ratio": 1.08,
+    "maximum_final_response_fraction": 0.75
+  }
+}
