@@ -5,6 +5,8 @@ export interface SunState {
   elevation_deg: number;
   intensity: number;
   temperature_k: number;
+  /** Blender Cycles photoreal soft_daylight only; Studio preview rejects this option. */
+  angular_diameter_deg?: number;
 }
 
 export interface LightingState {
@@ -124,6 +126,11 @@ export function sunPosition(sun: SunState, distance = 6): [number, number, numbe
 }
 
 export function resolveLighting(input: Partial<LightingState> | undefined, preset: LightingPreset): LightingState {
+  // Three.js directionalLight has no equivalent finite sun angular diameter.
+  // Refuse an explicitly authored Blender-only setting instead of silently ignoring it.
+  if (input?.sun && Object.prototype.hasOwnProperty.call(input.sun, 'angular_diameter_deg')) {
+    throw new Error('lighting.sun.angular_diameter_deg is Blender Cycles-only; Studio preview does not support it (Blender専用・Studio非対応).');
+  }
   const base = PRESET_LIGHTING[preset] ?? PRESET_LIGHTING.three_point;
   return {
     preset,
