@@ -311,12 +311,14 @@ class SurfaceHash:
         best = -1
         best_d = radius * radius
         for ring in range(max_ring + 1):
-            for dx in range(-ring, ring + 1):
-                for dy in range(-ring, ring + 1):
-                    for dz in range(-ring, ring + 1):
-                        if ring and max(abs(dx), abs(dy), abs(dz)) != ring:
+            # Cell offsets must not be overwritten by point-to-query deltas
+            # when scanning a populated bucket; the remaining ring is still live.
+            for ox in range(-ring, ring + 1):
+                for oy in range(-ring, ring + 1):
+                    for oz in range(-ring, ring + 1):
+                        if ring and max(abs(ox), abs(oy), abs(oz)) != ring:
                             continue
-                        ids = self.buckets.get((cx + dx, cy + dy, cz + dz))
+                        ids = self.buckets.get((cx + ox, cy + oy, cz + oz))
                         if not ids:
                             continue
                         for index in ids:
