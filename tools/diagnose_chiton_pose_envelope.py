@@ -88,7 +88,10 @@ def collect(time_s, full):
     rest, indices, initial, pins = inputs
     exact(rest, data["rest"], "actual rest input")
     exact(indices, data["indices"], "actual lower topology")
-    exact(result["body"], data["body"], "returned actual body")
+    # Identity placement arithmetic can normalize signed zero; compare the
+    # returned body full/pre bytes separately, not returned vs resolver input.
+    np.testing.assert_array_equal(result["body"], data["body"])
+    data["returned_body"] = result["body"].copy()
     if not np.array_equal(np.asarray(result["pose"].orient), np.zeros(3)):
         raise RuntimeError("This upright pelvis section diagnostic excludes extra root orientation")
     asset = result["asset"]
@@ -104,10 +107,11 @@ def collect(time_s, full):
 
 def verify_full_pre(full, fast):
     compared = {}
-    for key in ("body", "normals", "skin", "joints", "rest", "indices", "pre", "hip", "rotation", "pins"):
+    for key in ("body", "returned_body", "normals", "skin", "joints", "rest", "indices", "pre", "hip", "rotation", "pins"):
         compared[key] = exact(full[key], fast[key], key)
     compared["post_full_waist_vs_pre_fast"] = exact(full["anchors"], fast["anchors"], "post full / pre fast waist")
-    compared["fast_lower_unmodified_pre"] = exact(fast["pre"], fast["post"], "fast lower output pre")
+    np.testing.assert_array_equal(fast["pre"], fast["post"])
+    compared["fast_lower_output"] = array_description(fast["post"])
     return compared
 
 
@@ -169,6 +173,8 @@ def section_edges(body, triangles, level_y):
 def row_diagnostic(rest_row, pre_row, sections, directions):
     """Conditional horizontal-section material diagnostic, not cloth feasibility."""
     material = perimeter(rest_row)
+    if not math.isfinite(material) or material <= TOL:
+        raise ValueError("Invalid material row circumference")
     pre_xz = pre_row[:, [0, 2]]
     hull = convex_hull(sections)
     report = {"row_plane_y_m": float(np.median(pre_row[:, 1])),
