@@ -153,8 +153,10 @@ export class WorldFootfallPlan {
   private event(feet:Feet,side:Side,kind:'move'|'pivot',previousTime:number,touch:number,s:number):FootfallEvent{
     const c=this.settings,interval=touch-previousTime;
     const swing=Math.min(c.max_swing_s,interval*c.swing_fraction,interval-c.double_support_s);
-    if(swing<c.min_swing_s-EPS)throw new FootfallPlanError('Insufficient time for swing and double support');
-    const lift=touch-swing,target=this.reference(side,touch,s),old=feet[side],opposite=feet[other(side)];
+    const lift=touch-swing;
+    if(![interval,swing,lift].every(Number.isFinite)||swing<=0||swing<c.min_swing_s-EPS||!(previousTime<lift&&lift<touch))
+      throw new FootfallPlanError('Insufficient time for swing and double support');
+    const target=this.reference(side,touch,s),old=feet[side],opposite=feet[other(side)];
     if(xzDistance(old.position,target.position)>c.max_swing_reach_m+EPS)throw new FootfallPlanError('Sole target exceeds configured swing reach');
     if(Math.abs(target.yaw_rad-old.yaw_rad)>c.max_foot_yaw_rad+EPS)throw new FootfallPlanError('Sole target yaw exceeds configured step-turn bound');
     if(xzDistance(opposite.position,target.position)>c.max_stance_span_m+EPS)throw new FootfallPlanError('Double-support span exceeds configured limit');
@@ -166,9 +168,11 @@ export class WorldFootfallPlan {
 
   private moveBlock(job:MoveJob,feet:Feet,lead:Side,remaining:number):[number,FootfallEvent[],Feet,Side]{
     const c=this.settings,length=job.s1-job.s0;
-    const lo=Math.max(1,Math.ceil(length/c.max_step_m-EPS)),hi=Math.min(remaining,Math.floor(length/c.min_step_m+EPS));
+    const counts=[length/c.max_step_m,length/c.min_step_m,length/c.preferred_step_m];
+    if(!counts.every(Number.isFinite))throw new FootfallPlanError('Non-finite bounded step count');
+    const lo=Math.max(1,Math.ceil(counts[0]-EPS)),hi=Math.min(remaining,Math.floor(counts[1]+EPS));
     if(lo>hi)throw new FootfallPlanError('Stop-to-stop distance cannot fit bounded steps');
-    const preferred=Math.floor(length/c.preferred_step_m+.5);
+    const preferred=Math.floor(counts[2]+.5);
     const candidates=Array.from({length:hi-lo+1},(_,i)=>lo+i).sort((a,b)=>Math.abs(a-preferred)-Math.abs(b-preferred)||a-b).slice(0,MAX_TRIALS);
     let firstError:string|undefined;
     for(const n of candidates){
@@ -188,7 +192,9 @@ export class WorldFootfallPlan {
   }
 
   private pivot(job:PivotJob,feet:Feet,side:Side,remaining:number):[FootfallEvent[],Feet,Side]{
-    const count=Math.max(2,2*Math.ceil(Math.abs(job.delta)/this.settings.pivot_yaw_rad));
+    const turns=Math.abs(job.delta)/this.settings.pivot_yaw_rad;
+    if(!Number.isFinite(turns)||turns>remaining)throw new FootfallPlanError('Pivot budget exceeded');
+    const count=Math.max(2,2*Math.ceil(turns));
     if(count>remaining)throw new FootfallPlanError('Pivot budget exceeded');
     let previous=job.t0;const trial:FootfallEvent[]=[];feet={...feet};
     for(let k=1;k<=count;k++){
