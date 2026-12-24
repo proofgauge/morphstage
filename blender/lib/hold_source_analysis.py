@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from .hold_bvh_intake import BvhClip, BvhIntakeError, HOLD_SHA256, evaluate_native_fk
+from .hold_bvh_intake import BvhClip, BvhIntakeError, reference_id_for_clip, evaluate_native_fk
 
 SOLE_NAMES = ("LeftSoleHeel_Estimated", "LeftSoleToe_Estimated",
               "RightSoleHeel_Estimated", "RightSoleToe_Estimated")
@@ -216,8 +216,7 @@ def _source_window_contacts(soles, speed_L, calibration, hips, heading, dt, wind
 
 def source_report(clip: BvhClip) -> tuple[SourceCalibration | None, dict]:
     """Read only authenticated reference frames, return local calibration/scalars."""
-    if clip.sha256 != HOLD_SHA256:
-        raise BvhIntakeError("source report requires pinned HOLD reference")
+    reference_id = reference_id_for_clip(clip)
     pos, rot = evaluate_native_fk(clip)
     names = {joint.name:i for i,joint in enumerate(clip.joints)}
     n, dt = clip.frame_count, clip.frame_time_s
@@ -274,7 +273,7 @@ def source_report(clip: BvhClip) -> tuple[SourceCalibration | None, dict]:
                     "both_frames":int(np.sum(left_on & right_on)),
                     "neither_frames":int(np.sum(~left_on & ~right_on))})
     return calibration, {
-        "source_sha256":clip.sha256,"frames":n,"sample_interval_s":dt,
+        "source_reference_id":reference_id,"source_sha256":clip.sha256,"frames":n,"sample_interval_s":dt,
         "time_span_s":(n-1)*dt,"native_units":"unconfirmed; anatomy-relative diagnostics",
         "leg_length_native":leg,"left_right_leg_lengths_native":lengths,
         "root_height_native_quantiles":_summary(hips[:,2]),
