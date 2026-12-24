@@ -84,11 +84,16 @@ def main():
     import argparse
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--accelerated-nearest",action="store_true")
+    p.add_argument("--force-free",action="store_true",help="Diagnostic ablation of body-relative airflow")
     args=p.parse_args()
     if args.accelerated_nearest:m.use_diagnostic_acceleration()
     a=d.load_gnm_asset()
     if not a["joint_morphs"]:raise SystemExit("Verified morph-aware GNM pack required")
     scene=m.make_scene("athletic",a,d.load_scene(ROOT/"presets"/"athletic_walk.json"),"greek_chiton")
-    trial_run(a,scene,"athletic")
+    if args.force_free:
+        with patch.object(d.character,"wind_vector",lambda wind,t,velocity: np.zeros(3,np.float32)):
+            trial_run(a,scene,"athletic")
+    else:
+        trial_run(a,scene,"athletic")
 
 if __name__=="__main__":main()

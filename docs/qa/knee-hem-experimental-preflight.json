@@ -1,0 +1,123 @@
+{
+  "scope": "No production changes. Full/isolated comparison is lower chiton only.",
+  "full_vs_scope": [
+    {
+      "shape": "athletic",
+      "time": 0,
+      "exact_full_vs_isolated": true,
+      "digest": "8e57209e2d482b031ce6bf2d0dc945e0583f7b56d343f797da8c015513168d8a",
+      "nearest_calls": 747422,
+      "oracle_queries": 3914,
+      "elapsed_s": 26.743641585999285
+    },
+    {
+      "shape": "athletic",
+      "time": 0.08333333333333333,
+      "exact_full_vs_isolated": true,
+      "digest": "bccbfab1bf1e2168722c5516f97c9af836b93b8baea83c89c41598647e54a4c2",
+      "nearest_calls": 1486541,
+      "oracle_queries": 7783,
+      "elapsed_s": 35.04415861199959
+    },
+    {
+      "shape": "tall_feminine",
+      "time": 0,
+      "exact_full_vs_isolated": true,
+      "digest": "bf781d9c8a241c426b4550a5082acb2559706b1f250445fe6b53f756e5f0769c",
+      "nearest_calls": 2227957,
+      "oracle_queries": 11665,
+      "elapsed_s": 20.763640037002915
+    },
+    {
+      "shape": "tall_feminine",
+      "time": 0.08333333333333333,
+      "exact_full_vs_isolated": true,
+      "digest": "820516860650fea8330ef4a59e4be63638d8173a436a13980392666b1a52407f",
+      "nearest_calls": 2961066,
+      "oracle_queries": 15503,
+      "elapsed_s": 19.7773380969993
+    }
+  ],
+  "ordered_seek_relative_with_existing_relative_air": [
+    {
+      "frame": 0,
+      "relative_lbs_max_mm": 0,
+      "relative_resolved_max_mm": 0,
+      "right_knee_cross_pairs": 0,
+      "exact_strict_crossing_oracle": true
+    },
+    {
+      "frame": 2,
+      "relative_lbs_max_mm": 12.36982807416653,
+      "relative_resolved_max_mm": 23.657206495296794,
+      "right_knee_cross_pairs": 63,
+      "exact_strict_crossing_oracle": true
+    },
+    {
+      "frame": 6,
+      "relative_lbs_max_mm": 37.42232209231221,
+      "relative_resolved_max_mm": 58.0358222167172,
+      "right_knee_cross_pairs": 0,
+      "exact_strict_crossing_oracle": true
+    }
+  ],
+  "trial_relative_air": [
+    {
+      "shape": "athletic",
+      "frame": 0,
+      "incoming_contact_faces": 6,
+      "changed": 0
+    },
+    {
+      "shape": "athletic",
+      "frame": 1,
+      "incoming_contact_faces": 7,
+      "changed": 4,
+      "max_move_mm": 4.469491004943848,
+      "old_body_deficits": 49,
+      "new_body_deficits": 25,
+      "introduced_body": 0,
+      "introduced_body_cross": 0,
+      "introduced_layer": 0,
+      "introduced_layer_cross": 0,
+      "introduced_self": 0,
+      "reversed": 0,
+      "old_p95_log": 0.012014986015856266,
+      "new_p95_log": 0.012220349162817001,
+      "old_max_log": 1.5307881832122803,
+      "new_max_log": 1.5307881832122803,
+      "hem_perimeter_delta_mm": 0,
+      "hem_mean_move_mm": 0
+    }
+  ],
+  "trial_force_free": [
+    {
+      "shape": "athletic",
+      "frame": 0,
+      "incoming_contact_faces": 6,
+      "changed": 0
+    },
+    {
+      "shape": "athletic",
+      "frame": 1,
+      "incoming_contact_faces": 7,
+      "changed": 5,
+      "max_move_mm": 33.598838806152344,
+      "old_body_deficits": 154,
+      "new_body_deficits": 153,
+      "introduced_body": 13,
+      "introduced_body_cross": 20,
+      "introduced_layer": 0,
+      "introduced_layer_cross": 0,
+      "introduced_self": 2,
+      "reversed": 0,
+      "old_p95_log": 0.005376733839511871,
+      "new_p95_log": 0.005641227588057518,
+      "old_max_log": 1.432466745376587,
+      "new_max_log": 1.4805265665054321,
+      "hem_perimeter_delta_mm": 0,
+      "hem_mean_move_mm": 0
+    }
+  ],
+  "decision": "No-go in both conditions at frame 1"
+}

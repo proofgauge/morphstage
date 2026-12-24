@@ -5,7 +5,10 @@ No character, production wardrobe, physics, gait, wind, workflow or dependency
 changes. The sport garment results are not retracted.
 
 The production Greek chiton lower is one annulus (40 columns × 13 rows)
-with waist/spine support, existing linen, existing .88 hem length, no wind.
+with waist/spine support, existing linen, existing .88 hem length, zero **external** wind/gust/turbulence. The
+existing body-velocity relative-air term is still active during normal
+sequence playback. A separate strictly force-free diagnostic ablates
+only this term, explicitly; no production change.
 Roman tunica is a separate skin-derived shell with separate leg openings:
 similar motion across those shells is not evidence of skirt dynamics.
 Use the existing `youtube_safe` wardrobe mode and the actual verified
@@ -36,7 +39,14 @@ This path is not a full outfit/contact certificate. Optional diagnostic
 SciPy KD nearest accelerates the unchanged scalar nearest-neighbour
 oracle; exact ties fall back to the old grid. It is not a production
 dependency or a proposed runtime solver. The normal default still uses
-the grid. Full-vs-isolated and independent oracle evidence follows.
+the grid. Full-vs-isolated checks on the actual athletic and tall-feminine bodies
+at 0 and 2/24 s compare every lower point byte-exact, using the same
+solver. The optional nearest implementation matched 15,503 deterministic
+queries of the existing grid in those complete outfit and isolated passes
+(2,961,066 total nearest lookups). Further, one full **unaccelerated**
+actual athletic frame at 0 s took 372.57 s through collision; all knee,
+hem and edge metrics exactly match the accelerated isolated measurement.
+No claim that this speed is a renderer or full simulator benchmark.
 
 ## Single rejected trial
 
@@ -53,6 +63,14 @@ reversed faces. But p95 absolute log edge strain increases
 The displayed hem does not move: 0 mm mean / perimeter difference.
 **Rejected.** No extension to other body shapes, no new dynamical
 coefficient, no render/adoption of this failed trial.
+
+In the same trial with actual force forced to zero only for diagnosis,
+frame 1 fails even more strongly: five changed rows, largest 33.59884 mm;
+13 introduced body distance deficits, 20 introduced strict body-crossing
+pairs, two introduced self crossing pairs, p95 and max log strain both
+increase. The hem still does not respond (0 mm). The trial is rejected
+in both conditions independently, not an invitation to tune airflow or
+reduce the thresholds.
 
 ## References examined, 2026-12-25 JST
 
@@ -74,7 +92,9 @@ python tools/diagnose_knee_hem.py --frames 25 --fps 24
 python tools/diagnose_knee_hem.py --shape tall_feminine --frames 25 --fps 24
 python tools/diagnose_knee_hem.py --outfit roman_tunica --frames 25 --fps 24
 python tools/diagnose_knee_hem.py --hem-length .5 --frames 25 --fps 24
+python tools/diagnose_knee_hem.py --force-free --frames 25 --fps 24
 python tools/probe_knee_contact_carry.py  # intentional NO-GO
+python tools/probe_knee_contact_carry.py --force-free  # same trial, intentional NO-GO
 ```
 
 For the lower-only measurement, add `--isolated-exact-rank`. With SciPy

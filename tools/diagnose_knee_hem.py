@@ -224,6 +224,7 @@ def main():
     parser.add_argument("--hem-length",type=float)
     parser.add_argument("--accelerated-nearest",action="store_true")
     parser.add_argument("--oracle-every",type=int,default=0)
+    parser.add_argument("--force-free",action="store_true",help="Diagnostic only: ablate the built-in body-relative airflow")
     arg=parser.parse_args()
     a=d.load_gnm_asset()
     if not a["joint_morphs"]:raise SystemExit("Verified joint-aware body required")
@@ -231,5 +232,9 @@ def main():
     scene=make_scene(arg.shape,a,base,arg.outfit)
     if arg.hem_length is not None:scene["character"]["wardrobe"]["hem_length"]=arg.hem_length
     if arg.accelerated_nearest:use_diagnostic_acceleration(arg.oracle_every)
-    run(a,scene,arg.shape,arg.frames,arg.fps,arg.isolated_exact_rank)
+    if arg.force_free:
+        with patch.object(d.character,"wind_vector",lambda wind,t,velocity: np.zeros(3,np.float32)):
+            run(a,scene,arg.shape,arg.frames,arg.fps,arg.isolated_exact_rank)
+    else:
+        run(a,scene,arg.shape,arg.frames,arg.fps,arg.isolated_exact_rank)
 if __name__=="__main__":main()
