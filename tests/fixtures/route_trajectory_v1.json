@@ -270,6 +270,39 @@
         "distance_m": 12,
         "final_heading_rad": 7.853981633974483
       }
+    },
+    {
+      "id": "adjacent_rounds",
+      "settings": {
+        "corridor_m": 0.2
+      },
+      "waypoints": [
+        {
+          "x": 0,
+          "z": 0,
+          "speed_mps": 2
+        },
+        {
+          "x": 0,
+          "z": 1,
+          "speed_mps": 2,
+          "round_radius_m": 1
+        },
+        {
+          "x": 0.25,
+          "z": 1,
+          "speed_mps": 2,
+          "round_radius_m": 1
+        },
+        {
+          "x": 0.25,
+          "z": 2
+        }
+      ],
+      "expected": {
+        "distance_m": 2.1534291735288518,
+        "radius_m": 0.1125
+      }
     }
   ]
 }
