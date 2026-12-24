@@ -10,12 +10,24 @@ from pathlib import Path
 from tools import check_gnm_pack as checker
 
 
+FIXTURE_COUNTS = (3, 5, 1)
+FIXTURE_GROUPS = {"morphs": ("fixture",), "correctives": ("fixture",), "anatomy": ("fixture",)}
+FIXTURE_PART_INDICES = {name: 3 for name in checker.EXPECTED_PART_INDICES}
+
+
+def _check_fixture(directory):
+    return checker.check_pack(
+        directory, FIXTURE_COUNTS,
+        expected_groups=FIXTURE_GROUPS, expected_part_indices=FIXTURE_PART_INDICES,
+    )
+
+
 def _write_manifest_pack(directory: Path) -> None:
     directory.mkdir(parents=True)
     # Tiny synthetic format-only fixture. These bytes do NOT model a human.
     dims = {
         "positions": ("float32", [3, 3]), "normals": ("float32", [3, 3]),
-        "uvs": ("float32", [3, 2]), "indices": ("uint32", [3]),
+        "uvs": ("float32", [3, 2]), "indices": ("uint32", [15]),
         "skinIndex": ("uint16", [3, 4]), "skinWeight": ("float32", [3, 4]),
         "jointBind": ("float32", [1, 3]), "jointParent": ("int16", [1]),
         "boneOrient": ("float32", [1, 3, 3]),
@@ -42,7 +54,7 @@ def _write_manifest_pack(directory: Path) -> None:
 
     body = {
         "schema": "morphstage.gnm.v1", "source": "google/GNM Body v4", "license": "Apache-2.0",
-        "vertexCount": 3, "triangleCount": 1, "jointCount": 1, "jointNames": ["fixture"],
+        "vertexCount": 3, "triangleCount": 5, "jointCount": 1, "jointNames": ["fixture"],
         "morphs": ["fixture"], "correctives": ["fixture"], "anatomy": ["fixture"],
         "chunks": pack("body.bin", dims),
         "parts": pack("parts.bin", {
@@ -73,7 +85,7 @@ def test_missing_checkout_reports_all_required_files_without_writes(tmp_path, ca
 def test_synthetic_checker_validates_format_but_rejects_wrong_official_counts(tmp_path):
     directory = tmp_path / "synthetic"
     _write_manifest_pack(directory)
-    hashes, errors = checker.check_pack(directory, (3, 1, 1))
+    hashes, errors = _check_fixture(directory)
     assert errors == []
     assert set(hashes) == set(checker.REQUIRED_FILES)
     assert all(len(digest) == 64 for digest in hashes.values())
@@ -90,7 +102,7 @@ def test_checker_reports_truncation_and_manifest_overlap(tmp_path):
     manifest.write_text(json.dumps(body), encoding="utf-8")
     data = directory / "parts.bin"
     data.write_bytes(data.read_bytes()[:-1])
-    _, errors = checker.check_pack(directory, (3, 1, 1))
+    _, errors = _check_fixture(directory)
     assert any("overlapping" in error for error in errors)
     assert any("byte count/range" in error for error in errors)
 
@@ -100,7 +112,7 @@ def test_checker_reports_malformed_glb_header(tmp_path):
     _write_manifest_pack(directory)
     glb = directory / "gnm_body.glb"
     glb.write_bytes(b"not a valid glb")
-    _, errors = checker.check_pack(directory, (3, 1, 1))
+    _, errors = _check_fixture(directory)
     assert any("invalid GLB 2.0 header" in error for error in errors)
 
 
@@ -118,3 +130,45 @@ def test_checker_detects_mismatched_duplicate_runtime_files(tmp_path, capsys):
     assert "GNM runtime copies differ: body.bin" in output
     assert source.joinpath("body.bin").read_bytes() == original
     assert data.read_bytes() != original
+
+
+def test_checker_rejects_control_missing_from_both_declared_list_and_payload(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    expected = {**FIXTURE_GROUPS, "morphs": ("fixture", "missing_control")}
+    _, errors = checker.check_pack(
+        directory, FIXTURE_COUNTS,
+        expected_groups=expected, expected_part_indices=FIXTURE_PART_INDICES,
+    )
+    assert any("morphs differs from the fixed runtime control names/order" in error for error in errors)
+    assert any("missing or wrong dtype/shape for morph_missing_control" in error for error in errors)
+
+
+def test_checker_rejects_internally_consistent_but_incomplete_part_index_table(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    manifest = directory / "body.json"
+    body = json.loads(manifest.read_text(encoding="utf-8"))
+    last = body["parts"]["idx_tongue"]
+    # Remove the final part's indices and edit its metadata to match exactly.
+    # All offsets and sizes still agree, but the fixed required part count does not.
+    part_file = directory / "parts.bin"
+    part_file.write_bytes(part_file.read_bytes()[:last["offset"]])
+    last["shape"] = [0]
+    last["bytes"] = 0
+    manifest.write_text(json.dumps(body), encoding="utf-8")
+    _, errors = _check_fixture(directory)
+    assert any("idx_tongue does not match the expected 3 indices" in error for error in errors)
+    assert any("part index total 12; expected 15" in error for error in errors)
+    assert not any("byte count/range" in error for error in errors)
+
+
+def test_checker_rejects_incompatible_claimed_official_digest(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    manifest = directory / "body.json"
+    body = json.loads(manifest.read_text(encoding="utf-8"))
+    body["sourceWeightsSha256"] = "0" * 64
+    manifest.write_text(json.dumps(body), encoding="utf-8")
+    _, errors = _check_fixture(directory)
+    assert any("sourceWeightsSha256 differs" in error for error in errors)
