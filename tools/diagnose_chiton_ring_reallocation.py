@@ -235,7 +235,7 @@ def select_path(options, links, lengths, n):
                        "min_conditional_clearance_m":min(options[row][k]["clearance_m"] for row,k in enumerate(chosen))}
 
 
-def search(arrays, time_s):
+def search(arrays, time_s, supplement=None):
     times = arrays["pose_times_s"]
     matches = np.flatnonzero(times==time_s)
     if len(matches)!=1:
@@ -259,6 +259,9 @@ def search(arrays, time_s):
         k=pose*rows+row
         section=arrays["section_points_xz"][offsets[k]:offsets[k+1]]
         states,report=row_options(pre[row*n:(row+1)*n],rest[row*n:(row+1)*n],section,dirs,row<fixed)
+        if not states and row>=fixed and supplement is not None:
+            states, extra = supplement(pre[row*n:(row+1)*n],rest[row*n:(row+1)*n],section,dirs)
+            report["station_search"] = extra
         reports.append({"row":row,**report})
         options.append(states)
     if any(not states for states in options):
@@ -278,6 +281,8 @@ def main():
     p.add_argument("--cache",required=True,type=Path)
     p.add_argument("--time",type=float,default=.55)
     p.add_argument("--local-only",action="store_true")
+    p.add_argument("--station-dp",action="store_true",
+                   help="Supplement empty rows with bounded monotone station DP")
     p.add_argument("--out",type=Path,help="Optional NEW local-only geometry only if conditional search passes")
     args=p.parse_args()
     if not args.local_only:
@@ -291,7 +296,11 @@ def main():
             p.error("Optional output must be new local .npz outside repository, verified anchor pose only")
     arrays,meta=checked_cache(cache)
     started=time.perf_counter()
-    positions,result=search(arrays,args.time)
+    supplement = None
+    if args.station_dp:
+        from diagnose_chiton_ring_stations import row_station_options
+        supplement = row_station_options
+    positions,result=search(arrays,args.time,supplement=supplement)
     report={"time_s":args.time,"seconds":time.perf_counter()-started,"cache_sha256":meta["cache_sha256"],**result,
             "limits":"conditional planar section + original material links only; NOT actual body/contact/waist/layers/coverage or dynamic feasibility"}
     if positions is not None and args.out:
