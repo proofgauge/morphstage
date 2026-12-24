@@ -1,0 +1,5558 @@
+{
+ "frame": 1,
+ "old_gate": {
+  "guide_inside": 0,
+  "child_radius_failures": 0,
+  "guide_arc": [
+   0.9999945544165063,
+   1.0000053370025674
+  ],
+  "guide_repairs": 0,
+  "child_projected": 0,
+  "child_inside": 0,
+  "child_min_gap_m": 0.00044708712834702624,
+  "wall_s": 1.522411658996134,
+  "pass": true
+ },
+ "new_gate": {
+  "guide_inside": 0,
+  "child_radius_failures": 0,
+  "guide_arc": [
+   0.9999945544165063,
+   1.000004575839349
+  ],
+  "guide_repairs": 0,
+  "child_projected": 0,
+  "child_inside": 0,
+  "child_min_gap_m": 0.00044708712834702624,
+  "wall_s": 1.3401052539993543,
+  "pass": true
+ },
+ "root_same_bits": true,
+ "radii_same_bits": true,
+ "old_root_error_um": 0.12960930662840456,
+ "new_root_error_um": 0.12960930662840456,
+ "shape_bad_ids": [],
+ "arc_ratio": [
+  0.9821262506470323,
+  1.0000031184698885,
+  1.0048444989296992,
+  1.0093039836581643,
+  1.0122636570377999,
+  1.0129976332399102
+ ],
+ "max_added_turn_deg": 4.052571627528006,
+ "geometry": [
+  {
+   "id": 61895,
+   "arc_ratio": 1,
+   "added_turn_deg": 0
+  },
+  {
+   "id": 70245,
+   "arc_ratio": 0.9999751572810212,
+   "added_turn_deg": 0.4624820202200768
+  },
+  {
+   "id": 98469,
+   "arc_ratio": 1.0007125886473902,
+   "added_turn_deg": 1.3461164162990982
+  },
+  {
+   "id": 39213,
+   "arc_ratio": 1.0027316893253175,
+   "added_turn_deg": 2.01109202499608
+  },
+  {
+   "id": 70084,
+   "arc_ratio": 1.0026834963601756,
+   "added_turn_deg": 0.8017187754040443
+  },
+  {
+   "id": 77597,
+   "arc_ratio": 1.0016848637555849,
+   "added_turn_deg": 0.975802309120051
+  },
+  {
+   "id": 12701,
+   "arc_ratio": 1,
+   "added_turn_deg": 0
+  },
+  {
+   "id": 39763,
+   "arc_ratio": 1,
+   "added_turn_deg": 0
+  },
+  {
+   "id": 68667,
+   "arc_ratio": 1.0000114645928666,
+   "added_turn_deg": 0.23771763943848292
+  },
+  {
+   "id": 106260,
+   "arc_ratio": 1.000798997993494,
+   "added_turn_deg": 0.5815585966855126
+  },
+  {
+   "id": 101608,
+   "arc_ratio": 0.9994094486187854,
+   "added_turn_deg": 1.3856339962948412
+  },
+  {
+   "id": 65448,
+   "arc_ratio": 1.0112074473811046,
+   "added_turn_deg": 2.4729355305058887
+  },
+  {
+   "id": 79432,
+   "arc_ratio": 0.999751096046549,
+   "added_turn_deg": 0.6706507778056602
+  },
+  {
+   "id": 105535,
+   "arc_ratio": 0.9991784718981952,
+   "added_turn_deg": 0.44040982174235577
+  },
+  {
+   "id": 117534,
+   "arc_ratio": 0.9993600193760759,
+   "added_turn_deg": 0.08641993406095083
+  },
+  {
+   "id": 69350,
+   "arc_ratio": 1,
+   "added_turn_deg": 0
+  },
+  {
+   "id": 96692,
+   "arc_ratio": 1.0000126448304612,
+   "added_turn_deg": 0.14008348762663467
+  },
+  {
+   "id": 50832,
+   "arc_ratio": 0.9910269110185359,
+   "added_turn_deg": 0.18041208762913807
+  },
+  {
+   "id": 40231,
+   "arc_ratio": 1.000006236939777,
+   "added_turn_deg": 0.7465683608497748
+  },
+  {
+   "id": 107322,
+   "arc_ratio": 1.000515256823156,
+   "added_turn_deg": 0.7352912923551482
+  },
+  {
+   "id": 50140,
+   "arc_ratio": 0.9997873163728449,
+   "added_turn_deg": 0.10603892016217045
+  },
+  {
+   "id": 94112,
+   "arc_ratio": 1.000188892224356,
+   "added_turn_deg": 0.2905142243530353
+  },
+  {
+   "id": 69958,
+   "arc_ratio": 0.9930248944891982,
+   "added_turn_deg": 2.0267188828477973
+  },
+  {
+   "id": 7364,
+   "arc_ratio": 1,
+   "added_turn_deg": 0
+  },
+  {
+   "id": 15387,
+   "arc_ratio": 1.0040496963592087,
+   "added_turn_deg": 0.7088879822297844
+  },
+  {
+   "id": 51376,
+   "arc_ratio": 0.9963862824386841,
+   "added_turn_deg": 0.3036120304572899
+  },
+  {
+   "id": 112728,
+   "arc_ratio": 1.0049328103264203,
+   "added_turn_deg": 0.30020738489582577
+  },
+  {
+   "id": 7538,
+   "arc_ratio": 0.9914073422924055,
+   "added_turn_deg": 0.5369326916582177
+  },
+  {
+   "id": 32257,
+   "arc_ratio": 1.0012413036567571,
+   "added_turn_deg": 0.8351952581243098
+  },
+  {
+   "id": 106232,
+   "arc_ratio": 0.9996653315448737,
+   "added_turn_deg": 0.15645611499338097
+  },
+  {
+   "id": 10011,
+   "arc_ratio": 0.9821262506470323,
+   "added_turn_deg": 2.3713588659452913
+  },
+  {
+   "id": 30221,
+   "arc_ratio": 1.0022694901807938,
+   "added_turn_deg": 1.4766315458456591
+  },
+  {
+   "id": 116493,
+   "arc_ratio": 0.9985006767729644,
+   "added_turn_deg": 0.4544843085679351
+  },
+  {
+   "id": 78161,
+   "arc_ratio": 1,
+   "added_turn_deg": 0
+  },
+  {
+   "id": 39814,
+   "arc_ratio": 1.005224815488019,
+   "added_turn_deg": 0.10735691121953869
+  },
+  {
+   "id": 93311,
+   "arc_ratio": 1.0038907594145008,
+   "added_turn_deg": 1.387605397960419
+  },
+  {
+   "id": 10212,
+   "arc_ratio": 1.0129976332399102,
+   "added_turn_deg": 2.859233517352144
+  },
+  {
+   "id": 101206,
+   "arc_ratio": 1,
+   "added_turn_deg": 0
+  },
+  {
+   "id": 82327,
+   "arc_ratio": 0.998699486425954,
+   "added_turn_deg": 1.3366753023687434
+  },
+  {
+   "id": 100464,
+   "arc_ratio": 1.0095186767197508,
+   "added_turn_deg": 4.052571627528006
+  },
+  {
+   "id": 64108,
+   "arc_ratio": 1.0002410253663658,
+   "added_turn_deg": 0.165177007758055
+  },
+  {
+   "id": 81084,
+   "arc_ratio": 1.0020631204561579,
+   "added_turn_deg": 0.6584247581594784
+  }
+ ],
+ "old_step_mm": [
+  0.00040049938042749036,
+  0.0006400680230773387,
+  0.00047851186560353724,
+  0.5355107525664914,
+  0.0007845457722227949,
+  0.0004964729559339308,
+  0.0021492743501462636,
+  0.006045959486818178,
+  0.3091864476078365,
+  0.00034107476440636,
+  0.004137339400634209,
+  0.000395248829920957,
+  0.0005096465173470773,
+  0.3521673935196086,
+  0.00039237654506324015,
+  0.0034554411645576657,
+  0.0003667983524046869,
+  0.0003911567501431424,
+  0.004294813970824566,
+  0.00099664280811358,
+  0.02170887407709958,
+  0.0007790842931050397,
+  0.0013281668992926546,
+  0.00033361990807095784,
+  0.0035066769948022035,
+  3.5102478411744817,
+  1.081942599746073,
+  0.7189998895156912,
+  0.07791136714197364,
+  0.04160933884698787,
+  0.000632724793804883,
+  0.34996667060847775,
+  0.4471878146366214,
+  0.0006336623072837823,
+  6.414509405866732,
+  0.003546852169824269,
+  2.930602287496733,
+  0.002170868661021855,
+  0.7883248338175317,
+  2.5134555703176997,
+  0.0005841090904036667,
+  1.6280256030254416
+ ],
+ "old_angular_deg_s": [
+  0.37180504931747693,
+  1.5008343050078752,
+  0.8545297616242935,
+  278.8016775780035,
+  1.7664432661584453,
+  0.971913018674427,
+  0.46928118413589565,
+  1.1564668175107915,
+  238.70141396232253,
+  1.7879975653757119,
+  0.6132555883484905,
+  1.074950073119717,
+  1.3368700801107067,
+  133.1661080245678,
+  1.7457215665192067,
+  1.2365542693535005,
+  1.2974419557296364,
+  1.3741883380429956,
+  1.1801631428078438,
+  1.0644584742308236,
+  8.304233366877018,
+  1.0678247175275333,
+  1.0103391966460464,
+  1.1150423120373238,
+  2.7489066213635835,
+  994.0069003848987,
+  858.6065074998269,
+  195.09045211026825,
+  42.57478628922652,
+  45.73532768321526,
+  2.093598099058599,
+  195.31282220367888,
+  100.714813317867,
+  1.0694553049030229,
+  776.2271210325816,
+  0.7041893974234872,
+  636.0471309142185,
+  0.8871458217790169,
+  191.78499911909728,
+  822.5156097916965,
+  0.6709221674658759,
+  711.2886638454705
+ ],
+ "new_step_mm": [
+  0.00040049938042749036,
+  0.001685643799390832,
+  0.00045282881777784594,
+  0.0005347310744962298,
+  0.0011246228922009438,
+  0.000554083281851566,
+  0.0021492743501462636,
+  0.006045959486818178,
+  0.024450162264439065,
+  0.12410398938254334,
+  0.004226464623736926,
+  0.00036282655386038454,
+  0.0006082308362024766,
+  0.7224295841920991,
+  0.00035014354740789714,
+  0.0034554411645576657,
+  0.015559214735032897,
+  0.0003078597441063617,
+  0.005058400375507217,
+  0.10836101143585046,
+  0.037990887162781484,
+  0.10806838714988694,
+  0.0014294030427895643,
+  0.00033361990807095784,
+  0.0028540863401860022,
+  0.522661608344712,
+  0.47934999995149774,
+  0.0024412678999028337,
+  0.2646955147625119,
+  0.04879890355676603,
+  1.5075818282321956,
+  0.30075839827298273,
+  0.9880036818531173,
+  0.0006336623072837823,
+  0.002151743912388519,
+  0.768738253595528,
+  0.0007342034064836691,
+  0.002170868661021855,
+  0.3383793724885759,
+  2.4454593514562157,
+  0.0005779112599278192,
+  0.0007946462726215833
+ ],
+ "new_angular_deg_s": [
+  0.37180504931747693,
+  1.2118963196263974,
+  1.0180987049752688,
+  1.2652963540685565,
+  1.7664432661584453,
+  1.118272749193555,
+  0.46928118413589565,
+  1.1564668175107915,
+  19.844489164587838,
+  93.97396183696515,
+  1.099913607196668,
+  0.5252660807512046,
+  1.1807267086108724,
+  348.28747747694604,
+  1.9335610131584455,
+  1.2365542693535005,
+  12.893590064721105,
+  1.6940618625218122,
+  0.6694298160281796,
+  78.21672113608358,
+  24.558137497235116,
+  34.38922371442425,
+  1.1223330428673615,
+  1.1150423120373238,
+  1.5346607029533614,
+  166.74339095141545,
+  122.37258644697562,
+  2.898810477585627,
+  151.7562400811139,
+  24.9312397381263,
+  773.0931177711038,
+  180.2774254411001,
+  381.7975443241957,
+  1.0694553049030229,
+  1.3388188804184706,
+  212.97810578435096,
+  2.302289839597007,
+  0.8871458217790169,
+  109.71005398704521,
+  810.0200684083997,
+  0.6697935567218781,
+  1.6966944477187207
+ ],
+ "physical": [
+  {
+   "id": 61895,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008962354537598801
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00010511636446608463,
+     "first_bad": [
+      0.00006667251727776602,
+      -0.000005350160281445208,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006667251727776602,
+      -0.000005350160281445208,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00010510323746764667
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008962354537598801
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00010511636446608463,
+     "first_bad": [
+      0.00006667251727776602,
+      -0.000005350160281445208,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006667251727776602,
+      -0.000005350160281445208,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00010510323746764667
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 70245,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000045189766296971356,
+     "first_bad": [
+      0.00006213753658812493,
+      -0.000014351964652629242,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006213753658812493,
+      -0.000014351964652629242,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00004519103313226636
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00004553563667286653,
+     "first_bad": [
+      0.00006213753658812493,
+      -0.000014250713632081272,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006213753658812493,
+      -0.000014250713632081272,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00004553429830593417
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 98469,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00007235354155454843,
+     "first_bad": [
+      0.00007090101280482485,
+      -0.000017235623318964155,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007090101280482485,
+      -0.000017235623318964155,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00007228675118131094
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00007353347928074072,
+     "first_bad": [
+      0.00007090101280482486,
+      -0.000016950519031469827,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007090101280482486,
+      -0.000016950519031469827,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.0000734989605313077
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 39213,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.16305423546183517
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000765120208825465,
+     "first_bad": [
+      0.0000560119551664684,
+      -0.000012091149656905897,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.0000560119551664684,
+      -0.000012091149656905897,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00007655525566006895
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.1614887585663441
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00007732343476618553,
+     "first_bad": [
+      0.0000560119551664684,
+      -0.000011936424972354418,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.0000560119551664684,
+      -0.000011936424972354418,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00007736982271169126
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 70084,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00004690673370078002,
+     "first_bad": [
+      0.00008111902570817621,
+      -0.000013424641900228848,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008111902570817621,
+      -0.000013424641900228848,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000046902717419047115
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00004690673370078002,
+     "first_bad": [
+      0.00008111902570817621,
+      -0.000013424641900228848,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008111902570817621,
+      -0.000013424641900228848,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000046902717419047115
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 77597,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.12394652443482933
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008365705070900731,
+     "first_bad": [
+      0.00006837721593910828,
+      -0.0000043798405505076284,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006837721593910828,
+      -0.0000043798405505076284,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008370067043442873
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.12378353793962808
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008376402911380865,
+     "first_bad": [
+      0.00006837721593910828,
+      -0.000004340521168071761,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006837721593910828,
+      -0.000004340521168071761,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008381923325310463
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 12701,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.028738426839792663
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000937183282303522,
+     "first_bad": [
+      0.00008426133717875928,
+      -0.000012496949763521072,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008426133717875928,
+      -0.000012496949763521072,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00009371917857290064
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.028738426839792663
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000937183282303522,
+     "first_bad": [
+      0.00008426133717875928,
+      -0.000012496949763521072,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008426133717875928,
+      -0.000012496949763521072,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00009371917857290064
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 39763,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "prox_events": [
+      0,
+      0,
+      2
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.1668307126728487
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000022135188238792125,
+     "first_bad": [
+      0.00009499504812993109,
+      -0.0000407672779863112,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009499504812993109,
+      -0.0000407672779863112,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00001421295203008006
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "prox_events": [
+      0,
+      0,
+      2
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.1668307126728487
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000022135188238792125,
+     "first_bad": [
+      0.00009499504812993109,
+      -0.0000407672779863112,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009499504812993109,
+      -0.0000407672779863112,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00001421295203008006
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 68667,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008189325432155444
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000683146755591224,
+     "first_bad": [
+      0.00009183305519400164,
+      -0.00000823327686462457,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009183305519400164,
+      -0.00000823327686462457,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00006832289858646141
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008187743010133185
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00006832909650711372,
+     "first_bad": [
+      0.00009183305519400163,
+      -0.000008225993671551173,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009183305519400163,
+      -0.000008225993671551173,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00006833731642379494
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 106260,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.0292586655852419
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000023939120012528292,
+     "first_bad": [
+      0.00009837666584644467,
+      -0.000008663608985013772,
+      2,
+      "collision"
+     ],
+     "worst": [
+      0.00009837666584644467,
+      -0.000008663608985013772,
+      2,
+      "collision"
+     ],
+     "source_departure_dot": 0.00002395165429723669
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.0292586655852419
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000023939120012528292,
+     "first_bad": [
+      0.00009837666584644467,
+      -0.000008663608985013772,
+      2,
+      "collision"
+     ],
+     "worst": [
+      0.00009837666584644467,
+      -0.000008663608985013772,
+      2,
+      "collision"
+     ],
+     "source_departure_dot": 0.00002395165429723669
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 101608,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00010260012828666731,
+     "first_bad": [
+      0.00006538515299325809,
+      -0.000009880306758103897,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006538515299325809,
+      -0.000009880306758103897,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00010259618730966706
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00010177909537389951,
+     "first_bad": [
+      0.00006538515299325809,
+      -0.000010032713912604216,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006538515299325809,
+      -0.000010032713912604216,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00010177564373867507
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": [
+    "worst_gap",
+    "radius_deeper_1"
+   ]
+  },
+  {
+   "id": 65448,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.03919397164948815
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008002444519661367,
+     "first_bad": [
+      0.00005211993629927746,
+      -0.000004493880396583448,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005211993629927746,
+      -0.000004493880396583448,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008003656884551192
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.03896349723456263
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008059708306973334,
+     "first_bad": [
+      0.000052119936299277476,
+      -0.000004366221756562801,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000052119936299277476,
+      -0.000004366221756562801,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008061510018686676
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 79432,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.0016752872285085848
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008433337177393696,
+     "first_bad": [
+      0.00005403701652539894,
+      -0.000004374472407833042,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005403701652539894,
+      -0.000004374472407833042,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008438305820475235
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.0016691305416456255
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008469934721233585,
+     "first_bad": [
+      0.00005403701652539893,
+      -0.000004290948353723752,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005403701652539893,
+      -0.000004290948353723752,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008476515827483317
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 105535,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.05622361424428433
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00006936192551165732,
+     "first_bad": [
+      0.00005954146763542668,
+      -0.000012208451688165663,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005954146763542668,
+      -0.000012208451688165663,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00006937721655896718
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.05584033414454313
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00006988250188300071,
+     "first_bad": [
+      0.000059541467635426664,
+      -0.000012087796959579972,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000059541467635426664,
+      -0.000012087796959579972,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00006990525999596634
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 117534,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00006444411519623827,
+     "first_bad": [
+      0.00007970774458954111,
+      -0.000008915282536905322,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007970774458954111,
+      -0.000008915282536905322,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00006449126093904895
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00006445008807531849,
+     "first_bad": [
+      0.00007970774458954111,
+      -0.000008910087622098509,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007970774458954111,
+      -0.000008910087622098509,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00006449798196606619
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 69350,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000954877768890583,
+     "first_bad": [
+      0.00007475119491573423,
+      -0.000013927517899288248,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007475119491573423,
+      -0.000013927517899288248,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.0000954534243823355
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000954877768890583,
+     "first_bad": [
+      0.00007475119491573423,
+      -0.000013927517899288248,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007475119491573423,
+      -0.000013927517899288248,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.0000954534243823355
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 96692,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.06005568763871492
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008054932544609983,
+     "first_bad": [
+      0.00005191076343180612,
+      -0.000005883874896849566,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005191076343180612,
+      -0.000005883874896849566,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008051832000870339
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.06005568763871492
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008054932544609983,
+     "first_bad": [
+      0.00005191076343180612,
+      -0.000005883874896849566,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005191076343180612,
+      -0.000005883874896849566,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008051832000870339
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 50832,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000058915623228017466,
+     "first_bad": [
+      0.000057860299421008676,
+      -0.000006960403070561985,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000057860299421008676,
+      -0.000006960403070561985,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000058912228648314727
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000059101912526671185,
+     "first_bad": [
+      0.000057860299421008676,
+      -0.0000068991600289578784,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000057860299421008676,
+      -0.0000068991600289578784,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00005910062919586514
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 40231,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00010012277266469027,
+     "first_bad": [
+      0.00009838338883128017,
+      -0.00001674982821161259,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009838338883128017,
+      -0.00001674982821161259,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00009864210635420498
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00010082110634357377,
+     "first_bad": [
+      0.00009838338883128017,
+      -0.0000165488699785083,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009838338883128017,
+      -0.0000165488699785083,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00009933799210038634
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 107322,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.1798353129198835
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008103773870971054,
+     "first_bad": [
+      0.00007728123455308378,
+      -0.00000836446281805199,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007728123455308378,
+      -0.00000836446281805199,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008103576409178225
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.17956828203685057
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008118091045616893,
+     "first_bad": [
+      0.00007728123455308378,
+      -0.000008319336901388287,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007728123455308378,
+      -0.000008319336901388287,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008118098425910471
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 50140,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.01457996823049675
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008200892079912592,
+     "first_bad": [
+      0.00008114889351418242,
+      -0.00000961743774159672,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008114889351418242,
+      -0.00000961743774159672,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008200450536825259
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.014565685359224168
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008215451362048043,
+     "first_bad": [
+      0.00008114889351418242,
+      -0.00000958707789760849,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008114889351418242,
+      -0.00000958707789760849,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008211711613509519
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 94112,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.14250524289322608
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008393140136320199,
+     "first_bad": [
+      0.00008370258001377806,
+      -0.000013508586109141838,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008370258001377806,
+      -0.000013508586109141838,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008403836595735105
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.14250524289322608
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008393140136320199,
+     "first_bad": [
+      0.00008370258001377806,
+      -0.000013508586109141838,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008370258001377806,
+      -0.000013508586109141838,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008403836595735105
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 69958,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "prox_events": [
+      0,
+      0,
+      2
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.06326361732875026
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00004270959492203019,
+     "first_bad": [
+      0.00009141625196207315,
+      -0.00002611185943683516,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009141625196207315,
+      -0.00002611185943683516,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00004045923825314501
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "prox_events": [
+      0,
+      0,
+      2
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.06326361732875026
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00004270959492203019,
+     "first_bad": [
+      0.00009141625196207315,
+      -0.00002611185943683516,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009141625196207315,
+      -0.00002611185943683516,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00004045923825314501
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 7364,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008853186591295525,
+     "first_bad": [
+      0.00008337299368577078,
+      -0.0000026804448544392027,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008337299368577078,
+      -0.0000026804448544392027,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008854985006844829
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008853186591295525,
+     "first_bad": [
+      0.00008337299368577078,
+      -0.0000026804448544392027,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008337299368577078,
+      -0.0000026804448544392027,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008854985006844829
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 15387,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.003374852537612002
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008434384835709352,
+     "first_bad": [
+      0.0000842430890770629,
+      -0.000007204360901136268,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.0000842430890770629,
+      -0.000007204360901136268,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008418482867818786
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.0033500259497119423
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008509273629897507,
+     "first_bad": [
+      0.0000842430890770629,
+      -0.000006945595101051603,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.0000842430890770629,
+      -0.000006945595101051603,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008491370582494289
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 51376,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.028437430541139196
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000859202036735951,
+     "first_bad": [
+      0.00009152224083663896,
+      -0.000004508282786325665,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009152224083663896,
+      -0.000004508282786325665,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.0000859295989323178
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.02843318739979293
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008593793427280616,
+     "first_bad": [
+      0.00009152224083663896,
+      -0.000004502125017481385,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00009152224083663896,
+      -0.000004502125017481385,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008595029614850173
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 112728,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.014963691683367948
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00005466340248005963,
+     "first_bad": [
+      0.00007582916441606356,
+      -0.000006843062428840121,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007582916441606356,
+      -0.000006843062428840121,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00005466945122221546
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.014963691683367948
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00005466340248005963,
+     "first_bad": [
+      0.00007582916441606356,
+      -0.000006843062428840121,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007582916441606356,
+      -0.000006843062428840121,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00005466945122221546
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 7538,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "prox_events": [
+      0,
+      0,
+      2
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000034929498724523,
+     "first_bad": [
+      0.00007998207001946867,
+      -0.000011712418653021768,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007998207001946867,
+      -0.000011712418653021768,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000034907588234291636
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "prox_events": [
+      0,
+      0,
+      2
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000034929498724523,
+     "first_bad": [
+      0.00007998207001946867,
+      -0.000011712418653021768,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007998207001946867,
+      -0.000011712418653021768,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000034907588234291636
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 32257,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00009052872150050462,
+     "first_bad": [
+      0.00006152754940558225,
+      -0.000008753551902550546,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006152754940558225,
+      -0.000008753551902550546,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00009051315624753076
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00009120297448816927,
+     "first_bad": [
+      0.00006152754940558225,
+      -0.000008609250812751351,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006152754940558225,
+      -0.000008609250812751351,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00009119143913204353
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 106232,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000027201858756598085,
+     "first_bad": [
+      0.000051308295951457694,
+      -0.0000043423493078512666,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000051308295951457694,
+      -0.0000043423493078512666,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000027214678461697682
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000027201858756598085,
+     "first_bad": [
+      0.000051308295951457694,
+      -0.0000043423493078512666,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000051308295951457694,
+      -0.0000043423493078512666,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000027214678461697682
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 10011,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000585757909448148,
+     "first_bad": [
+      0.000058076369896298274,
+      -0.0000028614570241866484,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000058076369896298274,
+      -0.0000028614570241866484,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00005854996856220302
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000585757909448148,
+     "first_bad": [
+      0.000058076369896298274,
+      -0.0000028614570241866484,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000058076369896298274,
+      -0.0000028614570241866484,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00005854996856220302
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 30221,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008251847373230703,
+     "first_bad": [
+      0.00006950551323825493,
+      -0.000009030923951310626,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006950551323825493,
+      -0.000009030923951310626,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008250848323287497
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008308608573770471,
+     "first_bad": [
+      0.00006950551323825493,
+      -0.000008870594845273046,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006950551323825493,
+      -0.000008870594845273046,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008308437473637413
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 116493,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.05278585922884154
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000759614569005862,
+     "first_bad": [
+      0.0000500307505717501,
+      -0.000005199639371195313,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.0000500307505717501,
+      -0.000005199639371195313,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00007597223206426795
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.052518199435718095
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00007642374021088472,
+     "first_bad": [
+      0.000050030750571750104,
+      -0.000005098544406888718,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000050030750571750104,
+      -0.000005098544406888718,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00007643197246724154
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 78161,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.132542428257602
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00011041169818781782,
+     "first_bad": [
+      0.0000626228575129062,
+      -2.1949783798876174e-7,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.0000626228575129062,
+      -2.1949783798876174e-7,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.0001199205916385869
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.132542428257602
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00011041169818781782,
+     "first_bad": [
+      0.0000626228575129062,
+      -2.1949783798876174e-7,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.0000626228575129062,
+      -2.1949783798876174e-7,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.0001199205916385869
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 39814,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.22808900871502014
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00007296425974345766,
+     "first_bad": [
+      0.00006524482159875333,
+      -0.000014040156044876894,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006524482159875333,
+      -0.000014040156044876894,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00002302363319790037
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.22688463190131253
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000731024829292437,
+     "first_bad": [
+      0.00006524482159875333,
+      -0.000014007508811879365,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006524482159875333,
+      -0.000014007508811879365,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000023148128810448625
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 93311,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008922370434041689
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000842324559471308,
+     "first_bad": [
+      0.00006651067815255374,
+      -0.000012525320001973077,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006651067815255374,
+      -0.000012525320001973077,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008423506423137224
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008810677630736797
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008544417096345569,
+     "first_bad": [
+      0.00006651067815255374,
+      -0.000012262499246007832,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006651067815255374,
+      -0.000012262499246007832,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008544230651758247
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 10212,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008978792535981816
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00005466953234645189,
+     "first_bad": [
+      0.00006880936416564509,
+      -0.00001076584683552504,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006880936416564509,
+      -0.00001076584683552504,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000036733313244376064
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.008970796410261002
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.000054721922879252816,
+     "first_bad": [
+      0.00006880936416564509,
+      -0.000010750537483444742,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00006880936416564509,
+      -0.000010750537483444742,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.000036777561113204854
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 101206,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000874278432547726,
+     "first_bad": [
+      0.00008716330921743065,
+      -0.000018586585098272788,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008716330921743065,
+      -0.000018586585098272788,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008732868152921715
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.0000874278432547726,
+     "first_bad": [
+      0.00008716330921743065,
+      -0.000018586585098272788,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00008716330921743065,
+      -0.000018586585098272788,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008732868152921715
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 82327,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.12022900812358718
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008931702814152231,
+     "first_bad": [
+      0.00007841282058507204,
+      -0.000008289726568400166,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007841282058507204,
+      -0.000008289726568400166,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008937823674052582
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.11973464427905396
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008975826494861394,
+     "first_bad": [
+      0.00007841282058507204,
+      -0.000008161885675723508,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00007841282058507204,
+      -0.000008161885675723508,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008981050188476948
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 100464,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00007923124303488294,
+     "first_bad": [
+      0.00005141696965438314,
+      -0.000004247616199549094,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005141696965438314,
+      -0.000004247616199549094,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00007921848930582898
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00007934509358165087,
+     "first_bad": [
+      0.00005141696965438314,
+      -0.000004231394482499225,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.00005141696965438314,
+      -0.000004231394482499225,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00007930199736805241
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 64108,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008862635309014877,
+     "first_bad": [
+      0.000050949623982887715,
+      -0.0000060958081912274376,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000050949623982887715,
+      -0.0000060958081912274376,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008859867780525377
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "prox_events": [
+      0,
+      0,
+      1
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [],
+     "root_other_hits": [],
+     "root_source_status": "outward",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 0,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008881888265932503,
+     "first_bad": [
+      0.000050949623982887715,
+      -0.000006059530332146847,
+      1,
+      "collision"
+     ],
+     "worst": [
+      0.000050949623982887715,
+      -0.000006059530332146847,
+      1,
+      "collision"
+     ],
+     "source_departure_dot": 0.00008877092675717045
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  },
+  {
+   "id": 81084,
+   "old": {
+    "skin": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "prox_events": [
+      0,
+      0,
+      0
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.05408918844216433
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008423315048844415,
+     "first_bad": null,
+     "worst": null,
+     "source_departure_dot": 0.00008428145958283532
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "new": {
+    "skin": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "prox_events": [
+      0,
+      0,
+      0
+     ],
+     "mid_events": [
+      0,
+      0,
+      0
+     ],
+     "root_storage_crossings_um": [
+      0.05408405855338202
+     ],
+     "root_other_hits": [],
+     "root_source_status": "source_inside_then_out",
+     "negative_dense_signed": 0,
+     "centerline_uncertain": 1,
+     "centerline_intersection_spans": 0,
+     "centerline_min_signed_m": 0.00008423954605518702,
+     "first_bad": null,
+     "worst": null,
+     "source_departure_dot": 0.00008428829659756678
+    },
+    "extra": {
+     "oral": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     },
+     "cornea": {
+      "radius_spans": [
+       84,
+       0,
+       0
+      ],
+      "centerline_hits": 0
+     }
+    },
+    "HOLD": true
+   },
+   "worse": []
+  }
+ ]
+}
