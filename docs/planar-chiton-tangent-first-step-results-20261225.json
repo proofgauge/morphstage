@@ -1,0 +1,1264 @@
+{
+  "format": "morphstage-planar-tangent-bend-first-step-v1",
+  "fixture": "bd97aae1537e3a8d0f2148bd6bfaa051378fae8f",
+  "reference_dynamic_no_go": "01dec04534858b07af2f458d6cdf8e3b512ed17f",
+  "static_init_pass": "e2777ef5e85adf0b88b69831d3458893a10e9e10",
+  "scope": "one completed actual gravity step of global projected bend operator split, then intentionally interrupted for CPU cost; no coverage/trajectory/gait claims",
+  "oracle": {
+    "redundant_edge_constraints": 7,
+    "fixed_nonuniform_mass": true,
+    "independent_svd_max_error_m": 2.914335439641036e-16,
+    "idempotent": true,
+    "rigid_translation_invariant": true,
+    "pcg": {
+      "iterations": 6,
+      "relative_residual": 1.940351386645207e-15,
+      "converged": true,
+      "true_tangent_relative_residual": 1.951309696434243e-15
+    }
+  },
+  "material": {
+    "old_true_area_m2": 1.1406468683483395,
+    "old_true_mean_longitudinal_length_m": 0.6074707626783192,
+    "old_support_perimeter_m": 1.7565263689649822,
+    "old_rest_ring_perimeters_m": [
+      1.756526231765747,
+      1.8037973642349243,
+      1.8259387016296387,
+      1.8472838401794434,
+      1.86876380443573,
+      1.8903887271881104,
+      1.9144911766052246,
+      1.9365137815475464,
+      1.956514596939087,
+      1.9792683124542236
+    ],
+    "new_true_rectangle_circumference_m": 1.8776983822550797,
+    "new_panel_widths_m": [
+      1.041246358286179,
+      0.8364520239689006
+    ],
+    "new_true_height_m": 0.6074707626783192,
+    "new_true_area_m2": 1.1406468683483393,
+    "same_total_material_mass_kg": 0.20531643630270108,
+    "gather_ratio": 1.068983885144575,
+    "new_free_pleat_amplitude_mm": [
+      2.0334279638151043,
+      3.5322200474811742,
+      6.719196928404348,
+      16.92898930696231,
+      29.15472591502185
+    ],
+    "new_face_count": 1440,
+    "new_vertex_count": 800,
+    "new_edge_count": 2240,
+    "new_material_edge_mm": [
+      5.753704730972142,
+      12.186577312966795,
+      67.49675140870215,
+      77.68560297169212,
+      106.58911806872898
+    ],
+    "new_material_area_mm2": [
+      194.17818895275008,
+      428.75306920558035,
+      1146.5019601167544,
+      2805.893806051426,
+      5568.14598631877
+    ],
+    "original_support_count": 40,
+    "new_free_top_midpoints": 40,
+    "open_boundary_edges": 160,
+    "body_section_max_sampled_hull_with_8mm_offset_perimeter_m": 1.1982272541415795,
+    "declared_gravity_mps2": 9.81,
+    "declared_wind_max_mps": 2,
+    "declared_wind_direction_deg": 40,
+    "declared_density_kg_m2": 0.18,
+    "declared_normal_drag": 1,
+    "declared_air_density": 1.225,
+    "pressure_accel_per_pa_unique": [
+      5.555555555555555,
+      5.555555555555555,
+      5.555555555555555,
+      5.555555555555556,
+      5.555555555555556
+    ],
+    "motion_integrated": false
+  },
+  "parameters": {
+    "dt_s": 0.008333333333333333,
+    "steps": 60,
+    "iterations": 8,
+    "authored_fps": 24,
+    "same_membrane_modulus_n_m": 500,
+    "same_metric_bend_rigidity_j": 0.00011968549358315485,
+    "flat_bend_rest_chord": 0.000001,
+    "free_vertices": 760,
+    "fixed_original_cut_supports": 40,
+    "material_area_m2": 1.1406468683483393,
+    "total_material_mass_kg": 0.20531643630270108,
+    "edge_constraints": 2240,
+    "bend_constraints": 1440,
+    "initial_fold_gradient_max_error": 0.000004632489122968764,
+    "same_air_density": 1.225,
+    "same_normal_drag": 1,
+    "same_damping": 0.6,
+    "same_friction_proxy": 0.25,
+    "wind_max_mps": 2,
+    "wind_direction_deg": 40,
+    "wind_prefix_zero_through_s": 0.25,
+    "tested_through_s": 0.5
+  },
+  "bend_sweeps": [
+    {
+      "step": 1,
+      "iteration": 1,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.0029872165574788448,
+        "converged": false,
+        "true_tangent_relative_residual": 0.0029872165574788587
+      },
+      "pcg_iterations_total": 8192,
+      "raw_bend_proposal_max_mm": 5.459587247882673,
+      "projected_tangent_max_mm": 1.4361997097490011,
+      "actual_accepted_max_mm": 0.1044445623673521,
+      "energy_before_j": 0.0330393033379688,
+      "energy_raw_proposal_j": 0.0052907106978711356,
+      "energy_after_j": 0.03303733340832125,
+      "relative_existing_edge_length_error": 0.00008395544009538995,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0014920564564311276,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0032736536706527383,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.002036026813232463,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0014810116735630748,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.000518933629462567,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0011667052511027945,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0007327620323650141,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005186730402506083,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.0003058466593410917,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005426982236213871,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003923640968811521,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003057967071487204,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.00016658913586341275,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002702271041655124,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002064454206472581,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00016657630305118336,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.00008395544009538995,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00013355499222074166,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00010305773040610513,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00008395212475991274,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 14.158138463000796
+    },
+    {
+      "step": 1,
+      "iteration": 2,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.0027501957985156893,
+        "converged": false,
+        "true_tangent_relative_residual": 0.002750195798515713
+      },
+      "pcg_iterations_total": 7680,
+      "raw_bend_proposal_max_mm": 5.400011245431266,
+      "projected_tangent_max_mm": 1.4197552383566272,
+      "actual_accepted_max_mm": 0.1009582254238809,
+      "energy_before_j": 0.0328973156833751,
+      "energy_raw_proposal_j": 0.005439630677525388,
+      "energy_after_j": 0.03289473459373865,
+      "relative_existing_edge_length_error": 0.00008738671574318695,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0014276061516981838,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0028000637922773763,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0018142357922887168,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.001428471299641948,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.0005958666976218171,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0010220413489531119,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0007014125857710033,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005962127333972656,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.0002936851796086559,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0004811336108060358,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003628517411025075,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002948048866480145,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.00014831359183985416,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00024053616653845744,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00017800458369328666,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00014859866769379064,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.00008738671574318695,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00011952880722190675,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0000876192418242651,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 11.474490263000916
+    },
+    {
+      "step": 1,
+      "iteration": 3,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.002697704260787809,
+        "converged": false,
+        "true_tangent_relative_residual": 0.002697704260787831
+      },
+      "pcg_iterations_total": 7680,
+      "raw_bend_proposal_max_mm": 5.365805183459887,
+      "projected_tangent_max_mm": 1.4051546903186825,
+      "actual_accepted_max_mm": 0.09989512126135758,
+      "energy_before_j": 0.03283360430293133,
+      "energy_raw_proposal_j": 0.005593606386631441,
+      "energy_after_j": 0.032825972789435554,
+      "relative_existing_edge_length_error": 0.00009518081727322782,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0012218970921073072,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0026823015716996943,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0016828357169418433,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0012233087963507176,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.0005002583159580529,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.000810920314081175,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005837364295705383,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005002359683855323,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.00024688362265125254,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00040051122095621707,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00030728759177755215,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002468815712733924,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.00014536571159481145,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00022905850162386127,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00017856658007483597,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00014530677159480933,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.00009518081727322782,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00011964616370487785,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00009509688399638361,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 5.081916598999669
+    },
+    {
+      "step": 1,
+      "iteration": 4,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.0026583383466637083,
+        "converged": false,
+        "true_tangent_relative_residual": 0.0026583383466637486
+      },
+      "pcg_iterations_total": 7680,
+      "raw_bend_proposal_max_mm": 5.3330109623141,
+      "projected_tangent_max_mm": 1.3907192005935396,
+      "actual_accepted_max_mm": 0.09882364540981288,
+      "energy_before_j": 0.03280705135024784,
+      "energy_raw_proposal_j": 0.005749523724857025,
+      "energy_after_j": 0.032794588806130724,
+      "relative_existing_edge_length_error": 0.0000920835556144632,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0012217231094606023,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0024000306098885173,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0015192066676213598,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0012234384608063814,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.0004864815602536295,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.000721416902706267,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005725974195168875,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00048687677975669635,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.000242324647642735,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00037715975443093576,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00029435362602109083,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00024212864056330448,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.00014416015780448826,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002189699363961296,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00017356245178706546,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00014411108664663766,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.0000920835556144632,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00011433784863235892,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00009201279809781856,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 7.85317414200108
+    },
+    {
+      "step": 1,
+      "iteration": 5,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.002577232624429917,
+        "converged": false,
+        "true_tangent_relative_residual": 0.0025772326244298885
+      },
+      "pcg_iterations_total": 7680,
+      "raw_bend_proposal_max_mm": 5.29909019900847,
+      "projected_tangent_max_mm": 1.3769860910759522,
+      "actual_accepted_max_mm": 0.09780652450209758,
+      "energy_before_j": 0.032795836562396104,
+      "energy_raw_proposal_j": 0.005904616497400744,
+      "energy_after_j": 0.032778768732920405,
+      "relative_existing_edge_length_error": 0.00008167242345820601,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0013181832308958585,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0020252562759455798,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0014457942308089818,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0013199106695985351,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.0005333346665421405,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0007561088201138433,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0006077744032522855,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005337338387626364,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.0002411834763640067,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003689174874308787,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00028078827726717837,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002412820177452727,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.00013061734113918992,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00019134918980588558,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0001534112209245608,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00013057657513011658,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.00008167242345820601,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00010070993733349613,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00008161320049252183,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 8.119135529001142
+    },
+    {
+      "step": 1,
+      "iteration": 6,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.002508344103743914,
+        "converged": false,
+        "true_tangent_relative_residual": 0.0025083441037438785
+      },
+      "pcg_iterations_total": 7168,
+      "raw_bend_proposal_max_mm": 5.263966207966983,
+      "projected_tangent_max_mm": 1.3631716786563477,
+      "actual_accepted_max_mm": 0.09155680253025221,
+      "energy_before_j": 0.03278844325086157,
+      "energy_raw_proposal_j": 0.006057914043732252,
+      "energy_after_j": 0.03277245891939655,
+      "relative_existing_edge_length_error": 0.00008652092149210297,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0014392931029537815,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0018093628547163204,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0015601042988834634,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0014408819203884022,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.0005805323375220797,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0008046312693365473,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0006591962541654817,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0005809314485128573,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.0002587799611721831,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003711296964434532,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002965942327477373,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0002588794006061462,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.0001152002608943435,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0001755270248991013,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00013560060157159727,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00011522546435579432,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.00008652092149210297,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00008693299619956728,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 13.676878849000786
+    },
+    {
+      "step": 1,
+      "iteration": 7,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.002458051489879968,
+        "converged": false,
+        "true_tangent_relative_residual": 0.0024580514898799215
+      },
+      "pcg_iterations_total": 7168,
+      "raw_bend_proposal_max_mm": 5.227878955580052,
+      "projected_tangent_max_mm": 1.3489430921293126,
+      "actual_accepted_max_mm": 0.0905156267440271,
+      "energy_before_j": 0.03278487758076084,
+      "energy_raw_proposal_j": 0.006209061220549612,
+      "energy_after_j": 0.03276393234706972,
+      "relative_existing_edge_length_error": 0.0000888505789168178,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0015546723681149266,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.001844838944667594,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0016633024651522732,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.001556100257059469,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.0006166271365781169,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0008417275421495415,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0007006442786170782,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0006170203504250856,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.0002691936923161979,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003874673759937449,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003105187950556721,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00026929251797193457,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.00012236315868486867,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00018286080750880876,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00014356775988363184,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00012238793431279288,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.0000888505789168178,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00008894634660061388,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 11.17249020700001
+    },
+    {
+      "step": 1,
+      "iteration": 8,
+      "accepted": true,
+      "alpha": 0.0625,
+      "tangent": {
+        "iterations": 512,
+        "relative_residual": 0.0024235744278330784,
+        "converged": false,
+        "true_tangent_relative_residual": 0.002423574427833072
+      },
+      "pcg_iterations_total": 7168,
+      "raw_bend_proposal_max_mm": 5.191050756880873,
+      "projected_tangent_max_mm": 1.3345767762002343,
+      "actual_accepted_max_mm": 0.0895001829292467,
+      "energy_before_j": 0.032776557605665474,
+      "energy_raw_proposal_j": 0.0063580006670185965,
+      "energy_after_j": 0.03275091042125849,
+      "relative_existing_edge_length_error": 0.00009224975102448287,
+      "attempts": [
+        {
+          "alpha": 1,
+          "relative_edge_retraction_error": 0.0016532622891481333,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0018900705211673176,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0017612046702479914,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0016545927680458867,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.5,
+          "relative_edge_retraction_error": 0.0006435117689713623,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0008741830584566363,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0007327896857751463,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0006438966959569904,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.25,
+          "relative_edge_retraction_error": 0.0002750821864809692,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003988950091816503,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0003198517163989741,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00027517947694439415,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.125,
+          "relative_edge_retraction_error": 0.00012596079673210642,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.00018890593893910334,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.0001485658641682816,
+              "converged": false
+            },
+            {
+              "iterations": 512,
+              "relative_residual": 0.00012598503322428092,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        },
+        {
+          "alpha": 0.0625,
+          "relative_edge_retraction_error": 0.00009224975102448287,
+          "retraction_solves": [
+            {
+              "iterations": 512,
+              "relative_residual": 0.000092317973839742,
+              "converged": false
+            }
+          ],
+          "bounds_nonregression": true,
+          "total_area_nonregression": true,
+          "energy_descent": true
+        }
+      ],
+      "elapsed_s": 8.365213357001267
+    }
+  ],
+  "completed_steps": [
+    {
+      "edge_min": 0.990096956816827,
+      "edge_max": 1.0063264318783995,
+      "compressed": 0,
+      "extended": 0,
+      "area_min": 0.9892047825045001,
+      "area_max": 1.0064772729848548,
+      "area_outside": 0,
+      "total_area_ratio": 1.0007206628423448,
+      "fixed_support_mm": 0,
+      "bend_energy_j": 0.03275091042125849,
+      "worst_low_rest_mm": 5.753704730972142,
+      "worst_high_rest_mm": 67.49675140870214,
+      "step": 1,
+      "contact_projections": [
+        0,
+        0
+      ],
+      "wind_speed": 0,
+      "elapsed_s": 81.04163252999933,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "self_overlap": 0,
+      "body_overlap": 0,
+      "other_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "early_material_and_contact_gate": true
+    }
+  ],
+  "execution": {
+    "completed": 1,
+    "interrupted": true,
+    "process_exit": 130,
+    "reason": "81.04 s for a 1/120 s step and all eight full tangent PCG nonconverged at fixed cap; unsuitable for CPU finite full motion trial, no tolerance or setting retune",
+    "pcg_iterations_sum": 60416,
+    "all_linear_tangent_converged": false,
+    "all_nonlinear_accepted": true
+  }
+}
