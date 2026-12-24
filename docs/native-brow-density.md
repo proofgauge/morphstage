@@ -44,7 +44,7 @@ All 13 changed IDs (not a selected successful subset) inspected both before and 
 
 **9 of 13 moved ID rows worsened on at least one existing hard metric** (8 individual worsening worst clearances, 4 definite/uncertain radius-count increases, 2 root storage crossing severity, 1 new root status/centerline uncertainty). The improvement in root rounding count or global worst gap cannot offset these regressions. Thus the measured distribution is not acceptable, and the ordinary existing brow binding remains untouched. Scalar witnesses and full aggregate in `docs/native-brow-density-results.json`. Old full-skin contact HOLD, scalp full120k HOLD, artistic and motion HOLD remain. No new contact threshold, no radius reduction, no fresh-per-frame fallback, no raw source asset saved.
 
-Matched actual close-up render script included for diagnosis, not currently an accepted art result. As of these numerical results the render pair is being attempted in an authorized local output folder; no image copied into the repository. A later evidence note can record completed images and visual comparison separately.
+Matched actual close-up render script attempted in an authorized local output folder, 1440×860 CPU1, 64 samples. The first render was terminated (exit 130, 6/64 samples, 109.36 s elapsed, 1050.20 s estimated remaining) after definite physical regression made the ~40-minute pair unjustified. Output folder verified empty; no image completed or visually compared. No lower-quality render used to manufacture a visual pass. The real source-photo observation and numerical density/contact result remain valid, visual acceptance HOLD.
 
 ## Reproduce
 

@@ -653,7 +653,7 @@
     }
   },
   "render": {
-    "status": "running, not an acceptance",
+    "status": "terminated due hard physical rejection and excessive CPU; no rendered image completed",
     "view": {
       "target": [
         0.0006618648767471313,
@@ -670,6 +670,12 @@
       "brow_length_m": 0.008,
       "source_count": 761,
       "skin": "#5c3317"
-    }
+    },
+    "exit": 130,
+    "last_sample": "6/64",
+    "elapsed_seconds": 109.36,
+    "estimated_remaining_seconds": 1050.2,
+    "output_files": 0,
+    "visual_acceptance": false
   }
 }
