@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyJointMorphs, applyMorphs, readJointMorphs, type GnmAsset, type GnmManifest } from '../src/gnm/load';
+import { applyJointMorphs, applyMorphs, readJointMorphs } from '../src/gnm/load';
 import { forwardKinematics, linearBlendSkin } from '../src/gnm/lbs';
 
 describe('identity-matched joint bind', () => {
@@ -8,7 +8,7 @@ describe('identity-matched joint bind', () => {
   const chest = new Float32Array([.125, 0, -.25, -.25, 0, .125]);
   const jointMorphs = { height, chest_volume: chest };
   const asset = { jointBind, jointMorphs, positions: jointBind.slice(),
-    morphs: jointMorphs, correctives: {} } as GnmAsset;
+    morphs: jointMorphs, correctives: {} };
   it('shares skin weights, preserves zero/legacy bind, and matches the Python numeric fixture', () => {
     expect([...applyJointMorphs(asset, {})]).toEqual([...jointBind]);
     expect([...applyJointMorphs({ ...asset, jointMorphs: undefined }, { height: 1 })]).toEqual([...jointBind]);
@@ -29,7 +29,7 @@ describe('identity-matched joint bind', () => {
       joint_morph_height: { offset: 0, bytes: 24, dtype: 'float32', shape: [2, 3] },
       joint_morph_chest_volume: { offset: 24, bytes: 24, dtype: 'float32', shape: [2, 3] },
     };
-    const legacy = { morphs: ['height', 'chest_volume'], chunks: {} } as GnmManifest;
+    const legacy = { morphs: ['height', 'chest_volume'], chunks: {} };
     expect(readJointMorphs(legacy, body.buffer, 2)).toEqual({});
     expect(() => readJointMorphs({ ...legacy, chunks }, body.buffer, 2)).toThrow(/Undeclared/);
     const complete = { ...legacy, chunks, jointMorphs: legacy.morphs };

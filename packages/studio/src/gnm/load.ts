@@ -194,7 +194,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
 }
 
 // Optional extension is all-or-none, not a silent partial rig.
-export function readJointMorphs(manifest: GnmManifest, body: ArrayBuffer, joints: number): Record<string, Float32Array> {
+export function readJointMorphs(manifest: Pick<GnmManifest, 'morphs' | 'chunks' | 'jointMorphs'>, body: ArrayBuffer, joints: number): Record<string, Float32Array> {
   const present = Object.keys(manifest.chunks).filter(name => name.startsWith('joint_morph_'));
   if (!Object.prototype.hasOwnProperty.call(manifest, 'jointMorphs')) {
     if (present.length) throw new Error('Undeclared joint morph chunks.');
@@ -224,7 +224,7 @@ function morphWeight(name: string, morphs: Record<string, number>): number {
 }
 
 /** Same identity-weight convention as skin morphs, never pose correctives. */
-export function applyJointMorphs(asset: GnmAsset, morphs: Record<string, number>): Float32Array {
+export function applyJointMorphs(asset: Pick<GnmAsset, 'jointBind' | 'jointMorphs'>, morphs: Record<string, number>): Float32Array {
   const bind = asset.jointBind.slice();
   for (const [name, delta] of Object.entries(asset.jointMorphs ?? {})) {
     const weight = morphWeight(name, morphs);
@@ -237,7 +237,7 @@ export function applyJointMorphs(asset: GnmAsset, morphs: Record<string, number>
 }
 
 export function applyMorphs(
-  asset: GnmAsset,
+  asset: Pick<GnmAsset, 'positions' | 'morphs' | 'correctives'>,
   morphs: Record<string, number>,
   extras: Record<string, number>,
 ): Float32Array {
