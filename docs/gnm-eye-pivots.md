@@ -119,3 +119,18 @@ ocular value, a nonocular vertex assigned an eye weight, and an ambiguous
 full-rig extension. It requires rejection, without modifying the installed
 pack. Its appended zero rows (when the ordinary legacy pack is installed)
 test the binary contract only; they are not claimed to fix the eye pose.
+
+### Optional runtime compatibility audit
+
+A full optional-pack Python run exposed an existing business sleeve diagnostic
+which required identical top-level asset dictionary objects across poses.
+An actor-specific eye bind creates a shallow view over the same source pack;
+the identity-only predicate rejected its view even when all source arrays
+and garment measurements were unchanged. The diagnostic now requires every
+non-bind source object to be identical, the complete actor bind array to have
+identical dtype/shape/bytes, and every captured skinning bind snapshot to
+match exactly. Different source objects, changed pivots, signed-zero byte
+differences, dtype/shape differences and mutated captures are rejected.
+Independent targeted execution on the actual optional official pack passed
+11 tests (10 contract tests plus the original three-pose sleeve diagnostic).
+The complete corrected optional pack suite and exact CI remain pending.
