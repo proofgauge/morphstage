@@ -108,6 +108,11 @@ Natural night and low-key scenes use:
 - aliases: `sleep` / `lie_down`, `get_up`, `gassho`, `orans`, `prostrate`
 - optional `character.pose`: per-joint `{ flex, yaw, roll }` in degrees, clamped to the anatomical ROM
 - `fps`, `duration`. Animatic preview uses 4, 8, or 12 fps; full playback is 24, 30, or 60. CLI: `--fps 8 --final-fps 24`
+  Studio playback advances from elapsed wall-clock time and samples the selected FPS;
+  changing the display refresh rate or preview FPS does not change playback speed.
+  The preview loops at `duration` (the endpoint is excluded during playback),
+  keeps fractional frame time across ticks, excludes paused time, and resets its
+  clock on a seek, preset load, JSON import, or Reset.
 - walk and run plant the stance foot: heel strike, foot roll, toe-off, pelvis bob, lateral weight shift, and counter-rotating arms
 - optional `morph_keys[]`, `sequence[]`, `pose_keys[]`, `motion_source` (BVH)
 - optional `audio` WAV/MP3 path and `lip_sync`
