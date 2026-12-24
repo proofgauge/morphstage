@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import base64
+from copy import deepcopy
 import struct
 import sys
 import zlib
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "blender"))
 from lib.character import evaluate_character  # noqa: E402
 from lib.scene import load_scene  # noqa: E402
+from lib.wardrobe import resolve_wardrobe  # noqa: E402
 
 
 def _png(rgb: np.ndarray) -> bytes:
@@ -88,26 +90,95 @@ def _project(meshes, yaw_degrees: float, width: int = 176, height: int = 200):
     return image
 
 
+# Named-layer debug colors, deliberately not the authored fabric materials.
+_LAYER_COLORS = {
+    "top": (111, 143, 171), "bottom": (103, 174, 137),
+    "lapel": (218, 181, 80), "belt": (188, 116, 80),
+    "chiton": (111, 143, 171), "chiton_fold": (170, 122, 191),
+    "hem_trim": (229, 210, 82), "sandals_l": (160, 97, 81),
+    "sandals_r": (143, 80, 74),
+}
+
+
 def _meshes(evaluated):
     asset = evaluated["asset"]
     result = [(1, evaluated["body"], asset["indices"], (191, 180, 160))]
     for layer in evaluated["layers"]:
-        result.append((2, layer["posed"], layer["indices"], (111, 143, 171)))
+        color = _LAYER_COLORS.get(layer["name"], (111, 143, 171))
+        result.append((2, layer["posed"], layer["indices"], color))
     for name in ("hair", "beard"):
         if len(evaluated[name]):
             result.append((3, evaluated[name], evaluated[f"{name}_indices"], (58, 50, 43)))
     return result
 
 
+def test_business_trouser_default_contract():
+    assert resolve_wardrobe({"outfit": "business_suit"})["hem_length"] == 0.85
+    for value in (0, 0.52, 1):
+        assert resolve_wardrobe({
+            "outfit": "business_suit", "wardrobe": {"hem_length": value},
+        })["hem_length"] == value
+    expected_other = {
+        "none": 0., "anatomical_figure": 0., "minimal_base": .18,
+        "casual_tee_jeans": .42, "hoodie_joggers": .48, "sport_set": .28,
+        "trench_coat": .82, "overcoat": .88, "skirt_blouse": .62, "trousers": .95,
+        "egyptian_shendyt": .48, "roman_tunica": .7, "roman_toga": .92,
+        "greek_chiton": .88, "greek_himation": .9, "deity_drape": .9,
+        "venus_drape": .78, "classical_cloak": .86, "renaissance_drape": .94,
+    }
+    for outfit, expected in expected_other.items():
+        assert resolve_wardrobe({"outfit": outfit})["hem_length"] == expected
+
+
+def _assert_business_trouser_comparison(before, after):
+    assert before["wardrobe"]["hem_length"] == 0.52
+    assert after["wardrobe"]["hem_length"] == 0.85
+    assert {**after["wardrobe"], "hem_length": 0.52} == before["wardrobe"]
+    np.testing.assert_array_equal(after["body"], before["body"])
+    old_layers = {layer["name"]: layer for layer in before["layers"]}
+    new_layers = {layer["name"]: layer for layer in after["layers"]}
+    assert old_layers.keys() == new_layers.keys()
+    for name in old_layers.keys() - {"bottom"}:
+        # Same bind-space garment; posed contact may legitimately react to longer fabric.
+        for field in ("positions", "indices", "skin_index", "skin_weight"):
+            np.testing.assert_array_equal(new_layers[name][field], old_layers[name][field])
+    old = old_layers["bottom"]
+    new = new_layers["bottom"]
+    # Lowering a centroid cut must add coverage, not replace the shared thigh shell.
+    shared = np.searchsorted(new["sources"], old["sources"])
+    assert len(new["sources"]) > len(old["sources"])
+    assert np.all(shared < len(new["sources"]))
+    np.testing.assert_array_equal(new["sources"][shared], old["sources"])
+    np.testing.assert_array_equal(new["positions"][shared], old["positions"])
+    extents = []
+    for side in (-1, 1):
+        old_side = old["positions"][old["positions"][:, 0] * side > .04]
+        new_side = new["positions"][new["positions"][:, 0] * side > .04]
+        assert len(old_side) and len(new_side)
+        old_min = float(old_side[:, 1].min())
+        new_min = float(new_side[:, 1].min())
+        assert new_min < old_min - .25
+        extents.append((old_min, new_min))
+    return extents, (len(old["sources"]), len(new["sources"]))
+
+
 def test_authentic_gnm_dressed_geometry_diagnostic(capsys):
     # Missing genuine files fail via the real loader; do not generate a dummy.
     business = load_scene(ROOT / "presets" / "business_portrait.json")
+    assert "hem_length" not in (business["character"].get("wardrobe") or {})
+    prior_business = deepcopy(business)
+    # An explicit authored old default reconstructs the previous bind-shell behavior.
+    prior_business["character"]["wardrobe"] = {
+        **(prior_business["character"].get("wardrobe") or {}), "hem_length": 0.52,
+    }
     classic = load_scene(ROOT / "presets" / "studio_turntable.json")
     classic["character"]["outfit"] = "greek_chiton"
     classic["character"]["wardrobe"] = {"modesty_mode": "youtube_safe", "fabric": "linen"}
+    before = evaluate_character(prior_business, 0.0)
+    after = evaluate_character(business, 0.0)
+    extents, counts = _assert_business_trouser_comparison(before, after)
     panels = []
-    for scene in (business, classic):
-        evaluated = evaluate_character(scene, 0.0)
+    for evaluated in (before, after, evaluate_character(classic, 0.0)):
         assert evaluated["layers"]
         meshes = _meshes(evaluated)
         panels.extend(_project(meshes, yaw) for yaw in (0, 45))
@@ -115,4 +186,10 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys):
     encoded = base64.b64encode(_png(sheet)).decode("ascii")
     assert len(encoded) <= 180_000
     with capsys.disabled():
+        print(
+            "MORPHSTAGE_BUSINESS_HEM "
+            f"left={extents[0][0]:.4f}->{extents[0][1]:.4f} "
+            f"right={extents[1][0]:.4f}->{extents[1][1]:.4f} "
+            f"source_vertices={counts[0]}->{counts[1]}"
+        )
         print("MORPHSTAGE_DRESSED_MESH_DIAGNOSTIC_PNG " + encoded)
