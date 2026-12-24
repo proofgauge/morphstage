@@ -58,9 +58,9 @@ function right(ends: number[], x: number): number {
   while (lo < hi) { const mid = Math.floor((lo + hi) / 2); if (x < ends[mid]) hi = mid; else lo = mid + 1; }
   return lo;
 }
-function normalize(waypoints: readonly RouteWaypoint[], settings?: Partial<RouteSettings>): [Point[], RouteSettings] {
+function normalize(waypoints: readonly RouteWaypoint[], settings?: Partial<RouteSettings> | null): [Point[], RouteSettings] {
   if (!Array.isArray(waypoints) || waypoints.length < 2) throw new RangeError('At least two waypoints required');
-  if (settings !== undefined && (typeof settings !== 'object' || settings === null || Array.isArray(settings))) throw new RangeError('Invalid route settings');
+  if (settings != null && (typeof settings !== 'object' || Array.isArray(settings))) throw new RangeError('Invalid route settings');
   const cfg: RouteSettings = { ...DEFAULTS };
   for (const name of Object.keys(DEFAULTS) as (keyof RouteSettings)[]) {
     if (settings && name in settings) cfg[name] = number(settings[name], name, name !== 'corridor_m', name === 'corridor_m');
@@ -100,7 +100,7 @@ export class RouteTrajectory {
   private readonly ends: number[];
   private readonly timeEnds: number[];
 
-  constructor(waypoints: readonly RouteWaypoint[], settings?: Partial<RouteSettings>) {
+  constructor(waypoints: readonly RouteWaypoint[], settings?: Partial<RouteSettings> | null) {
     [this.points, this.settings] = normalize(waypoints, settings);
     const p = this.points, c = this.settings;
     const segments = p.slice(0, -1).map((q, i) => unit(q.xz, p[i + 1].xz));
@@ -202,7 +202,8 @@ export class RouteTrajectory {
   atDistance(distance_m: number): RouteGeometry {
     const s = Math.min(this.distance_m, Math.max(0, number(distance_m, 'distance_m')));
     const q = this.primitives[Math.min(this.primitives.length - 1, right(this.ends, s))];
-    const [xz, h] = s === this.distance_m ? [q.p1, q.h1] : this.geometry(q, s - q.s0);
+    const geom: [Vec, number] = s === this.distance_m ? [q.p1, q.h1] : this.geometry(q, s - q.s0);
+    const [xz, h] = geom;
     return { position: [xz[0], 0, xz[1]], distance_m: s, heading_rad: h, phase_cycles: s / this.settings.stride_m };
   }
 
