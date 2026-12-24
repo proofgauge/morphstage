@@ -1,0 +1,588 @@
+[
+  {
+    "pool_id": 127,
+    "kept_first": false,
+    "first_candidate_status": "not_first_link_boundary_collision",
+    "kind": "radius_clear",
+    "stable": true,
+    "s0_um": 97.70692849997431,
+    "first_link_um": 204.1160447066287,
+    "second_link_um": 264.15419254516684,
+    "exposure_link": 1,
+    "exposure_after_first_um": -106.4091162066544,
+    "root_status": "source_inside_then_out",
+    "hard_hold": true,
+    "radius_counts": [
+      84,
+      0,
+      0
+    ],
+    "events": []
+  },
+  {
+    "pool_id": 131,
+    "kept_first": false,
+    "first_candidate_status": "boundary_not_first_link_HOLD",
+    "kind": "boundary_inside_second_link_HOLD",
+    "stable": true,
+    "s0_um": 59.686415625037625,
+    "first_link_um": 54.786776399218276,
+    "second_link_um": 55.680825927841994,
+    "exposure_link": 2,
+    "exposure_after_first_um": 4.899639225819353,
+    "root_status": "outward",
+    "hard_hold": true,
+    "radius_counts": [
+      82,
+      0,
+      1
+    ],
+    "events": [
+      {
+        "link": 2,
+        "control_interval": 1,
+        "s_mm": 0.059686415625037625,
+        "tag": "collision",
+        "gap_um": -7.924343182163711,
+        "radius_um": 29.843461202043898,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 0,
+        "tangent_local_angle_deg": 22.085077586310966
+      }
+    ]
+  },
+  {
+    "pool_id": 243,
+    "kept_first": false,
+    "first_candidate_status": "boundary_not_first_link_HOLD",
+    "kind": "boundary_inside_second_link_HOLD",
+    "stable": true,
+    "s0_um": 95.44524073135108,
+    "first_link_um": 79.27277040140207,
+    "second_link_um": 90.97702347175073,
+    "exposure_link": 2,
+    "exposure_after_first_um": 16.17247032994901,
+    "root_status": "source_inside_then_out",
+    "hard_hold": true,
+    "radius_counts": [
+      82,
+      0,
+      1
+    ],
+    "events": [
+      {
+        "link": 2,
+        "control_interval": 1,
+        "s_mm": 0.09544524073135108,
+        "tag": "collision",
+        "gap_um": -8.67355439652637,
+        "radius_um": 47.72273588765541,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 0.014363075221623306,
+        "tangent_local_angle_deg": 24.796947339883904
+      }
+    ]
+  },
+  {
+    "pool_id": 533,
+    "kept_first": false,
+    "first_candidate_status": "boundary_not_first_link_HOLD",
+    "kind": "boundary_other_or_too_close_HOLD",
+    "stable": false,
+    "s0_um": 78.09632370481268,
+    "first_link_um": 45.92111437091453,
+    "second_link_um": 21.15637589589746,
+    "exposure_link": 3,
+    "exposure_after_first_um": 32.175209333898145,
+    "root_status": "outward",
+    "hard_hold": true,
+    "radius_counts": [
+      76,
+      0,
+      6
+    ],
+    "events": [
+      {
+        "link": 3,
+        "control_interval": 1,
+        "s_mm": 0.08238878262508204,
+        "tag": "collision",
+        "gap_um": -39.06529872885383,
+        "radius_um": 39.06529872885441,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": -32.20661766692277
+      },
+      {
+        "link": 4,
+        "control_interval": 1,
+        "s_mm": 0.10094449447638142,
+        "tag": "collision",
+        "gap_um": -29.1821799161741,
+        "radius_um": 39.071892388165,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": -32.247477162305195
+      },
+      {
+        "link": 5,
+        "control_interval": 1,
+        "s_mm": 0.14179071783351857,
+        "tag": "collision",
+        "gap_um": -7.401372297737391,
+        "radius_um": 39.08570215571672,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": -29.598194014531586
+      },
+      {
+        "link": 7,
+        "control_interval": 1,
+        "s_mm": 0.2782859444839266,
+        "tag": "collision",
+        "gap_um": -2.1506700729892194,
+        "radius_um": 39.1199610021431,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": 14.150234575871037
+      },
+      {
+        "link": 8,
+        "control_interval": 1,
+        "s_mm": 0.38215776431835896,
+        "tag": "collision",
+        "gap_um": -39.12247269489492,
+        "radius_um": 39.12247269489844,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": 20.84938629891011
+      },
+      {
+        "link": 9,
+        "control_interval": 1,
+        "s_mm": 0.4069204576180607,
+        "tag": "collision",
+        "gap_um": -30.309716569437015,
+        "radius_um": 39.12307147402316,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": 23.40905459489737
+      }
+    ]
+  },
+  {
+    "pool_id": 610,
+    "kept_first": true,
+    "first_candidate_status": "proposed",
+    "kind": "middle_unchanged_HOLD",
+    "stable": true,
+    "s0_um": 73.52085958700627,
+    "first_link_um": 146.96008368825645,
+    "second_link_um": 169.61141867337574,
+    "exposure_link": 1,
+    "exposure_after_first_um": -73.43922410125019,
+    "root_status": "source_inside_then_out",
+    "hard_hold": true,
+    "radius_counts": [
+      80,
+      0,
+      4
+    ],
+    "events": [
+      {
+        "link": 44,
+        "control_interval": 4,
+        "s_mm": 34.79167734549136,
+        "tag": "collision",
+        "gap_um": -35.22702051908328,
+        "radius_um": 35.22702051909508,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 94.81504122277322,
+        "tangent_local_angle_deg": -39.06983818244033
+      },
+      {
+        "link": 45,
+        "control_interval": 4,
+        "s_mm": 34.8182531534575,
+        "tag": "collision",
+        "gap_um": -18.472378703122363,
+        "radius_um": 35.22223778418265,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 94.81504122277322,
+        "tangent_local_angle_deg": -31.06713767448067
+      },
+      {
+        "link": 47,
+        "control_interval": 4,
+        "s_mm": 35.49479137874508,
+        "tag": "collision",
+        "gap_um": -26.832251436872777,
+        "radius_um": 35.0653899658937,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 53.82847074525686,
+        "tangent_local_angle_deg": 21.308929894307386
+      },
+      {
+        "link": 48,
+        "control_interval": 4,
+        "s_mm": 35.51559366502129,
+        "tag": "collision",
+        "gap_um": -35.05956276527449,
+        "radius_um": 35.05956276533078,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 53.82847074525686,
+        "tangent_local_angle_deg": 23.31465891151596
+      }
+    ]
+  },
+  {
+    "pool_id": 1537,
+    "kept_first": false,
+    "first_candidate_status": "boundary_not_first_link_HOLD",
+    "kind": "boundary_inside_second_link_HOLD",
+    "stable": true,
+    "s0_um": 56.210763432318345,
+    "first_link_um": 47.56402992579693,
+    "second_link_um": 21.904376554693744,
+    "exposure_link": 2,
+    "exposure_after_first_um": 8.646733506521416,
+    "root_status": "outward",
+    "hard_hold": true,
+    "radius_counts": [
+      77,
+      0,
+      6
+    ],
+    "events": [
+      {
+        "link": 2,
+        "control_interval": 1,
+        "s_mm": 0.06946840648049067,
+        "tag": "collision",
+        "gap_um": -18.369213236921855,
+        "radius_um": 28.113337975810282,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": -13.477807751607424
+      },
+      {
+        "link": 3,
+        "control_interval": 1,
+        "s_mm": 0.0881647289479746,
+        "tag": "collision",
+        "gap_um": -28.118058936854535,
+        "radius_um": 28.118058936858784,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": -31.411347247967374
+      },
+      {
+        "link": 4,
+        "control_interval": 1,
+        "s_mm": 0.1019355065801761,
+        "tag": "collision",
+        "gap_um": -20.944500397305625,
+        "radius_um": 28.121536161052063,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": -31.86534466085298
+      },
+      {
+        "link": 5,
+        "control_interval": 1,
+        "s_mm": 0.14077278069396065,
+        "tag": "collision",
+        "gap_um": -0.45074243841610895,
+        "radius_um": 28.130936698289588,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": -27.87344477963939
+      },
+      {
+        "link": 8,
+        "control_interval": 1,
+        "s_mm": 0.3622198716806734,
+        "tag": "collision",
+        "gap_um": -28.15555076900673,
+        "radius_um": 28.155550769009395,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": 20.945496979134543
+      },
+      {
+        "link": 9,
+        "control_interval": 1,
+        "s_mm": 0.41303133733271247,
+        "tag": "collision",
+        "gap_um": -9.992299477789306,
+        "radius_um": 28.156367989140563,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0.014134911295670172,
+        "tangent_local_angle_deg": 23.45989866445419
+      }
+    ]
+  },
+  {
+    "pool_id": 1884,
+    "kept_first": false,
+    "first_candidate_status": "not_first_link_boundary_collision",
+    "kind": "radius_clear",
+    "stable": true,
+    "s0_um": 68.84415779495612,
+    "first_link_um": 197.56971917077422,
+    "second_link_um": 257.6658289146336,
+    "exposure_link": 1,
+    "exposure_after_first_um": -128.7255613758181,
+    "root_status": "source_inside_then_out",
+    "hard_hold": true,
+    "radius_counts": [
+      84,
+      0,
+      0
+    ],
+    "events": []
+  },
+  {
+    "pool_id": 2013,
+    "kept_first": false,
+    "first_candidate_status": "source_face_edge_HOLD",
+    "kind": "source_face_edge_HOLD",
+    "stable": true,
+    "s0_um": 54.45140050142072,
+    "first_link_um": 178.32878510704566,
+    "second_link_um": 208.673525324662,
+    "exposure_link": 1,
+    "exposure_after_first_um": -123.87738460562493,
+    "root_status": "outward",
+    "hard_hold": true,
+    "radius_counts": [
+      83,
+      0,
+      1
+    ],
+    "events": [
+      {
+        "link": 1,
+        "control_interval": 1,
+        "s_mm": 0.05445140050142072,
+        "tag": "collision",
+        "gap_um": -6.288919888663115,
+        "radius_um": 27.22570580486251,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 1.1788089027537276,
+        "tangent_local_angle_deg": 22.80895611162724
+      }
+    ]
+  },
+  {
+    "pool_id": 4708,
+    "kept_first": false,
+    "first_candidate_status": "source_face_edge_HOLD",
+    "kind": "source_face_edge_HOLD",
+    "stable": true,
+    "s0_um": 77.19203131273389,
+    "first_link_um": 179.63661575840777,
+    "second_link_um": 210.76490376963733,
+    "exposure_link": 1,
+    "exposure_after_first_um": -102.44458444567388,
+    "root_status": "outward",
+    "hard_hold": true,
+    "radius_counts": [
+      83,
+      0,
+      1
+    ],
+    "events": [
+      {
+        "link": 1,
+        "control_interval": 1,
+        "s_mm": 0.07719203131273389,
+        "tag": "collision",
+        "gap_um": -9.131922160965507,
+        "radius_um": 38.59602816263568,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 2.5163380374250877,
+        "tangent_local_angle_deg": 23.429887978138147
+      }
+    ]
+  },
+  {
+    "pool_id": 4864,
+    "kept_first": false,
+    "first_candidate_status": "not_first_link_boundary_collision",
+    "kind": "radius_clear",
+    "stable": true,
+    "s0_um": 79.67156125232577,
+    "first_link_um": 102.49236008712035,
+    "second_link_um": 91.1258969962154,
+    "exposure_link": 1,
+    "exposure_after_first_um": -22.820798834794566,
+    "root_status": "outward",
+    "hard_hold": false,
+    "radius_counts": [
+      84,
+      0,
+      0
+    ],
+    "events": []
+  },
+  {
+    "pool_id": 5265,
+    "kept_first": false,
+    "first_candidate_status": "boundary_not_first_link_HOLD",
+    "kind": "boundary_inside_second_link_HOLD",
+    "stable": true,
+    "s0_um": 96.30223939893767,
+    "first_link_um": 83.54028182034438,
+    "second_link_um": 96.52013477952902,
+    "exposure_link": 2,
+    "exposure_after_first_um": 12.761957578593291,
+    "root_status": "outward",
+    "hard_hold": true,
+    "radius_counts": [
+      82,
+      0,
+      1
+    ],
+    "events": [
+      {
+        "link": 2,
+        "control_interval": 1,
+        "s_mm": 0.09630223939893767,
+        "tag": "collision",
+        "gap_um": -11.060455514781744,
+        "radius_um": 48.151213021299306,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 0,
+        "tangent_local_angle_deg": 22.81472589285902
+      }
+    ]
+  },
+  {
+    "pool_id": 6528,
+    "kept_first": false,
+    "first_candidate_status": "boundary_not_first_link_HOLD",
+    "kind": "boundary_inside_second_link_HOLD",
+    "stable": true,
+    "s0_um": 91.75106970360503,
+    "first_link_um": 81.83440623052311,
+    "second_link_um": 95.05785410184824,
+    "exposure_link": 2,
+    "exposure_after_first_um": 9.916663473081913,
+    "root_status": "outward",
+    "hard_hold": true,
+    "radius_counts": [
+      82,
+      0,
+      1
+    ],
+    "events": [
+      {
+        "link": 2,
+        "control_interval": 1,
+        "s_mm": 0.09175106970360503,
+        "tag": "collision",
+        "gap_um": -8.929584567498136,
+        "radius_um": 45.87559074449526,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 0.015259488805411062,
+        "tangent_local_angle_deg": 24.013506375441594
+      }
+    ]
+  },
+  {
+    "pool_id": 73677,
+    "kept_first": false,
+    "first_candidate_status": "not_first_link_boundary_collision",
+    "kind": "radius_clear",
+    "stable": false,
+    "s0_um": 55.96736809820868,
+    "first_link_um": 178.9780105517304,
+    "second_link_um": 233.68505411488934,
+    "exposure_link": 1,
+    "exposure_after_first_um": -123.0106424535217,
+    "root_status": "outward",
+    "hard_hold": false,
+    "radius_counts": [
+      84,
+      0,
+      0
+    ],
+    "events": []
+  },
+  {
+    "pool_id": 88320,
+    "kept_first": false,
+    "first_candidate_status": "boundary_not_first_link_HOLD",
+    "kind": "boundary_inside_second_link_HOLD",
+    "stable": false,
+    "s0_um": 74.71576827811077,
+    "first_link_um": 48.92741936366063,
+    "second_link_um": 47.044579561300395,
+    "exposure_link": 2,
+    "exposure_after_first_um": 25.78834891445014,
+    "root_status": "source_inside_then_out",
+    "hard_hold": true,
+    "radius_counts": [
+      81,
+      0,
+      2
+    ],
+    "events": [
+      {
+        "link": 2,
+        "control_interval": 1,
+        "s_mm": 0.07471576827811077,
+        "tag": "collision",
+        "gap_um": -10.232488893832102,
+        "radius_um": 37.358830250574925,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 0,
+        "tangent_local_angle_deg": 21.74591012527977
+      },
+      {
+        "link": 3,
+        "control_interval": 1,
+        "s_mm": 0.09597199892496103,
+        "tag": "collision",
+        "gap_um": -2.357723648238952,
+        "radius_um": 37.359310226747766,
+        "at_2r": false,
+        "actual_nearest_normal_angle_deg": 0,
+        "tangent_local_angle_deg": 22.138549040820248
+      }
+    ]
+  },
+  {
+    "pool_id": 115255,
+    "kept_first": false,
+    "first_candidate_status": "not_first_link_boundary_collision",
+    "kind": "other_radius_HOLD",
+    "stable": false,
+    "s0_um": 96.0182587732561,
+    "first_link_um": 145.67851785085296,
+    "second_link_um": 144.82918091378252,
+    "exposure_link": 1,
+    "exposure_after_first_um": -49.66025907759687,
+    "root_status": "source_inside_then_out",
+    "hard_hold": true,
+    "radius_counts": [
+      83,
+      1,
+      0
+    ],
+    "events": [
+      {
+        "link": 1,
+        "control_interval": 1,
+        "s_mm": 0.0960182587732561,
+        "tag": "uncertain",
+        "gap_um": -0.0964742592780832,
+        "radius_um": 48.009484265539214,
+        "at_2r": true,
+        "actual_nearest_normal_angle_deg": 0.010615499869233396,
+        "tangent_local_angle_deg": 29.964694126153674
+      }
+    ]
+  }
+]
