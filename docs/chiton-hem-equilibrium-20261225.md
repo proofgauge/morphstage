@@ -1,4 +1,4 @@
-# Hem-preserving frozen-pose relaxation: untested candidate
+# Hem-preserving frozen-pose relaxation: measured NO-GO
 
 This is a separate continuation of the
 [actual row trial failure](chiton-row-preconditioner-20261225.md), not a
@@ -83,11 +83,71 @@ coverage. The actual lower-cloth-only comparison may be emitted for
 failure diagnosis; no full body-safe image is emitted on any gate
 failure. No dynamic delay is claimed.
 
-The candidate has **not been executed**. The read-only shell rejected
-temporary-file creation for the attempted inline numeric invocation.
-No alternate write path, package install, new model download or
-permission bypass was attempted. A normal, separately prepared exact
-checkout is needed to run the tests. Prior quantitative NO-GO records
+The first inline numeric invocation was blocked by a read-only temporary-file
+restriction and no alternate write path or permission bypass was attempted.
+Root subsequently prepared a separate exact a384dec checkout with the already
+verified official pack. The formal read-only test below used that checkout,
+existing dependencies, and no bytecode/cache writes or new download. Prior quantitative NO-GO records
 remain valid and separate. The earlier row trial took 226.74s for one
 actual full capture; CPU improvements require exact same-state capture
 equivalence evidence before changing the actual input path.
+
+## Actual frozen-pose test results
+
+[Full scalar evidence](evidence/chiton-hem-055-20261225.json) from exact source
+`a384dece1149b96c5b91ecab661b9e895b058023` using actual official GNM Body v4.0:
+**1 passed (numeric), 1 failed (actual) in 388.72s.** One actual same pose
+at 0.55s only, no temporal dynamics. Full body input 199.15s, coarse
+60.29s, fine 106.60s. True 80-waist-pin shift remains zero.
+
+| Measurement | Coarse final (24) | Fine final (24) |
+| --- | ---: | ---: |
+| Max all material extension ratio (limit 1.08) | 1.184213 | 1.572091 |
+| Min structural ratio (limit 0.92) | .936184 | .908390 |
+| Bad sampled vertex/center/edge | 2 / 6 / 9 | 1 / 4 / 6 |
+| Median hem drop / actual reference | 1.0 | 1.011257 |
+| Garment min Y | .127103m | .120535m |
+| Maximum displacement from original pre | .059633m | .095747m |
+
+The original reference drop was .772807m, new fine drop .781506m.
+The coarse horizontal trust passes, vertical offset stays exactly zero
+and same-row link delta remains floating-point noise; the prior 251mm
+hem lift and 285mm row escape are absent. The fine candidate's genuine
+waist gate passed; both front/side old lower projection retention
+.964218/.973826 exceeded the unchanged .95 gate, and both continuity
+values were 1.0. These are important observed gains, not an overall
+acceptance decision.
+
+Every independent existing gate was executed at the same actual pose.
+Baseline all-body passed; baseline all-layer failed **chiton -> belt
+347**. Candidate all-layer independently failed on that exact same
+pair; candidate all-body failed on its one bad lower vertex
+(signed gap -18.387mm). The additional fine center/edge checks reported
+worst -16.272/-15.078mm. Candidate material/contact/hem joint acceptance
+remains false despite passing the hem part, because both the upper
+strain and bilateral structural compression thresholds and the actual
+contact gate fail. No full safe character image was emitted.
+
+The [actual cloth-only image](evidence/chiton-hem-055-cloth-only.png.base64)
+shows pre/static/coarse/fine front/side pairs. The sharp static spike
+becomes a gentler side deflection and the lower garment retains its
+length, instead of the previous curled-up hem. It is not evidence of
+body-safe dynamic cloth or measured temporal lag.
+
+**Stop here; no full motion run.** Multiple bounded local feasibility
+solvers have now demonstrated a geometry/contact tradeoff. Before
+more coefficient changes, measure the same actual body pose(s) in
+pelvis-relative cross sections and compare the original material ring
+length/area to the clearance-expanded actual lower-skin support hull
+perimeters. This is a same-height-plane geometric diagnostic, not a
+general proof that all draped configurations are infeasible. If there
+is insufficient material ease for the measured leg range, design one
+immutable broad fabric cut with appropriate waist gathering/fold slack
+from the real pose envelope, not an inflated rest mesh every frame or
+the previous distorted post-solver lengths. If the material is
+sufficient, investigate a genuinely coupled global contact/material
+optimization instead of increasing local projection passes. First prove
+the reduced-resolver actual input equivalence to make more than a single
+sample affordable. The independently confirmed unchanged upper chiton/
+belt pair needs a separately scoped physical layer repair with its
+existing clearance criterion preserved.
