@@ -50,7 +50,7 @@ export function collarSources(asset: GnmAsset, selected: Uint8Array): Int32Array
   return seen.size===vertices.length?Int32Array.from(vertices):new Int32Array(0);
 }
 
-class DistanceQueue {
+export class DistanceQueue {
   private heap: Entry[]=[];
   private before(a:Entry,b:Entry):boolean {return a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1]);}
   get size():number{return this.heap.length;}

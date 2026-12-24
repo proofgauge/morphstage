@@ -10,6 +10,7 @@ import numpy as np
 from .business_sleeve import business_top_faces
 from .sport_pattern import sport_pattern_faces
 from .sport_collar import fit_sport_collar
+from .sport_waist_ease import fit_sport_waist_ease
 from .chiton_lower import SPEC as CHITON_LOWER_SPEC, build_chiton_lower
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -501,6 +502,13 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict, *, bind_j
         if asset.get("joint_morphs") and layers and layers[-1]["name"] == "top":
             layers[-1]["positions"] = fit_sport_collar(asset, positions, layers[-1], top_faces, offset)
         add_shell("bottom", None, "secondary", face_mask=bottom_faces)
+        # Only the verified fitted/joint-aware pack gets the rest-layer ease;
+        # legacy packs retain the previous source shell byte for byte.
+        if asset.get("joint_morphs"):
+            top = next((layer for layer in layers if layer["name"] == "top"), None)
+            bottom = next((layer for layer in layers if layer["name"] == "bottom"), None)
+            if top is not None and bottom is not None:
+                top["positions"], _ = fit_sport_waist_ease(asset, positions, top, bottom)
     elif preset in {"casual_tee_jeans", "hoodie_joggers", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y
         neck_top = 1.505 if preset in {"hoodie_joggers", "overcoat", "trench_coat"} else 1.488
