@@ -56,8 +56,8 @@ class ClothStrip:
     """Pinned rectangular sheet, inertial vertices, compliant distances and
     triangle contacts against one moving spherical collision proxy.
 
-    Independent numeric geometry only. The two-hop distance constraints are a
-    cheap bending proxy, not a calibrated textile or cloth self-contact model.
+    Independent numeric geometry only. The extra three-point constraints are a
+    curvature proxy, not a calibrated textile or self-contact model.
     """
 
     def __init__(self, pulse_ticks: int = SPEC["pulse_ticks"][0], *, contact_enabled: bool = True):
@@ -87,9 +87,17 @@ class ClothStrip:
 
         def edge(i, j, compliance, stretch):
             rest_length = float(np.linalg.norm(self.rest[i] - self.rest[j]))
-            self.constraints.append((i, j, rest_length, compliance))
+            self.constraints.append((i, j, rest_length, compliance, None))
             if stretch:
                 self.stretch_edges.append((i, j, rest_length))
+
+        def curvature(i, middle, j):
+            # Uniform lattice second difference: zero for a straight rest
+            # strip, translation/rotation invariant norm, first-order bend
+            # response rather than the quadratic chord-length change.
+            diff = self.rest[i] + self.rest[j] - 2.0 * self.rest[middle]
+            rest_length = float(np.linalg.norm(diff))
+            self.constraints.append((i, j, rest_length, SPEC["bend_compliance"], middle))
 
         for row in range(rows):
             for col in range(cols):
@@ -102,9 +110,9 @@ class ClothStrip:
                     edge(i, i + cols + 1, SPEC["shear_compliance"], True)
                     edge(i + 1, i + cols, SPEC["shear_compliance"], True)
                 if col + 2 < cols:
-                    edge(i, i + 2, SPEC["bend_compliance"], False)
+                    curvature(i, i + 1, i + 2)
                 if row + 2 < rows:
-                    edge(i, i + 2 * cols, SPEC["bend_compliance"], False)
+                    curvature(i, i + cols, i + 2 * cols)
         self._reset()
 
     def _reset(self):
@@ -120,7 +128,22 @@ class ClothStrip:
                          SPEC["pusher_base_z_m"] + SPEC["pusher_travel_m"] * pulse], dtype=np.float64)
 
     def _distances(self, lambdas):
-        for k, (i, j, rest_length, compliance) in enumerate(self.constraints):
+        for k, (i, j, rest_length, compliance, middle) in enumerate(self.constraints):
+            if middle is not None:
+                weight_i, weight_j, weight_m = self.inv_mass[i], self.inv_mass[j], self.inv_mass[middle]
+                diff = self.positions[i] + self.positions[j] - 2.0 * self.positions[middle]
+                length = float(np.linalg.norm(diff))
+                denominator = weight_i + weight_j + 4.0 * weight_m
+                if length <= 1e-12 or denominator == 0:
+                    continue
+                alpha = compliance / (self.dt * self.dt)
+                change = (-(length - rest_length) - alpha * lambdas[k]) / (denominator + alpha)
+                lambdas[k] += change
+                delta = diff * (change / length)
+                self.positions[i] += weight_i * delta
+                self.positions[j] += weight_j * delta
+                self.positions[middle] -= 2.0 * weight_m * delta
+                continue
             weight_i, weight_j = self.inv_mass[i], self.inv_mass[j]
             if weight_i + weight_j == 0:
                 continue
