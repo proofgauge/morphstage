@@ -30,6 +30,7 @@ def test_schema_lists_unclad_and_classical_drapes():
         assert name in WARDROBE["presets"]
     assert "marble" in WARDROBE["fabrics"]
     assert WARDROBE["modesty_modes"] == ["classical", "youtube_safe"]
+    assert WARDROBE["hem_trim_excluded_presets"] == ["greek_chiton"]
 
 
 def test_unclad_presets_build_no_garments():
@@ -49,7 +50,10 @@ def test_classical_drapes_fit_male_and_female_and_honor_modesty():
             names = {layer["name"] for layer in layers}
             assert layers, preset
             assert "chest_wrap" not in names
-            assert "hem_trim" in names
+            assert ("hem_trim" in names) == (preset != "greek_chiton"), preset
+            if preset == "greek_chiton":
+                assert {"chiton", "belt"}.issubset(names)
+                assert {"belt", "sandals"}.issubset(classical["accessories"])
             safe = resolve_wardrobe(
                 {
                     "outfit": preset,
@@ -61,6 +65,10 @@ def test_classical_drapes_fit_male_and_female_and_honor_modesty():
             assert safe["safe_mode"] == "youtube_safe"
             assert safe["drape"] == 0.9
             safe_names = {layer["name"] for layer in build_wardrobe(asset, rest, safe)}
+            assert ("hem_trim" in safe_names) == (preset != "greek_chiton"), preset
+            if preset == "greek_chiton":
+                assert {"chiton", "chiton_fold", "belt"}.issubset(safe_names)
+                assert {"belt", "sandals"}.issubset(safe["accessories"])
             if preset in {"venus_drape", "egyptian_shendyt", "deity_drape", "greek_himation", "classical_cloak", "renaissance_drape"}:
                 assert "chest_wrap" in safe_names
                 assert "safe_sash" in safe_names
