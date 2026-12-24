@@ -1,6 +1,10 @@
 import { Canvas } from '@react-three/fiber';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_SCENE, parseScene, sampleMorphs, sceneSkinHex, type SceneDocument } from './contract/scene';
+import { resolveHairControls, nativeStrandCount, nativeRenderAllowed, presetHairLength, HAIR_LENGTH_MIN_M, HAIR_LENGTH_MAX_M, type HairDetail } from './contract/hairControls';
+import type { HairPreviewCount, FacialPreviewReport } from './humanoid/Humanoid';
+import { FACIAL_REGIONS, FACIAL_PROFILES, facialControlPatch, facialPreviewKey, inheritFacialFields, resolveFacialControls, type FacialControlFields, type FacialRegion, type FacialRegionControl } from './contract/facialControls';
+import { hasFacialPreviewPack } from './wardrobe/facialPreview';
 import { resetPlayback, tickPlayback } from './contract/playback';
 import { samplePlate, type PlateSample } from './lighting/plate';
 import { LIGHTING_LABELS, lightingForPreset } from './lighting/rig';
@@ -124,6 +128,9 @@ function cloneScene(scene: SceneDocument): SceneDocument {
 
 export default function App() {
   const [scene, setScene] = useState<SceneDocument>(() => cloneScene(PRESETS[0].scene));
+  const [hairPreviewCount,setHairPreviewCount]=useState<HairPreviewCount|null>(null);
+  const [facialPack,setFacialPack]=useState<'loading'|'ready'|'missing'>('loading');
+  const [facialPreview,setFacialPreview]=useState<FacialPreviewReport|null>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [orbitEnabled, setOrbitEnabled] = useState(true);
@@ -142,7 +149,11 @@ export default function App() {
 
   useEffect(() => {
     let live = true;
-    void checkGnmReadiness(loadGnmAsset).then((state) => {
+    void checkGnmReadiness(async()=>{
+      const loaded=await loadGnmAsset();
+      if(live)setFacialPack(hasFacialPreviewPack(loaded)?'ready':'missing');
+      return loaded;
+    }).then((state) => {
       if (live) setAssetState(state);
     });
     return () => { live = false; };
@@ -151,6 +162,8 @@ export default function App() {
   const retryGnm = () => {
     if (assetState.phase !== 'error') return;
     setAssetState({ phase: 'loading' });
+    setFacialPack('loading');
+    setFacialPreview(null);
     setAssetAttempt((value) => value + 1);
   };
 
@@ -251,7 +264,25 @@ export default function App() {
     setStatus(`Loaded ${found.label}`);
   };
 
+  const scalpControls=resolveHairControls(scene.character);
+  const shownScalpControls=resolveHairControls(scene.characters?.[0]??scene.character);
+  const updateScalp=(patch:Partial<SceneDocument['character']>)=>{
+    setScene(prev=>({...prev,character:{...prev.character,...patch},
+      characters:prev.characters?.map((member,i)=>i===0?{...member,...patch}:member)}));
+  };
+  const facialControls=resolveFacialControls(scene.character);
+  const shownFacialControls=resolveFacialControls(inheritFacialFields(scene.character,scene.characters?.[0]??{}));
+  const shownFaceReport=facialPreview?.key===facialPreviewKey(shownFacialControls)?facialPreview:null;
+  const faceEditable=assetReady&&facialPack==='ready'&&shownFacialControls.detail==='native_strands';
+  const updateFacial=(patch:FacialControlFields)=>{
+    setScene(prev=>({...prev,character:{...prev.character,...patch},characters:prev.characters?.map((member,i)=>i===0?{...member,...patch}:member)}));
+  };
+  const updateFacialRegion=(region:FacialRegion,patch:Partial<FacialRegionControl>)=>{
+    updateFacial(facialControlPatch(region,{...shownFacialControls.regions[region],...patch}));
+  };
   const exportJson = () => {
+    try { parseScene(scene); }
+    catch(error){setStatus(error instanceof Error?error.message:'Invalid scene');return;}
     const blob = new Blob([JSON.stringify(scene, null, 2)], { type: 'application/json' });
     downloadBlob(blob, `${(scene.name || 'morphstage_scene').replace(/\s+/g, '_').toLowerCase()}.json`);
     setStatus('Scene JSON download requested');
@@ -628,10 +659,44 @@ export default function App() {
 
           <h2>Hair & face / 髪・顔</h2>
           <label className="field">
+            <span>Scalp hair visible / 髪の表示</span>
+            <input type="checkbox" checked={scalpControls.present} onChange={event=>updateScalp({hair_present:event.target.checked})} />
+          </label>
+          <label className="field">
+            Hair detail / 髪の詳細度
+            <select value={scalpControls.detail} onChange={event=>{
+              const detail=event.target.value as HairDetail;
+              updateScalp(detail==='legacy'?{hair_detail:detail,hair_length_m:undefined}:{hair_detail:detail});
+            }}>
+              <option value="legacy">Legacy cards</option>
+              <option value="native_strands" disabled={!nativeRenderAllowed(scene.render)}>Native strands (experimental offline)</option>
+            </select>
+          </label>
+          <label className="field">
+            <span>Hair density / 密度: {Math.round(scalpControls.density*100)}%</span>
+            <input type="range" min="0" max="1" step=".01" value={scalpControls.density} disabled={!scalpControls.present}
+              onChange={event=>updateScalp({hair_density:Number(event.target.value)})} />
+          </label>
+          <label className="field">
+            <span>Native nominal length / 長さ: {Math.round((scalpControls.lengthM??presetHairLength(scene.character.hair??'short_textured'))*1000)} mm</span>
+            <input type="range" min={HAIR_LENGTH_MIN_M} max={HAIR_LENGTH_MAX_M} step=".001"
+              value={scalpControls.lengthM??presetHairLength(scene.character.hair??'short_textured')}
+              disabled={!scalpControls.present||scalpControls.detail!=='native_strands'}
+              onChange={event=>updateScalp({hair_length_m:Number(event.target.value)})} />
+          </label>
+          <button type="button" disabled={scalpControls.lengthM===undefined} onClick={()=>updateScalp({hair_length_m:undefined})}>Use preset hair length</button>
+          <p className="hint">
+            First shown character: {shownScalpControls.present?
+              hairPreviewCount?`${hairPreviewCount.count.toLocaleString()} ${hairPreviewCount.kind==='groom_clumps'?'preview clumps':hairPreviewCount.kind==='legacy_cards'?'legacy cards':'visible hair items'}`:'preview not measured yet':'hair hidden'}.
+            {' '}Requested offline native strands: {nativeStrandCount(shownScalpControls).toLocaleString()}.
+            {' '}Density 0 retains the legacy minimum when on; switch visibility off to remove hair.
+            Native mode is Cycles PNG/MP4 only. Studio shows lightweight clumps, not actual strand/contact motion; GLB remains body-only.
+          </p>
+          <label className="field">
             Hair
             <select
               value={scene.character.hair ?? 'short_textured'}
-              onChange={(event) => setScene((prev) => ({ ...prev, character: { ...prev.character, hair: event.target.value } }))}
+              onChange={(event) => updateScalp({hair:event.target.value})}
             >
               {HAIR_STYLES.map((style) => (
                 <option key={style} value={style}>
@@ -641,8 +706,9 @@ export default function App() {
             </select>
           </label>
           <label className="field">
-            Beard
+            Legacy offline beard preset (not shown in Studio)
             <select
+              disabled={shownFacialControls.detail==='native_strands'}
               value={scene.character.beard ?? 'none'}
               onChange={(event) => setScene((prev) => ({ ...prev, character: { ...prev.character, beard: event.target.value } }))}
             >
@@ -659,7 +725,7 @@ export default function App() {
               <input
                 type="color"
                 value={scene.character.hair_color ?? '#1b1410'}
-                onChange={(event) => setScene((prev) => ({ ...prev, character: { ...prev.character, hair_color: event.target.value } }))}
+                onChange={(event) => updateScalp({hair_color:event.target.value})}
               />
             </label>
             <label>
@@ -667,6 +733,7 @@ export default function App() {
               <input
                 type="color"
                 value={scene.character.beard_color ?? '#1b1410'}
+                disabled={shownFacialControls.detail==='native_strands'}
                 onChange={(event) => setScene((prev) => ({ ...prev, character: { ...prev.character, beard_color: event.target.value } }))}
               />
             </label>
@@ -679,6 +746,44 @@ export default function App() {
               />
             </label>
           </div>
+          <h3>Semantic facial groom / 眉・顎ひげ・口ひげ</h3>
+          <label className="field">
+            Facial groom mode
+            <select value={shownFacialControls.detail} onChange={event=>updateFacial({facial_groom_detail:event.target.value==='native_strands'?'native_strands':'legacy'})}>
+              <option value="legacy">Legacy (unchanged)</option>
+              <option value="native_strands" disabled={!assetReady||facialPack!=='ready'||!nativeRenderAllowed(scene.render)}>Semantic facial preview (experimental)</option>
+            </select>
+          </label>
+          <p className="hint" role="status">
+            {!assetReady?'Body asset not ready; facial preview unavailable.':facialPack!=='ready'
+              ?'Unsupported: compatible facial semantic extension missing. Re-export verified local GNM with --facial-groom-masks; no guessed or legacy stand-in geometry.'
+              :"Compatible facial semantic extension decoded. This checks structure/compatibility, not the pack's independent provenance; use the verified local exporter."}
+            {' '}Edits apply to the primary and first shown actor; other actors inheriting these fields also update. Counts refer to the first shown actor only. Studio renders reduced source-bound guide ribbons, not native strands or collision-validated hair.
+            {' '}Offline native facial rendering is experimental and requires the compatible pack and region contact checks. Studio counts estimate native requests from the loaded neutral semantic area; GLB is body-only.
+          </p>
+          {shownFaceReport?.state==='unsupported'&&<p role="alert" className="asset-error">Facial preview unavailable: {shownFaceReport.reason}</p>}
+          {shownFaceReport?.state==='hidden'&&<p className="hint">Facial guide ribbons hidden in the selected anatomical/sculpture look.</p>}
+          {FACIAL_REGIONS.map(region=>{
+            const profile=FACIAL_PROFILES[region],control=shownFacialControls.regions[region];
+            return <fieldset key={region} disabled={!faceEditable}>
+              <legend>{profile.label}</legend>
+              <label className="field">
+                <span>Visible</span><input type="checkbox" checked={control.present} onChange={e=>updateFacialRegion(region,{present:e.target.checked})} />
+              </label>
+              <label className="field">
+                <span>Density: {Math.round(control.density*100)}%</span>
+                <input type="range" min={0} max={1} step={.01} value={control.density} disabled={!control.present} onChange={e=>updateFacialRegion(region,{density:Number(e.target.value)})}/>
+              </label>
+              <label className="field">
+                <span>Nominal length: {(control.length_m*1000).toFixed(1)} mm</span>
+                <input type="range" min={profile.minimum} max={profile.maximum} step={.0005} value={control.length_m} disabled={!control.present} onChange={e=>updateFacialRegion(region,{length_m:Number(e.target.value)})}/>
+              </label>
+              <label className="field">Color<input type="color" value={control.color} disabled={!control.present} onChange={e=>updateFacialRegion(region,{color:e.target.value})}/></label>
+              <p className="hint">{shownFaceReport?.state==='ready'||shownFaceReport?.state==='off'
+                ?`${shownFaceReport.counts[region]} rendered preview guides / ${shownFaceReport.requested[region]} estimated requested native strands`
+                :'Preview not measured or unsupported.'} Density zero removes the region.</p>
+            </fieldset>;
+          })}
           <div className="skin-row">
             {SKIN_PRESETS.map((skin) => (
               <button
@@ -722,6 +827,13 @@ export default function App() {
               look={scene.look ?? 'photoreal'}
               hair={scene.character.hair ?? 'short_textured'}
               hairColor={scene.character.hair_color ?? '#1b1410'}
+              hairDensity={scalpControls.density}
+              hairPresent={scalpControls.present}
+              hairDetail={scalpControls.detail}
+              hairLengthM={scalpControls.lengthM}
+              onHairPreviewCount={setHairPreviewCount}
+              facialControls={facialControls}
+              onFacialPreviewReport={setFacialPreview}
               beard={scene.character.beard ?? 'none'}
               beardColor={scene.character.beard_color ?? '#1b1410'}
               eyeColor={scene.character.eye_color ?? '#3d5c4a'}
