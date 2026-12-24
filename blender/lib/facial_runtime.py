@@ -4,7 +4,8 @@ from __future__ import annotations
 from .facial_controls import REGIONS, facial_active
 from .facial_groom import (prepare_facial_binding, build_facial_strands,
                            eyebrow_eye_surface_check, oral_surface_centerline_check)
-from .hair_strands import make_native_hair_object, update_native_hair_object, set_native_hair_color
+from .native_position_refresh_research import (make_native_refresh_object, update_native_refresh_object,
+                                               drop_native_refresh_object)
 
 
 class FacialRuntime:
@@ -18,17 +19,7 @@ class FacialRuntime:
         if state is None:
             return
         obj = objects.pop(key, None)
-        if obj is None:
-            return
-        import bpy
-        data = obj.data
-        materials = list(data.materials)
-        bpy.data.objects.remove(obj, do_unlink=True)
-        if data.users == 0:
-            bpy.data.hair_curves.remove(data)
-        for mat in materials:
-            if mat is not None and mat.users == 0:
-                bpy.data.materials.remove(mat)
+        drop_native_refresh_object(obj, state["position_refresh"])
 
     def prune(self, active, objects):
         for key in list(self.states):
@@ -82,17 +73,17 @@ class FacialRuntime:
                     continue
                 value,binding,bundle,rebuild,contact = plan
                 if rebuild:
-                    obj = make_native_hair_object('MS_NativeFacial_'+key,bundle,value['color'])
+                    obj, refresh = make_native_refresh_object('MS_NativeFacial_'+key,bundle,value['color'])
                     self.drop(key,objects)
                     objects[key] = obj
                     if root is not None:
                         obj.parent = root
                         obj.pass_index = 1
-                    self.states[key] = {'asset':asset,'density':value['density'],'binding':binding}
+                    self.states[key] = {'asset':asset,'density':value['density'],'binding':binding,
+                                        'position_refresh':refresh}
                 else:
                     obj = objects[key]
-                    update_native_hair_object(obj,bundle)
-                    set_native_hair_color(obj,value['color'])
+                    update_native_refresh_object(obj,self.states[key]['position_refresh'],bundle,value['color'])
                 count = len(obj.data.curves)
                 if count != bundle.strand_count:
                     raise ValueError('Native facial curve count differs from bound roots')
