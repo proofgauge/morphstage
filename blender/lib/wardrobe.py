@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .chiton_lower import SPEC as CHITON_LOWER_SPEC, build_chiton_lower
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WARDROBE_SPEC = json.loads((REPO_ROOT / "schema" / "wardrobe.json").read_text(encoding="utf-8"))
 
@@ -20,6 +22,9 @@ UNCLAD_PRESETS = tuple(WARDROBE_SPEC.get("unclad_presets", ("none", "anatomical_
 CLASSICAL_DRAPES = tuple(WARDROBE_SPEC.get("classical_drapes", ()))
 HEM_TRIM_EXCLUDED_PRESETS = frozenset(WARDROBE_SPEC["hem_trim_excluded_presets"])
 MODESTY_MODES = tuple(WARDROBE_SPEC.get("modesty_modes", ("classical", "youtube_safe")))
+# Experimental scope is Greek chiton only; the old shell is available to the
+# matched diagnostic, not a new public wardrobe API.
+CHITON_LOWER_EXPERIMENT = True
 
 
 def resolve_modesty_mode(character: dict, wardrobe: dict | None = None) -> str:
@@ -552,13 +557,20 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
             layers.append(_layer("venus_wrap", wrap, widx, wsi, wsw, "fabric", "primary", fabric))
         if preset in {"greek_chiton", "roman_tunica"}:
             top = 1.47 if preset == "greek_chiton" else 1.455
+            independent = preset == "greek_chiton" and CHITON_LOWER_EXPERIMENT
+            bottom = hip_y - CHITON_LOWER_SPEC["upper_overlap_m"] if independent else hem_y
             add_shell(
                 "chiton" if preset == "greek_chiton" else "tunica",
-                lambda p, tb=hem_y, nt=top: (p[:, 1] > tb)
+                lambda p, tb=bottom, nt=top: (p[:, 1] > tb)
                 & (p[:, 1] < nt)
                 & (np.abs(p[:, 0]) < 0.24)
                 & ~((p[:, 1] > 1.455) & (np.abs(p[:, 0]) < 0.07) & (p[:, 2] > -0.01)),
             )
+            if independent:
+                cloth, idx, si, sw = build_chiton_lower(asset, positions, hem_y, drape, offset)
+                # The lower panel's own coherent folds are already present.
+                # No body sources or independent left/right leg weights.
+                layers.append(_layer("chiton_lower", cloth, idx, si, sw, "fabric", "primary", fabric))
         if preset == "deity_drape":
             # One-shoulder deity drape: left shoulder covered, right shoulder and arm left bare.
             add_shell(

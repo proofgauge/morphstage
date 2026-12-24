@@ -1,6 +1,7 @@
 import { PRESET_DEFAULTS, WARDROBE_DEFAULTS, METALS, HEM_TRIM_EXCLUDED_PRESETS } from '../humanoid/morphs';
 import type { GnmAsset } from '../gnm/load';
 import { linearBlendSkin } from '../gnm/lbs';
+import { buildChitonLower, CHITON_LOWER_SPEC } from './chitonLower';
 
 export type ModestyMode = 'classical' | 'youtube_safe';
 
@@ -480,7 +481,18 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     }
     if (preset === 'greek_chiton' || preset === 'roman_tunica') {
       const top = preset === 'greek_chiton' ? 1.47 : 1.455;
-      add(shell((x, y, z) => y > hemY && y < top && Math.abs(x) < 0.24 && !(y > 1.455 && Math.abs(x) < 0.07 && z > -0.01)), preset === 'greek_chiton' ? 'chiton' : 'tunica');
+      const independent = preset === 'greek_chiton';
+      const bottom = independent ? hipY - CHITON_LOWER_SPEC.upper_overlap_m : hemY;
+      add(shell((x, y, z) => y > bottom && y < top && Math.abs(x) < 0.24 && !(y > 1.455 && Math.abs(x) < 0.07 && z > -0.01)), preset === 'greek_chiton' ? 'chiton' : 'tunica');
+      if (independent) {
+        // The independent lower mesh has its own coherent folds already.
+        // Bypass add() so the old free-form fold pass is not applied twice.
+        layers.push(buildChitonLower({
+          bindPositions: asset.positions, morphedPositions: rest, skinMask: asset.masks.skin,
+          skinIndex: asset.skinIndex, skinWeight: asset.skinWeight, jointBind: asset.jointBind,
+          jointNames: names,
+        }, hemY, wardrobe.drape, offset));
+      }
     }
     if (preset === 'deity_drape') {
       add(
