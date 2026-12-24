@@ -148,3 +148,33 @@ endpoints implementation are distinct; confirm the latter on real
 profiles rather than carrying over the earlier pass. Even the trial's
 neutral seam deviation was worse than old, so art/shape adoption remains
 HOLD.
+
+## Exact C endpoint follow-up
+
+C applied the same fixed source operator to base + 20 endpoint fields, with 9,856 support / 8,820 exact raw core / 1,036 transition vertices. Real whole-skin results:
+
+| profile | old | exact C | new pairs | arm-region remainder |
+| --- | ---: | ---: | ---: | ---: |
+| neutral | 234 | 234 | 0 | 0 |
+| athletic | 741 | 232 | 0 | 0 |
+| tall | 711 | 232 | 0 | 0 |
+| heavy | 1369 | 272 | 0 | 0 |
+
+The fully protected source core equals the same raw additive source arrays byte for byte, and all outside geometry matches the original. Exact C raw-reference shoulder band (9 cm) dihedral differences p95/max: neutral 3.11°/16.60° (old 2.87°/8.29°); athletic 6.31°/83.49° (old 15.80°/89.77°); tall 9.16°/92.82° (old 20.28°/114.94°); heavy 7.16°/64.57° (old 19.10°/121.33°). A small set of extreme edges remains, and neutral is not uniformly improved. Do not claim seam acceptance.
+
+Legacy-motion sports full-sleeve real tests on all four profiles at walk/reach .36 s: all eight C outside-body/layer gates passed unchanged. Source gap min top/bottom >=8 mm. Arm region counts:
+
+| profile | walk old→C | reach old→C |
+| --- | --- | --- |
+| neutral | 0→0 | 12→13 |
+| athletic | 436→0 | 561→23 |
+| tall | 429→0 | 558→17 |
+| heavy | 1080→0 | 1187→45 |
+
+In the separate business-suit athletic reach, the outside-body check passes, top minimum source gap improves 8.0→10.6393 mm, but the existing layer check **worsens belt/top 3337→3636**. This is another adoption blocker. Existing belt and body checks must never be loosened.
+
+Input legacy pack body.bin SHA-256 `4653de8455f695a63054072c2cb59fa110da983afae12b0ef65b835eb3524295`. Same-layout candidate C body bytes hash in memory: `c8082e759d18659407215d3abd6ee993c0ae3e256f26d371957c89d6c1d8da3f`. Candidate positions f32 hash `4dff5e20fa64b3b267bb72e32de7f6bfb1f61a2a89b10093aa07b1e007f7b03e`. No binary payload is committed.
+
+The candidate source geometry, bone bind, local pose and skinning are intentionally separate. On B, distal source-ring center residual versus matched official endpoint shifted athletic 43.69→1.76 mm and tall 77.08→1.76 mm. Testing official matched arm descendants independently improved the posed athletic/tall reach arm intersections to zero, but also displaced some **non-target posed geometry** by up to 6.7/11.2 mm relative to root. Including clavicles moved it up to 17.7/29.3 mm. Therefore no matched bones were applied to C or its comparative fixture. A coherent arm-source/rig boundary needs its own proof.
+
+**HOLD remains:** neutral reach regression and belt/top worsening; no independent art or rendered seam verdict. For a bind-only matched-camera diagnostic with zero existing pose correctives, use the same author scene with all life flags false and a single zero-root/empty-joint standing pose key at time 0, neutral posture and no explicit character joint overrides. Keep hair/beard, outfit, camera, lighting and renderer identical; optionally hide hair equally in both close-ups to inspect arms.
