@@ -61,6 +61,7 @@ triangle pairs, not a global body clearance certificate.
 | Tall-feminine Greek chiton, authored .88 | 7/25 | 8/25 |
 | Athletic Greek chiton, existing .50 length control | 0/25 | 5/25 |
 | Athletic Roman tunica, authored .70 | 0/25 | 22/25 |
+| Athletic Greek chiton, authored .88, **zero actual force diagnostic** | 7/25 | 9/25 |
 
 The .50 setting is a separate observation of the existing hem-length
 control, not the proposed fix or a recommendation to shorten the
@@ -102,6 +103,17 @@ are at most .000017 mm. That is strong evidence the current
 path-dependent signal is not physical contact inertia. The new
 trial below therefore keeps actual collision correction and does not
 alter either normal or controlled airflow.
+
+The complete 25-frame true-zero-force control independently leaves 395
+strict crossing occurrences in 7 frames. The knee anterior-marker excursion
+is 317.766/318.472 mm left/right, but the hem sagittal excursion is only
+5.406/4.473 mm (versus 50.885/46.464 mm with the relative velocity term).
+A cross-correlation still yields +4/+3 sample peaks (r=.851/.433).
+Since the same force-free evaluator is independent of prior cloth pose
+at the seek witnesses, this apparent lag is a pose/contact-geometry
+relationship, not evidence of memory. The 8-mm engineering gate also
+fails in nine force-free frames. The previous failure cannot be fixed
+by a small lag or by removing the airflow.
 
 The next valid experiment should distinguish a real knee intervention
 from an independently moving pose by controlling identical initial

@@ -9035,6 +9035,2266 @@
           }
         }
       ]
+    },
+    "athletic_chiton_force_free": {
+      "summary": {
+        "frames": 25,
+        "strictFrames": [
+          2,
+          3,
+          4,
+          14,
+          15,
+          16,
+          17
+        ],
+        "gapFrames": [
+          1,
+          2,
+          3,
+          4,
+          12,
+          14,
+          15,
+          16,
+          17
+        ],
+        "allStrictPairsAcrossFramesAndSides": 395,
+        "restPoseMaxEdgeLengthRatio": 6.637579441070557,
+        "sides": {
+          "left": {
+            "closest_in_mm": [
+              0,
+              85.28811
+            ],
+            "closest_out_mm": [
+              0,
+              85.28811
+            ],
+            "contact_frame_count": 7,
+            "correction_hem_max_mm": 4.413399999999996,
+            "correction_Knee_max_mm": 1.5761799999999937,
+            "knee_z_excursion_mm": 317.76575,
+            "hem_z_excursion_mm": 5.406189999999981,
+            "incoming_hem_lag": {
+              "peak": {
+                "lag": 4,
+                "correlation": 0.8511,
+                "matched": 21
+              },
+              "zero": {
+                "lag": 0,
+                "correlation": 0.3095,
+                "matched": 25
+              },
+              "curve": [
+                {
+                  "lag": -6,
+                  "correlation": -0.5722,
+                  "matched": 19
+                },
+                {
+                  "lag": -5,
+                  "correlation": -0.5666,
+                  "matched": 20
+                },
+                {
+                  "lag": -4,
+                  "correlation": -0.5273,
+                  "matched": 21
+                },
+                {
+                  "lag": -3,
+                  "correlation": -0.4197,
+                  "matched": 22
+                },
+                {
+                  "lag": -2,
+                  "correlation": -0.2107,
+                  "matched": 23
+                },
+                {
+                  "lag": -1,
+                  "correlation": 0.0637,
+                  "matched": 24
+                },
+                {
+                  "lag": 0,
+                  "correlation": 0.3095,
+                  "matched": 25
+                },
+                {
+                  "lag": 1,
+                  "correlation": 0.4554,
+                  "matched": 24
+                },
+                {
+                  "lag": 2,
+                  "correlation": 0.6195,
+                  "matched": 23
+                },
+                {
+                  "lag": 3,
+                  "correlation": 0.7777,
+                  "matched": 22
+                },
+                {
+                  "lag": 4,
+                  "correlation": 0.8511,
+                  "matched": 21
+                },
+                {
+                  "lag": 5,
+                  "correlation": 0.7967,
+                  "matched": 20
+                },
+                {
+                  "lag": 6,
+                  "correlation": 0.6589,
+                  "matched": 19
+                }
+              ]
+            },
+            "resolved_hem_lag": {
+              "peak": {
+                "lag": 4,
+                "correlation": 0.8511,
+                "matched": 21
+              },
+              "zero": {
+                "lag": 0,
+                "correlation": 0.3337,
+                "matched": 25
+              },
+              "curve": [
+                {
+                  "lag": -6,
+                  "correlation": 0.0657,
+                  "matched": 19
+                },
+                {
+                  "lag": -5,
+                  "correlation": 0.0872,
+                  "matched": 20
+                },
+                {
+                  "lag": -4,
+                  "correlation": 0.1116,
+                  "matched": 21
+                },
+                {
+                  "lag": -3,
+                  "correlation": 0.1423,
+                  "matched": 22
+                },
+                {
+                  "lag": -2,
+                  "correlation": 0.1873,
+                  "matched": 23
+                },
+                {
+                  "lag": -1,
+                  "correlation": 0.2716,
+                  "matched": 24
+                },
+                {
+                  "lag": 0,
+                  "correlation": 0.3337,
+                  "matched": 25
+                },
+                {
+                  "lag": 1,
+                  "correlation": 0.4554,
+                  "matched": 24
+                },
+                {
+                  "lag": 2,
+                  "correlation": 0.6195,
+                  "matched": 23
+                },
+                {
+                  "lag": 3,
+                  "correlation": 0.7777,
+                  "matched": 22
+                },
+                {
+                  "lag": 4,
+                  "correlation": 0.8511,
+                  "matched": 21
+                },
+                {
+                  "lag": 5,
+                  "correlation": 0.7967,
+                  "matched": 20
+                },
+                {
+                  "lag": 6,
+                  "correlation": 0.6589,
+                  "matched": 19
+                }
+              ]
+            },
+            "resolved_velocity_lag": {
+              "peak": {
+                "lag": 4,
+                "correlation": 0.8356,
+                "matched": 20
+              },
+              "zero": {
+                "lag": 0,
+                "correlation": 0.0896,
+                "matched": 24
+              },
+              "curve": [
+                {
+                  "lag": -6,
+                  "correlation": 0.172,
+                  "matched": 18
+                },
+                {
+                  "lag": -5,
+                  "correlation": 0.2027,
+                  "matched": 19
+                },
+                {
+                  "lag": -4,
+                  "correlation": 0.1553,
+                  "matched": 20
+                },
+                {
+                  "lag": -3,
+                  "correlation": 0.0708,
+                  "matched": 21
+                },
+                {
+                  "lag": -2,
+                  "correlation": 0.0262,
+                  "matched": 22
+                },
+                {
+                  "lag": -1,
+                  "correlation": 0.1355,
+                  "matched": 23
+                },
+                {
+                  "lag": 0,
+                  "correlation": 0.0896,
+                  "matched": 24
+                },
+                {
+                  "lag": 1,
+                  "correlation": 0.1233,
+                  "matched": 23
+                },
+                {
+                  "lag": 2,
+                  "correlation": 0.2971,
+                  "matched": 22
+                },
+                {
+                  "lag": 3,
+                  "correlation": 0.6613,
+                  "matched": 21
+                },
+                {
+                  "lag": 4,
+                  "correlation": 0.8356,
+                  "matched": 20
+                },
+                {
+                  "lag": 5,
+                  "correlation": 0.5458,
+                  "matched": 19
+                },
+                {
+                  "lag": 6,
+                  "correlation": 0.1525,
+                  "matched": 18
+                }
+              ]
+            }
+          },
+          "right": {
+            "closest_in_mm": [
+              0,
+              83.07032
+            ],
+            "closest_out_mm": [
+              0,
+              83.07032
+            ],
+            "contact_frame_count": 7,
+            "correction_hem_max_mm": 3.543849999999992,
+            "correction_Knee_max_mm": 2.313440000000014,
+            "knee_z_excursion_mm": 318.47238,
+            "hem_z_excursion_mm": 4.473279999999988,
+            "incoming_hem_lag": {
+              "peak": {
+                "lag": 3,
+                "correlation": 0.8644,
+                "matched": 22
+              },
+              "zero": {
+                "lag": 0,
+                "correlation": 0.3911,
+                "matched": 25
+              },
+              "curve": [
+                {
+                  "lag": -6,
+                  "correlation": -0.6959,
+                  "matched": 19
+                },
+                {
+                  "lag": -5,
+                  "correlation": -0.5196,
+                  "matched": 20
+                },
+                {
+                  "lag": -4,
+                  "correlation": -0.3232,
+                  "matched": 21
+                },
+                {
+                  "lag": -3,
+                  "correlation": -0.1515,
+                  "matched": 22
+                },
+                {
+                  "lag": -2,
+                  "correlation": 0.0192,
+                  "matched": 23
+                },
+                {
+                  "lag": -1,
+                  "correlation": 0.2044,
+                  "matched": 24
+                },
+                {
+                  "lag": 0,
+                  "correlation": 0.3911,
+                  "matched": 25
+                },
+                {
+                  "lag": 1,
+                  "correlation": 0.6155,
+                  "matched": 24
+                },
+                {
+                  "lag": 2,
+                  "correlation": 0.7786,
+                  "matched": 23
+                },
+                {
+                  "lag": 3,
+                  "correlation": 0.8644,
+                  "matched": 22
+                },
+                {
+                  "lag": 4,
+                  "correlation": 0.8579,
+                  "matched": 21
+                },
+                {
+                  "lag": 5,
+                  "correlation": 0.753,
+                  "matched": 20
+                },
+                {
+                  "lag": 6,
+                  "correlation": 0.5862,
+                  "matched": 19
+                }
+              ]
+            },
+            "resolved_hem_lag": {
+              "peak": {
+                "lag": 3,
+                "correlation": 0.4331,
+                "matched": 22
+              },
+              "zero": {
+                "lag": 0,
+                "correlation": 0.3466,
+                "matched": 25
+              },
+              "curve": [
+                {
+                  "lag": -6,
+                  "correlation": -0.2675,
+                  "matched": 19
+                },
+                {
+                  "lag": -5,
+                  "correlation": -0.1132,
+                  "matched": 20
+                },
+                {
+                  "lag": -4,
+                  "correlation": 0.023,
+                  "matched": 21
+                },
+                {
+                  "lag": -3,
+                  "correlation": 0.1105,
+                  "matched": 22
+                },
+                {
+                  "lag": -2,
+                  "correlation": 0.1742,
+                  "matched": 23
+                },
+                {
+                  "lag": -1,
+                  "correlation": 0.2668,
+                  "matched": 24
+                },
+                {
+                  "lag": 0,
+                  "correlation": 0.3466,
+                  "matched": 25
+                },
+                {
+                  "lag": 1,
+                  "correlation": 0.3977,
+                  "matched": 24
+                },
+                {
+                  "lag": 2,
+                  "correlation": 0.4214,
+                  "matched": 23
+                },
+                {
+                  "lag": 3,
+                  "correlation": 0.4331,
+                  "matched": 22
+                },
+                {
+                  "lag": 4,
+                  "correlation": 0.3748,
+                  "matched": 21
+                },
+                {
+                  "lag": 5,
+                  "correlation": 0.2623,
+                  "matched": 20
+                },
+                {
+                  "lag": 6,
+                  "correlation": 0.1561,
+                  "matched": 19
+                }
+              ]
+            },
+            "resolved_velocity_lag": {
+              "peak": {
+                "lag": 3,
+                "correlation": 0.177,
+                "matched": 21
+              },
+              "zero": {
+                "lag": 0,
+                "correlation": 0.1087,
+                "matched": 24
+              },
+              "curve": [
+                {
+                  "lag": -6,
+                  "correlation": -0.1055,
+                  "matched": 18
+                },
+                {
+                  "lag": -5,
+                  "correlation": -0.0296,
+                  "matched": 19
+                },
+                {
+                  "lag": -4,
+                  "correlation": 0.0143,
+                  "matched": 20
+                },
+                {
+                  "lag": -3,
+                  "correlation": 0.0145,
+                  "matched": 21
+                },
+                {
+                  "lag": -2,
+                  "correlation": -0.0805,
+                  "matched": 22
+                },
+                {
+                  "lag": -1,
+                  "correlation": 0.0386,
+                  "matched": 23
+                },
+                {
+                  "lag": 0,
+                  "correlation": 0.1087,
+                  "matched": 24
+                },
+                {
+                  "lag": 1,
+                  "correlation": 0.0463,
+                  "matched": 23
+                },
+                {
+                  "lag": 2,
+                  "correlation": 0.0031,
+                  "matched": 22
+                },
+                {
+                  "lag": 3,
+                  "correlation": 0.177,
+                  "matched": 21
+                },
+                {
+                  "lag": 4,
+                  "correlation": 0.1378,
+                  "matched": 20
+                },
+                {
+                  "lag": 5,
+                  "correlation": -0.0402,
+                  "matched": 19
+                },
+                {
+                  "lag": 6,
+                  "correlation": -0.0392,
+                  "matched": 18
+                }
+              ]
+            }
+          }
+        }
+      },
+      "data": [
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 0,
+          "t": 0,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.8311374187469482,
+            0.9999989867210388,
+            1.0000017881393433,
+            3.642439365386963
+          ],
+          "left": {
+            "incoming": {
+              "mm": 3.9567,
+              "below8": 64,
+              "strict_cross": 0,
+              "pairs": 572,
+              "hem_sagittal_mm": 232.87311,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 222.37701,
+              "knee_height_mm": -542.28347
+            },
+            "resolved": {
+              "mm": 8.49445,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 583,
+              "hem_sagittal_mm": 237.28651,
+              "hem_height_mm": -834.36799,
+              "knee_sagittal_mm": 223.95319,
+              "knee_height_mm": -541.783
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 189.83991,
+            "knee_joint_mm": 141.98935,
+            "knee_vel_mps": null,
+            "hem_vel_mps": null
+          },
+          "right": {
+            "incoming": {
+              "mm": 2.67357,
+              "below8": 6,
+              "strict_cross": 0,
+              "pairs": 136,
+              "hem_sagittal_mm": 229.24835,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 219.20142,
+              "knee_height_mm": -542.26508
+            },
+            "resolved": {
+              "mm": 16.09244,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 346,
+              "hem_sagittal_mm": 229.24835,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 219.20142,
+              "knee_height_mm": -542.26508
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": -57.02481,
+            "knee_joint_mm": -94.83274,
+            "knee_vel_mps": null,
+            "hem_vel_mps": null
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 1,
+          "t": 0.041666666666666664,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.8435584902763367,
+            0.9957634210586548,
+            1.0004234313964844,
+            4.189019680023193
+          ],
+          "left": {
+            "incoming": {
+              "mm": 14.33559,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 667,
+              "hem_sagittal_mm": 232.75771,
+              "hem_height_mm": -835.22912,
+              "knee_sagittal_mm": 222.26163,
+              "knee_height_mm": -542.28351
+            },
+            "resolved": {
+              "mm": 14.33559,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 667,
+              "hem_sagittal_mm": 232.75771,
+              "hem_height_mm": -835.22912,
+              "knee_sagittal_mm": 222.26163,
+              "knee_height_mm": -542.28351
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 178.42957,
+            "knee_joint_mm": 131.21378,
+            "knee_vel_mps": -0.27385,
+            "hem_vel_mps": -0.10869
+          },
+          "right": {
+            "incoming": {
+              "mm": 0,
+              "below8": 94,
+              "strict_cross": 15,
+              "pairs": 273,
+              "hem_sagittal_mm": 229.12371,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 219.07678,
+              "knee_height_mm": -542.26511
+            },
+            "resolved": {
+              "mm": 7.78076,
+              "below8": 8,
+              "strict_cross": 0,
+              "pairs": 1228,
+              "hem_sagittal_mm": 229.12371,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 219.07678,
+              "knee_height_mm": -542.26511
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": -81.35343,
+            "knee_joint_mm": -115.98007,
+            "knee_vel_mps": -0.58389,
+            "hem_vel_mps": -0.00299
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 2,
+          "t": 0.08333333333333333,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.5236374139785767,
+            0.9919552803039551,
+            1.000820517539978,
+            4.166078090667725
+          ],
+          "left": {
+            "incoming": {
+              "mm": 26.58197,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 970,
+              "hem_sagittal_mm": 232.60472,
+              "hem_height_mm": -835.22907,
+              "knee_sagittal_mm": 222.10862,
+              "knee_height_mm": -542.28343
+            },
+            "resolved": {
+              "mm": 26.58197,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 970,
+              "hem_sagittal_mm": 232.60472,
+              "hem_height_mm": -835.22907,
+              "knee_sagittal_mm": 222.10862,
+              "knee_height_mm": -542.28343
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 159.43991,
+            "knee_joint_mm": 113.67975,
+            "knee_vel_mps": -0.45575,
+            "hem_vel_mps": -0.00367
+          },
+          "right": {
+            "incoming": {
+              "mm": 0,
+              "below8": 153,
+              "strict_cross": 42,
+              "pairs": 458,
+              "hem_sagittal_mm": 228.97491,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 218.92798,
+              "knee_height_mm": -542.26504
+            },
+            "resolved": {
+              "mm": 0,
+              "below8": 189,
+              "strict_cross": 76,
+              "pairs": 1099,
+              "hem_sagittal_mm": 228.97491,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 218.92798,
+              "knee_height_mm": -542.26504
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": -111.07913,
+            "knee_joint_mm": -141.62522,
+            "knee_vel_mps": -0.71342,
+            "hem_vel_mps": -0.00357
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 3,
+          "t": 0.125,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.34166884422302246,
+            0.9889662861824036,
+            1.0012032985687256,
+            5.190138816833496
+          ],
+          "left": {
+            "incoming": {
+              "mm": 30.75557,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1219,
+              "hem_sagittal_mm": 232.55959,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 222.06349,
+              "knee_height_mm": -542.2835
+            },
+            "resolved": {
+              "mm": 30.75557,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1219,
+              "hem_sagittal_mm": 232.55959,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 222.06349,
+              "knee_height_mm": -542.2835
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 152.95454,
+            "knee_joint_mm": 107.57381,
+            "knee_vel_mps": -0.15565,
+            "hem_vel_mps": -0.00108
+          },
+          "right": {
+            "incoming": {
+              "mm": 0,
+              "below8": 160,
+              "strict_cross": 48,
+              "pairs": 577,
+              "hem_sagittal_mm": 228.91029,
+              "hem_height_mm": -835.13606,
+              "knee_sagittal_mm": 218.86336,
+              "knee_height_mm": -542.26512
+            },
+            "resolved": {
+              "mm": 0,
+              "below8": 169,
+              "strict_cross": 78,
+              "pairs": 1152,
+              "hem_sagittal_mm": 228.91029,
+              "hem_height_mm": -835.13606,
+              "knee_sagittal_mm": 218.86336,
+              "knee_height_mm": -542.26512
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": -127.43381,
+            "knee_joint_mm": -155.66894,
+            "knee_vel_mps": -0.39251,
+            "hem_vel_mps": -0.00155
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 4,
+          "t": 0.16666666666666666,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.38234350085258484,
+            0.9862089157104492,
+            1.001676082611084,
+            4.117871284484863
+          ],
+          "left": {
+            "incoming": {
+              "mm": 42.14837,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1648,
+              "hem_sagittal_mm": 232.58721,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.09111,
+              "knee_height_mm": -542.28348
+            },
+            "resolved": {
+              "mm": 42.14837,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1648,
+              "hem_sagittal_mm": 232.58721,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.09111,
+              "knee_height_mm": -542.28348
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 137.25657,
+            "knee_joint_mm": 91.34055,
+            "knee_vel_mps": -0.37675,
+            "hem_vel_mps": 0.00066
+          },
+          "right": {
+            "incoming": {
+              "mm": 0,
+              "below8": 72,
+              "strict_cross": 28,
+              "pairs": 259,
+              "hem_sagittal_mm": 228.87505,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 218.82813,
+              "knee_height_mm": -542.26509
+            },
+            "resolved": {
+              "mm": 0,
+              "below8": 175,
+              "strict_cross": 61,
+              "pairs": 909,
+              "hem_sagittal_mm": 228.87505,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 218.82813,
+              "knee_height_mm": -542.26509
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": -99.474,
+            "knee_joint_mm": -126.91757,
+            "knee_vel_mps": 0.67104,
+            "hem_vel_mps": -0.00085
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 5,
+          "t": 0.20833333333333334,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.6165906190872192,
+            0.9846361875534058,
+            1.002227783203125,
+            4.004958629608154
+          ],
+          "left": {
+            "incoming": {
+              "mm": 58.59696,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2772,
+              "hem_sagittal_mm": 232.60931,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.11321,
+              "knee_height_mm": -542.28349
+            },
+            "resolved": {
+              "mm": 58.59696,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2772,
+              "hem_sagittal_mm": 232.60931,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.11321,
+              "knee_height_mm": -542.28349
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 111.52345,
+            "knee_joint_mm": 64.80093,
+            "knee_vel_mps": -0.61759,
+            "hem_vel_mps": 0.00053
+          },
+          "right": {
+            "incoming": {
+              "mm": 45.59054,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 858,
+              "hem_sagittal_mm": 228.76235,
+              "hem_height_mm": -835.136,
+              "knee_sagittal_mm": 218.71542,
+              "knee_height_mm": -542.26507
+            },
+            "resolved": {
+              "mm": 52.78299,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1036,
+              "hem_sagittal_mm": 228.76235,
+              "hem_height_mm": -835.136,
+              "knee_sagittal_mm": 218.71542,
+              "knee_height_mm": -542.26507
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": -26.82817,
+            "knee_joint_mm": -51.79641,
+            "knee_vel_mps": 1.7435,
+            "hem_vel_mps": -0.0027
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 6,
+          "t": 0.25,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.6016218066215515,
+            0.9840911626815796,
+            1.0019750595092773,
+            3.02848219871521
+          ],
+          "left": {
+            "incoming": {
+              "mm": 72.11089,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 3997,
+              "hem_sagittal_mm": 232.52334,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 222.02726,
+              "knee_height_mm": -542.28348
+            },
+            "resolved": {
+              "mm": 72.11089,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 3997,
+              "hem_sagittal_mm": 232.52334,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 222.02726,
+              "knee_height_mm": -542.28348
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 83.9928,
+            "knee_joint_mm": 36.50305,
+            "knee_vel_mps": -0.66074,
+            "hem_vel_mps": -0.00206
+          },
+          "right": {
+            "incoming": {
+              "mm": 77.1405,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4265,
+              "hem_sagittal_mm": 228.58173,
+              "hem_height_mm": -835.13603,
+              "knee_sagittal_mm": 218.53479,
+              "knee_height_mm": -542.26508
+            },
+            "resolved": {
+              "mm": 77.1405,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4265,
+              "hem_sagittal_mm": 228.58173,
+              "hem_height_mm": -835.13603,
+              "knee_sagittal_mm": 218.53479,
+              "knee_height_mm": -542.26508
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 43.04794,
+            "knee_joint_mm": 21.13463,
+            "knee_vel_mps": 1.67703,
+            "hem_vel_mps": -0.00433
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 7,
+          "t": 0.2916666666666667,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.4548235237598419,
+            0.983828604221344,
+            1.0019608736038208,
+            2.5086894035339355
+          ],
+          "left": {
+            "incoming": {
+              "mm": 78.74904,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4265,
+              "hem_sagittal_mm": 232.53521,
+              "hem_height_mm": -835.22901,
+              "knee_sagittal_mm": 222.03911,
+              "knee_height_mm": -542.28341
+            },
+            "resolved": {
+              "mm": 78.74904,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4265,
+              "hem_sagittal_mm": 232.53521,
+              "hem_height_mm": -835.22901,
+              "knee_sagittal_mm": 222.03911,
+              "knee_height_mm": -542.28341
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 63.21588,
+            "knee_joint_mm": 15.21165,
+            "knee_vel_mps": -0.49865,
+            "hem_vel_mps": 0.00028
+          },
+          "right": {
+            "incoming": {
+              "mm": 63.48225,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2108,
+              "hem_sagittal_mm": 228.5556,
+              "hem_height_mm": -835.13596,
+              "knee_sagittal_mm": 218.50866,
+              "knee_height_mm": -542.26502
+            },
+            "resolved": {
+              "mm": 63.48225,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2108,
+              "hem_sagittal_mm": 228.5556,
+              "hem_height_mm": -835.13596,
+              "knee_sagittal_mm": 218.50866,
+              "knee_height_mm": -542.26502
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 65.36846,
+            "knee_joint_mm": 44.12669,
+            "knee_vel_mps": 0.53569,
+            "hem_vel_mps": -0.00063
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 8,
+          "t": 0.3333333333333333,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.5438267588615417,
+            0.9855371117591858,
+            1.001810073852539,
+            6.637579441070557
+          ],
+          "left": {
+            "incoming": {
+              "mm": 80.4628,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4929,
+              "hem_sagittal_mm": 232.60849,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.1124,
+              "knee_height_mm": -542.28343
+            },
+            "resolved": {
+              "mm": 80.4628,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4929,
+              "hem_sagittal_mm": 232.60849,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.1124,
+              "knee_height_mm": -542.28343
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 56.52443,
+            "knee_joint_mm": 8.43242,
+            "knee_vel_mps": -0.16059,
+            "hem_vel_mps": 0.00176
+          },
+          "right": {
+            "incoming": {
+              "mm": 50.61029,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1466,
+              "hem_sagittal_mm": 228.70574,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 218.65882,
+              "knee_height_mm": -542.26505
+            },
+            "resolved": {
+              "mm": 50.61029,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1466,
+              "hem_sagittal_mm": 228.70574,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 218.65882,
+              "knee_height_mm": -542.26505
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 94.02759,
+            "knee_joint_mm": 66.2568,
+            "knee_vel_mps": 0.68782,
+            "hem_vel_mps": 0.0036
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 9,
+          "t": 0.375,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.9772955775260925,
+            0.9883779883384705,
+            1.00062096118927,
+            1.0212814807891846
+          ],
+          "left": {
+            "incoming": {
+              "mm": 85.28811,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 6171,
+              "hem_sagittal_mm": 232.68039,
+              "hem_height_mm": -835.22909,
+              "knee_sagittal_mm": 222.18429,
+              "knee_height_mm": -542.28348
+            },
+            "resolved": {
+              "mm": 85.28811,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 6171,
+              "hem_sagittal_mm": 232.68039,
+              "hem_height_mm": -835.22909,
+              "knee_sagittal_mm": 222.18429,
+              "knee_height_mm": -542.28348
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 38.70157,
+            "knee_joint_mm": -8.07071,
+            "knee_vel_mps": -0.42775,
+            "hem_vel_mps": 0.00173
+          },
+          "right": {
+            "incoming": {
+              "mm": 30.62485,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 999,
+              "hem_sagittal_mm": 228.99019,
+              "hem_height_mm": -835.13603,
+              "knee_sagittal_mm": 218.94327,
+              "knee_height_mm": -542.26508
+            },
+            "resolved": {
+              "mm": 30.62485,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 999,
+              "hem_sagittal_mm": 228.99019,
+              "hem_height_mm": -835.13603,
+              "knee_sagittal_mm": 218.94327,
+              "knee_height_mm": -542.26508
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 136.9651,
+            "knee_joint_mm": 99.82751,
+            "knee_vel_mps": 1.0305,
+            "hem_vel_mps": 0.00683
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 10,
+          "t": 0.4166666666666667,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.9332039952278137,
+            0.9902499318122864,
+            1.000494122505188,
+            1.115645170211792
+          ],
+          "left": {
+            "incoming": {
+              "mm": 57.77177,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1434,
+              "hem_sagittal_mm": 232.67919,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.18313,
+              "knee_height_mm": -542.28347
+            },
+            "resolved": {
+              "mm": 57.77177,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1434,
+              "hem_sagittal_mm": 232.67919,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.18313,
+              "knee_height_mm": -542.28347
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 6.22162,
+            "knee_joint_mm": -37.71012,
+            "knee_vel_mps": -0.77952,
+            "hem_vel_mps": -0.00003
+          },
+          "right": {
+            "incoming": {
+              "mm": 14.98345,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 736,
+              "hem_sagittal_mm": 229.19057,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 219.14366,
+              "knee_height_mm": -542.26504
+            },
+            "resolved": {
+              "mm": 14.98345,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 736,
+              "hem_sagittal_mm": 229.19057,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 219.14366,
+              "knee_height_mm": -542.26504
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 166.479,
+            "knee_joint_mm": 123.7913,
+            "knee_vel_mps": 0.70833,
+            "hem_vel_mps": 0.00481
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 11,
+          "t": 0.4583333333333333,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.7742418050765991,
+            0.9921583533287048,
+            1.0009374618530273,
+            2.7544467449188232
+          ],
+          "left": {
+            "incoming": {
+              "mm": 24.59799,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 243,
+              "hem_sagittal_mm": 232.5877,
+              "hem_height_mm": -835.22914,
+              "knee_sagittal_mm": 222.09161,
+              "knee_height_mm": -542.28353
+            },
+            "resolved": {
+              "mm": 27.46832,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 288,
+              "hem_sagittal_mm": 232.5877,
+              "hem_height_mm": -835.22914,
+              "knee_sagittal_mm": 222.09161,
+              "knee_height_mm": -542.28353
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -28.02208,
+            "knee_joint_mm": -68.43673,
+            "knee_vel_mps": -0.82185,
+            "hem_vel_mps": -0.0022
+          },
+          "right": {
+            "incoming": {
+              "mm": 11.63492,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 646,
+              "hem_sagittal_mm": 229.20844,
+              "hem_height_mm": -835.13608,
+              "knee_sagittal_mm": 219.16151,
+              "knee_height_mm": -542.26515
+            },
+            "resolved": {
+              "mm": 11.63492,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 646,
+              "hem_sagittal_mm": 229.20844,
+              "hem_height_mm": -835.13608,
+              "knee_sagittal_mm": 219.16151,
+              "knee_height_mm": -542.26515
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 172.77024,
+            "knee_joint_mm": 128.59699,
+            "knee_vel_mps": 0.15099,
+            "hem_vel_mps": 0.00043
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 12,
+          "t": 0.5,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.43276265263557434,
+            0.9957894682884216,
+            1.001023292541504,
+            2.915925979614258
+          ],
+          "left": {
+            "incoming": {
+              "mm": 4.3267,
+              "below8": 6,
+              "strict_cross": 0,
+              "pairs": 112,
+              "hem_sagittal_mm": 232.60146,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 222.10535,
+              "knee_height_mm": -542.28355
+            },
+            "resolved": {
+              "mm": 32.77376,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1307,
+              "hem_sagittal_mm": 232.60146,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 222.10535,
+              "knee_height_mm": -542.28355
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -50.61901,
+            "knee_joint_mm": -88.46734,
+            "knee_vel_mps": -0.54233,
+            "hem_vel_mps": 0.00033
+          },
+          "right": {
+            "incoming": {
+              "mm": 5.17863,
+              "below8": 78,
+              "strict_cross": 0,
+              "pairs": 576,
+              "hem_sagittal_mm": 229.377,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 219.33009,
+              "knee_height_mm": -542.26514
+            },
+            "resolved": {
+              "mm": 7.6348,
+              "below8": 15,
+              "strict_cross": 0,
+              "pairs": 574,
+              "hem_sagittal_mm": 229.377,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 220.19314,
+              "knee_height_mm": -542.13251
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 184.69367,
+            "knee_joint_mm": 137.42755,
+            "knee_vel_mps": 0.28616,
+            "hem_vel_mps": 0.00405
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 13,
+          "t": 0.5416666666666666,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.6288377642631531,
+            0.9999718070030212,
+            1.0002474784851074,
+            2.9649860858917236
+          ],
+          "left": {
+            "incoming": {
+              "mm": 0,
+              "below8": 10,
+              "strict_cross": 5,
+              "pairs": 121,
+              "hem_sagittal_mm": 232.63007,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.13396,
+              "knee_height_mm": -542.28344
+            },
+            "resolved": {
+              "mm": 35.83729,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2354,
+              "hem_sagittal_mm": 232.63007,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.13396,
+              "knee_height_mm": -542.28344
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -58.22232,
+            "knee_joint_mm": -95.13208,
+            "knee_vel_mps": -0.18248,
+            "hem_vel_mps": 0.00069
+          },
+          "right": {
+            "incoming": {
+              "mm": 0,
+              "below8": 186,
+              "strict_cross": 12,
+              "pairs": 595,
+              "hem_sagittal_mm": 229.48503,
+              "hem_height_mm": -835.13598,
+              "knee_sagittal_mm": 219.4381,
+              "knee_height_mm": -542.26504
+            },
+            "resolved": {
+              "mm": 8.45172,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 637,
+              "hem_sagittal_mm": 233.02888,
+              "hem_height_mm": -834.49188,
+              "knee_sagittal_mm": 221.75154,
+              "knee_height_mm": -541.54137
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 191.03857,
+            "knee_joint_mm": 142.44595,
+            "knee_vel_mps": 0.15228,
+            "hem_vel_mps": 0.08765
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 14,
+          "t": 0.5833333333333334,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.6621831059455872,
+            0.9996786117553711,
+            1.0049842596054077,
+            3.523790121078491
+          ],
+          "left": {
+            "incoming": {
+              "mm": 0,
+              "below8": 95,
+              "strict_cross": 22,
+              "pairs": 334,
+              "hem_sagittal_mm": 232.50128,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.00517,
+              "knee_height_mm": -542.2835
+            },
+            "resolved": {
+              "mm": 0,
+              "below8": 51,
+              "strict_cross": 20,
+              "pairs": 831,
+              "hem_sagittal_mm": 232.50128,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.00517,
+              "knee_height_mm": -542.2835
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -83.06176,
+            "knee_joint_mm": -116.71332,
+            "knee_vel_mps": -0.59615,
+            "hem_vel_mps": -0.00309
+          },
+          "right": {
+            "incoming": {
+              "mm": 8.94219,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 616,
+              "hem_sagittal_mm": 229.36494,
+              "hem_height_mm": -835.13605,
+              "knee_sagittal_mm": 219.31801,
+              "knee_height_mm": -542.26512
+            },
+            "resolved": {
+              "mm": 10.79567,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 617,
+              "hem_sagittal_mm": 229.36494,
+              "hem_height_mm": -835.13605,
+              "knee_sagittal_mm": 219.73877,
+              "knee_height_mm": -542.18892
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 178.83664,
+            "knee_joint_mm": 130.93779,
+            "knee_vel_mps": -0.29285,
+            "hem_vel_mps": -0.08793
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 15,
+          "t": 0.625,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.4884222447872162,
+            0.9996228814125061,
+            1.0091314315795898,
+            3.8525784015655518
+          ],
+          "left": {
+            "incoming": {
+              "mm": 0,
+              "below8": 150,
+              "strict_cross": 42,
+              "pairs": 548,
+              "hem_sagittal_mm": 232.3535,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 221.85738,
+              "knee_height_mm": -542.2835
+            },
+            "resolved": {
+              "mm": 0,
+              "below8": 176,
+              "strict_cross": 62,
+              "pairs": 1194,
+              "hem_sagittal_mm": 232.3535,
+              "hem_height_mm": -835.2291,
+              "knee_sagittal_mm": 221.85738,
+              "knee_height_mm": -542.2835
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -112.52667,
+            "knee_joint_mm": -142.11879,
+            "knee_vel_mps": -0.70716,
+            "hem_vel_mps": -0.00355
+          },
+          "right": {
+            "incoming": {
+              "mm": 22.36862,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 985,
+              "hem_sagittal_mm": 229.21457,
+              "hem_height_mm": -835.13605,
+              "knee_sagittal_mm": 219.16764,
+              "knee_height_mm": -542.26511
+            },
+            "resolved": {
+              "mm": 22.36862,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 985,
+              "hem_sagittal_mm": 229.21457,
+              "hem_height_mm": -835.13605,
+              "knee_sagittal_mm": 219.16764,
+              "knee_height_mm": -542.26511
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 159.97329,
+            "knee_joint_mm": 113.5471,
+            "knee_vel_mps": -0.45272,
+            "hem_vel_mps": -0.00361
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 16,
+          "t": 0.6666666666666666,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.5022056102752686,
+            0.999244213104248,
+            1.0128867626190186,
+            3.423607587814331
+          ],
+          "left": {
+            "incoming": {
+              "mm": 0,
+              "below8": 186,
+              "strict_cross": 47,
+              "pairs": 849,
+              "hem_sagittal_mm": 232.29398,
+              "hem_height_mm": -835.22902,
+              "knee_sagittal_mm": 221.79791,
+              "knee_height_mm": -542.28344
+            },
+            "resolved": {
+              "mm": 0,
+              "below8": 218,
+              "strict_cross": 57,
+              "pairs": 1276,
+              "hem_sagittal_mm": 232.29398,
+              "hem_height_mm": -835.22902,
+              "knee_sagittal_mm": 221.79791,
+              "knee_height_mm": -542.28344
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -127.92584,
+            "knee_joint_mm": -155.33502,
+            "knee_vel_mps": -0.36958,
+            "hem_vel_mps": -0.00143
+          },
+          "right": {
+            "incoming": {
+              "mm": 26.46055,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1179,
+              "hem_sagittal_mm": 229.17533,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 219.12841,
+              "knee_height_mm": -542.26505
+            },
+            "resolved": {
+              "mm": 26.46055,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1179,
+              "hem_sagittal_mm": 229.17533,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 219.12841,
+              "knee_height_mm": -542.26505
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 153.70922,
+            "knee_joint_mm": 107.59961,
+            "knee_vel_mps": -0.15034,
+            "hem_vel_mps": -0.00094
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 17,
+          "t": 0.7083333333333334,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.6608776450157166,
+            0.9988470077514648,
+            1.0161069631576538,
+            3.7920820713043213
+          ],
+          "left": {
+            "incoming": {
+              "mm": 0,
+              "below8": 80,
+              "strict_cross": 29,
+              "pairs": 283,
+              "hem_sagittal_mm": 232.2536,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 221.75749,
+              "knee_height_mm": -542.28343
+            },
+            "resolved": {
+              "mm": 0,
+              "below8": 114,
+              "strict_cross": 41,
+              "pairs": 792,
+              "hem_sagittal_mm": 232.2536,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 221.75749,
+              "knee_height_mm": -542.28343
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -97.58032,
+            "knee_joint_mm": -124.16955,
+            "knee_vel_mps": 0.72829,
+            "hem_vel_mps": -0.00097
+          },
+          "right": {
+            "incoming": {
+              "mm": 37.72743,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1511,
+              "hem_sagittal_mm": 229.20224,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 219.1553,
+              "knee_height_mm": -542.26504
+            },
+            "resolved": {
+              "mm": 37.72743,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1511,
+              "hem_sagittal_mm": 229.20224,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 219.1553,
+              "knee_height_mm": -542.26504
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 137.4309,
+            "knee_joint_mm": 90.74182,
+            "knee_vel_mps": -0.39068,
+            "hem_vel_mps": 0.00065
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 18,
+          "t": 0.75,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.3696267604827881,
+            0.9985225796699524,
+            1.0183812379837036,
+            3.3606791496276855
+          ],
+          "left": {
+            "incoming": {
+              "mm": 41.66589,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 467,
+              "hem_sagittal_mm": 232.13106,
+              "hem_height_mm": -835.22907,
+              "knee_sagittal_mm": 221.63495,
+              "knee_height_mm": -542.28346
+            },
+            "resolved": {
+              "mm": 45.13646,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1162,
+              "hem_sagittal_mm": 232.13106,
+              "hem_height_mm": -835.22907,
+              "knee_sagittal_mm": 221.63495,
+              "knee_height_mm": -542.28346
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": -24.24929,
+            "knee_joint_mm": -48.38182,
+            "knee_vel_mps": 1.75994,
+            "hem_vel_mps": -0.00294
+          },
+          "right": {
+            "incoming": {
+              "mm": 53.55326,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2533,
+              "hem_sagittal_mm": 229.22481,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 219.17788,
+              "knee_height_mm": -542.26507
+            },
+            "resolved": {
+              "mm": 53.55326,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2533,
+              "hem_sagittal_mm": 229.22481,
+              "hem_height_mm": -835.13602,
+              "knee_sagittal_mm": 219.17788,
+              "knee_height_mm": -542.26507
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 111.42267,
+            "knee_joint_mm": 63.88334,
+            "knee_vel_mps": -0.6242,
+            "hem_vel_mps": 0.00054
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 19,
+          "t": 0.7916666666666666,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.5163640975952148,
+            0.998346209526062,
+            1.0190496444702148,
+            2.2512598037719727
+          ],
+          "left": {
+            "incoming": {
+              "mm": 78.03917,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4413,
+              "hem_sagittal_mm": 231.90203,
+              "hem_height_mm": -835.22912,
+              "knee_sagittal_mm": 221.40595,
+              "knee_height_mm": -542.28351
+            },
+            "resolved": {
+              "mm": 78.03917,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4413,
+              "hem_sagittal_mm": 231.90203,
+              "hem_height_mm": -835.22912,
+              "knee_sagittal_mm": 221.40595,
+              "knee_height_mm": -542.28351
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 44.34421,
+            "knee_joint_mm": 23.14701,
+            "knee_vel_mps": 1.64624,
+            "hem_vel_mps": -0.0055
+          },
+          "right": {
+            "incoming": {
+              "mm": 70.21085,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 3952,
+              "hem_sagittal_mm": 229.13324,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 219.08632,
+              "knee_height_mm": -542.26511
+            },
+            "resolved": {
+              "mm": 70.21085,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 3952,
+              "hem_sagittal_mm": 229.13324,
+              "hem_height_mm": -835.13604,
+              "knee_sagittal_mm": 219.08632,
+              "knee_height_mm": -542.26511
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 83.9486,
+            "knee_joint_mm": 35.61003,
+            "knee_vel_mps": -0.65938,
+            "hem_vel_mps": -0.0022
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 20,
+          "t": 0.8333333333333334,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.49015238881111145,
+            0.9983580112457275,
+            1.0188325643539429,
+            2.2338647842407227
+          ],
+          "left": {
+            "incoming": {
+              "mm": 69.10501,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 3315,
+              "hem_sagittal_mm": 231.88032,
+              "hem_height_mm": -835.22911,
+              "knee_sagittal_mm": 221.38422,
+              "knee_height_mm": -542.28354
+            },
+            "resolved": {
+              "mm": 69.10501,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 3315,
+              "hem_sagittal_mm": 231.88032,
+              "hem_height_mm": -835.22911,
+              "knee_sagittal_mm": 221.38422,
+              "knee_height_mm": -542.28354
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 65.11586,
+            "knee_joint_mm": 44.34481,
+            "knee_vel_mps": 0.49852,
+            "hem_vel_mps": -0.00052
+          },
+          "right": {
+            "incoming": {
+              "mm": 79.79443,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4505,
+              "hem_sagittal_mm": 229.15242,
+              "hem_height_mm": -835.13606,
+              "knee_sagittal_mm": 219.10553,
+              "knee_height_mm": -542.26513
+            },
+            "resolved": {
+              "mm": 79.79443,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4505,
+              "hem_sagittal_mm": 229.15242,
+              "hem_height_mm": -835.13606,
+              "knee_sagittal_mm": 219.10553,
+              "knee_height_mm": -542.26513
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 63.58395,
+            "knee_joint_mm": 14.71761,
+            "knee_vel_mps": -0.48875,
+            "hem_vel_mps": 0.00046
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 21,
+          "t": 0.875,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.7093727588653564,
+            0.9985558986663818,
+            1.018134355545044,
+            2.8735580444335938
+          ],
+          "left": {
+            "incoming": {
+              "mm": 55.35499,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1929,
+              "hem_sagittal_mm": 232.08242,
+              "hem_height_mm": -835.22903,
+              "knee_sagittal_mm": 221.58632,
+              "knee_height_mm": -542.28345
+            },
+            "resolved": {
+              "mm": 55.35499,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1929,
+              "hem_sagittal_mm": 232.08242,
+              "hem_height_mm": -835.22903,
+              "knee_sagittal_mm": 221.58632,
+              "knee_height_mm": -542.28345
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 94.83223,
+            "knee_joint_mm": 67.2726,
+            "knee_vel_mps": 0.71319,
+            "hem_vel_mps": 0.00485
+          },
+          "right": {
+            "incoming": {
+              "mm": 80.58967,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4399,
+              "hem_sagittal_mm": 229.22497,
+              "hem_height_mm": -835.13597,
+              "knee_sagittal_mm": 219.17805,
+              "knee_height_mm": -542.26504
+            },
+            "resolved": {
+              "mm": 80.58967,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 4399,
+              "hem_sagittal_mm": 229.22497,
+              "hem_height_mm": -835.13597,
+              "knee_sagittal_mm": 219.17805,
+              "knee_height_mm": -542.26504
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 57.17124,
+            "knee_joint_mm": 8.24311,
+            "knee_vel_mps": -0.15391,
+            "hem_vel_mps": 0.00174
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 22,
+          "t": 0.9166666666666666,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.9802310466766357,
+            0.9988946318626404,
+            1.0123059749603271,
+            1.0230655670166016
+          ],
+          "left": {
+            "incoming": {
+              "mm": 34.37794,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1193,
+              "hem_sagittal_mm": 232.38543,
+              "hem_height_mm": -835.22903,
+              "knee_sagittal_mm": 221.88937,
+              "knee_height_mm": -542.28342
+            },
+            "resolved": {
+              "mm": 34.37794,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 1193,
+              "hem_sagittal_mm": 232.38543,
+              "hem_height_mm": -835.22903,
+              "knee_sagittal_mm": 221.88937,
+              "knee_height_mm": -542.28342
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 137.61068,
+            "knee_joint_mm": 100.755,
+            "knee_vel_mps": 1.02668,
+            "hem_vel_mps": 0.00727
+          },
+          "right": {
+            "incoming": {
+              "mm": 83.07032,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 5835,
+              "hem_sagittal_mm": 229.29674,
+              "hem_height_mm": -835.13598,
+              "knee_sagittal_mm": 219.24982,
+              "knee_height_mm": -542.26501
+            },
+            "resolved": {
+              "mm": 83.07032,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 5835,
+              "hem_sagittal_mm": 229.29674,
+              "hem_height_mm": -835.13598,
+              "knee_sagittal_mm": 219.24982,
+              "knee_height_mm": -542.26501
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 38.4634,
+            "knee_joint_mm": -9.0697,
+            "knee_vel_mps": -0.44899,
+            "hem_vel_mps": 0.00172
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 23,
+          "t": 0.9583333333333334,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.9279419779777527,
+            0.9992929697036743,
+            1.0101395845413208,
+            1.0488406419754028
+          ],
+          "left": {
+            "incoming": {
+              "mm": 18.50334,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 747,
+              "hem_sagittal_mm": 232.57722,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.08114,
+              "knee_height_mm": -542.28344
+            },
+            "resolved": {
+              "mm": 18.50334,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 747,
+              "hem_sagittal_mm": 232.57722,
+              "hem_height_mm": -835.22908,
+              "knee_sagittal_mm": 222.08114,
+              "knee_height_mm": -542.28344
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 165.97546,
+            "knee_joint_mm": 123.83797,
+            "knee_vel_mps": 0.68075,
+            "hem_vel_mps": 0.0046
+          },
+          "right": {
+            "incoming": {
+              "mm": 63.21069,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2411,
+              "hem_sagittal_mm": 229.29035,
+              "hem_height_mm": -835.13601,
+              "knee_sagittal_mm": 219.24342,
+              "knee_height_mm": -542.26508
+            },
+            "resolved": {
+              "mm": 63.21069,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 2411,
+              "hem_sagittal_mm": 229.29035,
+              "hem_height_mm": -835.13601,
+              "knee_sagittal_mm": 219.24342,
+              "knee_height_mm": -542.26508
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": 5.55623,
+            "knee_joint_mm": -39.07557,
+            "knee_vel_mps": -0.78977,
+            "hem_vel_mps": -0.00015
+          }
+        },
+        {
+          "shape": "athletic",
+          "outfit": "greek_chiton",
+          "frame": 24,
+          "t": 1,
+          "isolated_exact_rank": true,
+          "lower_vertices": 520,
+          "hem_length": 0.88,
+          "edge_ratio": [
+            0.7243111729621887,
+            0.9996625781059265,
+            1.0090596675872803,
+            4.596400260925293
+          ],
+          "left": {
+            "incoming": {
+              "mm": 15.53495,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 683,
+              "hem_sagittal_mm": 232.59796,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.1018,
+              "knee_height_mm": -542.28342
+            },
+            "resolved": {
+              "mm": 15.53495,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 683,
+              "hem_sagittal_mm": 232.59796,
+              "hem_height_mm": -835.22905,
+              "knee_sagittal_mm": 222.1018,
+              "knee_height_mm": -542.28342
+            },
+            "knee_source_faces": 696,
+            "kneecap_mm": 172.06794,
+            "knee_joint_mm": 128.44447,
+            "knee_vel_mps": 0.14622,
+            "hem_vel_mps": 0.0005
+          },
+          "right": {
+            "incoming": {
+              "mm": 28.91827,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 263,
+              "hem_sagittal_mm": 229.20132,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 219.15437,
+              "knee_height_mm": -542.26505
+            },
+            "resolved": {
+              "mm": 34.4357,
+              "below8": 0,
+              "strict_cross": 0,
+              "pairs": 356,
+              "hem_sagittal_mm": 229.20132,
+              "hem_height_mm": -835.13599,
+              "knee_sagittal_mm": 219.15437,
+              "knee_height_mm": -542.26505
+            },
+            "knee_source_faces": 700,
+            "kneecap_mm": -28.58488,
+            "knee_joint_mm": -69.69146,
+            "knee_vel_mps": -0.81939,
+            "hem_vel_mps": -0.00214
+          }
+        }
+      ]
     }
   }
 }
