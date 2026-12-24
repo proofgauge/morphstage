@@ -178,12 +178,12 @@ def _runs(mask, first):
     return [(int(a+first),int(b-1+first)) for a,b in zip(edges[::2],edges[1::2],strict=True)]
 
 
-def _measure_block(data,asset,local,spec,block,masks,candidates,dt):
+def _measure_block(data,asset,local,spec,block,masks,candidates,dt,sample_origin=FIRST):
     lo,hi=block
     if hi-lo+1<4:  # third differences would not be defined
         return {"frames":list(block),"weighted_evaluated":False,
                 "reason":"fewer than four consecutive jointly fit samples"}
-    k = slice(lo-FIRST,hi-FIRST+1)
+    k = slice(lo-sample_origin,hi-sample_origin+1)
     sequences={s:choose_continuous(candidates[s][k],dt) for s in SIDES}
     # _partial_pose_frame only uses provided n, global i and actual positions.
     both_ids=np.flatnonzero(masks["left"]|masks["right"])
