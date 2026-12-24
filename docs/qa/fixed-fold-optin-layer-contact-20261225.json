@@ -1,0 +1,1786 @@
+{
+  "verdict": "HOLD strict coverage and independent fold layer; limited static lower setup PASS, continuous lower HOLD",
+  "base": "304e57c1494d842402d14d402761e816d4218cf5",
+  "patch_character_blob": "4fd257657c2bbec9386949840af365f188630e11",
+  "inherited_wardrobe_blob": "4ec473eb0c61630851b1d1bda494c5f56059cf7d",
+  "opt_in": "fixed_fold_material_chart=True internal research keyword; defaults false",
+  "actual_corrected_pre_solve_pose_run": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "STATIC",
+      "tag": "same_walk_material_idle_setup",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "SEED",
+      "proper_det": 0.9999999999999999,
+      "rigid_pin_max_error_m": 0.003447551116696197,
+      "harmonic_max_correction_m": 0.003447551116696197,
+      "harmonic_equation_residual": 4.40619762898109e-16,
+      "ko": 0,
+      "runtime_material_from_walk": true,
+      "walk_material_area_m2": 1.1405492159516082,
+      "same_idle_own_rest": false,
+      "same_idle_own_pos": false,
+      "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+      "seed_support_pose": "idle @ .36",
+      "target_support_pose": "walk_cycle @ 0",
+      "elapsed_s": 2.725915602997702
+    },
+    {
+      "phase": "DEFAULT",
+      "tag": "idle",
+      "all_body_and_layer_buffers_exact": true
+    },
+    {
+      "phase": "DEFAULT",
+      "tag": "walk_t0",
+      "all_body_and_layer_buffers_exact": true
+    },
+    {
+      "phase": "ENDPOINT_EXACT",
+      "k": 0,
+      "body_exact": true,
+      "original_cut_pin_exact": true,
+      "pose_solve_once": true
+    },
+    {
+      "phase": "UNION",
+      "k": 0,
+      "u": 0,
+      "source_union_exact": true,
+      "old_union_count": 8741,
+      "new_union_count": 8741,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 0,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_0",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 0,
+      "shared_source_faces": 4210,
+      "exact_source_vertices": 2247,
+      "common_source_vertices": 2247
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_0",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 0,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "UNION",
+      "k": 1,
+      "u": 0.125,
+      "source_union_exact": true,
+      "old_union_count": 8741,
+      "new_union_count": 8741,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 1,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_1",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 1,
+      "shared_source_faces": 4211,
+      "exact_source_vertices": 2248,
+      "common_source_vertices": 2248
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_1",
+      "material": {
+        "edge_min": 0.9482705275018678,
+        "edge_max": 1.062697598303571,
+        "edge_bad": 0,
+        "area_min": 0.9481825110064357,
+        "area_max": 1.0626488488040804,
+        "area_bad": 0,
+        "total_area_ratio": 1.0000230641564078,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 1,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "UNION",
+      "k": 2,
+      "u": 0.25,
+      "source_union_exact": true,
+      "old_union_count": 8740,
+      "new_union_count": 8740,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 1,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_2",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 2,
+      "shared_source_faces": 4211,
+      "exact_source_vertices": 2248,
+      "common_source_vertices": 2248
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_2",
+      "material": {
+        "edge_min": 0.9533424558912629,
+        "edge_max": 1.0565843883366832,
+        "edge_bad": 0,
+        "area_min": 0.9532601239853098,
+        "area_max": 1.0565368337710497,
+        "area_bad": 0,
+        "total_area_ratio": 1.000032293842376,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 2,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "UNION",
+      "k": 3,
+      "u": 0.375,
+      "source_union_exact": true,
+      "old_union_count": 8737,
+      "new_union_count": 8737,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 3,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_3",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 3,
+      "shared_source_faces": 4213,
+      "exact_source_vertices": 2249,
+      "common_source_vertices": 2249
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_3",
+      "material": {
+        "edge_min": 0.9609945357537424,
+        "edge_max": 1.0473406965189924,
+        "edge_bad": 0,
+        "area_min": 0.9609226556001352,
+        "area_max": 1.0472980300864487,
+        "area_bad": 0,
+        "total_area_ratio": 1.0000398813561062,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 21,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 3,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "UNION",
+      "k": 4,
+      "u": 0.5,
+      "source_union_exact": true,
+      "old_union_count": 8737,
+      "new_union_count": 8737,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 5,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_4",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 4,
+      "shared_source_faces": 4215,
+      "exact_source_vertices": 2250,
+      "common_source_vertices": 2250
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_4",
+      "material": {
+        "edge_min": 0.9704610948502351,
+        "edge_max": 1.0358813254619434,
+        "edge_bad": 0,
+        "area_min": 0.9704026333752057,
+        "area_max": 1.0358465995765869,
+        "area_bad": 0,
+        "total_area_ratio": 1.0000406359007115,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            3,
+            -0.018879009817109882
+          ],
+          [
+            2,
+            -0.008590473824482192
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 1529,
+          "bad": 330,
+          "strict": 48,
+          "threshold_band": 1,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": false
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 4,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "UNION",
+      "k": 5,
+      "u": 0.625,
+      "source_union_exact": true,
+      "old_union_count": 8738,
+      "new_union_count": 8738,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 6,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_5",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 5,
+      "shared_source_faces": 4216,
+      "exact_source_vertices": 2250,
+      "common_source_vertices": 2250
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_5",
+      "material": {
+        "edge_min": 0.98066951534932,
+        "edge_max": 1.0234965795702513,
+        "edge_bad": 0,
+        "area_min": 0.9806301833139731,
+        "area_max": 1.0234712549428633,
+        "area_bad": 0,
+        "total_area_ratio": 1.0000329675911885,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            8,
+            -0.034294784909693066
+          ],
+          [
+            6,
+            -0.027618012958938065
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 2731,
+          "bad": 537,
+          "strict": 128,
+          "threshold_band": 2,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": false
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 5,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "UNION",
+      "k": 6,
+      "u": 0.75,
+      "source_union_exact": true,
+      "old_union_count": 8738,
+      "new_union_count": 8738,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 6,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_6",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 6,
+      "shared_source_faces": 4216,
+      "exact_source_vertices": 2250,
+      "common_source_vertices": 2250
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_6",
+      "material": {
+        "edge_min": 0.9901758885815864,
+        "edge_max": 1.0119499061105068,
+        "edge_bad": 0,
+        "area_min": 0.9901556385679978,
+        "area_max": 1.0119361128621098,
+        "area_bad": 0,
+        "total_area_ratio": 1.000019405433109,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            2,
+            -0.0058316269852056735
+          ],
+          [
+            7,
+            -0.041202387162226906
+          ],
+          [
+            7,
+            -0.04188912785656562
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 3113,
+          "bad": 689,
+          "strict": 136,
+          "threshold_band": 1,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": false
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 6,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "UNION",
+      "k": 7,
+      "u": 0.875,
+      "source_union_exact": true,
+      "old_union_count": 8739,
+      "new_union_count": 8739,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 6,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_7",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 7,
+      "shared_source_faces": 4216,
+      "exact_source_vertices": 2250,
+      "common_source_vertices": 2250
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_7",
+      "material": {
+        "edge_min": 0.9972447877264972,
+        "edge_max": 1.003352857522237,
+        "edge_bad": 0,
+        "area_min": 0.9972390093535227,
+        "area_max": 1.003348868108257,
+        "area_bad": 0,
+        "total_area_ratio": 1.0000059456844854,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            3,
+            -0.016655564916555843
+          ],
+          [
+            11,
+            -0.043993921651536816
+          ],
+          [
+            8,
+            -0.045142147572202695
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 3169,
+          "bad": 655,
+          "strict": 125,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 2,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": false
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 7,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "ENDPOINT_EXACT",
+      "k": 8,
+      "body_exact": true,
+      "original_cut_pin_exact": true,
+      "pose_solve_once": true
+    },
+    {
+      "phase": "UNION",
+      "k": 8,
+      "u": 1,
+      "source_union_exact": true,
+      "old_union_count": 8739,
+      "new_union_count": 8739,
+      "old_union_lost": 0,
+      "candidate_union_new": 0,
+      "fold_old_faces_lost": 6,
+      "fold_old_faces_added": 0,
+      "fold_source_and_compact_indices_exact": true
+    },
+    {
+      "phase": "SHELL",
+      "tag": "candidate_8",
+      "ranks": [
+        2,
+        2
+      ],
+      "old_ranked_source_shell_pairs": [],
+      "old_ranked_source_shell_contact_count": 0,
+      "old_ranked_source_shell_deficits": 0,
+      "same_rank_14mm_not_an_old_contract": true,
+      "raw": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "resolved": {
+        "shared_source_vertices": 2247,
+        "exact_coincident_source_vertices": 2247,
+        "shared_source_faces": 4210,
+        "exact_coincident_source_faces": 4210,
+        "nondegenerate_coincident_source_faces": 4210,
+        "gap_min_m": 0,
+        "gap_max_m": 0,
+        "independent_fold_14mm_below_with_existing_tolerance": 2247,
+        "finite_witness": {
+          "contact": "coplanar_overlap_or_near",
+          "distance_m": 0,
+          "clearance": "deficit",
+          "strict_witnesses": 0
+        },
+        "independent_layer_research_pass": false
+      },
+      "original_two_shell_resolver_no_lower_rank_obstacles": true
+    },
+    {
+      "phase": "OLD_SHELL",
+      "k": 8,
+      "shared_source_faces": 4216,
+      "exact_source_vertices": 2250,
+      "common_source_vertices": 2250
+    },
+    {
+      "phase": "STATIC",
+      "tag": "limited_lower_knot_8",
+      "material": {
+        "edge_min": 0.9999990041732372,
+        "edge_max": 1.000001180354183,
+        "edge_bad": 0,
+        "area_min": 0.9999988323760369,
+        "area_max": 1.0000019374525042,
+        "area_bad": 0,
+        "total_area_ratio": 0.9999999861083974,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            3,
+            -0.018048364670423034
+          ],
+          [
+            11,
+            -0.04518201928520149
+          ],
+          [
+            9,
+            -0.05219998174259022
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 3451,
+          "bad": 578,
+          "strict": 126,
+          "threshold_band": 2,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 2,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": false
+    },
+    {
+      "phase": "RESOLVED_SHELL_TO_LOWER",
+      "k": 8,
+      "layers": [
+        {
+          "name": "chiton",
+          "checked_pairs": 0,
+          "bad": 0
+        },
+        {
+          "name": "chiton_fold",
+          "checked_pairs": 0,
+          "bad": 0
+        }
+      ]
+    },
+    {
+      "phase": "VISUAL_STATUS",
+      "available": true,
+      "method": "actual posed cloth orthographic diagnostic painter, no photorealism",
+      "width": 840,
+      "height": 840
+    },
+    {
+      "phase": "LOWER_CHORD",
+      "k": 1,
+      "material": {
+        "edges_certified": true,
+        "faces_certified": true,
+        "total_area_certified": true,
+        "pass_all": true
+      },
+      "external": [
+        {
+          "name": "skin",
+          "aabb_pairs": 0,
+          "classes": {},
+          "pass_all": true
+        },
+        {
+          "name": "chiton",
+          "aabb_pairs": 0,
+          "classes": {},
+          "pass_all": true
+        },
+        {
+          "name": "chiton_fold",
+          "aabb_pairs": 0,
+          "classes": {},
+          "pass_all": true
+        },
+        {
+          "name": "belt",
+          "aabb_pairs": 0,
+          "classes": {},
+          "pass_all": true
+        },
+        {
+          "name": "sandals_l",
+          "aabb_pairs": 0,
+          "classes": {},
+          "pass_all": true
+        },
+        {
+          "name": "sandals_r",
+          "aabb_pairs": 0,
+          "classes": {},
+          "pass_all": true
+        }
+      ],
+      "self_contact": {
+        "static": false,
+        "possible": 6509,
+        "classes": {
+          "shared_certified": 5280,
+          "shared_HOLD": 160,
+          "unrelated_CLEAR": 1024,
+          "unrelated_unchecked": 45
+        },
+        "pass_all": false
+      },
+      "linear_surrogate_only": true,
+      "global_physical_acceptance": false
+    },
+    {
+      "phase": "RESULT",
+      "status": "HOLD",
+      "sampled_knots": 9,
+      "lower_linear_diagnostic_chords": 0,
+      "global_physical_accepted_chords": 0,
+      "requested_chords": 8,
+      "strict_previous_fold_coverage_pass": false,
+      "independent_layer_research_pass": false,
+      "wind_arms_executed": 0,
+      "nonlinear_physical_continuous_certified": false,
+      "adopt": false,
+      "elapsed_s": 126.0219733720005
+    }
+  ],
+  "earlier_stopped_probe_note": "Stopped a preliminary post-solve-pose blend after confirming solve_pose mutates its argument in place; no motion acceptance or figures from that path used as final. The same candidate was rerun with unsolved animation poses, endpoint body and cut pins exact to original authored endpoints.",
+  "visual_front": {
+    "sha256": "4c47944495ac08efd7b45992526dc2da9041279a43d66161f95026ebe96105a1",
+    "size": 37355,
+    "shape": [
+      840,
+      840,
+      3
+    ],
+    "top_front_panel_pixels_compared": 161435,
+    "top_front_panel_changed_pixels": 0,
+    "max_rgb_delta": 0,
+    "mean_max_rgb_delta": 0
+  },
+  "visual_local": {
+    "sha256": "4b1d6f7545e7a8c345f94365e1423a3ce2daa5223057917db74bb988f3e585e4",
+    "size_bytes": 31335,
+    "records": [
+      {
+        "phase": "INIT",
+        "t0": 0,
+        "clip": "walk_cycle",
+        "asset_counts": [
+          37105,
+          63496,
+          400,
+          720
+        ],
+        "edge_min": 0.9999983064278427,
+        "edge_max": 1.000002342991664,
+        "edge_outside": 0,
+        "face_area_min": 0.9999978961484163,
+        "face_area_max": 1.0000024683842315,
+        "face_area_outside": 0,
+        "total_area_ratio": 0.9999999608692522,
+        "body_v": [
+          3,
+          -0.01804835692465634
+        ],
+        "body_e": [
+          11,
+          -0.04518203491131434
+        ],
+        "body_f": [
+          9,
+          -0.05219998174259022
+        ],
+        "force": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "phase": "ACTUAL_ENDPOINT_AREA",
+        "lost_faces": 6,
+        "total_m2": 0.0002788883935950077,
+        "max_face_m2": 0.00006163445439598795,
+        "all_also_in_underlying_chiton": true
+      },
+      {
+        "phase": "LOCAL_VISUAL_STATUS",
+        "width": 600,
+        "height": 1230,
+        "faces": 6,
+        "projection": "actual local orthographic cutaway with annotated triangles",
+        "photoreal": false
+      }
+    ]
+  },
+  "physical_wind_arms": 0,
+  "raw_geometry_or_visual_file_uploaded": false,
+  "scope": "existing exact official GNM, CPU-only Blender4.3.2 and SciPy; discrete old/opt-in body and union compare, old source-shell stage on two rank-2 layers, limited lower chord rational geometry only"
+}

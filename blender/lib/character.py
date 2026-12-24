@@ -53,7 +53,15 @@ def cast_members(scene: dict) -> list[dict]:
     return [primary]
 
 
-def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = None) -> dict:
+def evaluate_character(
+    scene: dict,
+    time: float = 0.0,
+    character: dict | None = None,
+    *,
+    fixed_fold_material_chart: bool = False,
+) -> dict:
+    if type(fixed_fold_material_chart) is not bool:
+        raise TypeError("fixed_fold_material_chart must be a bool")
     asset = get_asset()
     character = character or scene["character"]
     morphs = character["morphs"]
@@ -97,7 +105,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     # The Greek safe chiton fold has a body-source material chart.
     # Its face membership depends on user body morphs, not the
     # pose-dependent correctives applied to the actual skinned shape.
-    if wardrobe["preset"] == "greek_chiton" and wardrobe["modesty_mode"] == "youtube_safe":
+    if fixed_fold_material_chart and wardrobe["preset"] == "greek_chiton" and wardrobe["modesty_mode"] == "youtube_safe":
         fold_reference = apply_morphs(asset, morphs)
         garments = build_wardrobe(asset, rest, wardrobe, fold_reference_positions=fold_reference)
     else:
