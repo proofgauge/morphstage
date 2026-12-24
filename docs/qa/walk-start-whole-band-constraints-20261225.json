@@ -1,0 +1,1467 @@
+{
+  "status": "HOLD",
+  "base": "0eda4f574d34d9c714976df53c266cf6c4526936",
+  "runtime": "Blender 4.3.2, embedded SciPy 1.15.3, CPU one thread, actual fixed bd97 source blobs and authorized GNM pack",
+  "fixed_source_verified": true,
+  "material_same_walk_t0": true,
+  "settings": {
+    "rounds": 12,
+    "step_coordinate_mm": 20,
+    "lp_time_limit_s": 4,
+    "search_budget_s": 120,
+    "command_timeout_s": 210,
+    "edge_ratio": [
+      0.92,
+      1.08
+    ],
+    "face_area_ratio": [
+      0.92,
+      1.08
+    ],
+    "total_area_ratio": [
+      0.999,
+      1.001
+    ],
+    "skin_m": 0.008,
+    "other_layers_m": 0.006,
+    "finite_band_m": 0.00001,
+    "pins": 40,
+    "free_vertices": 360
+  },
+  "scopes": {
+    "band_vertices": 400,
+    "band_triangles": 720,
+    "band_edges": 1120,
+    "full_lower_vertices": 520,
+    "full_lower_triangles": 960,
+    "actual_skin_triangles": 63496
+  },
+  "readings": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "ITER",
+      "k": 0,
+      "elapsed_s": 2.328459958000167,
+      "material": {
+        "edge_min": 0.9999983064278427,
+        "edge_max": 1.000002342991664,
+        "edge_outside": 0,
+        "face_area_min": 0.9999978961484163,
+        "face_area_max": 1.0000024683842315,
+        "area_outside": 0,
+        "total_area_ratio": 0.9999999608692522,
+        "pin_exact": true,
+        "max_displacement_m": 0,
+        "signed_v_e_f": [
+          [
+            3,
+            -0.01804835692465634
+          ],
+          [
+            11,
+            -0.04518203491131434
+          ],
+          [
+            9,
+            -0.05219998174259022
+          ]
+        ],
+        "material_pass": true,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 3451,
+          "bad_pairs": 578,
+          "strict": 126,
+          "band": 2,
+          "faces": 21,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": null,
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 1,
+      "elapsed_s": 4.635595071998978,
+      "material": {
+        "edge_min": 0.7697697240353284,
+        "edge_max": 2.7343477458774217,
+        "edge_outside": 9,
+        "face_area_min": 0.678061101311518,
+        "face_area_max": 2.282361372111564,
+        "area_outside": 11,
+        "total_area_ratio": 1.0004377438069407,
+        "pin_exact": true,
+        "max_displacement_m": 0.03464095667004585,
+        "signed_v_e_f": [
+          [
+            4,
+            -0.04097693785748646
+          ],
+          [
+            13,
+            -0.037746731462593
+          ],
+          [
+            10,
+            -0.053575251297983906
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 3417,
+          "bad_pairs": 548,
+          "strict": 126,
+          "band": 3,
+          "faces": 21,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 21,
+        "cancelled": 0,
+        "signed_inside_guides": 24,
+        "rows": 3769,
+        "min_slack": 11.921417985108963,
+        "tie_slack": 11.921418985108962,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.0774924316055513
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 2,
+      "elapsed_s": 7.691851455998403,
+      "material": {
+        "edge_min": 0.5735204158290176,
+        "edge_max": 2.4920856646223033,
+        "edge_outside": 20,
+        "face_area_min": 0.575788217785644,
+        "face_area_max": 2.7798164910505347,
+        "area_outside": 16,
+        "total_area_ratio": 1.001057726360129,
+        "pin_exact": true,
+        "max_displacement_m": 0.05764199048280716,
+        "signed_v_e_f": [
+          [
+            4,
+            -0.05705825670153075
+          ],
+          [
+            15,
+            -0.0527787992365738
+          ],
+          [
+            12,
+            -0.05275178653190446
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 3437,
+          "bad_pairs": 501,
+          "strict": 128,
+          "band": 1,
+          "faces": 19,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 21,
+        "cancelled": 0,
+        "signed_inside_guides": 28,
+        "rows": 3773,
+        "min_slack": 9.19400301640663,
+        "tie_slack": 9.194004016406629,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.19758279500031117
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 3,
+      "elapsed_s": 10.067210673001682,
+      "material": {
+        "edge_min": 0.4812135032157494,
+        "edge_max": 3.2814621189402837,
+        "edge_outside": 21,
+        "face_area_min": 0.48217331933872337,
+        "face_area_max": 3.208016780063355,
+        "area_outside": 20,
+        "total_area_ratio": 1.0034935730253738,
+        "pin_exact": true,
+        "max_displacement_m": 0.059150975197553635,
+        "signed_v_e_f": [
+          [
+            4,
+            -0.03971264927014939
+          ],
+          [
+            17,
+            -0.05269116402469809
+          ],
+          [
+            11,
+            -0.04818550633387009
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 3635,
+          "bad_pairs": 525,
+          "strict": 130,
+          "band": 3,
+          "faces": 19,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 19,
+        "cancelled": 0,
+        "signed_inside_guides": 33,
+        "rows": 3772,
+        "min_slack": 7.969982375910641,
+        "tie_slack": 7.969983375910641,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.19884861718468105
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 4,
+      "elapsed_s": 12.430795208998461,
+      "material": {
+        "edge_min": 0.5445589876564657,
+        "edge_max": 2.8696173124708984,
+        "edge_outside": 23,
+        "face_area_min": 0.5116073240070812,
+        "face_area_max": 2.602894876376106,
+        "area_outside": 20,
+        "total_area_ratio": 1.0035824034363872,
+        "pin_exact": true,
+        "max_displacement_m": 0.06307476758956909,
+        "signed_v_e_f": [
+          [
+            4,
+            -0.03883368566506107
+          ],
+          [
+            15,
+            -0.047645960103693596
+          ],
+          [
+            11,
+            -0.05576879317991512
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 3571,
+          "bad_pairs": 553,
+          "strict": 130,
+          "band": 1,
+          "faces": 20,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 19,
+        "cancelled": 0,
+        "signed_inside_guides": 34,
+        "rows": 3773,
+        "min_slack": 7.9393269857456366,
+        "tie_slack": 7.939327985745637,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.12801483664743707
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 5,
+      "elapsed_s": 14.057576644998335,
+      "material": {
+        "edge_min": 0.4493830834362147,
+        "edge_max": 2.4619277417177248,
+        "edge_outside": 31,
+        "face_area_min": 0.44876953763886646,
+        "face_area_max": 2.4811251826734524,
+        "area_outside": 27,
+        "total_area_ratio": 1.005504122436118,
+        "pin_exact": true,
+        "max_displacement_m": 0.07240048050880432,
+        "signed_v_e_f": [
+          [
+            4,
+            -0.04168430028048764
+          ],
+          [
+            18,
+            -0.04755733894601821
+          ],
+          [
+            12,
+            -0.05249470791873012
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 4082,
+          "bad_pairs": 747,
+          "strict": 149,
+          "band": 3,
+          "faces": 24,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 20,
+        "cancelled": 0,
+        "signed_inside_guides": 33,
+        "rows": 3775,
+        "min_slack": 7.716019112860829,
+        "tie_slack": 7.7160201128608294,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.2064747850667415
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 6,
+      "elapsed_s": 15.83756136699958,
+      "material": {
+        "edge_min": 0.5461093903704648,
+        "edge_max": 1.8332800524786577,
+        "edge_outside": 33,
+        "face_area_min": 0.54930515712535,
+        "face_area_max": 1.8402938183941118,
+        "area_outside": 24,
+        "total_area_ratio": 1.0045489242019854,
+        "pin_exact": true,
+        "max_displacement_m": 0.06549026072025299,
+        "signed_v_e_f": [
+          [
+            5,
+            -0.053661297760122295
+          ],
+          [
+            18,
+            -0.05184162199703701
+          ],
+          [
+            12,
+            -0.04483128228467326
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 3980,
+          "bad_pairs": 674,
+          "strict": 133,
+          "band": 5,
+          "faces": 24,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 24,
+        "cancelled": 0,
+        "signed_inside_guides": 35,
+        "rows": 3789,
+        "min_slack": 9.067830713841953,
+        "tie_slack": 9.067831713841953,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.0634485550494165
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 7,
+      "elapsed_s": 17.56811237099828,
+      "material": {
+        "edge_min": 0.559099272919803,
+        "edge_max": 1.7834724871551486,
+        "edge_outside": 32,
+        "face_area_min": 0.5410593907619087,
+        "face_area_max": 1.783464340155319,
+        "area_outside": 24,
+        "total_area_ratio": 1.0050510226152196,
+        "pin_exact": true,
+        "max_displacement_m": 0.0681598037481308,
+        "signed_v_e_f": [
+          [
+            5,
+            -0.04930993706600084
+          ],
+          [
+            18,
+            -0.04702940452738513
+          ],
+          [
+            12,
+            -0.04305729773110212
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 3993,
+          "bad_pairs": 675,
+          "strict": 131,
+          "band": 4,
+          "faces": 24,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 24,
+        "cancelled": 0,
+        "signed_inside_guides": 36,
+        "rows": 3790,
+        "min_slack": 8.791242211493348,
+        "tie_slack": 8.791243211493347,
+        "max_axis_step_m": 0.01999990655763452,
+        "l1_step_m": 0.05127108601428314
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 8,
+      "elapsed_s": 19.267944751998584,
+      "material": {
+        "edge_min": 0.5303983783261467,
+        "edge_max": 2.2095146381216555,
+        "edge_outside": 30,
+        "face_area_min": 0.6261827184956997,
+        "face_area_max": 1.8854850826758074,
+        "area_outside": 25,
+        "total_area_ratio": 1.0079859712625912,
+        "pin_exact": true,
+        "max_displacement_m": 0.08538094907999039,
+        "signed_v_e_f": [
+          [
+            5,
+            -0.045632889947298416
+          ],
+          [
+            18,
+            -0.04640645386291098
+          ],
+          [
+            12,
+            -0.040785583551059545
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 4177,
+          "bad_pairs": 697,
+          "strict": 139,
+          "band": 3,
+          "faces": 24,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 24,
+        "cancelled": 0,
+        "signed_inside_guides": 36,
+        "rows": 3790,
+        "min_slack": 8.40086052881043,
+        "tie_slack": 8.40086152881043,
+        "max_axis_step_m": 0.019999925953052732,
+        "l1_step_m": 0.06963272943178594
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 9,
+      "elapsed_s": 22.38215668599878,
+      "material": {
+        "edge_min": 0.6228198471596481,
+        "edge_max": 1.8030223852298677,
+        "edge_outside": 36,
+        "face_area_min": 0.3095125056519038,
+        "face_area_max": 1.754226416152159,
+        "area_outside": 25,
+        "total_area_ratio": 1.0099411875649678,
+        "pin_exact": true,
+        "max_displacement_m": 0.10148253291845322,
+        "signed_v_e_f": [
+          [
+            6,
+            -0.04648482957653233
+          ],
+          [
+            20,
+            -0.04392238781684221
+          ],
+          [
+            14,
+            -0.03920233765788961
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 4409,
+          "bad_pairs": 729,
+          "strict": 137,
+          "band": 8,
+          "faces": 28,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 24,
+        "cancelled": 0,
+        "signed_inside_guides": 37,
+        "rows": 3791,
+        "min_slack": 8.122110105197244,
+        "tie_slack": 8.122111105197243,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.1671460841047832
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 10,
+      "elapsed_s": 25.431875422000303,
+      "material": {
+        "edge_min": 0.6988985218994568,
+        "edge_max": 1.753558830121352,
+        "edge_outside": 42,
+        "face_area_min": 0.6090938447160206,
+        "face_area_max": 2.0229161826860476,
+        "area_outside": 36,
+        "total_area_ratio": 1.0105446124591337,
+        "pin_exact": true,
+        "max_displacement_m": 0.12326576560735703,
+        "signed_v_e_f": [
+          [
+            7,
+            -0.03718622343920952
+          ],
+          [
+            21,
+            -0.03761823313243973
+          ],
+          [
+            14,
+            -0.039549728265710016
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 4791,
+          "bad_pairs": 656,
+          "strict": 137,
+          "band": 3,
+          "faces": 29,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 28,
+        "cancelled": 0,
+        "signed_inside_guides": 41,
+        "rows": 3807,
+        "min_slack": 7.78818563176593,
+        "tie_slack": 7.78818663176593,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.27480056974610834
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 11,
+      "elapsed_s": 29.253433802001382,
+      "material": {
+        "edge_min": 0.5476458665173582,
+        "edge_max": 3.3783717623395586,
+        "edge_outside": 52,
+        "face_area_min": 0.4825664509976934,
+        "face_area_max": 4.413902726152324,
+        "area_outside": 40,
+        "total_area_ratio": 1.0153614343106308,
+        "pin_exact": true,
+        "max_displacement_m": 0.12647388875484467,
+        "signed_v_e_f": [
+          [
+            7,
+            -0.031517694089735926
+          ],
+          [
+            21,
+            -0.04224444604794719
+          ],
+          [
+            13,
+            -0.0447898814276293
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 5106,
+          "bad_pairs": 824,
+          "strict": 148,
+          "band": 2,
+          "faces": 30,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 29,
+        "cancelled": 0,
+        "signed_inside_guides": 44,
+        "rows": 3813,
+        "min_slack": 6.598733794770166,
+        "tie_slack": 6.5987347947701664,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.5423670653817427
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "ITER",
+      "k": 12,
+      "elapsed_s": 32.5623042369989,
+      "material": {
+        "edge_min": 0.6096983274827509,
+        "edge_max": 3.1514292056422155,
+        "edge_outside": 56,
+        "face_area_min": 0.5115518255315619,
+        "face_area_max": 2.9278276350897188,
+        "area_outside": 46,
+        "total_area_ratio": 1.0092993023113404,
+        "pin_exact": true,
+        "max_displacement_m": 0.13793879747390747,
+        "signed_v_e_f": [
+          [
+            8,
+            -0.035701454497529594
+          ],
+          [
+            23,
+            -0.039546233920465745
+          ],
+          [
+            15,
+            -0.03929997621307635
+          ]
+        ],
+        "material_pass": false,
+        "signed_pass": false
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "clearance_m": 0.008,
+          "pairs": 4804,
+          "bad_pairs": 717,
+          "strict": 144,
+          "band": 3,
+          "faces": 29,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "chiton_fold",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "belt",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_l",
+          "clearance_m": 0.006,
+          "pairs": 2,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        },
+        {
+          "name": "sandals_r",
+          "clearance_m": 0.006,
+          "pairs": 0,
+          "bad_pairs": 0,
+          "strict": 0,
+          "band": 0,
+          "faces": 0,
+          "unresolved_contact": 0
+        }
+      ],
+      "lp": {
+        "planes": 30,
+        "cancelled": 0,
+        "signed_inside_guides": 43,
+        "rows": 3815,
+        "min_slack": 6.672775224669997,
+        "tie_slack": 6.672776224669997,
+        "max_axis_step_m": 0.02,
+        "l1_step_m": 0.21371917621141628
+      },
+      "old_gates_pass": false
+    },
+    {
+      "phase": "SELF",
+      "original": {
+        "pair_count": 5819,
+        "unrelated_unresolved_or_contact": 0,
+        "unrelated_classes": {},
+        "shared_extra": 0,
+        "shared_extra_classes": {},
+        "shared_vertex_or_edge_unresolved": 4040
+      },
+      "candidate": {
+        "pair_count": 5899,
+        "unrelated_unresolved_or_contact": 0,
+        "unrelated_classes": {},
+        "shared_extra": 0,
+        "shared_extra_classes": {},
+        "shared_vertex_or_edge_unresolved": 4040
+      }
+    },
+    {
+      "phase": "RESULT",
+      "stop": "iterations",
+      "completed_steps": 12,
+      "initial_old_gates_pass": false,
+      "final_old_gates_pass": false,
+      "additional_self_gate": true,
+      "eligible_for_dynamic_research": false,
+      "wind_arms_executed": 0,
+      "main_modified": false,
+      "adopt": false,
+      "total_elapsed_s": 108.5146976069991
+    }
+  ],
+  "source_assets_exported": false,
+  "rendered": false,
+  "notes": "Same fixed material; LP proposals intentionally may violate bounds and are never accepted. Extra self-contact checks omit fake clearance between topologically adjacent triangles. Shared-vertex/edge unresolved counts are retained; no whole-cloth topology certification. Absolute time figures include shared CPU and 2 self-audits, not performance comparisons."
+}
