@@ -117,7 +117,7 @@ export function buildChitonLower(input: ChitonProfileInput, hemY: number, drape:
     for (let j = 0; j < segments; j++) {
       const a = row * segments + j, b = row * segments + (j + 1) % segments;
       const c = (row + 1) * segments + j, d = (row + 1) * segments + (j + 1) % segments;
-      faces.push(a, c, b, b, c, d);
+      faces.push(a, b, c, b, d, c);
     }
   }
   return { name: 'chiton_lower', positions, indices: Uint32Array.from(faces), skinIndex: skinI, skinWeight: skinW, colorKey: 'primary', material: 'fabric' };
