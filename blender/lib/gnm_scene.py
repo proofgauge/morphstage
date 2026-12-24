@@ -8,6 +8,7 @@ from .character import cast_members, evaluate_character
 from .looks import LOOKS, canonical_look
 from .materials import hex_to_rgb, photoreal_skin_material, principled, srgb_linear, update_photoreal_skin_material
 from .skin_reflectance import bind_skin_attributes
+from .facial_diffuse import bind_facial_diffuse
 from .eye_materials import eye_material_indices
 from .stage import STAGE_LOOK, resolve_stage
 from .wardrobe import FABRICS
@@ -240,6 +241,7 @@ class GnmScene:
         skin_object = _make_mesh(f"MS_Skin_{tag}", body, _part_indices(asset, "skin"), skin_mat, anatomy)
         if self.look == "photoreal":
             bind_skin_attributes(skin_object.data, asset)
+            bind_facial_diffuse(skin_object, skin_mat, asset)
         self.objects[self._prefix(member_id, "skin")] = skin_object
         eye_object = _make_mesh(
             f"MS_Eye_{tag}", body, _part_indices(asset, "eye"),

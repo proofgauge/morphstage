@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
 import { eyeMaterialGroups } from '../gnm/eyeMaterials';
+import { facialDiffuseRatio } from '../gnm/facialDiffuse';
 import { skinSurface } from '../gnm/skinReflectance';
 import { forwardKinematics, linearBlendSkin, recomputeNormals, skinNormals } from '../gnm/lbs';
 import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLocal, type GaitState, type JointOverrides, type PostureState } from '../motion/engine';
@@ -110,7 +111,9 @@ export function Humanoid(props: HumanoidProps) {
 
   const parts = useMemo(() => {
     if (!asset) return null;
-    const skinGeo = geometryFrom(asset.positions, asset.parts.skin, asset.normals, look === 'ecorche' ? anatomy ?? undefined : undefined);
+    const skinColor = look === 'ecorche' ? anatomy ?? undefined : look === 'photoreal'
+      ? facialDiffuseRatio(asset.positions, asset.parts.skin, asset.masks.head, asset.masks.skin) : undefined;
+    const skinGeo = geometryFrom(asset.positions, asset.parts.skin, asset.normals, skinColor);
     const eyeOptical = look === 'photoreal';
     const groups = eyeOptical ? eyeMaterialGroups(asset.parts.eye, asset.masks.iris, asset.masks.pupil) : null;
     const eyeGeo = geometryFrom(asset.positions, groups?.indices ?? asset.parts.eye, asset.normals);
@@ -311,7 +314,7 @@ export function Humanoid(props: HumanoidProps) {
       skinMat.roughness = 0.42;
       skinMat.metalness = 0.78;
     } else {
-      skinMat.vertexColors = false;
+      skinMat.vertexColors = look === 'photoreal';
       skinMat.color.set(darkenHex(props.skinHex, weather.wetness, 0.12));
       if (look === 'photoreal') {
         Object.assign(skinMat, skinSurface(weather.wetness));

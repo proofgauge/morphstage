@@ -93,7 +93,12 @@ def update_photoreal_skin_material(mat, color: str, wetness: float) -> None:
     from .skin_reflectance import update_skin_wetness
 
     bsdf = next(node for node in mat.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
-    bsdf.inputs["Base Color"].default_value = (*srgb_linear(hex_to_rgb(color)), 1.0)
+    value = (*srgb_linear(hex_to_rgb(color)), 1.0)
+    bsdf.inputs["Base Color"].default_value = value
+    from .facial_diffuse import DIFFUSE_COLOR_NODE
+    diffuse = mat.node_tree.nodes.get(DIFFUSE_COLOR_NODE)
+    if diffuse is not None:
+        diffuse.outputs[0].default_value = value
     update_skin_wetness(mat, wetness)
 
 
