@@ -9,7 +9,7 @@ import pytest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"blender"))
 from lib.constrained_retarget_prototype import (
     axis_rotation, hinge_reach_angles, align_vectors, rotation_distance,
-    fit_leg_candidates, choose_continuous, smooth_nonnegative_envelope,
+    fit_leg_candidates, choose_continuous, smooth_nonnegative_envelope, fit_observed_pitch,
 )
 from lib.hold_constrained_retarget_diagnostic import update_vertical_goals, fixed_support_interval
 from lib.retarget_math_prototype import RetargetError
@@ -113,3 +113,18 @@ def test_bilateral_source_overlap_windows_are_prespecified():
     }}
     assert fixed_support_interval(report,"left")==("left",(2862,2893),(2859,2929,3003))
     assert fixed_support_interval(report,"right")==("right",(2933,2971),(2859,2929,3003))
+
+def test_observed_pitch_fit_keeps_endpoint_range_and_reduces_jerk():
+    t=np.linspace(0.,1.,39)
+    y=.11+.08*t+.001*np.sin(18*np.pi*t)*np.sin(np.pi*t)
+    x=fit_observed_pitch(y,.008333)
+    assert np.array_equal(x[[0,-1]],y[[0,-1]])
+    assert y.min()-1e-9<=x.min()<=x.max()<=y.max()+1e-9
+    assert np.max(np.abs(np.diff(x,n=3)))<np.max(np.abs(np.diff(y,n=3)))
+    assert np.array_equal(x,fit_observed_pitch(y,.008333))
+
+def test_observed_pitch_linear_reference_preserved():
+    y=np.linspace(.11,.19,39)
+    np.testing.assert_allclose(fit_observed_pitch(y,.008333),y,atol=1e-10,rtol=0)
+    for bad in ([.1,.2,float("inf"),.3],[.1,.2,.3]):
+        with pytest.raises(RetargetError):fit_observed_pitch(bad,.008333)
