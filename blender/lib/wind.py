@@ -24,6 +24,7 @@ DRAPE_LAYERS = {
     "bottom",
     "tunica",
     "chiton",
+    "chiton_lower",
     "venus_drape",
     "venus_cascade",
     "venus_wrap",
