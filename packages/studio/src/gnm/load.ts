@@ -189,6 +189,12 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
       throw new Error('Ambiguous full-rig and ocular bind extensions.');
     }
     const ids: [number, number] = [manifest.jointNames.indexOf('left_eye'), manifest.jointNames.indexOf('right_eye')];
+    const visible = new Uint8Array(v);
+    for (const part of ['eye', 'cornea']) for (const index of partMeshes[part]) visible[index] = 1;
+    if (visible.some((value, i) => !!value !== !!(masks.eye[i] || masks.cornea[i]))
+        || ['skin', 'teeth', 'tongue'].some(part => partMeshes[part].some(i => visible[i] !== 0))) {
+      throw new Error('Ocular masks disagree with rendered part geometry.');
+    }
     for (const i of ids) {
       if (i < 0 || jointParent.includes(i)) throw new Error('Eye pivot must belong to a leaf joint.');
       let used = false;

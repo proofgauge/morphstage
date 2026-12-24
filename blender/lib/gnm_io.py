@@ -117,19 +117,6 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
             name: check(f"mask_{name}", "uint8", (vertices,)).astype(bool)
             for name in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head")
         }
-        eye_bind = None
-        if "eyeBindDeltas" in chunks:
-            if "jointMorphs" in manifest or any(key.startswith("joint_morph_") for key in chunks):
-                raise ValueError("Ambiguous full-rig and ocular bind extensions")
-            eye_ids = [names.index(name) for name in ("left_eye", "right_eye")]
-            if np.any(np.isin(joint_parent, eye_ids)):
-                raise ValueError("Eye pivot must belong to a leaf joint")
-            ocular = masks["eye"] | masks["cornea"]
-            for i in eye_ids:
-                used = ((skin_index == i) & (skin_weight != 0)).any(axis=1)
-                if not used.any() or np.any(used & ~ocular):
-                    raise ValueError("Eye pivot weights must only affect ocular geometry")
-            eye_bind = (eye_ids, check("eyeBindDeltas", "float32", (len(morphs), 2, 3)), joint_bind)
         if np.any(check("mask_iris", "uint8", (vertices,)) > 1) or np.any(masks["iris"] & ~masks["eye"]):
             raise ValueError("GNM iris is outside the eye interior")
         if "mask_pupil" in chunks:
@@ -141,6 +128,25 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
             part = parts[name]
             if part.dtype != _DTYPES["uint32"] or part.ndim != 1 or part.size % 3 or np.any(part >= vertices):
                 raise ValueError(f"Invalid GNM part indices: {name}")
+        eye_bind = None
+        if "eyeBindDeltas" in chunks:
+            if "jointMorphs" in manifest or any(key.startswith("joint_morph_") for key in chunks):
+                raise ValueError("Ambiguous full-rig and ocular bind extensions")
+            eye_ids = [names.index(name) for name in ("left_eye", "right_eye")]
+            if np.any(np.isin(joint_parent, eye_ids)):
+                raise ValueError("Eye pivot must belong to a leaf joint")
+            ocular = masks["eye"] | masks["cornea"]
+            visible = np.zeros(vertices, dtype=bool)
+            for part in ("eye", "cornea"):
+                visible[parts[part]] = True
+            if (not np.array_equal(ocular, visible) or
+                    any(ocular[parts[part]].any() for part in ("skin", "teeth", "tongue"))):
+                raise ValueError("Ocular masks disagree with rendered part geometry")
+            for i in eye_ids:
+                used = ((skin_index == i) & (skin_weight != 0)).any(axis=1)
+                if not used.any() or np.any(used & ~ocular):
+                    raise ValueError("Eye pivot weights must only affect ocular geometry")
+            eye_bind = (eye_ids, check("eyeBindDeltas", "float32", (len(morphs), 2, 3)), joint_bind)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         raise ValueError(
             "Invalid or incomplete GNM runtime pack. "

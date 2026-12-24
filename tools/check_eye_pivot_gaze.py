@@ -1,0 +1,120 @@
+"""Read-only actual-pack comparison: neutral legacy and opt-in --eye-pivots.
+
+No downloads, writes or image generation. Use local official Body 4.0 packs from
+the SAME exporter. This checks pivot anatomy, not eyelid closure or art quality.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "blender"))
+from lib.gnm_io import actor_eye_asset, apply_morphs, load_gnm_asset
+from lib.lbs import linear_blend_skin
+from lib.motion import evaluate_animation, solve_pose
+from lib.scene import load_scene
+from check_gnm_pack import OFFICIAL_WEIGHTS_SHA256, check_pack
+
+GAZE = ((0, 0), (5, 3), (-5, -3), (8, -8), (-8, 8))
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def check_original_files(legacy: Path, candidate: Path):
+    """Require the only pack diff to be the append-only f32 extension."""
+    for directory in (legacy, candidate):
+        _, errors = check_pack(directory)
+        require(not errors, "; ".join(errors))
+    for name in ("parts.bin", "rig.json", "gnm_body.glb", "LICENSE.GNM.txt"):
+        require((legacy / name).read_bytes() == (candidate / name).read_bytes(), f"{name} changed")
+    old, new = (json.loads((d / "body.json").read_text(encoding="utf-8")) for d in (legacy, candidate))
+    require(old.get("sourceWeightsSha256") == OFFICIAL_WEIGHTS_SHA256, "Not the pinned official pack")
+    spec = new["chunks"].pop("eyeBindDeltas")
+    require(old == new, "Existing manifest or original chunk layouts changed")
+    prefix = (legacy / "body.bin").read_bytes()
+    data = (candidate / "body.bin").read_bytes()
+    padding = (-len(prefix)) % 4
+    require(data.startswith(prefix + bytes(padding)) and spec["offset"] == len(prefix) + padding
+            and len(data) == spec["offset"] + spec["bytes"], "Not an append-only extension")
+
+
+def center(points):
+    points = np.asarray(points, dtype=np.float64)
+    avg = points.mean(axis=0)
+    q = points - avg
+    radii2 = np.sum(q * q, axis=1)
+    return avg + np.linalg.lstsq(2 * q, radii2 - radii2.mean(), rcond=None)[0]
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--legacy", type=Path, required=True)
+    ap.add_argument("--candidate", type=Path, required=True)
+    ap.add_argument("--studio", action="store_true", help="Also check the real Studio loader and bind, with Node 22.18+")
+    args = ap.parse_args()
+    check_original_files(args.legacy, args.candidate)
+    base, new = (load_gnm_asset(d) for d in (args.legacy, args.candidate))
+    ids = new["eye_bind"][0]
+    other = np.ones(len(base["joint_bind"]), bool)
+    other[ids] = False
+    nonocular = ~(new["masks"]["eye"] | new["masks"]["cornea"])
+    tris = new["parts"]["cornea"].reshape(-1, 3)
+    sides = [np.unique(tris[(new["positions"][tris, 0] * s > 0).all(1)]) for s in (1, -1)]
+    scene = load_scene(ROOT / "presets/athletic_walk.json")
+    ch = scene["character"]
+    w = ch["morphs"]
+    profiles = {
+        "neutral": {}, "athletic": w, "tall": {**w, "height": 1, "limb_length": 1},
+        "heavy": {**w, "weight": .8, "belly": .65}, "aged": {**w, "age": .7},
+        "highmuscle": {**w, "muscle": 1}, "slouch1": {**w, "posture_slouch": 1},
+        "face65": {**w, "face_depth": .65, "brow_depth": .65, "nose_projection": .65},
+    }
+    anim = {**scene["animation"], "clip": "idle", "posture": ch.get("posture"), "gait": ch.get("gait")}
+    expected = {}
+    for label, state in profiles.items():
+        actor = actor_eye_asset(new, state)
+        expected[label] = hashlib.sha256(actor["joint_bind"].tobytes()).hexdigest()
+        require(np.array_equal(actor["joint_bind"][other], base["joint_bind"][other]), "Nonocular bind changed")
+
+        def pose(asset, yaw, flex):
+            posed = evaluate_animation({**anim, "pose": {name: {"yaw": yaw, "flex": flex}
+                                      for name in ("left_eye", "right_eye")}}, 0.)
+            j, r, _, extras = solve_pose(asset, posed)
+            body = linear_blend_skin(apply_morphs(asset, state, extras), asset["joint_bind"],
+                                     asset["skin_index"], asset["skin_weight"], j, r)
+            return body, j
+
+        reference = None
+        offset = travel = 0.
+        for yaw, flex in GAZE:
+            oldbody, oldj = pose(base, yaw, flex)
+            body, joints = pose(actor, yaw, flex)
+            require(np.array_equal(oldbody[nonocular], body[nonocular])
+                    and np.array_equal(oldj[other], joints[other]), "Changed nonocular geometry")
+            centres = np.array([center(body[vertices]) for vertices in sides])
+            if reference is None:
+                reference = centres
+            offset = max(offset, float(np.linalg.norm(centres - joints[ids], axis=1).max()) * 1000)
+            travel = max(travel, float(np.linalg.norm(centres - reference, axis=1).max()) * 1000)
+        print(f"{label}: fitted-center to pivot <= {offset:.4f} mm; gaze travel <= {travel:.4f} mm")
+        require(offset < .4 and travel < .09, f"Ocular centre gate failed: {label}")
+    if args.studio:
+        # Only slider values and hashes cross this local pipe, never model arrays.
+        subprocess.run(["node", "--experimental-strip-types", str(ROOT / "tools/check_eye_pivot_studio.mjs"),
+                        str(args.candidate.resolve())], input=json.dumps({"profiles": profiles, "expected": expected}),
+                       text=True, check=True)
+    print("PASS: eight real profiles, five gaze samples; not a blink, animation, or visual acceptance.")
+
+
+if __name__ == "__main__":
+    main()
