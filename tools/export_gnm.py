@@ -198,6 +198,40 @@ def _segment_weight(points: np.ndarray, a: np.ndarray, b: np.ndarray, radius: fl
     return np.clip(1.0 - dist / radius, 0.0, 1.0).astype(np.float32) ** 1.4
 
 
+BODY_LANDMARK_CHANNELS = ("clavicle", "sternum", "ribcage", "scapula", "iliac", "spine")
+BODY_MUSCLE_CHANNELS = (
+    "scm", "trapezius", "deltoid", "pectoralis", "rectus", "oblique",
+    "biceps", "triceps", "quadriceps", "gastrocnemius",
+)
+
+
+def _body_fat_weights(positions: np.ndarray, normals: np.ndarray, skin: np.ndarray) -> np.ndarray:
+    """The existing trunk/hip/thigh fat channels, excluding facial pads."""
+    x, y = positions[:, 0], positions[:, 1]
+    return np.maximum.reduce((
+        ((y > 0.92) & (y < 1.12) & (np.abs(x) < 0.12) & (normals[:, 2] > 0.1) & skin).astype(np.float32),
+        ((y > 0.78) & (y < 0.98) & (np.abs(x) > 0.08) & skin).astype(np.float32) * 0.85,
+        ((y > 0.55) & (y < 0.82) & skin).astype(np.float32) * 0.45,
+    ))
+
+
+def body_relief_channels(positions: np.ndarray, normals: np.ndarray, skin: np.ndarray,
+                         anatomy: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Body slider relief must not extrude GNM facial anatomy.
+
+    Keep facial classifications in the original anatomy map for écorché
+    visualization and preserve genuine GNM identity/pose deltas. Only the
+    added geometric relief for weight, muscle, and age uses these body
+    channels. The underlying orbital, ocular and oral source geometry is
+    never painted over, scaled or replaced.
+    """
+    return {
+        "landmark": np.maximum.reduce([anatomy[k] for k in BODY_LANDMARK_CHANNELS]),
+        "muscle": np.maximum.reduce([anatomy[k] for k in BODY_MUSCLE_CHANNELS]),
+        "fat": _body_fat_weights(positions, normals, skin),
+    }
+
+
 def classify_anatomy(model, positions: np.ndarray, normals: np.ndarray) -> dict[str, np.ndarray]:
     joints = {str(name): np.asarray(model.template_joint_positions[i], dtype=np.float32) for i, name in enumerate(model.joint_names)}
     skin = _group(model, "skin")
@@ -297,14 +331,11 @@ def classify_anatomy(model, positions: np.ndarray, normals: np.ndarray) -> dict[
         _segment_weight(positions, joints["right_knee"], joints["right_foot"], 0.12),
     ) * (normals[:, 2] < 0.15) * skin)
 
-    bone = np.maximum.reduce([ch[k] for k in ("clavicle", "sternum", "ribcage", "scapula", "iliac", "spine", "zygomatic", "brow", "mandible")])
-    muscle = np.maximum.reduce([ch[k] for k in ("scm", "trapezius", "deltoid", "pectoralis", "rectus", "oblique", "biceps", "triceps", "quadriceps", "gastrocnemius", "facial")])
-    fat = np.zeros(n, dtype=np.float32)
-    fat = np.maximum(fat, ((positions[:, 1] > 0.92) & (positions[:, 1] < 1.12) & (np.abs(positions[:, 0]) < 0.12) & (normals[:, 2] > 0.1) & skin).astype(np.float32))
-    fat = np.maximum(fat, ((positions[:, 1] > 0.78) & (positions[:, 1] < 0.98) & (np.abs(positions[:, 0]) > 0.08) & skin).astype(np.float32) * 0.85)
+    bone = np.maximum.reduce([ch[k] for k in (*BODY_LANDMARK_CHANNELS, "zygomatic", "brow", "mandible")])
+    muscle = np.maximum.reduce([ch[k] for k in (*BODY_MUSCLE_CHANNELS, "facial")])
+    fat = _body_fat_weights(positions, normals, skin)
     fat = np.maximum(fat, (_group(model, "left_cheek_region") | _group(model, "right_cheek_region")).astype(np.float32) * 0.8)
     fat = np.maximum(fat, ((positions[:, 1] > 1.42) & (positions[:, 1] < 1.50) & (positions[:, 2] > 0.02) & head).astype(np.float32) * 0.7)
-    fat = np.maximum(fat, ((positions[:, 1] > 0.55) & (positions[:, 1] < 0.82) & skin).astype(np.float32) * 0.45)
     ch["bone"] = bone
     ch["muscle"] = np.maximum(muscle, ch["muscle"])
     ch["fat"] = fat
@@ -660,6 +691,7 @@ def export(
     basis = apply_proportion_warp(raw_neutral, zero, joint_map)
     normals = _compute_normals(basis, triangles)
     anatomy = classify_anatomy(model, basis, normals)
+    body_relief = body_relief_channels(basis, normals, _group(model, "skin"), anatomy)
 
     morph_deltas = {}
     for name in MORPH_NAMES:
@@ -669,11 +701,11 @@ def export(
         state[name] = 1.0
         posed = apply_proportion_warp(posed, state, joint_map)
         if name == "muscle":
-            posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), anatomy, 1.0, 0.0, 0.0)
+            posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), body_relief, 1.0, 0.0, 0.0)
         if name == "weight":
-            posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), anatomy, 0.0, 1.0, 0.0)
+            posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), body_relief, 0.0, 1.0, 0.0)
         if name == "age":
-            posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), anatomy, 0.15, 0.45, 1.0)
+            posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), body_relief, 0.15, 0.45, 1.0)
         if name == "posture_slouch":
             # Geometric thoracic flexion so the slider remains visible even before pose.
             pitched = posed.copy()
