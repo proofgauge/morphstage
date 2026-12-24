@@ -1,0 +1,675 @@
+{
+  "status": "REJECTED / PHYSICAL HOLD",
+  "parent": "e07c5e9b7a7714210ec0811decc5cc276972f675",
+  "pr18": "34852fe00aba4349f7dcf2271cda7858a62fae16",
+  "actual_diagnosis_exit": 0,
+  "source_helper_sha": "4818cef8daed6e45d7c474f0a71df1599b209493",
+  "actual_blender": "4.3.2",
+  "actual_pack_sha256": "562a49ffc63168213e45390561e5b7bbb3860f277ee603a49587bd36342ac8cf",
+  "observed_density_relative_values": {
+    "head": 110,
+    "body": 126,
+    "tail": 95
+  },
+  "LOCKED_BROW_DENSITY": {
+    "full_count": 761,
+    "moved": 13,
+    "stable": 748,
+    "moved_ids": [
+      508,
+      450,
+      673,
+      87,
+      358,
+      459,
+      688,
+      639,
+      102,
+      136,
+      120,
+      272,
+      79
+    ],
+    "sample_digest": "dff44c5a5e1b1c723cf96bf7de3f4185cb445b100bb56d54bb3ce4aa82dad5c8",
+    "source_faces": 149,
+    "density": {
+      "1": [
+        {
+          "zone": "head",
+          "area_cm2": 0.5510709330409039,
+          "before": 55,
+          "after": 54,
+          "target": 54.128672006766806,
+          "density_before": 99.80566330454151,
+          "density_after": 97.99101488082258,
+          "density_target": 98.22450933507872
+        },
+        {
+          "zone": "body",
+          "area_cm2": 2.5972296956264973,
+          "before": 257,
+          "after": 264,
+          "target": 268.61731693386935,
+          "density_before": 98.95158692847423,
+          "density_after": 101.64676633897741,
+          "density_target": 103.42455170068204
+        },
+        {
+          "zone": "tail",
+          "area_cm2": 0.6834176763139683,
+          "before": 70,
+          "after": 64,
+          "target": 59.25401105936381,
+          "density_before": 102.42638202972286,
+          "density_after": 93.64697785574661,
+          "density_target": 86.70248533656887
+        }
+      ],
+      "-1": [
+        {
+          "zone": "head",
+          "area_cm2": 0.5433332491332846,
+          "before": 55,
+          "after": 55,
+          "target": 53.76914474105369,
+          "density_before": 101.2270095521211,
+          "density_after": 101.2270095521211,
+          "density_target": 98.96163142385498
+        },
+        {
+          "zone": "body",
+          "area_cm2": 2.5435137732160062,
+          "before": 255,
+          "after": 258,
+          "target": 265.02976397339904,
+          "density_before": 100.25501048401215,
+          "density_after": 101.43448119558876,
+          "density_target": 104.19828143422896
+        },
+        {
+          "zone": "tail",
+          "area_cm2": 0.6897712101374567,
+          "before": 69,
+          "after": 66,
+          "target": 60.20109128554727,
+          "density_before": 100.03316894923721,
+          "density_after": 95.68390073405297,
+          "density_target": 87.27689761587828
+        }
+      ],
+      "quota_abs_error_before": 83.72786828277262,
+      "quota_abs_error_after": 57.87502157446626,
+      "max_abs_face_error_after": 0.9923590720606388
+    }
+  },
+  "BROW_ACTUAL": {
+    "old_contact": {
+      "roots_inside": 0,
+      "segments_intersecting": 0,
+      "enclosing_sphere_margin_m": 0.0006961077257283226
+    },
+    "new_contact": {
+      "roots_inside": 0,
+      "segments_intersecting": 0,
+      "enclosing_sphere_margin_m": 0.0006961077257283226
+    },
+    "root_max_before_um": 0.15784911923550315,
+    "root_max_after_um": 0.15784911923550315,
+    "unchanged_native_rows": 748,
+    "all_radii_exact": true,
+    "root_moved_min_mm": 3.08592148500705,
+    "root_moved_median_mm": 19.218521492372183,
+    "root_moved_max_mm": 29.608554538725464,
+    "live_same_identity": true,
+    "live_root_bits": true,
+    "reference_median_arc_mm": 6.094362721913268,
+    "medium_median_arc_mm": 8.125821745547256,
+    "old_density_median_arc_mm": 8.144093895160175,
+    "half_prefix_count": 381,
+    "old_color": [
+      0.05780543014407158,
+      0.01599629409611225,
+      0,
+      1
+    ],
+    "new_color": [
+      0.14126329123973846,
+      0.07036009430885315,
+      0.03688944876194,
+      1
+    ]
+  },
+  "BROW_FINITE": {
+    "old": {
+      "n": 13,
+      "radius_clear": 0,
+      "definite_rows": 13,
+      "radius_span_counts": [
+        1039,
+        1,
+        42
+      ],
+      "strict_hold": 13,
+      "root_HOLD": 9,
+      "centerline_intersection_rows": 0,
+      "other": {
+        "oral": [
+          1092,
+          0,
+          0
+        ],
+        "cornea": [
+          1092,
+          0,
+          0
+        ]
+      },
+      "worst_gap_um": -35.50849696951968
+    },
+    "new": {
+      "n": 13,
+      "radius_clear": 0,
+      "definite_rows": 13,
+      "radius_span_counts": [
+        1029,
+        0,
+        50
+      ],
+      "strict_hold": 13,
+      "root_HOLD": 4,
+      "centerline_intersection_rows": 0,
+      "other": {
+        "oral": [
+          1092,
+          0,
+          0
+        ],
+        "cornea": [
+          1092,
+          0,
+          0
+        ]
+      },
+      "worst_gap_um": -34.116544903463215
+    },
+    "worsened_rows": 9,
+    "worsening_reasons": {
+      "centerline_uncertain": 1,
+      "prox_events": 4,
+      "radius_spans": 4,
+      "root_source_status": 1,
+      "root_storage_crossings_um": 2,
+      "worst_radius_clearance": 8
+    },
+    "moved_IDS_all": true,
+    "skin_all": 63496,
+    "skin_candidate_faces": 4757,
+    "cornea_faces": 1536,
+    "oral_faces": 1332,
+    "old_gate_not_relaxed": true
+  },
+  "BROW_SCALAR_WITNESSES": [
+    {
+      "id": 508,
+      "old_source": 98,
+      "new_source": 37,
+      "old_counts": [
+        78,
+        0,
+        5
+      ],
+      "new_counts": [
+        78,
+        0,
+        5
+      ],
+      "old_worst": [
+        0.00008613408863311633,
+        -0.00003550849696951968,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00008613408863311633,
+        -0.000034116544903463215,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "outward",
+      "worsened": []
+    },
+    {
+      "id": 450,
+      "old_source": 87,
+      "new_source": 86,
+      "old_counts": [
+        79,
+        0,
+        4
+      ],
+      "new_counts": [
+        80,
+        0,
+        3
+      ],
+      "old_worst": [
+        0.00007225484296213835,
+        -0.000028865136426173898,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00007225484296213835,
+        -0.00002852939864927873,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "outward",
+      "worsened": []
+    },
+    {
+      "id": 673,
+      "old_source": 130,
+      "new_source": 56,
+      "old_counts": [
+        80,
+        0,
+        3
+      ],
+      "new_counts": [
+        78,
+        0,
+        5
+      ],
+      "old_worst": [
+        0.00006664377724519,
+        -0.000023139182876188087,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00006664377724519,
+        -0.000028726272289499063,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "source_inside_then_out",
+      "worsened": [
+        "radius_spans",
+        "prox_events",
+        "root_storage_crossings_um",
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 87,
+      "old_source": 15,
+      "new_source": 2,
+      "old_counts": [
+        79,
+        0,
+        4
+      ],
+      "new_counts": [
+        79,
+        0,
+        4
+      ],
+      "old_worst": [
+        0.00006787011079723015,
+        -0.000025812311677881152,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00006787011079723015,
+        -0.000027102387492455422,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "outward",
+      "worsened": [
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 358,
+      "old_source": 70,
+      "new_source": 121,
+      "old_counts": [
+        80,
+        0,
+        3
+      ],
+      "new_counts": [
+        80,
+        0,
+        3
+      ],
+      "old_worst": [
+        0.00008121317659970373,
+        -0.000028592779345974898,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00008121317659970373,
+        -0.00002752529815709449,
+        2,
+        "collision"
+      ],
+      "old_root_status": "outward",
+      "new_root_status": "source_inside_then_out",
+      "worsened": [
+        "centerline_uncertain",
+        "root_source_status",
+        "root_storage_crossings_um"
+      ]
+    },
+    {
+      "id": 459,
+      "old_source": 89,
+      "new_source": 75,
+      "old_counts": [
+        81,
+        0,
+        3
+      ],
+      "new_counts": [
+        80,
+        0,
+        3
+      ],
+      "old_worst": [
+        0.00005588635758613236,
+        -0.000019884377375557373,
+        1,
+        "collision"
+      ],
+      "new_worst": [
+        0.00005588635758613236,
+        -0.00001971734418792582,
+        2,
+        "collision"
+      ],
+      "old_root_status": "outward",
+      "new_root_status": "outward",
+      "worsened": []
+    },
+    {
+      "id": 688,
+      "old_source": 133,
+      "new_source": 66,
+      "old_counts": [
+        80,
+        0,
+        3
+      ],
+      "new_counts": [
+        80,
+        0,
+        3
+      ],
+      "old_worst": [
+        0.00007638299575773999,
+        -0.000028750896709603825,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00007638299575773999,
+        -0.00002905878078667557,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "outward",
+      "worsened": [
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 639,
+      "old_source": 124,
+      "new_source": 72,
+      "old_counts": [
+        80,
+        0,
+        3
+      ],
+      "new_counts": [
+        78,
+        0,
+        5
+      ],
+      "old_worst": [
+        0.0000766550365369767,
+        -0.000026250696287764446,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.0000766550365369767,
+        -0.00003075406419518157,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "source_inside_then_out",
+      "worsened": [
+        "radius_spans",
+        "prox_events",
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 102,
+      "old_source": 18,
+      "new_source": 26,
+      "old_counts": [
+        81,
+        0,
+        2
+      ],
+      "new_counts": [
+        78,
+        0,
+        5
+      ],
+      "old_worst": [
+        0.00007306156476261094,
+        -0.000022310851147118736,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00007306156476261094,
+        -0.00002983786649730873,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "outward",
+      "worsened": [
+        "radius_spans",
+        "prox_events",
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 136,
+      "old_source": 25,
+      "new_source": 79,
+      "old_counts": [
+        79,
+        1,
+        3
+      ],
+      "new_counts": [
+        77,
+        0,
+        6
+      ],
+      "old_worst": [
+        0.00007579748489661142,
+        -0.000029809831785744813,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00007579748489661142,
+        -0.00003288546928127595,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "outward",
+      "worsened": [
+        "radius_spans",
+        "prox_events",
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 120,
+      "old_source": 22,
+      "new_source": 101,
+      "old_counts": [
+        80,
+        0,
+        3
+      ],
+      "new_counts": [
+        80,
+        0,
+        3
+      ],
+      "old_worst": [
+        0.00008396521297981963,
+        -0.000026870046856694108,
+        2,
+        "collision"
+      ],
+      "new_worst": [
+        0.00008396521297981963,
+        -0.00002709068303524591,
+        2,
+        "collision"
+      ],
+      "old_root_status": "source_inside_then_out",
+      "new_root_status": "source_inside_then_out",
+      "worsened": [
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 272,
+      "old_source": 52,
+      "new_source": 112,
+      "old_counts": [
+        81,
+        0,
+        3
+      ],
+      "new_counts": [
+        80,
+        0,
+        3
+      ],
+      "old_worst": [
+        0.00005470985342981294,
+        -0.000019454608502188897,
+        1,
+        "collision"
+      ],
+      "new_worst": [
+        0.00005470985342981294,
+        -0.00002029813972995097,
+        2,
+        "collision"
+      ],
+      "old_root_status": "outward",
+      "new_root_status": "outward",
+      "worsened": [
+        "worst_radius_clearance"
+      ]
+    },
+    {
+      "id": 79,
+      "old_source": 14,
+      "new_source": 8,
+      "old_counts": [
+        81,
+        0,
+        3
+      ],
+      "new_counts": [
+        81,
+        0,
+        2
+      ],
+      "old_worst": [
+        0.00005744204463553615,
+        -0.000020527910602179105,
+        1,
+        "collision"
+      ],
+      "new_worst": [
+        0.00005744204463553615,
+        -0.00002015197573910417,
+        2,
+        "collision"
+      ],
+      "old_root_status": "outward",
+      "new_root_status": "outward",
+      "worsened": []
+    }
+  ],
+  "BROW_PHYSICAL_HOLD": {
+    "relocated_new_strict_HOLD": 13,
+    "any_worsened": true,
+    "original_physical_HOLD_retained": true,
+    "zero_density_off": true,
+    "deterministic_full_native_restore": true,
+    "presence_off": true
+  },
+  "BROW_LIFECYCLE": {
+    "resources_restored": true,
+    "initial": {
+      "objects": 4,
+      "curves": 0,
+      "materials": 2,
+      "groups": 0
+    },
+    "final": {
+      "objects": 4,
+      "curves": 0,
+      "materials": 2,
+      "groups": 0
+    }
+  },
+  "render": {
+    "status": "running, not an acceptance",
+    "view": {
+      "target": [
+        0.0006618648767471313,
+        -0.14122450351715088,
+        1.7333711385726929
+      ],
+      "camera": [
+        0.0006618648767471313,
+        -0.5912244915962219,
+        1.7333711385726929
+      ],
+      "ortho_width": 0.14,
+      "pose": "idle t0",
+      "brow_length_m": 0.008,
+      "source_count": 761,
+      "skin": "#5c3317"
+    }
+  }
+}
