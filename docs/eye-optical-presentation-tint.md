@@ -54,3 +54,21 @@ unverified. The old general material/geometry ownership leak and old
 nonoptical presentation accumulation are independent existing issues,
 not modified by this candidate. No new runtime pack/authored asset,
 cost, renderer/production integration or main/PR change.
+
+### Exact independent actual-render recheck (producing root)
+
+A newly executed formal pinned-source export with
+`--eye-pivots --eye-optical-boundary` produced body SHA-256
+`0a8de1ebe2754836e1a366d9128bede8a19c4f735db9e3207b3cc9f9dca854da`,
+exactly matching the earlier locally appended pack. Formal structural
+and duplicate copy checks passed. Root rendered the actual new Blender
+GnmScene material, with no diagnostic extra node intervention, at
+1024×1024, 24 samples, three CPU render threads, matching scene, camera,
+seed and fixed gaze. Every RGB pixel was byte-identical to the earlier
+continuous-boundary research prototype; actual direct review showed
+the intended circular pupil boundary. This tint candidate changes no
+Blender source or optical package data, so that evidence remains
+applicable to Blender. The local Chromium wrapper had no executable
+binary and the official Playwright download was denied; no other
+browser service was substituted. Neither a Studio WebGL compile nor a
+Studio frame has been observed for the tint candidate.
