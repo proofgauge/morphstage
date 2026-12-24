@@ -70,7 +70,7 @@ def apply_orient_and_plant(evaluated: dict) -> dict:
     joints = shift_y(orient_points(evaluated["joints"], pivot, orient), dy)
     plant_key = str(evaluated.get("id", "hero"))
     if pose.support in {"walk", "run"}:
-        delta = plant_locomotion(body, evaluated["asset"]["positions"], pose.support, float(evaluated.get("time", 0.0)), plant_key)
+        delta = plant_locomotion(body, evaluated["asset"]["positions"], pose.support, float(evaluated.get("time", 0.0)), plant_key, continuous=getattr(pose, "continuous_contact", False))
         body = shift_xyz(body, delta)
         hair = shift_xyz(hair, delta)
         beard = shift_xyz(beard, delta)
