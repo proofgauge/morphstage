@@ -1,0 +1,464 @@
+{
+  "meta": {
+    "source_pose_frame": 2,
+    "fps": 24,
+    "scope": "one pose only; actual animation evaluator called at fixed source time, production time unchanged for wind and planting; no phase offsets",
+    "wardrobe": {
+      "preset": "greek_chiton",
+      "hem_length": 0.88,
+      "sleeve_length": 0,
+      "drape": 0.72,
+      "fold_depth": 0.72,
+      "fabric": "linen",
+      "primary": "#f2ead8",
+      "secondary": "#c4b49a",
+      "trim": "#d4af37",
+      "accessories": [
+        "belt",
+        "sandals"
+      ],
+      "metal": "gold",
+      "accessory_color": "#d4af37",
+      "gem_color": "#1f6f8b",
+      "leather_color": "#5a3a22",
+      "modesty_mode": "youtube_safe",
+      "safe_mode": "youtube_safe",
+      "cane_hand": "right"
+    },
+    "vertices": 520,
+    "triangles": 960,
+    "oracle": [
+      3083972,
+      753
+    ],
+    "asset_sha256": {
+      "body.bin": "c1ec9ca8c8fe7735e3b7a1e2b68a61376e4b341823dd3e838e46b638e0cd7fc1",
+      "parts.bin": "bb435cb223ef68f107b9bc09e11a51221a8f9b504c9097b70408f78a87c322e4"
+    },
+    "body_and_all_material_exact": true
+  },
+  "comparisons": {
+    "origin": {
+      "max_displacement_mm": 0,
+      "rim_signed_projection_mm": 0,
+      "rim_mean_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "waist_max_displacement_mm": 0,
+      "edge_abs_log_p95_max": [
+        0.009873638732060252,
+        1.4269734913225058
+      ],
+      "area_abs_log_p95_max": [
+        0.0011004478690713427,
+        2.324698283818844
+      ],
+      "rim_perimeter_mm": 1957.3484853460782,
+      "all_layer_pose_exact": true,
+      "incoming_max_displacement_mm": 0,
+      "incoming_exact": true,
+      "wind_force": [
+        0,
+        0,
+        0
+      ],
+      "against_origin_all_layers_exact": true
+    },
+    "zero_on": {
+      "max_displacement_mm": 0,
+      "rim_signed_projection_mm": 0,
+      "rim_mean_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "waist_max_displacement_mm": 0,
+      "edge_abs_log_p95_max": [
+        0.009873638732060252,
+        1.4269734913225058
+      ],
+      "area_abs_log_p95_max": [
+        0.0011004478690713427,
+        2.324698283818844
+      ],
+      "rim_perimeter_mm": 1957.3484853460782,
+      "all_layer_pose_exact": true,
+      "incoming_max_displacement_mm": 0,
+      "incoming_exact": true,
+      "wind_force": [
+        0,
+        0,
+        0
+      ],
+      "against_origin_all_layers_exact": true
+    },
+    "pulse_on": {
+      "max_displacement_mm": 212.60220582411515,
+      "rim_signed_projection_mm": 45.370555838058415,
+      "rim_mean_xyz_mm": [
+        29.163633193820715,
+        0,
+        34.75586045533419
+      ],
+      "waist_max_displacement_mm": 25.250716191130902,
+      "edge_abs_log_p95_max": [
+        0.030431275801175738,
+        1.6018709726793612
+      ],
+      "area_abs_log_p95_max": [
+        0.04579038643237408,
+        2.1111417089948947
+      ],
+      "rim_perimeter_mm": 1957.5776185900309,
+      "all_layer_pose_exact": false,
+      "incoming_max_displacement_mm": 45.500001086508725,
+      "incoming_exact": false,
+      "wind_force": [
+        0.3342495560646057,
+        0,
+        0.3983430862426758
+      ],
+      "against_origin_all_layers_exact": false
+    },
+    "opposite_on": {
+      "max_displacement_mm": 154.5080427541206,
+      "rim_signed_projection_mm": -45.37055634443631,
+      "rim_mean_xyz_mm": [
+        -29.16363342665136,
+        0,
+        -34.755860920995474
+      ],
+      "waist_max_displacement_mm": 25.250716191130902,
+      "edge_abs_log_p95_max": [
+        0.03556931483078551,
+        1.407352797692872
+      ],
+      "area_abs_log_p95_max": [
+        0.060711004149622126,
+        2.367981181344766
+      ],
+      "rim_perimeter_mm": 1957.138112659006,
+      "all_layer_pose_exact": false,
+      "incoming_max_displacement_mm": 45.500001086508725,
+      "incoming_exact": false,
+      "wind_force": [
+        -0.3342495560646057,
+        0,
+        -0.3983430862426758
+      ],
+      "against_origin_all_layers_exact": false
+    },
+    "zero_off": {
+      "max_displacement_mm": 0,
+      "rim_signed_projection_mm": 0,
+      "rim_mean_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "waist_max_displacement_mm": 0,
+      "edge_abs_log_p95_max": [
+        0.009873638732060252,
+        1.4269734913225058
+      ],
+      "area_abs_log_p95_max": [
+        0.0011004478690713427,
+        2.324698283818844
+      ],
+      "rim_perimeter_mm": 1957.3484853460782,
+      "all_layer_pose_exact": true,
+      "incoming_max_displacement_mm": 0,
+      "incoming_exact": true,
+      "wind_force": [
+        0,
+        0,
+        0
+      ],
+      "against_origin_all_layers_exact": true
+    },
+    "pulse_off": {
+      "max_displacement_mm": 0,
+      "rim_signed_projection_mm": 0,
+      "rim_mean_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "waist_max_displacement_mm": 0,
+      "edge_abs_log_p95_max": [
+        0.009873638732060252,
+        1.4269734913225058
+      ],
+      "area_abs_log_p95_max": [
+        0.0011004478690713427,
+        2.324698283818844
+      ],
+      "rim_perimeter_mm": 1957.3484853460782,
+      "all_layer_pose_exact": true,
+      "incoming_max_displacement_mm": 0,
+      "incoming_exact": true,
+      "wind_force": [
+        0,
+        0,
+        0
+      ],
+      "against_origin_all_layers_exact": true
+    },
+    "zero_late": {
+      "max_displacement_mm": 0,
+      "rim_signed_projection_mm": 0,
+      "rim_mean_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "waist_max_displacement_mm": 0,
+      "edge_abs_log_p95_max": [
+        0.009873638732060252,
+        1.4269734913225058
+      ],
+      "area_abs_log_p95_max": [
+        0.0011004478690713427,
+        2.324698283818844
+      ],
+      "rim_perimeter_mm": 1957.3484853460782,
+      "all_layer_pose_exact": true,
+      "incoming_max_displacement_mm": 0,
+      "incoming_exact": true,
+      "wind_force": [
+        0,
+        0,
+        0
+      ],
+      "against_origin_all_layers_exact": true
+    },
+    "pulse_late": {
+      "max_displacement_mm": 0,
+      "rim_signed_projection_mm": 0,
+      "rim_mean_xyz_mm": [
+        0,
+        0,
+        0
+      ],
+      "waist_max_displacement_mm": 0,
+      "edge_abs_log_p95_max": [
+        0.009873638732060252,
+        1.4269734913225058
+      ],
+      "area_abs_log_p95_max": [
+        0.0011004478690713427,
+        2.324698283818844
+      ],
+      "rim_perimeter_mm": 1957.3484853460782,
+      "all_layer_pose_exact": true,
+      "incoming_max_displacement_mm": 0,
+      "incoming_exact": true,
+      "wind_force": [
+        0,
+        0,
+        0
+      ],
+      "against_origin_all_layers_exact": true
+    }
+  },
+  "instantaneous_contacts": {
+    "zero_on": {
+      "body_all": {
+        "deficits": 219,
+        "crossings": 81,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 0,
+        "candidate_pairs": 2586,
+        "threshold_m": 0.008
+      },
+      "knee_left": {
+        "deficits": 0,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 8,
+        "candidate_pairs": 384,
+        "threshold_m": 0.008
+      },
+      "knee_right": {
+        "deficits": 189,
+        "crossings": 76,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 0,
+        "candidate_pairs": 1086,
+        "threshold_m": 0.008
+      },
+      "same_rank_descriptive_chiton": {
+        "deficits": 0,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 6,
+        "candidate_pairs": 263,
+        "threshold_m": 0.006
+      },
+      "same_rank_descriptive_chiton_fold": {
+        "deficits": 0,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 6,
+        "candidate_pairs": 0,
+        "threshold_m": 0.006
+      },
+      "layer_gate_belt": {
+        "deficits": 22,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 2.9926071017526485,
+        "candidate_pairs": 272,
+        "threshold_m": 0.006
+      },
+      "self_strict": {
+        "deficits": 0,
+        "crossings": 13,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": null,
+        "candidate_pairs": null,
+        "threshold_m": null
+      }
+    },
+    "pulse_on": {
+      "body_all": {
+        "deficits": 223,
+        "crossings": 80,
+        "new_deficits": 209,
+        "new_crossings": 79,
+        "min_capped_mm": 0,
+        "candidate_pairs": 2794,
+        "threshold_m": 0.008
+      },
+      "knee_left": {
+        "deficits": 0,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 8,
+        "candidate_pairs": 32,
+        "threshold_m": 0.008
+      },
+      "knee_right": {
+        "deficits": 199,
+        "crossings": 80,
+        "new_deficits": 185,
+        "new_crossings": 79,
+        "min_capped_mm": 0,
+        "candidate_pairs": 1481,
+        "threshold_m": 0.008
+      },
+      "same_rank_descriptive_chiton": {
+        "deficits": 48,
+        "crossings": 0,
+        "new_deficits": 48,
+        "new_crossings": 0,
+        "min_capped_mm": 1.2536687905882424,
+        "candidate_pairs": 501,
+        "threshold_m": 0.006
+      },
+      "same_rank_descriptive_chiton_fold": {
+        "deficits": 0,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 6,
+        "candidate_pairs": 0,
+        "threshold_m": 0.006
+      },
+      "layer_gate_belt": {
+        "deficits": 19,
+        "crossings": 0,
+        "new_deficits": 9,
+        "new_crossings": 0,
+        "min_capped_mm": 3.704566470611961,
+        "candidate_pairs": 303,
+        "threshold_m": 0.006
+      },
+      "self_strict": {
+        "deficits": 0,
+        "crossings": 5,
+        "new_deficits": 0,
+        "new_crossings": 5,
+        "min_capped_mm": null,
+        "candidate_pairs": null,
+        "threshold_m": null
+      }
+    },
+    "opposite_on": {
+      "body_all": {
+        "deficits": 301,
+        "crossings": 78,
+        "new_deficits": 301,
+        "new_crossings": 78,
+        "min_capped_mm": 0,
+        "candidate_pairs": 5144,
+        "threshold_m": 0.008
+      },
+      "knee_left": {
+        "deficits": 14,
+        "crossings": 0,
+        "new_deficits": 14,
+        "new_crossings": 0,
+        "min_capped_mm": 6.958869138009754,
+        "candidate_pairs": 647,
+        "threshold_m": 0.008
+      },
+      "knee_right": {
+        "deficits": 0,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 8,
+        "candidate_pairs": 143,
+        "threshold_m": 0.008
+      },
+      "same_rank_descriptive_chiton": {
+        "deficits": 145,
+        "crossings": 35,
+        "new_deficits": 145,
+        "new_crossings": 35,
+        "min_capped_mm": 0,
+        "candidate_pairs": 616,
+        "threshold_m": 0.006
+      },
+      "same_rank_descriptive_chiton_fold": {
+        "deficits": 0,
+        "crossings": 0,
+        "new_deficits": 0,
+        "new_crossings": 0,
+        "min_capped_mm": 6,
+        "candidate_pairs": 0,
+        "threshold_m": 0.006
+      },
+      "layer_gate_belt": {
+        "deficits": 19,
+        "crossings": 0,
+        "new_deficits": 5,
+        "new_crossings": 0,
+        "min_capped_mm": 5.303650407127819,
+        "candidate_pairs": 277,
+        "threshold_m": 0.006
+      },
+      "self_strict": {
+        "deficits": 0,
+        "crossings": 1,
+        "new_deficits": 0,
+        "new_crossings": 1,
+        "min_capped_mm": null,
+        "candidate_pairs": null,
+        "threshold_m": null
+      }
+    }
+  },
+  "seconds": 98.57863527899826
+}
