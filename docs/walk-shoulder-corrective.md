@@ -87,13 +87,17 @@ body skin match within 1.2e-7 m and mapped shell displacement within
 3.4e-7 m. Narrow strict nonadjacent shoulder-local triangle interior
 crossings (no coplanar/tangent claims) were 0 across those four phases
 for legacy, arm-only and corrected body. These predecessor results are
-not evidence for a new code version. Final exact combined solver at full-body phase 0 reproduced the
+not evidence for a new code version. Final exact combined solver at full-body phases 0 and .25 reproduced
 actual body/garment clearance/layer passes, identical world joints,
-rotations and root, exact garment source/triangle topology, 708 shoulder
-source offsets in the top (0 bottom), shell displacement error 2.74e-7 m,
-full-body skin error 1.20e-7 m and strict local triangle crossings 0.
-Final exact dense trace is recorded above; remaining full-body phase and
-strict crossing diagnostics in progress. The current test file preserves
+rotations and root, exact per-pose garment source/triangle topology,
+708/707 shoulder source offsets in top (0 bottom), shell displacement
+error <=3.46e-7 m and full-body skin error <=1.20e-7 m. Both also pass
+same-phase angle and edge/area checks. The final exact separate shoulder
+strict triangle-interior crossing diagnostic (2,749 affected source skin
+triangles, nonincident pairs, excluding tangent/coplanar contact) at
+phases 0/.25/.5/.75 reports old/arm-only/corrected 0/0/0 in each sample.
+These are narrow actual-sample checks, not full-body all-motion guarantee.
+The final exact dense trace is recorded above. The current test file preserves
 high-weight and any angular failure rather than weakening thresholds.
 
 There is no claim of whole-body or cloth all-triangle collision
