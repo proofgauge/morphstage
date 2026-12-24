@@ -72,3 +72,21 @@ shows elevation-dependent shoulder coupling ([Scibek & Carcia, 2012](https://pmc
 and differences between raising and lowering
 ([bone-fixed sensor study, PMID 19395283](https://pubmed.ncbi.nlm.nih.gov/19395283/));
 neither study specifies garment sleeve dimensions.
+
+
+## Temporary CI validation wrapper (candidate only)
+
+On the separate diagnostic-validation candidate, `tests/test_business_sleeve_diagnostic.py`
+invokes the same three evaluations once using the existing pytest path. It
+does not replace the ordinary regression suite or establish garment/anatomical
+acceptance. It emits exactly two bounded log records:
+`MORPHSTAGE_BUSINESS_SLEEVE_DIAGNOSTIC_JSON` (40,000 characters maximum)
+and `MORPHSTAGE_BUSINESS_SLEEVE_DIAGNOSTIC_PNG` (180,000 base64 characters
+maximum). The JSON includes the path length in source IDs, endpoints and
+hash instead of the full path list; all measured dimensions and unavailable
+observations remain. The file is temporary. Do not make this expensive
+diagnostic a permanent default regression without a separate decision.
+
+The contact sheet uses the existing two-metre vertical projection aperture
+in every panel. An extreme raised hand may be clipped; the numeric source
+and joint observations use all vertices, independent of the preview crop.
