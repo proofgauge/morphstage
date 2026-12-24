@@ -175,3 +175,14 @@ def test_missing_corridor_invalid_swing_and_lead_rejected():
                      {"foot_corridor_m":.4,"lead_foot":None},{"foot_corridor_m":.4,"mode":None}):
         with pytest.raises(FootfallPlanError):
             WorldFootfallPlan(route,settings)
+
+
+def test_extreme_finite_controls_reject_unrepresentable_event_count_or_swing():
+    route,_=build(FIXTURE["cases"][0])
+    with pytest.raises(FootfallPlanError,match="Non-finite bounded step count"):
+        WorldFootfallPlan(route,{"foot_corridor_m":.4,"min_step_m":5e-324})
+    with pytest.raises(FootfallPlanError,match="Insufficient time"):
+        WorldFootfallPlan(route,{"foot_corridor_m":.4,"min_swing_s":5e-324,"swing_fraction":5e-324})
+    route,_=build(next(c for c in FIXTURE["cases"] if c["id"]=="sharp_turn"))
+    with pytest.raises(FootfallPlanError,match="Pivot budget"):
+        WorldFootfallPlan(route,{"foot_corridor_m":.4,"pivot_yaw_rad":5e-324})
