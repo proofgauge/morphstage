@@ -32,3 +32,32 @@ Corrected points then radii SHA-256:
 Repeated baseline profile 189.17 CPU seconds / 241.21 elapsed; initial scan
 114.09 CPU seconds, route 69.17, triangle setup .257, proxy setup .217,
 final check .863. The optimized same-process comparison is still pending.
+
+## Completed matched actual A/B
+
+Both variants ran consecutively in one Blender 4.3.2 process on the
+identical input digest above. Full 120,000 actual new-pool rows in both,
+69 corrections each, all initial/remaining contact and shape/proxy
+statistics identical; output digest identical to the baseline
+`269dffb3c8cc224370b06466c23fe53e180267fc20c603118ac4f9e3cf2c82f9`.
+Direct comparison of all corrected point/radius arrays as uint32 bits
+also returned true. No change to checked geometry or counts. Existing
+three synthetic regressions passed with the optimized inspector.
+
+| CPU stage | Storage-precision V5 | optimized inspector |
+|---|---:|---:|
+| actual triangle setup | .257s | .125s |
+| old proxy setup | .217s | .113s |
+| full initial scan | 114.09s | 94.01s |
+| same route solver | 69.17s | 61.87s |
+| final/proxy/shape | .863s | .603s |
+| full process CPU | 189.17s | 160.83s |
+| elapsed | 241.21s | 180.78s |
+
+The initial scan reduction was 17.6%, total process CPU reduction 15.0%
+in this one comparison. The route implementation itself is unchanged;
+its timing difference and the elapsed difference include concurrent
+machine load, so no fixed speed guarantee. This is an actual exact
+equivalence proof for the specific one pose/pool; other inputs and
+artistically acceptable long hair remain separate. The source stays an
+isolated experiment; no renderer or main acceptance.
