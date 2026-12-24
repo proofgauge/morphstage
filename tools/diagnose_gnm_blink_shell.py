@@ -16,6 +16,7 @@ parser.add_argument("--candidate", type=int, default=138, help="Symmetric offici
 parser.add_argument("--scale", type=float, default=1.0, help="Explicit diagnostic amplitude; rejects a coefficient outside ±3")
 parser.add_argument("--actor", choices=("athletic", "neutral", "tall", "highmuscle", "heavy", "aged", "face65"), default="athletic")
 parser.add_argument("--phase", type=float, nargs="+", default=[0., .25, .5, .75, 1.])
+parser.add_argument("--matched-eye-bind", action="store_true", help="Legacy fixture eye-only official bind audit; not production")
 parser.add_argument("--gaze-yaw", type=float, default=None, help="Fixed diagnostic eye yaw in degrees; recompute actor/pose")
 parser.add_argument("--gaze-flex", type=float, default=None, help="Fixed diagnostic eye flex in degrees; recompute actor/pose")
 parser.add_argument("--dense-rays", action="store_true", help="Use unaccelerated diagnostic reference")
@@ -74,6 +75,37 @@ states = {"athletic": {}, "neutral": {}, "tall": {"height": 1., "limb_length": 1
           "highmuscle": {"muscle": 1.}, "heavy": {"weight": .8, "belly": .65},
           "aged": {"age": .7}, "face65": {"face_depth": .65, "brow_depth": .65, "nose_projection": .65}}
 ch["morphs"] = {} if args.actor == "neutral" else {**ch["morphs"], **states[args.actor]}
+# Optional diagnostic-only ocular joint reconstruction. The official identity
+# endpoint coefficients and the existing geometric slouch endpoint use the
+# same signed/one-sided morph weights as this legacy fixture's skin mesh.
+from export_gnm import morph_identity
+from lib.gnm_io import BIPOLAR
+old_bind=a["joint_bind"].copy()
+if args.matched_eye_bind:
+ if a.get("joint_morphs"):
+  raise SystemExit("This eye-only audit is for a legacy fixed-bind pack; do not double apply joint morphs")
+ j0=m.joint_positions_bind_pose(np.zeros(m.identity_dim,np.float32))
+ if list(map(str,m.joint_names))!=a["manifest"]["jointNames"] or not np.array_equal(j0,old_bind):
+  raise SystemExit("Official neutral joint identity does not match this fixture pack")
+ matched=np.asarray(j0,np.float32).copy()
+ for k in a["morphs"]:
+  x=float(ch["morphs"].get(k,.5 if k in BIPOLAR else 0.));w=(x-.5)*2 if k in BIPOLAR else x
+  if w:
+   identity,_=morph_identity(m,k,1.)
+   matched+=(m.joint_positions_bind_pose(identity)-j0)*np.float32(w)
+ # Identical neutral endpoint transform to the exporter posture_slouch
+ # vertex endpoint, then linear endpoint coefficient, not angle*t.
+ slouch=j0.copy();sel=slouch[:,1]>1.05;y=slouch[sel,1]-1.05;z=slouch[sel,2];co,si=np.cos(.28),np.sin(.28);slouch[sel,1]=1.05+y*co-z*si;slouch[sel,2]=y*si+z*co;slouch-=j0
+ matched+=slouch*np.float32(ch["morphs"].get("posture_slouch",0.))
+ eye_ids=[a["manifest"]["jointNames"].index(name) for name in ("left_eye","right_eye")]
+ for ix in eye_ids:
+  if np.any(a["joint_parent"]==ix):raise RuntimeError("Eye joint is not a leaf")
+  influence=np.sum(np.where(a["skin_index"]==ix,a["skin_weight"],0.),axis=1)>0
+  if np.any(influence&~(a["masks"]["eye"]|a["masks"]["cornea"])):
+   raise RuntimeError("Eye joint affects nonocular geometry")
+ a={**a,"joint_bind":old_bind.copy()}
+ a["joint_bind"][eye_ids]=matched[eye_ids]
+
 anim={**scene['animation'],'clip':'idle','posture':ch.get('posture'),'gait':ch.get('gait'),'pose':ch.get('pose')}
 pose=evaluate_animation(anim,0.)
 for name in ("left_eye", "right_eye"):
@@ -284,6 +316,23 @@ def project_areas(g,continuous=False,return_ids=False):
   np.add.at(d,idx[:,k],moves[:,k]);np.add.at(n,idx[:,k],can[:,k:k+1])
  g+=.85*d/np.maximum(n,1)
  return (len(bad),np.flatnonzero(n[:,0]>0)) if return_ids else len(bad)
+if args.matched_eye_bind:
+ pose0=evaluate_animation(anim,0.);j0p,r0,loc0,corr0=solve_pose(a,pose0)
+ base0=linear_blend_skin(apply_morphs(a,ch["morphs"],corr0),a["joint_bind"],a["skin_index"],a["skin_weight"],j0p,r0)
+ oldasset={**a,"joint_bind":old_bind};poseold=evaluate_animation(anim,0.)
+ for name in ("left_eye","right_eye"):
+  if args.gaze_yaw is not None:poseold.joint(name).yaw=args.gaze_yaw
+  if args.gaze_flex is not None:poseold.joint(name).flex=args.gaze_flex
+ jo,ro,_,corro=solve_pose(oldasset,poseold)
+ oldbody=linear_blend_skin(apply_morphs(a,ch["morphs"],corro),old_bind,a["skin_index"],a["skin_weight"],jo,ro)
+ nonocular=~(a["masks"]["eye"]|a["masks"]["cornea"])
+ difference=float(np.max(np.abs(base[nonocular]-oldbody[nonocular])))
+ print("EYE_ONLY_NONOCULAR_MAX",difference,flush=True)
+ if difference!=0.:raise RuntimeError("Eye-only bind moved nonocular body")
+ for side,name in ((1,"left_eye"),(-1,"right_eye")):
+  cen,_=cornea_center_shell(base,side);c0,_=cornea_center_shell(base0,side);ix=a["manifest"]["jointNames"].index(name)
+  print("MATCHED_GAZE_CENTER",name,"default center vs joint mm",np.linalg.norm(c0-j0p[ix])*1000,"gaze center vs joint mm",np.linalg.norm(cen-j[ix])*1000,"actual center movement mm",np.linalg.norm(cen-c0)*1000,"joint movement mm",np.linalg.norm(j[ix]-j0p[ix])*1000,flush=True)
+
 preview_base = base.copy()
 preview_deltas = {}
 for w in args.phase:
