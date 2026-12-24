@@ -108,7 +108,25 @@ Actual athletic, 61 equally spaced phases:
 - Same-process exact diagnostic median 2.077 seconds, p95 3.278 seconds
   per sampled phase, with all-skin pair check. Offline only.
 - Peak actual projected cornea remains 0/0 at all three views.
-- Dense tall result is not asserted in this initial record.
+Actual tall, sample 104 scale 1.25, 61 equally spaced phases:
+- 17/17 keys and 61/61 final sampled geometry gates passed.
+- Correction interpolation alone failed 22/61, with up to 6 self-crossing
+  pairs; per-phase re-projection removed the sampled crossings.
+- Maximum additional adjustment .027933mm, one maximum local re-projection
+  iteration; non-eye coordinates unchanged.
+- Maximum step .181177mm unchanged from the original cache, but second
+  difference increased from .032917 to .099237mm. This is a temporal
+  quality warning, not accepted natural animation.
+- Actual peak projected cornea -15/front/+15 degrees 0/0, 1/1, 0/0.
+  Therefore the complete closure sample gate fails for tall. No preview
+  export is approved by the helper.
+- Exact diagnostic median 3.357 seconds, p95 10.741 seconds under a different
+  CPU load; not a direct cross-actor performance comparison.
+
+The backed-up exact script's baseline-only path was additionally executed
+in memory from its connector-read source and actual verified pack, exit
+0: all 9 original phase counts and classification reproduced. This is not
+a formal checkout/CI result.
 
 ## Reproduce (local verified official files only)
 
