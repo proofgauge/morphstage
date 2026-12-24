@@ -1,9 +1,10 @@
 # Recover the real GNM Body runtime pack
 
-**Status at the 2026-12-24 review:** the fresh checkout cannot load the intended
-human mesh. This guide and the checker do not create, substitute, download, or
-publish mesh data. The repository is still a work-in-progress prototype, not a
-production character renderer.
+**Status at the 2026-12-24 review:** a fresh checkout still lacks the intended
+human mesh, but the approved public CI now prepares and tests the genuine GNM
+pack using verified official weights. The guide and the checker do not create,
+substitute, download, or publish mesh data. The repository is still a
+work-in-progress prototype, not a production character renderer.
 
 ## Current evidence
 
@@ -66,15 +67,14 @@ also installs TensorFlow, SciPy, OpenCV and notebook-related dependencies.
 An explicit CPU preparation environment can use the default package; no
 JAX, PyTorch, Mitsuba, paid inference endpoint or external model SDK is
 required to run the NumPy exporter. Its base install is not a small
-dependency set. The actual compressed file size and preparation time have
-not yet been measured here. As a planning estimate, dense float32 vertex
+dependency set. As a planning estimate, dense float32 vertex
 identity and expression bases alone at the documented dimensions would
 occupy approximately 312 MiB (327,266,100 bytes), before other arrays or
 compression. Installation and model loading need further disk/RAM
 headroom; measure time and peak memory in the authorized environment rather
 than promising a cost or speed from this estimate.
 
-## Explicit recovery workflow (not yet executed)
+## Explicit local recovery workflow
 
 Run this only in an authorized writable, isolated checkout, not during
 ordinary tests or Studio startup.
@@ -93,7 +93,7 @@ ordinary tests or Studio startup.
    declared Body/4.0 identity, and do not allow object-array/pickle
    deserialization. Keep the raw weights out of the public runtime pack.
 3. Use the pinned package's local-file loader for the verified archive. The
-   candidate exporter accepts `--weights` and checks the exact public
+   exporter accepts `--weights` and checks the exact public
    SHA-256 before loading; without a verified local Body 4.0 archive it fails
    explicitly and does not download data. The starting revision used
    `GNM.from_remote(V4, BODY)` with only a cache-key check; that historical
@@ -151,10 +151,13 @@ suite. Confirm a fresh Studio actually loads and moves the body, and compare
 authorized Blender renders for anatomy, hands, garment layers, skin, walking
 and drapery from multiple viewpoints.
 
-At this review the existing standard public CI only installs
-`requirements-dev.txt`, runs pytest, then invokes baking. It has no GNM
-preparation stage and cannot materialize real weights from an incomplete
-checkout as-is. A future explicitly authorized preparation step could use
-the official fixed/hash-verified procedure, report its resource use, then
-run the same complete tests and bake. This guide itself does not alter CI,
-add a download to tests, or claim a successful full test on absent data.
+The original CI at `3cafbfe` had no GNM preparation stage. The later,
+explicitly approved preparation in the existing public CI uses the official
+pinned source and hash-verified model to export the genuine pack, check the
+identical root/Studio copies and their complete license, and run the same
+full tests and bake. [Run 51589514112](https://github.com/proofgauge/morphstage/actions/runs/51589514112)
+tested the tree at `e58bc9c794653032bb47cbac842879bcd6189a56` with 145 passing Python
+and 61 passing Studio tests, a successful bake and a built Studio. The generated
+binaries are not committed by that run; a local fresh checkout still requires
+explicit preparation. This is not proof of GLB rig interoperability or a
+Blender-rendered production character. See the [GLB export contract](glb-export.md).
