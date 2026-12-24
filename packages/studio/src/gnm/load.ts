@@ -6,7 +6,9 @@ export interface ChunkSpec {
 }
 
 export interface GnmManifest {
+  schema: string;
   vertexCount: number;
+  triangleCount: number;
   jointCount: number;
   jointNames: string[];
   morphs: string[];
@@ -37,70 +39,150 @@ export interface GnmAsset {
   };
 }
 
-function readChunk(buffer: ArrayBuffer, spec: ChunkSpec): ArrayBuffer {
+const REPAIR = 'Run tools/export_gnm.py with verified official Body 4.0 weights, then retry.';
+const BYTE_SIZE: Record<string, number> = { float32: 4, uint32: 4, uint16: 2, int16: 2, uint8: 1 };
+
+function readChunk(buffer: ArrayBuffer, spec: ChunkSpec, dtype: string, shape?: number[]): ArrayBuffer {
+  const size = BYTE_SIZE[dtype];
+  if (
+    !spec || spec.dtype !== dtype || !Number.isSafeInteger(spec.offset)
+    || !Number.isSafeInteger(spec.bytes) || spec.offset < 0 || spec.bytes < 0
+    || spec.offset % size !== 0 || !Array.isArray(spec.shape)
+    || spec.shape.length < 1 || spec.shape.length > 3
+    || spec.shape.some((dim) => !Number.isSafeInteger(dim) || dim < 0)
+    || (shape && (shape.length !== spec.shape.length || shape.some((dim, i) => dim !== spec.shape[i])))
+  ) {
+    throw new Error('Invalid GNM chunk layout.');
+  }
+  const expected = spec.shape.reduce((count, dim) => count * dim, size);
+  if (!Number.isSafeInteger(expected) || expected !== spec.bytes || spec.offset + spec.bytes > buffer.byteLength) {
+    throw new Error('Truncated or inconsistent GNM binary chunk.');
+  }
   return buffer.slice(spec.offset, spec.offset + spec.bytes);
 }
 
-function f32(buffer: ArrayBuffer, spec: ChunkSpec): Float32Array {
-  return new Float32Array(readChunk(buffer, spec));
+function f32(buffer: ArrayBuffer, spec: ChunkSpec, shape: number[]): Float32Array {
+  const array = new Float32Array(readChunk(buffer, spec, 'float32', shape));
+  if (array.some((value) => !Number.isFinite(value))) throw new Error('Non-finite GNM data.');
+  return array;
 }
-function u32(buffer: ArrayBuffer, spec: ChunkSpec): Uint32Array {
-  return new Uint32Array(readChunk(buffer, spec));
+function u32(buffer: ArrayBuffer, spec: ChunkSpec, shape?: number[]): Uint32Array {
+  return new Uint32Array(readChunk(buffer, spec, 'uint32', shape));
 }
-function u16(buffer: ArrayBuffer, spec: ChunkSpec): Uint16Array {
-  return new Uint16Array(readChunk(buffer, spec));
+function u16(buffer: ArrayBuffer, spec: ChunkSpec, shape: number[]): Uint16Array {
+  return new Uint16Array(readChunk(buffer, spec, 'uint16', shape));
 }
-function i16(buffer: ArrayBuffer, spec: ChunkSpec): Int16Array {
-  return new Int16Array(readChunk(buffer, spec));
+function i16(buffer: ArrayBuffer, spec: ChunkSpec, shape: number[]): Int16Array {
+  return new Int16Array(readChunk(buffer, spec, 'int16', shape));
 }
-function u8(buffer: ArrayBuffer, spec: ChunkSpec): Uint8Array {
-  return new Uint8Array(readChunk(buffer, spec));
+function u8(buffer: ArrayBuffer, spec: ChunkSpec, shape: number[]): Uint8Array {
+  return new Uint8Array(readChunk(buffer, spec, 'uint8', shape));
+}
+
+function validNames(names: unknown): names is string[] {
+  return Array.isArray(names) && names.length > 0 && names.every((name) => (
+    typeof name === 'string' && /^[a-zA-Z][a-zA-Z0-9_]*$/.test(name)
+    && name !== 'constructor' && name !== 'prototype'
+  )) && new Set(names).size === names.length;
+}
+
+async function fetchPackFile(path: string): Promise<Response> {
+  const response = await fetch(path, { redirect: 'error', cache: 'no-cache' });
+  if (!response.ok || response.headers.get('content-type')?.toLowerCase().includes('text/html')) {
+    throw new Error(`GNM runtime file unavailable: ${path}. ${REPAIR}`);
+  }
+  return response;
 }
 
 let cached: Promise<GnmAsset> | null = null;
 
 export function loadGnmAsset(): Promise<GnmAsset> {
-  if (!cached) cached = loadGnmAssetUncached();
+  if (!cached) {
+    cached = loadGnmAssetUncached().catch((error: unknown) => {
+      cached = null;
+      const message = error instanceof Error ? error.message : '';
+      if (message.startsWith('GNM runtime file unavailable:')) throw error;
+      throw new Error(`Invalid or incomplete GNM runtime pack. ${REPAIR}`);
+    });
+  }
   return cached;
 }
 
 async function loadGnmAssetUncached(): Promise<GnmAsset> {
   const [manifest, body, parts, rig] = await Promise.all([
-    fetch('/gnm/body.json').then((r) => r.json() as Promise<GnmManifest>),
-    fetch('/gnm/body.bin').then((r) => r.arrayBuffer()),
-    fetch('/gnm/parts.bin').then((r) => r.arrayBuffer()),
-    fetch('/gnm/rig.json').then((r) => r.json()),
+    fetchPackFile('/gnm/body.json').then((r) => r.json() as Promise<GnmManifest>),
+    fetchPackFile('/gnm/body.bin').then((r) => r.arrayBuffer()),
+    fetchPackFile('/gnm/parts.bin').then((r) => r.arrayBuffer()),
+    fetchPackFile('/gnm/rig.json').then((r) => r.json()),
   ]);
+  const v = manifest.vertexCount;
+  const t = manifest.triangleCount;
+  const j = manifest.jointCount;
+  if (
+    manifest.schema !== 'morphstage.gnm.v1' || ![v, t, j].every((n) => Number.isSafeInteger(n) && n > 0)
+    || !validNames(manifest.jointNames) || manifest.jointNames.length !== j
+    || !validNames(manifest.morphs) || !validNames(manifest.correctives) || !validNames(manifest.anatomy)
+    || !manifest.chunks || !manifest.parts || !rig
+    || !rig.rom || typeof rig.rom !== 'object' || !rig.scapulohumeral
+    || typeof rig.scapulohumeral !== 'object'
+    || !Array.isArray(rig.jointNames) || rig.jointNames.length !== j
+    || manifest.jointNames.some((name, index) => rig.jointNames[index] !== name)
+  ) {
+    throw new Error('Invalid GNM manifest or rig.');
+  }
+
+  const positions = f32(body, manifest.chunks.positions, [v, 3]);
+  const normals = f32(body, manifest.chunks.normals, [v, 3]);
+  const uvs = f32(body, manifest.chunks.uvs, [v, 2]);
+  const indices = u32(body, manifest.chunks.indices, [t * 3]);
+  const skinIndex = u16(body, manifest.chunks.skinIndex, [v, 4]);
+  const skinWeight = f32(body, manifest.chunks.skinWeight, [v, 4]);
+  const jointBind = f32(body, manifest.chunks.jointBind, [j, 3]);
+  const jointParent = i16(body, manifest.chunks.jointParent, [j]);
+  if (
+    indices.some((index) => index >= v) || skinIndex.some((index) => index >= j)
+    || jointParent.some((parent, index) => index === 0 ? parent !== -1 : parent < 0 || parent >= index)
+    || !Array.isArray(rig.parents) || rig.parents.length !== j
+    || jointParent.some((parent, index) => rig.parents[index] !== parent)
+  ) {
+    throw new Error('Invalid GNM geometry indices or joint hierarchy.');
+  }
+
   const morphs: Record<string, Float32Array> = {};
-  for (const name of manifest.morphs) morphs[name] = f32(body, manifest.chunks[`morph_${name}`]);
+  for (const name of manifest.morphs) morphs[name] = f32(body, manifest.chunks[`morph_${name}`], [v, 3]);
   const correctives: Record<string, Float32Array> = {};
-  for (const name of manifest.correctives) correctives[name] = f32(body, manifest.chunks[`corr_${name}`]);
+  for (const name of manifest.correctives) correctives[name] = f32(body, manifest.chunks[`corr_${name}`], [v, 3]);
   const anatomy: Record<string, Float32Array> = {};
-  for (const name of manifest.anatomy) anatomy[name] = f32(body, manifest.chunks[`anat_${name}`]);
+  for (const name of manifest.anatomy) anatomy[name] = f32(body, manifest.chunks[`anat_${name}`], [v]);
   const partMeshes: Record<string, Uint32Array> = {};
-  for (const [key, spec] of Object.entries(manifest.parts)) {
-    partMeshes[key.replace(/^idx_/, '')] = u32(parts, spec);
+  for (const name of ['skin', 'eye', 'cornea', 'teeth', 'tongue']) {
+    const spec = manifest.parts[`idx_${name}`];
+    const array = u32(parts, spec);
+    if (spec.shape.length !== 1 || array.length % 3 || array.some((index) => index >= v)) {
+      throw new Error('Invalid GNM part indices.');
+    }
+    partMeshes[name] = array;
   }
   return {
     manifest,
-    positions: f32(body, manifest.chunks.positions),
-    normals: f32(body, manifest.chunks.normals),
-    uvs: f32(body, manifest.chunks.uvs),
-    indices: u32(body, manifest.chunks.indices),
-    skinIndex: u16(body, manifest.chunks.skinIndex),
-    skinWeight: f32(body, manifest.chunks.skinWeight),
-    jointBind: f32(body, manifest.chunks.jointBind),
-    jointParent: i16(body, manifest.chunks.jointParent),
+    positions,
+    normals,
+    uvs,
+    indices,
+    skinIndex,
+    skinWeight,
+    jointBind,
+    jointParent,
     morphs,
     correctives,
     anatomy,
     masks: {
-      skin: u8(body, manifest.chunks.mask_skin),
-      eye: u8(body, manifest.chunks.mask_eye),
-      cornea: u8(body, manifest.chunks.mask_cornea),
-      teeth: u8(body, manifest.chunks.mask_teeth),
-      tongue: u8(body, manifest.chunks.mask_tongue),
-      head: u8(body, manifest.chunks.mask_head),
+      skin: u8(body, manifest.chunks.mask_skin, [v]),
+      eye: u8(body, manifest.chunks.mask_eye, [v]),
+      cornea: u8(body, manifest.chunks.mask_cornea, [v]),
+      teeth: u8(body, manifest.chunks.mask_teeth, [v]),
+      tongue: u8(body, manifest.chunks.mask_tongue, [v]),
+      head: u8(body, manifest.chunks.mask_head, [v]),
     },
     parts: partMeshes,
     rig,

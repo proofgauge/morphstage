@@ -1,6 +1,6 @@
 # morphstage.scene.v1 parameters
 
-`schema/scene.schema.json` is the shared contract for the Web studio and the Blender renderer. Every slider is normalized to `[0, 1]`.
+`schema/scene.schema.json` is the shared contract for the Web studio and the Blender renderer. Most morph sliders are normalized to `[0, 1]`; camera, timeline and rendering settings use the units and bounds below. See [Studio import fidelity](studio-import-fidelity.md) for the targeted import checks and preservation of authored keys.
 
 ## character.morphs
 
@@ -108,7 +108,13 @@ Natural night and low-key scenes use:
 - aliases: `sleep` / `lie_down`, `get_up`, `gassho`, `orans`, `prostrate`
 - optional `character.pose`: per-joint `{ flex, yaw, roll }` in degrees, clamped to the anatomical ROM
 - `fps`, `duration`. Animatic preview uses 4, 8, or 12 fps; full playback is 24, 30, or 60. CLI: `--fps 8 --final-fps 24`
+  Studio playback advances from elapsed wall-clock time and samples the selected FPS;
+  changing the display refresh rate or preview FPS does not change playback speed.
+  The preview loops at `duration` (the endpoint is excluded during playback),
+  keeps fractional frame time across ticks, excludes paused time, and resets its
+  clock on a seek, preset load, JSON import, or Reset.
 - walk and run plant the stance foot: heel strike, foot roll, toe-off, pelvis bob, lateral weight shift, and counter-rotating arms
+  - Blender and Studio select the stance-side vertices from the undeformed GNM bind positions (+X left), then compute the lowest sole contact and horizontal anchor from the posed positions. A missing stance candidate gives no planting correction. The sampled anchor resets when that character leaves locomotion, changes support, seeks backward or enters a new half-cycle (even if a forward seek returns to the same side). An arbitrary seek starts a new anchor rather than reconstructing unsampled motion. This is a vertex-based planting heuristic, not measured biomechanical validation; the independent synthetic point tests do not require or replace the real GNM body asset.
 - optional `morph_keys[]`, `sequence[]`, `pose_keys[]`, `motion_source` (BVH)
 - optional `audio` WAV/MP3 path and `lip_sync`
 - optional `life`: `blink`, `saccade`, `breath`

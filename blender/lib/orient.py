@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from .lbs import euler_xyz_matrix, recompute_normals
-from .plant import plant_locomotion, shift_xyz
+from .plant import plant_locomotion, reset_locomotion, shift_xyz
 
 
 PLANT_SUPPORTS = {"lie", "sleep", "wake", "prostrate"}
@@ -68,14 +68,17 @@ def apply_orient_and_plant(evaluated: dict) -> dict:
         layer["posed"] = shift_y(layer["posed"], dy)
 
     joints = shift_y(orient_points(evaluated["joints"], pivot, orient), dy)
+    plant_key = str(evaluated.get("id", "hero"))
     if pose.support in {"walk", "run"}:
-        delta = plant_locomotion(body, evaluated["asset"]["positions"], pose.support, float(evaluated.get("time", 0.0)), str(evaluated.get("id", "hero")))
+        delta = plant_locomotion(body, evaluated["asset"]["positions"], pose.support, float(evaluated.get("time", 0.0)), plant_key)
         body = shift_xyz(body, delta)
         hair = shift_xyz(hair, delta)
         beard = shift_xyz(beard, delta)
         for layer in layers:
             layer["posed"] = shift_xyz(layer["posed"], delta)
         joints = shift_xyz(joints, delta)
+    else:
+        reset_locomotion(plant_key)
 
     evaluated["body"] = body
     evaluated["hair"] = hair
