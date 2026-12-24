@@ -77,12 +77,12 @@ for i,(p,rad) in enumerate(zip(pp,rr)):
  result=continuous.inspect_continuous(triangles,surface,p,rad,root_faces[i],normals[i])
  result.update(id=int(prefix[i]),old=old[i].tolist(),prox_old=prox[i].tolist(),root_canonical_error_um=float(np.linalg.norm(p[0]-canonical[i])*1.e6))
  rows.append(result)
- if old[i].any() or result['radius_spans'][1] or result['radius_spans'][2] or result['root_other_hits'] or result['centerline_intersection_spans']:
+ if old[i].any() or continuous.continuous_hold(result):
   print("ROW",json.dumps(result),flush=True)
 mask=np.any(prox,axis=1)
 def stats(group):
  z=[rows[i] for i in group]
- return dict(n=len(z),radius_clear=int(sum(row["radius_spans"][1]==0 and row["radius_spans"][2]==0 for row in z)),
+ return dict(n=len(z),hard_continuous_hold=int(sum(continuous.continuous_hold(row) for row in z)),radius_clear=int(sum(row["radius_spans"][1]==0 and row["radius_spans"][2]==0 for row in z)),
    radius_colliding=int(sum(row["radius_spans"][2]>0 for row in z)),
    radius_uncertain_only=int(sum(row["radius_spans"][2]==0 and row["radius_spans"][1]>0 for row in z)),
    signed_negative_rows=int(sum(row["negative_dense_signed"]>0 for row in z)),
@@ -92,5 +92,5 @@ def stats(group):
    radius_totals=np.array([row["radius_spans"] for row in z]).sum(0).tolist() if z else [])
 print("TOTAL",json.dumps(dict(all_rows=stats(np.arange(len(rows))),old_prox=stats(np.flatnonzero(mask)),old_middle=stats(np.flatnonzero(np.any(old,axis=1)&~mask)),old_clear=stats(np.flatnonzero(~np.any(old,axis=1))),root_error_max_um=float(np.max(np.linalg.norm(pp[:,0]-canonical,axis=1))*1.e6),bvh_triangles=len(triangles.faces),actual_native_count=len(pp),actual_vertices_per_row=pp.shape[1],radius_exception_m=float(2*r[0,0]),old_totals=old.sum(0).tolist(),prox_totals=prox.sum(0).tolist())),flush=True)
 
-if np.any(old) or any(row["radius_spans"][1] or row["radius_spans"][2] or row["root_other_hits"] or row["centerline_intersection_spans"] or row["centerline_uncertain"] or row["negative_dense_signed"] for row in rows):
+if np.any(old) or any(continuous.continuous_hold(row) for row in rows):
  raise ValueError("Residual old or continuous contact conditions: HOLD")
