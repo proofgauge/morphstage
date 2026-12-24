@@ -135,6 +135,51 @@ neutral rest source; the packaged script is a read-only reproduction of
 that experiment. This is a topology map, not measured human tailoring
 dimensions.
 
+## Independent sleeve annulus and fixed-boundary reference (also NO-GO)
+
+A neutral source face dominance split (mean same-side arm+elbow weight
+≥0.5) creates a retained bodice with 6084 original faces and four oriented
+closed boundaries: the exact original neck (110), waist (80), and two
+51-edge armholes. The removed sleeve regions each have two boundaries:
+same 51-edge cap seam and the exact 38-edge original cuff, 949 left/947
+right faces. With 0.95 dominance the seam loops are 53 instead; that is
+a diagnostic, not an automatically chosen fit threshold. Expanding the
+0.5 arm regions by the connected material patch described above preserves
+the annulus property with retained bodice5856 faces, sleeves1062 faces
+each, left/right expanded cap seam60/62 edges and original cuffs38.
+Thus a real independently assembled shirt sleeve is topologically possible.
+
+A fixed-boundary reference using those expanded seams and original cuffs
+was evaluated once in neutral rest. All anchors remained byte-identical.
+A positive inverse-neutral-edge-length graph Laplacian solved the minimum
+tension / harmonic interior with 482 left and 481 right material vertices.
+This is deliberately a reference rather than a textile model.
+
+- Fixed old cap/cuff boundary 198 vertices: **6 actual nearest-skin
+  distance deficits**, min2.403 mm (existing requirement8 mm);
+  171 oriented witness ambiguities, zero uniquely signed-inside witnesses.
+  The old boundary cannot be assumed valid.
+- Harmonic interior 963 vertices: **616 distance deficits**, 425 uniquely
+  signed inside, minimum distance0.006659 mm; 88 ambiguous.
+  Straight minimum-tension bridging cuts through the human body.
+
+**Rejected and stopped before further body projection.** Fixing the
+interior alone would not repair invalid fixed seam/cuff anchors. Real cap
+construction requires independently fitting the armhole/cuff and bodice
+boundary positions to actual anatomy, then constructing a sewn membrane
+with self/body contact and material shape; no cosmetic replacement or
+simple harmonic smoothing qualifies. No candidate new motion or visual
+test was attempted, no source/solver/control change made.
+
+```sh
+python tools/diagnose_sport_armhole_reference.py --mode topology
+python tools/diagnose_sport_armhole_reference.py --mode harmonic-reference
+```
+
+The latter reproduces the failed observation and deliberately exits nonzero
+before further projection. It uses the verified already prepared official
+pack; no new assets or runtime integration.
+
 ## Reproduction
 
 With the existing verified local official pack and dependencies:
