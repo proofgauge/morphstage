@@ -50,19 +50,26 @@ fix hair, wrist silhouette, legacy foot motion, drape or other clips.
 ## Actual numerical evidence (read-only official GNM pack)
 
 Same parent-approved muscular sport-set actor and 8° thorax arm splay.
-The final combined edge, signed-area and angle solver's first eight
-evenly spaced samples show:
+The final exact combined edge, signed-area and angle solver's dense trace
+of 26 evenly spaced phase samples shows:
 
 | Worst metric | Arm-only | Shoulder corrective |
 |---|---:|---:|
 | Edges >2× (38,501 audited; 0 tiny excluded) | 65 | 0 |
 | Max edge ratio | 5.258 | 1.971 |
-| Max absolute edge stretch | 14.44 mm | 12.10 mm |
-| Triangles >3× area (25,752 audited; 0 tiny excluded) | 85 | 0 |
-| Max triangle area ratio | 7.406 | 2.947 |
+| Max absolute edge stretch | 14.44 mm | 12.11 mm |
+| Triangles >3× area (25,752 audited; 0 tiny excluded) | 86 | 0 |
+| Max triangle area ratio | 7.408 | 2.961 |
 | Reversed triangles relative to arm-only | 0 | 0 |
-| P99 triangle corner-angle error | 22.90° | 21.69° |
-| Max corner-angle error | 76.39° | 73.16° |
+| P99 triangle corner-angle error | 23.00° | 21.70° |
+| Max corner-angle error | 76.43° | 73.28° |
+
+All 26 pass the edge/area/reversal gate, but **14/26 fail the strict same-phase
+angular nonregression** gate: index 8–19, 21, 22. Do not mistake maxima pooled
+across phases for per-phase improvement. The exact repeated-time solve
+produced byte-identical rest correction, body and report. Max source
+reskin mismatch 3.84e-7 m, reported wall-time median 2.53 seconds per
+solve under concurrent workload (not an isolated CPU benchmark).
 
 Neutral-shape eight samples remove extreme edge/area collapse/stretch
 and normal reversals, but the P99 angle-error metric can still be
@@ -85,7 +92,8 @@ actual body/garment clearance/layer passes, identical world joints,
 rotations and root, exact garment source/triangle topology, 708 shoulder
 source offsets in the top (0 bottom), shell displacement error 2.74e-7 m,
 full-body skin error 1.20e-7 m and strict local triangle crossings 0.
-Final dense/remaining full & crossing rechecks still in progress. The current test file preserves
+Final exact dense trace is recorded above; remaining full-body phase and
+strict crossing diagnostics in progress. The current test file preserves
 high-weight and any angular failure rather than weakening thresholds.
 
 There is no claim of whole-body or cloth all-triangle collision
