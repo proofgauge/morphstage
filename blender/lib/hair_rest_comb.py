@@ -11,7 +11,7 @@ from itertools import product
 import math
 import numpy as np
 
-from .hair_groom import _smooth, _unit
+from .hair_groom import SPEC, _smooth, _unit
 from .hair_strands import (
     BATCH_SIZE, POINTS_PER_STRAND, StrandBundle, _guide_paths, _random,
     _strand_count, prepare_scalp_binding,
@@ -131,6 +131,12 @@ def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
     long=_smooth((lengths-.035)/.065)
     rand=_random(binding.cap,0x6E624EB7)
     target=(.0018+.0022*long)*(.8+.4*rand)
+    # Separate artistic medium-layered experiment: honor the pre-existing
+    # style lift range rather than the global scalp-wrap target.  Clearance
+    # and collision verification thresholds remain unchanged.
+    if style=="medium_layered":
+        lo,hi=SPEC["styles"][style]["lift"]
+        target=lo+(hi-lo)*rand
     down=np.array([0.,-1.,0.])
     w=_bounded_wind(wind)
     path=np.empty((len(roots),steps+1,3),np.float32)
