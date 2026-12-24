@@ -13,7 +13,8 @@ from .hold_bvh_intake import evaluate_native_fk, reference_id_for_clip
 from .hold_source_analysis import source_report, SOLE_NAMES, _gradient, _runs
 from .hold_constrained_retarget_diagnostic import (
     FLOOR, FLOOR_TOL_L, ANCHOR_RESIDUAL_L, SLIP_L_S, SOURCE_WEIGHTS,
-    diagnose_constrained_hold, _source_frames, _source_pitch_toe_pivot)
+    diagnose_constrained_hold, _source_frames, _source_pitch_toe_pivot,
+    _fit_sequences, _partial_pose_frame)
 from .retarget_math_prototype import RetargetError
 from .gnm_io import apply_morphs
 from .plant import foot_masks
@@ -134,6 +135,33 @@ def _range(x):
     return [float(np.min(x)), float(np.max(x))]
 
 
+def fixed_point_bands(heights, floor_tol):
+    """Exact vertical-translation feasibility for *one material ID* all ticks.
+
+    For fixed point y and lowest surface m, best possible simultaneous
+    absolute floor error after ANY common translation is (y-m)/2.
+    Counts/search are only counterfactual diagnostics; no automatic selection
+    or pose generation. Use strict bands, as in the original floor gate.
+    """
+    h = np.asarray(heights, dtype=np.float64)
+    if (h.ndim != 2 or min(h.shape) < 1 or h.size > 4_000_000
+            or not np.isfinite(h).all() or not np.isfinite(floor_tol) or floor_tol <= 0):
+        raise ValueError("invalid material-height experiment")
+    clearance = h-h.min(axis=1, keepdims=True)
+    worst = clearance.max(axis=0)
+    first = int(np.argmin(h[0]))
+    return first, {
+        "material_points_checked": h.shape[1],
+        "first_lowest_stays_exactly_lowest_ticks_1nm": int(np.sum(clearance[:,first] <= 1e-9)),
+        "first_lowest_clearance_above_actual_min_m": _range(clearance[:,first]),
+        "first_lowest_can_hit_exact_floor_all_ticks": bool(worst[first] < floor_tol),
+        "fixed_points_can_hit_exact_floor_and_minimum_band_all_ticks": int(np.sum(worst < floor_tol)),
+        "fixed_points_can_meet_both_bands_all_ticks": int(np.sum(worst < 2*floor_tol)),
+        "least_achievable_worst_error_over_all_single_points_m": float(worst.min()/2),
+        "floor_tolerance_m": float(floor_tol),
+    }
+
+
 def _selection(votes, dt):
     lo, hi = CYCLE
     v = votes[lo:hi+1]
@@ -199,12 +227,18 @@ def diagnose_toe_transition(clip, asset):
     subset = {"positions": asset["positions"][ids],
               "morphs": {k:v[ids] for k,v in asset["morphs"].items()},
               "correctives": {k:v[ids] for k,v in asset["correctives"].items()}}
+    articulated_heights = []; first_low_trail = []; first_low = None
+    right_ankles = []; left_ankle_lifts = []; stance_rot = []
     trails = {mode: [] for mode in ("neutral", "source_angle")}
     floors = {mode: [] for mode in trails}; ticks = []
     def measure(i, seconds, joints, rotations, correctives):
+        nonlocal first_low
         if not first <= i <= last:
             return
         rest = apply_morphs(subset, {}, correctives)
+        right_ankles.append(joints[foot].astype(np.float64))
+        left_ankle_lifts.append(float(joints[tn["left_foot"],1]-data["source_world"][i,sn["LeftFoot"],1]))
+        stance_rot.append(rotations[foot].astype(np.float64))
         ticks.append(i)
         for mode in trails:
             wr = rotations.copy()
@@ -214,6 +248,11 @@ def diagnose_toe_transition(clip, asset):
             if not np.isfinite(sk).all():
                 raise RetargetError("nonfinite weighted target surface")
             floors[mode].append(float(sk[:, 1].min()-FLOOR)); trails[mode].append(sk[pivot].astype(np.float64))
+            if mode == "source_angle":
+                if first_low is None:
+                    first_low = int(np.argmin(sk[:,1]))
+                articulated_heights.append(sk[:,1].astype(np.float64))
+                first_low_trail.append(sk[first_low].astype(np.float64))
     baseline = diagnose_constrained_hold(clip, asset, "right", frame_callback=measure,
                                           support_mode="fitted_right_pitch")
     if not baseline["local_partial_frame_callback_emitted"] or ticks != list(range(first, last+1)):
@@ -248,5 +287,107 @@ def diagnose_toe_transition(clip, asset):
     if not all(result["neutral"]["unchanged_stance_gates"].values()):
         raise RetargetError("neutral control no longer passes")
     report["same_ankle_same_pivot_actual_weighted_target"] = result
+    # Separate, bounded counterfactual. The whole *posed skin* may translate;
+    # this does not move a real articulated ankle/re-solve knee or establish ROM.
+    chosen, fixed = fixed_point_bands(articulated_heights, FLOOR_TOL_L*length)
+    if chosen != first_low:
+        raise RetargetError("fixed initial candidate mismatch")
+    q = np.array(first_low_trail)
+    shift = q[0] - q
+    shift[:,1] = FLOOR - q[:,1]
+    fixed.update(
+        first_low_same_as_old_point=bool(chosen == pivot),
+        first_low_toe_skin_weight=float(np.sum(weights[chosen]*(skin_indices[chosen] == toe))),
+        first_low_vertical_translation_to_floor_m=_range(shift[:,1]),
+        first_low_max_horizontal_translation_to_lock_xy_m=float(
+            np.linalg.norm(shift[:,[0,2]],axis=1).max()),
+        translation_only_is_not_a_kinematic_solution=True,
+    )
+    report["one_bearing_point_translation_only"] = fixed
+    if fixed["first_lowest_can_hit_exact_floor_all_ticks"]:
+        # One candidate only. Re-solve hips/femurs/shins/ankles using the
+        # original root, clock, reach and ROM. No alternative tuning after
+        # a failure. The support station is purely simulated, not measured.
+        d2 = dict(data, lo=first, hi=last,
+                  local_pelvis=data["local_pelvis"][first-data["lo"]:last-data["lo"]+1])
+        seq, diag = _fit_sequences(
+            d2, asset["rig"]["rom"], np.array(right_ankles)+shift, np.asarray(stance_rot),
+            {"right":np.zeros(len(q)), "left":np.asarray(left_ankle_lifts)}, clip.frame_time_s)
+        c = {"right_reach_frames":diag["right"]["analytic_reach_frames"],
+             "right_existing_leg_ROM_frames":diag["right"]["bounded_twist_frames"],
+             "right_rejected_frames":diag["right"]["failed_frames"],
+             "left_reach_frames":diag["left"]["analytic_reach_frames"],
+             "left_existing_leg_ROM_frames":diag["left"]["bounded_twist_frames"],
+             "left_rejected_frames":diag["left"]["failed_frames"],
+             "actual_reskinned":False, "toe_ROM_still_unrated":True}
+        report["one_bearing_point_coupled_ik"] = c
+        if len(seq) == 2:
+            both_ids = np.flatnonzero(masks["left"]|masks["right"])
+            right = masks["right"][both_ids]; left = masks["left"][both_ids]
+            both_subset = {"positions":asset["positions"][both_ids],
+                           "morphs":{k:v[both_ids] for k,v in asset["morphs"].items()},
+                           "correctives":{k:v[both_ids] for k,v in asset["correctives"].items()}}
+            tri = np.asarray(asset["indices"]).reshape(-1,3)
+            # All three vertices in the fixed right-foot mask AND within
+            # 4 mm in the pose. Area is geometric proximity, not pressure.
+            global_tri = tri[np.all(masks["right"][tri], axis=1)]
+            remap = np.full(len(asset["positions"]),-1,dtype=int)
+            remap[both_ids] = np.arange(len(both_ids))
+            foot_tri = remap[global_tri]
+            surface = []; right_min = []; left_min = []; coupled_ankle = []; swing_ankle = []
+            near_count = []; near_area = []; bone_error = 0.
+            chain = [(tn[s+"_"+a],tn[s+"_"+b]) for s in ("left","right")
+                     for a,b in (("leg","knee"),("knee","foot"),("foot","toe_base"))]
+            for n,i in enumerate(range(first, last+1)):
+                wp,wr,cor = _partial_pose_frame(d2,asset,seq,n,i)
+                wr[toe] = wr[foot] @ mapped["right"][i]
+                rest = apply_morphs(both_subset,{},cor)
+                sk = linear_blend_skin(rest,asset["joint_bind"],asset["skin_index"][both_ids],
+                                       asset["skin_weight"][both_ids],wp.astype(np.float32),wr.astype(np.float32))
+                if not np.isfinite(sk).all():
+                    raise RetargetError("nonfinite coupled foot skin")
+                surface.append(sk[right][chosen].astype(np.float64))
+                right_min.append(float(sk[right,1].min()-FLOOR))
+                left_min.append(float(sk[left,1].min()-FLOOR))
+                coupled_ankle.append(wp[foot].copy()); swing_ankle.append(wp[tn["left_foot"]].copy())
+                for a,b in chain:
+                    bone_error = max(bone_error, abs(float(np.linalg.norm(wp[a]-wp[b])
+                                                           -np.linalg.norm(data["bind"][a]-data["bind"][b]))))
+                t = sk[foot_tri].astype(np.float64)
+                near = np.all(np.abs(t[:,:,1]-FLOOR) <= .004,axis=1)
+                area = .5*np.linalg.norm(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]),axis=1)
+                near_count.append(int(near.sum())); near_area.append(float(area[near].sum()))
+            points = np.array(surface)
+            station = q[0].copy(); station[1] = FLOOR
+            dist = float(np.max(np.linalg.norm(points-station,axis=1)))
+            speed = float(np.max(np.linalg.norm(np.diff(points[:,[0,2]],axis=0),axis=1))/clip.frame_time_s)
+            point_floor = float(np.max(np.abs(points[:,1]-FLOOR)))
+            source_ankle = data["source_world"][first:last+1,sn["RightFoot"]]
+            def third(x):
+                return float(np.max(np.linalg.norm(np.diff(x,n=3,axis=0),axis=1))/clip.frame_time_s**3)
+            src_jerk = third(source_ankle); tgt_jerk = third(np.asarray(coupled_ankle))
+            swing_src = third(data["source_world"][first:last+1,sn["LeftFoot"]])
+            swing_tgt = third(np.asarray(swing_ankle))
+            if min(src_jerk,swing_src) <= 0:
+                raise RetargetError("cannot rate against motionless source ankle")
+            c.update(actual_reskinned=True, same_point_station_max_m=dist,
+                     same_point_horizontal_speed_max_m_s=speed, same_point_floor_gap_abs_max_m=point_floor,
+                     stance_min_floor_m=_range(right_min), swing_min_floor_m=_range(left_min),
+                     stance_ankle_third_difference_m_s3=tgt_jerk,
+                     source_stance_ankle_third_difference_m_s3=src_jerk,
+                     swing_ankle_third_difference_m_s3=swing_tgt,
+                     source_swing_ankle_third_difference_m_s3=swing_src,
+                     max_bilateral_segment_length_residual_m=bone_error,
+                     true_stance_triangles_within_4mm_count=[min(near_count),max(near_count)],
+                     true_stance_triangles_within_4mm_area_m2=_range(near_area),
+                     unchanged_numeric_stance_tests={
+                         "fixed_point":dist/length <= ANCHOR_RESIDUAL_L,
+                         "fixed_point_horizontal_slip":speed/length <= SLIP_L_S,
+                         "fixed_point_floor":point_floor/length < FLOOR_TOL_L,
+                         "stance_floor":max(map(abs,right_min))/length < FLOOR_TOL_L,
+                         "both_nonpenetration":min(right_min)/length >= -FLOOR_TOL_L and
+                             min(left_min)/data["lengths"]["left"] >= -FLOOR_TOL_L,
+                         "stance_ankle_jerk_to_source":tgt_jerk/src_jerk <= 1.15,
+                         "swing_ankle_jerk_to_source":swing_tgt/swing_src <= 1.15})
     report["toe_pose_accepted"] = False  # no declared rated ROM for target toe
     return report

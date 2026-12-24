@@ -78,12 +78,51 @@ tolerance. No uniform translation of the same posed foot can simultaneously
 put the old pivot and the true minimum inside the floor band. This is not
 an impossibility result for coupled IK with a different angle or pivot.
 
-**Three limitations, worst first:** (1) the unchanged ankle/pivot combination
-cannot be used with the direct articulated pose; a different rolling contact
-model must handle changing bearing surface without contact-point hopping;
-(2) source timing/pressure and the target toe's actual anatomical axis and ROM
-are unverified; (3) this is a single neutral-identity quarter-second, not a
-loop closure, full walk, run, production path, cloth test or visual evaluation.
+## One additional comparison: a different, fixed bearing point plus coupled IK
+
+Do not move the old pivot from frame to frame. For a second hypothesis only,
+choose the single lowest **actual articulated** vertex at 2941, then keep
+that material ID forever in this window. The new horizontal station is
+the candidate's predicted first-frame location, not measured pressure or a
+new observation. An exhaustive translation-only check rates all 1,431
+right-foot material points (same old right-foot mask). Exactly **one** can
+keep both itself and the foot minimum within the original ±0.0160 mm floor
+band for the full 31 ticks. The first-lowest point is that point: toe-base
+skin influence 0.17350 (not 100% as in the old test). This supports a
+distinct bearing surface; a skin weight alone does not identify a clinical
+bone contact. The counterfactual translations at the stance ankle are
+−9.125 to −5.981 mm vertical, at most 0.5511 mm horizontal; no moving
+floor, pelvis height edit or re-selected point.
+
+Now **re-solve both legs** with the original source pelvis, fixed original
+clock, same neutral bone lengths, anatomical knee hinge and existing
+leg-joint ROM. Re-skin the actual surfaces with the resulting joint poses,
+including the mapped right toe. No double-support assumption and no
+post-LBS floor clamp. The finite solver found a candidate for every tick
+on both sides. This is forward evidence of conditional feasibility, not
+proof that all solutions or all people are natural.
+
+- New fixed-point residual 0.0000843 mm; maximum horizontal speed
+  0.01431 mm/s. Right-surface minimum −0.00000466…+0.00000279 mm;
+  opposite surface minimum +0.82195…+49.72022 mm.
+- Source/target third difference of stance ankle position: 149.819/3.792
+  m/s³. Swing source/target 1,775.700/1,775.687 m/s³. Both
+  source-relative guards pass; these high-frequency finite differences are
+  not clinical motion/force limits. Max bilateral segment-length error
+  4.02e-9 m (incl. foot-to-toe). All seven bounded numeric gates passed.
+- 116–130 actual stance-foot triangles have all three vertices within
+  4 mm of the floor, 23.96–29.64 cm² combined. This is a near-floor
+  *surface area*, not pressure area or a load-bearing measurement.
+- The geometry-only old-pivot failure above remains valid. This second
+  result changes the *modeled* bearing location and re-solves the leg; it
+  does not correct a capture label, show a measured GRF, certify the GNM
+  toe ROM, or describe the switch between old and new contacts.
+
+**Three limitations, worst first:** (1) these 31 ticks do not connect to
+a neighboring stance; contact timing, pressure and continuity through
+a real transfer are unverified; (2) the target toe hinge and ROM remain
+unrated, as do gait naturalness/material appearance; (3) this is a single
+neutral-identity quarter-second, not a loop, run, path, cloth or visual test.
 The [full-cycle no-go](hold-cycle-geometry.md) and
 [fixed-tail failure](hold-cycle-tail-failure.md) stand. No accepted actor gait.
 

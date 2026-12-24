@@ -57,3 +57,30 @@ def test_reflection_and_degenerate_geometry_fail_closed():
         geometry_to_native(np.diag([1.,1.,-1.]), np.eye(3), np.eye(3))
     with pytest.raises(ValueError):
         _frame(np.array([1.,0.,0.]), np.array([0.,1.,0.]), np.array([1.,0.,0.]))
+
+
+def test_first_point_can_fail_while_another_id_can_pass_both_bands():
+    from lib.hold_toe_uncertainty_diagnostic import fixed_point_bands
+    first, result = fixed_point_bands([[0., .15, 1.], [.8, .20, .0]], .11)
+    assert first == 0
+    assert not result["first_lowest_can_hit_exact_floor_all_ticks"]
+    assert result["fixed_points_can_hit_exact_floor_and_minimum_band_all_ticks"] == 0
+    assert result["fixed_points_can_meet_both_bands_all_ticks"] == 1
+    assert result["least_achievable_worst_error_over_all_single_points_m"] == pytest.approx(.1)
+
+
+def test_translation_bound_is_invariant_to_each_frame_origin():
+    from lib.hold_toe_uncertainty_diagnostic import fixed_point_bands
+    a = np.array([[2., 1., 0.], [5., 1., .5], [1., 3., -.5]], dtype=float)
+    one = fixed_point_bands(a, .01)
+    two = fixed_point_bands(a + np.array([[.25], [2.], [-1.]]), .01)
+    assert one == two
+    assert one[1]["first_lowest_stays_exactly_lowest_ticks_1nm"] == 3
+    assert one[1]["fixed_points_can_hit_exact_floor_and_minimum_band_all_ticks"] == 1
+
+
+def test_translation_bound_refuses_nan_negative_tolerance_and_empty_set():
+    from lib.hold_toe_uncertainty_diagnostic import fixed_point_bands
+    for h,t in [([[np.nan,1.]], .1), ([[0., 1.]], -.1), ([], .1)]:
+        with pytest.raises(ValueError):
+            fixed_point_bands(h, t)
