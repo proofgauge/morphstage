@@ -70,8 +70,26 @@ def audit(directory):
         strict_unresolved=strict.failed_routes,strict_proxy=strict.local_proxy_failures,
         strict_arc=strict.arc_guard_failures,strict_kink=strict.kink_guard_failures,
         strict_displacement=strict.displacement_guard_failures,max_correction_mm=strict.max_displacement_m*1000)
+    # Independent actual Blender geometry, not a hand-coded interpolation
+    # model or extrapolation from eight native control vertices. Compare the
+    # same rows in both methods after strict correction. A single violation
+    # vetoes adoption; a clear subset cannot certify unchecked curves.
+    from dataclasses import replace
+    from lib.hair_strands import StrandBundle
+    sys.path.insert(0,str(ROOT/"tests"))
+    from native_curve_evaluated_probe import evaluated_centerline_counts
+    changed=np.flatnonzero(np.any(strict.bundle.positions!=out.bundle.positions,axis=(1,2)))
+    ids=np.unique(np.r_[np.arange(0,len(new),193,dtype=np.int64),changed])
+    sub_binding=replace(b,strand_ids=b.strand_ids[ids],root_faces=b.root_faces[ids],
+                        barycentric=b.barycentric[ids],radius=b.radius[ids])
+    def subset(groom):return StrandBundle(groom.positions[ids],groom.radii[ids],sub_binding,groom.guide_count)
+    old_strict=correct_native_triangle_contact(a,e["body"],subset(baseline.bundle))
+    native0=evaluated_centerline_counts(a,e["body"],old_strict.bundle)
+    native=evaluated_centerline_counts(a,e["body"],subset(strict.bundle))
+    result.update(actual_native_baseline=native0,actual_native_candidate=native,subset_old_strict=old_strict.accepted)
     print(json.dumps(result),flush=True)
-    if not (strict.accepted and not proxy and exact and finalroots and same_radius and same_first
+    if not (old_strict.accepted and native["negative_samples"]==0 and native["finite_ray_hits"]==0
+            and strict.accepted and not proxy and exact and finalroots and same_radius and same_first
             and np.all((ratio>=.90)&(ratio<=1.18)) and np.all((finalratio>=.90)&(finalratio<=1.18))
             and excursion(final)[-1]<=excursion(old)[-1]):
         raise ValueError("Physical or side-envelope gate failed: hold this style")
