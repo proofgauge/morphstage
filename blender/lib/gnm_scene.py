@@ -58,6 +58,47 @@ def _update_mesh(obj, positions: np.ndarray) -> None:
     mesh.update()
 
 
+def _update_garment_mesh(obj, positions: np.ndarray, indices: np.ndarray) -> None:
+    """Refresh the evaluated mesh, including legitimate topology changes.
+
+    A pose-corrected wardrobe may select a different set of source faces as
+    the actor moves. A vertex-count guard alone leaves the previous garment
+    in world space and can conceal an evaluator/renderer mismatch. Preserve
+    the scene object and its material, but rebuild its mesh when needed.
+    """
+    import bpy
+
+    mesh = obj.data
+    wanted = np.asarray(indices, dtype=np.int64).reshape(-1)
+    if len(wanted) % 3 or (len(wanted) and (wanted.min() < 0 or wanted.max() >= len(positions))):
+        raise ValueError(f"Invalid garment topology for {obj.name}")
+    same = len(mesh.vertices) == len(positions) and len(mesh.polygons) * 3 == len(wanted)
+    if same:
+        old = np.empty(len(wanted), dtype=np.int32)
+        mesh.polygons.foreach_get("vertices", old)
+        same = np.array_equal(old, wanted)
+    if same:
+        _update_mesh(obj, positions)
+        return
+
+    verts = _yup_to_blender(positions)
+    faces = wanted.reshape(-1, 3).tolist()
+    replacement = bpy.data.meshes.new(mesh.name + "_evaluated")
+    try:
+        replacement.from_pydata(verts, [], faces)
+        replacement.update()
+        for mat in mesh.materials:
+            replacement.materials.append(mat)
+        for poly in replacement.polygons:
+            poly.use_smooth = True
+    except Exception:
+        bpy.data.meshes.remove(replacement)
+        raise
+    obj.data = replacement
+    if mesh.users == 0:
+        bpy.data.meshes.remove(mesh)
+
+
 def _fabric_material(name: str, color: str, fabric: str):
     spec = FABRICS.get(fabric, FABRICS["cotton"])
     return principled(name, color, float(spec["roughness"]), float(spec["metalness"]), 0.0)
@@ -258,8 +299,8 @@ class GnmScene:
                 _update_mesh(beard, evaluated["beard"])
             for layer in evaluated["layers"]:
                 obj = self.objects.get(self._prefix(member_id, layer["name"]))
-                if obj is not None and layer["posed"].shape[0] == len(obj.data.vertices):
-                    _update_mesh(obj, layer["posed"])
+                if obj is not None:
+                    _update_garment_mesh(obj, layer["posed"], layer["indices"])
         rain_pos, _rain_idx = (first or {}).get("rain") or (None, None)
         if "rain" in self.objects and rain_pos is not None and rain_pos.shape[0] > 0:
             cards, _idx = _rain_cards(rain_pos)
