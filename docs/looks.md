@@ -1,6 +1,6 @@
 # Look / art-history engine
 
-Every look is applied to the same GNM character, motion, wardrobe, and weather. Material looks change shading. Painted looks are post filters grounded in the pigments, tonal key, mark-making, and substrate of real studio practice. The engine does not copy masterworks; it reconstructs their working methods after looking at the objects those methods produced.
+Looks use the same scene's character, motion, wardrobe, and weather when the required runtime asset pack is available. Material looks change shading; painted looks are procedural approximations inspired by historical pigments, tonal structure, marks, and supports. They are not certified reconstructions of the techniques or visual results of historic artworks. Without the binary mesh pack, actual rendered character comparisons remain unavailable. See [Studio quality and references](studio-quality.md).
 
 Machine-readable notes live in `schema/looks.json`.
 

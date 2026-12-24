@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -9,53 +10,141 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 GNM_DIR = REPO_ROOT / "assets" / "gnm"
 
 
+# The exporter writes these numeric types in little-endian form. Do not accept
+# arbitrary NumPy dtypes from an external manifest.
+_DTYPES = {
+    "float32": np.dtype("<f4"),
+    "uint32": np.dtype("<u4"),
+    "uint16": np.dtype("<u2"),
+    "int16": np.dtype("<i2"),
+    "uint8": np.dtype("u1"),
+}
+
+
 def _read_chunk(blob: bytes, spec: dict) -> np.ndarray:
-    dtype = np.dtype(spec["dtype"])
-    start = int(spec["offset"])
-    end = start + int(spec["bytes"])
-    array = np.frombuffer(blob[start:end], dtype=dtype)
-    return array.reshape(spec["shape"]).copy()
+    if not isinstance(spec, dict):
+        raise ValueError("Invalid GNM chunk specification")
+    dtype = _DTYPES.get(spec.get("dtype"))
+    start, size, shape = spec.get("offset"), spec.get("bytes"), spec.get("shape")
+    if dtype is None or type(start) is not int or type(size) is not int:
+        raise ValueError("Invalid GNM chunk dtype or byte range")
+    if not isinstance(shape, list) or not 1 <= len(shape) <= 3 or any(
+        type(dim) is not int or dim < 0 for dim in shape
+    ):
+        raise ValueError("Invalid GNM chunk shape")
+    if (
+        start < 0 or size < 0 or start % dtype.itemsize
+        or math.prod(shape) * dtype.itemsize != size
+        or start + size > len(blob)
+    ):
+        raise ValueError("GNM chunk is misaligned, truncated, or inconsistent with its shape")
+    return np.frombuffer(blob, dtype=dtype, count=math.prod(shape), offset=start).reshape(shape).copy()
 
 
 def load_gnm_asset(directory: Path | None = None) -> dict:
     root = Path(directory) if directory else GNM_DIR
-    manifest = json.loads((root / "body.json").read_text(encoding="utf-8"))
-    blob = (root / "body.bin").read_bytes()
-    parts_blob = (root / "parts.bin").read_bytes()
-    chunks = {name: _read_chunk(blob, spec) for name, spec in manifest["chunks"].items()}
-    parts = {name[4:]: _read_chunk(parts_blob, spec) for name, spec in manifest["parts"].items()}
-    rig = json.loads((root / "rig.json").read_text(encoding="utf-8"))
-    morphs = {name: chunks[f"morph_{name}"] for name in manifest["morphs"]}
-    correctives = {name: chunks[f"corr_{name}"] for name in manifest["correctives"]}
-    anatomy = {name: chunks[f"anat_{name}"] for name in manifest["anatomy"]}
+    required = ("body.json", "body.bin", "parts.bin", "rig.json")
+    missing = [name for name in required if not (root / name).is_file()]
+    if missing:
+        raise FileNotFoundError(
+            f"Missing GNM runtime files: {', '.join(missing)}. "
+            "Run tools/export_gnm.py with verified official Body 4.0 weights."
+        )
+    try:
+        manifest = json.loads((root / "body.json").read_text(encoding="utf-8"))
+        if manifest["schema"] != "morphstage.gnm.v1":
+            raise ValueError("Unsupported GNM manifest schema")
+        vertices, triangles, joints = (
+            manifest["vertexCount"], manifest["triangleCount"], manifest["jointCount"]
+        )
+        if any(type(count) is not int or count <= 0 for count in (vertices, triangles, joints)):
+            raise ValueError("Invalid GNM manifest counts")
+        blob = (root / "body.bin").read_bytes()
+        parts_blob = (root / "parts.bin").read_bytes()
+        chunks = {name: _read_chunk(blob, spec) for name, spec in manifest["chunks"].items()}
+        if any(not name.startswith("idx_") for name in manifest["parts"]):
+            raise ValueError("Invalid GNM part names")
+        parts = {name[4:]: _read_chunk(parts_blob, spec) for name, spec in manifest["parts"].items()}
+        rig = json.loads((root / "rig.json").read_text(encoding="utf-8"))
+
+        def check(name: str, dtype: str, shape: tuple[int, ...]) -> np.ndarray:
+            array = chunks[name]
+            if array.dtype != _DTYPES[dtype] or array.shape != shape:
+                raise ValueError(f"Invalid GNM array layout: {name}")
+            if dtype == "float32" and not np.isfinite(array).all():
+                raise ValueError(f"Non-finite GNM array: {name}")
+            return array
+
+        positions = check("positions", "float32", (vertices, 3))
+        normals = check("normals", "float32", (vertices, 3))
+        uvs = check("uvs", "float32", (vertices, 2))
+        indices = check("indices", "uint32", (triangles * 3,))
+        skin_index = check("skinIndex", "uint16", (vertices, 4))
+        skin_weight = check("skinWeight", "float32", (vertices, 4))
+        joint_bind = check("jointBind", "float32", (joints, 3))
+        joint_parent = check("jointParent", "int16", (joints,))
+        bone_orient = check("boneOrient", "float32", (joints, 3, 3))
+        if np.any(indices >= vertices) or np.any(skin_index >= joints):
+            raise ValueError("GNM vertex or skin index is outside its declared range")
+        if joint_parent[0] != -1 or np.any(joint_parent[1:] < 0) or np.any(
+            joint_parent[1:] >= np.arange(1, joints)
+        ):
+            raise ValueError("Invalid GNM joint hierarchy")
+        names = manifest["jointNames"]
+        if (
+            not isinstance(names, list) or len(names) != joints
+            or any(not isinstance(name, str) or not name for name in names)
+            or len(set(names)) != joints or rig["jointNames"] != names
+        ):
+            raise ValueError("GNM manifest and rig joint names do not agree")
+        if rig["parents"] != joint_parent.tolist():
+            raise ValueError("GNM manifest and rig joint hierarchy do not agree")
+        if not isinstance(rig["rom"], dict) or not isinstance(rig["scapulohumeral"], dict):
+            raise ValueError("Invalid GNM rig control metadata")
+
+        for group in ("morphs", "correctives", "anatomy"):
+            values = manifest[group]
+            if (
+                not isinstance(values, list) or not values
+                or any(not isinstance(name, str) or not name for name in values)
+                or len(set(values)) != len(values)
+            ):
+                raise ValueError(f"Invalid GNM names: {group}")
+        morphs = {name: check(f"morph_{name}", "float32", (vertices, 3)) for name in manifest["morphs"]}
+        correctives = {name: check(f"corr_{name}", "float32", (vertices, 3)) for name in manifest["correctives"]}
+        anatomy = {name: check(f"anat_{name}", "float32", (vertices,)) for name in manifest["anatomy"]}
+        masks = {
+            name: check(f"mask_{name}", "uint8", (vertices,)).astype(bool)
+            for name in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head")
+        }
+        for name in ("skin", "eye", "cornea", "teeth", "tongue"):
+            part = parts[name]
+            if part.dtype != _DTYPES["uint32"] or part.ndim != 1 or part.size % 3 or np.any(part >= vertices):
+                raise ValueError(f"Invalid GNM part indices: {name}")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        raise ValueError(
+            "Invalid or incomplete GNM runtime pack. "
+            "Re-export verified official Body 4.0 weights with tools/export_gnm.py."
+        ) from exc
     return {
         "manifest": manifest,
         "rig": rig,
-        "positions": chunks["positions"],
-        "normals": chunks["normals"],
-        "uvs": chunks["uvs"],
-        "indices": chunks["indices"],
-        "skin_index": chunks["skinIndex"],
-        "skin_weight": chunks["skinWeight"],
-        "joint_bind": chunks["jointBind"],
-        "joint_parent": chunks["jointParent"],
-        "bone_orient": chunks["boneOrient"],
+        "positions": positions,
+        "normals": normals,
+        "uvs": uvs,
+        "indices": indices,
+        "skin_index": skin_index,
+        "skin_weight": skin_weight,
+        "joint_bind": joint_bind,
+        "joint_parent": joint_parent,
+        "bone_orient": bone_orient,
         "morphs": morphs,
         "correctives": correctives,
         "anatomy": anatomy,
-        "masks": {
-            "skin": chunks["mask_skin"].astype(bool),
-            "eye": chunks["mask_eye"].astype(bool),
-            "cornea": chunks["mask_cornea"].astype(bool),
-            "teeth": chunks["mask_teeth"].astype(bool),
-            "tongue": chunks["mask_tongue"].astype(bool),
-            "iris": chunks["mask_iris"].astype(bool),
-            "head": chunks["mask_head"].astype(bool),
-        },
+        "masks": masks,
         "parts": parts,
         "root": root,
     }
-
 
 FACE_RELIEF = {"face_depth", "brow_depth", "nose_projection", "cheek_prominence", "jaw_sharpness"}
 TORSO_BIPOLAR = {"chest_volume", "bust_size", "pectoral_definition", "ribcage_width", "waist_hip_ratio"}
