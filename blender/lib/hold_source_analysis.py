@@ -120,7 +120,7 @@ def stationary_reference(hips, left, right, sole_points, sole_x_axes, dt, leg_le
     return SourceCalibration((a,b), origin, basis, leg_length, floor), report
 
 
-def _geometric_windows(hips, speed, alignment, heading, dt, leg):
+def _geometric_candidates(hips, speed, alignment, heading, dt, leg):
     """Whole-window straight travel selection, not a pelvis-yaw-rate gate.
 
     1.2 s source windows every 0.1 s: mean speed .7–1.9 L/s, 5th
@@ -149,6 +149,11 @@ def _geometric_windows(hips, speed, alignment, heading, dt, leg):
                 "chord_arc_ratio":chord,"mean_speed_L_s":mean,"p5_speed_L_s":p5,
                 "forward_median":forward_median,"forward_p5":forward_p5,
                 "heading_span_degrees":span,"displacement_L":distance/leg})
+    return candidates
+
+
+def _geometric_windows(hips, speed, alignment, heading, dt, leg):
+    candidates = _geometric_candidates(hips, speed, alignment, heading, dt, leg)
     selected = []
     for w in sorted(candidates,key=lambda q:(-q["chord_arc_ratio"],-q["forward_median"],q["frames"][0])):
         lo, hi = w["frames"]
