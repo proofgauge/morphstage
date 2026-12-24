@@ -1,0 +1,214 @@
+{
+  "geometry": {
+    "rod_sha256": "6f5c8ae8f420240c4a0606810e9623805c97d6f858caeb61fbd0c95eab528a23",
+    "textile_sha256": "cbe1caa4697aaa37f161e9a34cdbbeac2278f3fc65b7cd258f94e296d70d9142",
+    "rod": {
+      "vertices": 4482,
+      "triangles": 8960,
+      "unique_edges": 13440,
+      "boundary_edges": 0,
+      "bounds_m": [
+        [
+          -0.002,
+          -0.2,
+          -0.002
+        ],
+        [
+          0.002,
+          0.2,
+          0.002
+        ]
+      ],
+      "total_triangle_area_m2": 0.005049793830088142,
+      "rest_edge_min_mean_max_m": [
+        0.00019547889911701455,
+        0.0038950886836657942,
+        0.005801343723655765
+      ]
+    },
+    "textile": {
+      "vertices": 6561,
+      "triangles": 12800,
+      "unique_edges": 19360,
+      "boundary_edges": 320,
+      "bounds_m": [
+        [
+          0,
+          -0.2,
+          -0.2
+        ],
+        [
+          0,
+          0.2,
+          0.2
+        ]
+      ],
+      "total_triangle_area_m2": 0.16000000000000003,
+      "rest_edge_min_mean_max_m": [
+        0.004999999999999977,
+        0.005684650516319166,
+        0.007071067811865481
+      ]
+    },
+    "nominal_rod_center_gap_mm": 410.00000000000006,
+    "nominal_sheet_edge_to_rod_axis_mm": [
+      4.999999999999977,
+      5.000000000000004
+    ],
+    "nominal_sheet_edge_to_rod_surface_gap_mm": [
+      2.9999999999999765,
+      3.0000000000000044
+    ],
+    "same_specimen_mass_closure_kg": 0.0113936,
+    "gravity_load_reference_N": 0.11173304744,
+    "gravity_areal_load_reference_N_m2": 0.6983315465,
+    "gravity_reference": "standard terrestrial g=9.80665, not measured site value",
+    "effective_mappings_not_measurement": {
+      "E_Pa": 551117,
+      "isotropic_nu_unclamped": 37.273152970822544,
+      "isaac_fallback_nu": 0.45,
+      "isaac_mesh_specific_bend": 134382.28862973765,
+      "genesis_stretch_compliance": 0.012960691001832902,
+      "genesis_bend_compliance": 677975.2945802655,
+      "newton_shear_prior_N_m": 28.576437037037035,
+      "newton_shear_prior_vs_measured": 28.350483682090772,
+      "newton_area_coefficient": 30.77462450142451,
+      "newton_edge_ke": 0.00025946713800007804
+    }
+  },
+  "audits": [
+    {
+      "trial": 1,
+      "frames": 385,
+      "sha256": "9dd93c34b5fa8453fda4c3d060fc640087244e45df462da0ad645c606ecf4c2d",
+      "observed_event": {
+        "peak_mean_edge_sag_mm": 107.4984665,
+        "first_peak_frame": 45,
+        "first_peak_source_grid_s": 1.5
+      },
+      "peak_chain_curvature_m_inv": 43.66713154697407,
+      "timing_control_delay_frames": 3,
+      "timing_control_peak_delay_s": 0.10000000000000009,
+      "stationarity": {
+        "source_table5_proxy_threshold_mm": 0.2,
+        "source_table5_half_window_mean_threshold_mm": 0.05,
+        "window_samples": 61,
+        "windows": 325,
+        "mean_edge_sag_proxy_stationary_count": 7,
+        "rod_tip_and_sidepoint_stationary_count": 241,
+        "all_sampled_points_and_rods_stationary_count": 0,
+        "best_window_start_frame": 321,
+        "best_window_start_s": 10.7,
+        "best_window_sag_peak_to_peak_mm": 0.19683075000001793,
+        "best_window_sag_half_mean_difference_mm": 0.025934816666676852,
+        "best_window_max_marker_displacement_from_start_mm": 1.211108497749401,
+        "best_window_max_rod_proxy_displacement_from_start_mm": 0.0884254388008765,
+        "best_window_mean_edge_sag_mm": 83.7894126352459
+      },
+      "contact_observability": {
+        "min_measured_marker_to_model_rod_signed_distance_mm": 7.6778087629377145,
+        "by_rod_mm": [
+          7.6778087629377145,
+          43.84179710544765
+        ],
+        "sampled_point_pairs_inside_model_rods": 0,
+        "inside_control_mm": -2,
+        "whole_surface_contact": "UNOBSERVED",
+        "attachment": "UNOBSERVED",
+        "self_contact": "UNOBSERVED"
+      },
+      "prediction": null,
+      "physical_solver": "HOLD"
+    },
+    {
+      "trial": 2,
+      "frames": 434,
+      "sha256": "1d9d9edb1919b8e0e63d96c464e1144fe9c34abc784e1a9d12ed80d471c5f727",
+      "observed_event": {
+        "peak_mean_edge_sag_mm": 103.07898000000002,
+        "first_peak_frame": 45,
+        "first_peak_source_grid_s": 1.5
+      },
+      "peak_chain_curvature_m_inv": 42.449324552462606,
+      "timing_control_delay_frames": 3,
+      "timing_control_peak_delay_s": 0.10000000000000009,
+      "stationarity": {
+        "source_table5_proxy_threshold_mm": 0.2,
+        "source_table5_half_window_mean_threshold_mm": 0.05,
+        "window_samples": 61,
+        "windows": 374,
+        "mean_edge_sag_proxy_stationary_count": 51,
+        "rod_tip_and_sidepoint_stationary_count": 288,
+        "all_sampled_points_and_rods_stationary_count": 0,
+        "best_window_start_frame": 367,
+        "best_window_start_s": 12.233333333333333,
+        "best_window_sag_peak_to_peak_mm": 0.12918850000001214,
+        "best_window_sag_half_mean_difference_mm": 0.02376780000000167,
+        "best_window_max_marker_displacement_from_start_mm": 1.0181677904932696,
+        "best_window_max_rod_proxy_displacement_from_start_mm": 0.12028896445665956,
+        "best_window_mean_edge_sag_mm": 83.78127211065572
+      },
+      "contact_observability": {
+        "min_measured_marker_to_model_rod_signed_distance_mm": 14.58362605638996,
+        "by_rod_mm": [
+          14.58362605638996,
+          43.686054602846546
+        ],
+        "sampled_point_pairs_inside_model_rods": 0,
+        "inside_control_mm": -2,
+        "whole_surface_contact": "UNOBSERVED",
+        "attachment": "UNOBSERVED",
+        "self_contact": "UNOBSERVED"
+      },
+      "prediction": null,
+      "physical_solver": "HOLD"
+    },
+    {
+      "trial": 3,
+      "frames": 422,
+      "sha256": "2dda28b6248b5f9ba3ec83cea52eb914bff93b9c2edd17d62f576b55759ace71",
+      "observed_event": {
+        "peak_mean_edge_sag_mm": 107.47921774999998,
+        "first_peak_frame": 52,
+        "first_peak_source_grid_s": 1.7333333333333334
+      },
+      "peak_chain_curvature_m_inv": 43.700271399115564,
+      "timing_control_delay_frames": 3,
+      "timing_control_peak_delay_s": 0.09999999999999987,
+      "stationarity": {
+        "source_table5_proxy_threshold_mm": 0.2,
+        "source_table5_half_window_mean_threshold_mm": 0.05,
+        "window_samples": 61,
+        "windows": 362,
+        "mean_edge_sag_proxy_stationary_count": 16,
+        "rod_tip_and_sidepoint_stationary_count": 273,
+        "all_sampled_points_and_rods_stationary_count": 0,
+        "best_window_start_frame": 359,
+        "best_window_start_s": 11.966666666666667,
+        "best_window_sag_peak_to_peak_mm": 0.15432700000002342,
+        "best_window_sag_half_mean_difference_mm": 0.028488899999999262,
+        "best_window_max_marker_displacement_from_start_mm": 1.0066645814578785,
+        "best_window_max_rod_proxy_displacement_from_start_mm": 0.09801033170354373,
+        "best_window_mean_edge_sag_mm": 83.81298266393442
+      },
+      "contact_observability": {
+        "min_measured_marker_to_model_rod_signed_distance_mm": 7.203986424748457,
+        "by_rod_mm": [
+          7.203986424748457,
+          43.75041541293076
+        ],
+        "sampled_point_pairs_inside_model_rods": 0,
+        "inside_control_mm": -2,
+        "whole_surface_contact": "UNOBSERVED",
+        "attachment": "UNOBSERVED",
+        "self_contact": "UNOBSERVED"
+      },
+      "prediction": null,
+      "physical_solver": "HOLD"
+    }
+  ],
+  "cpu_analysis_wall_s": 6.0761429499980295,
+  "prediction_self_control": "PASS on trials 1,2,3; reference replay is not simulation",
+  "no_raw_arrays": true,
+  "held_out_trials_untouched": 17
+}
