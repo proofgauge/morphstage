@@ -71,6 +71,17 @@ Other classical preset trims are unchanged.
 
 `outfit_color` is a hex color applied to the main garment. Optional `wardrobe` sets hem, sleeve, fold depth, fabric, modesty mode, and accessory colors.
 
+For the experimental `business_suit` top only, sleeve length is normalized
+along the neutral upper-arm and forearm bind axes. Source triangles are
+chosen on the neutral GNM topology, independently of current pose correctives;
+their garment positions and skinning still use the morphed, corrected shape.
+Faces with a hand-dominant source vertex are excluded, including mixed faces
+whose other vertices lie on the forearm. This skin-weight rule is a pattern
+approximation, not anatomical segmentation. It does not establish sewn
+sleeve construction, constant sleeve arc length/width after LBS and collision,
+or a correctly simulated shoulder/cloth seam. Other outfit generators and the
+existing collision clearance rules are unchanged.
+
 Accessories include `staff` (classical wood staff) and `cane` (modern cane). Both plant on the ground and follow the chosen hand.
 
 ## character.skin
@@ -111,6 +122,7 @@ Natural night and low-key scenes use:
 - `clip`: `idle`, `stand`, `turntable`, `walk_cycle`, `walk`, `run`, `crouch`, `kneel`, `sit`, `talk`, `reach`, `turn`, `walk_cane`, `limp`, `sleep_supine`, `sleep_side`, `sleep_curl`, `wake_up`, `pray`, `pray_gassho`, `pray_gassho_sit`, `pray_orans`, `pray_prostrate`, `none`
 - aliases: `sleep` / `lie_down`, `get_up`, `gassho`, `orans`, `prostrate`
 - optional `character.pose`: per-joint `{ flex, yaw, roll }` in degrees, clamped to the anatomical ROM
+  Shoulder support includes a bounded bind-relative humerus elevation proxy using the existing rig's signed Euler rotations, including roll; the previous flex-driven term is retained as a compatibility floor. Explicit shoulder flex or roll axes in character.pose are not automatically increased, and final joint limits still apply. This is a simple shoulder-joint approximation, not a separate scapular/clavicular chain or a measured anatomical rhythm; forward/lateral elevation, lowering, and corrected sleeve geometry still require visual and geometric validation. Pose-corrective weights and the garment solver are unchanged. Protection for shoulder axes authored through pose_keys or BVH remains a separate compatibility question.
 - `fps`, `duration`. Animatic preview uses 4, 8, or 12 fps; full playback is 24, 30, or 60. CLI: `--fps 8 --final-fps 24`
   Studio playback advances from elapsed wall-clock time and samples the selected FPS;
   changing the display refresh rate or preview FPS does not change playback speed.

@@ -44,11 +44,11 @@ export function resolveWeather(input: Partial<WeatherState> | undefined, time: n
 
 export function windForce(wind: WindState, time: number, velocity: [number, number, number]): [number, number, number] {
   const angle = (wind.direction_deg * Math.PI) / 180;
-  const gust = wind.gust * (0.55 + 0.45 * Math.sin(time * 1.7));
+  const gust = wind.gust * (0.55 + 0.45 * Math.sin(time * 1.7) + 0.2 * Math.sin(time * 3.3 + 0.8));
   const strength = wind.strength * (0.65 + gust);
   return [
     Math.sin(angle) * strength - velocity[0] * 0.35,
-    0.08 * wind.turbulence * Math.sin(time * 2.4),
+    0.08 * wind.turbulence * Math.sin(time * 2.4) * strength - velocity[1] * 0.35,
     Math.cos(angle) * strength - velocity[2] * 0.35,
   ];
 }
@@ -117,4 +117,23 @@ export function rainLines(rain: number, force: [number, number, number], time: n
     out[i * 6 + 5] = hz - fall[2] * streak;
   }
   return out;
+}
+
+
+export const ROOT_VELOCITY_STEP = 1 / 120;
+export const MAX_ROOT_SPEED = 3;
+
+type RootVector = [number, number, number];
+
+// Sample the authored motion, independent of RAF and prior render calls.
+// This is relative wind, not cloth inertia or a replacement for planting.
+export function sampleRootVelocity(rootAt: (time: number) => RootVector, time: number, current: RootVector): RootVector {
+  if (!Number.isFinite(time) || time < 0) throw new Error('Wind sample time must be finite and nonnegative');
+  const backward = time >= ROOT_VELOCITY_STEP;
+  const other = rootAt(time + (backward ? -ROOT_VELOCITY_STEP : ROOT_VELOCITY_STEP));
+  const velocity = current.map((v, i) => (backward ? v - other[i] : other[i] - v) / ROOT_VELOCITY_STEP) as RootVector;
+  if (current.length !== 3 || other.length !== 3 || !velocity.every(Number.isFinite)) throw new Error('Invalid root velocity sample');
+  const speed = Math.hypot(...velocity);
+  if (!Number.isFinite(speed)) throw new Error('Nonfinite root speed');
+  return speed > MAX_ROOT_SPEED ? velocity.map(v => v * (MAX_ROOT_SPEED / speed)) as RootVector : velocity;
 }

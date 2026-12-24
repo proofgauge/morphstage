@@ -122,3 +122,34 @@ def body_velocity(prev_root: np.ndarray | None, root: np.ndarray, dt: float) -> 
     if prev_root is None or dt <= 1e-5:
         return np.zeros(3, dtype=np.float32)
     return ((root - prev_root) / dt).astype(np.float32)
+
+
+# One fixed derivative interval independent of display/render frame cadence.
+# Motion curves (not prior calls) give the apparent air velocity. This is not
+# a cloth integrator or a fix for the separate foot-plant anchor history.
+ROOT_VELOCITY_STEP = 1.0 / 120.0
+MAX_ROOT_SPEED = 3.0
+
+
+def sample_root_velocity(root_at, time: float, current_root: np.ndarray) -> np.ndarray:
+    if not math.isfinite(time) or time < 0.0:
+        raise ValueError("Wind sample time must be finite and nonnegative")
+    current = np.asarray(current_root, dtype=np.float64)
+    if time >= ROOT_VELOCITY_STEP:
+        other = np.asarray(root_at(time - ROOT_VELOCITY_STEP), dtype=np.float64)
+        delta = current - other
+    else:
+        other = np.asarray(root_at(time + ROOT_VELOCITY_STEP), dtype=np.float64)
+        delta = other - current
+    if current.shape != (3,) or other.shape != (3,) or not np.isfinite(delta).all():
+        raise ValueError("Invalid root velocity sample")
+    with np.errstate(over="ignore", invalid="ignore"):
+        velocity = delta / ROOT_VELOCITY_STEP
+    if not np.isfinite(velocity).all():
+        raise ValueError("Nonfinite root velocity")
+    speed = math.hypot(*(float(value) for value in velocity))
+    if not math.isfinite(speed):
+        raise ValueError("Nonfinite root speed")
+    if speed > MAX_ROOT_SPEED:
+        velocity *= MAX_ROOT_SPEED / speed
+    return velocity.astype(np.float32)

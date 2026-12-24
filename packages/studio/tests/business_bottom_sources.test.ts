@@ -6,7 +6,7 @@ import { buildWardrobe, resolveWardrobe } from '../src/wardrobe/build';
 // All six triangles occupy exactly the same small patch at thigh height.
 // Only the rig source influences and the last triangle's skin flag differ.
 function sameHeightProbe(): GnmAsset {
-  const jointNames = ['hips', 'spine_3', 'left_arm', 'right_arm', 'left_hand', 'right_hand', 'right_elbow', 'left_hand_index_1', 'left_leg'];
+  const jointNames = ['hips', 'spine_3', 'left_arm', 'right_arm', 'left_hand', 'right_hand', 'right_elbow', 'left_hand_index_1', 'left_leg', 'left_elbow', 'left_shoulder', 'right_shoulder'];
   const influences: [number, number][][] = [
     [[8, 1]],                      // left leg
     [[5, 1]],                      // right hand
@@ -37,6 +37,7 @@ function sameHeightProbe(): GnmAsset {
   const jointBind = new Float32Array(jointNames.length * 3);
   jointBind[1] = 1;
   jointBind[4] = 1.3;
+  for (const [id, p] of [[2,[.18,1.45,0]], [9,[.43,1.31,0]], [4,[.68,1.17,0]], [3,[-.18,1.45,0]], [6,[-.43,1.31,0]], [5,[-.68,1.17,0]], [10,[.12,1.45,0]], [11,[-.12,1.45,0]]] as [number,number[]][]) jointBind.set(p, id*3);
   return {
     manifest: {
       schema: 'fixture', vertexCount, triangleCount: influences.length, jointCount: jointNames.length,
