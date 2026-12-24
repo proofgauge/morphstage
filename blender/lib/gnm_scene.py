@@ -8,6 +8,7 @@ from .character import cast_members, evaluate_character
 from .groom_controls import native_strand_count, nominal_hair_length
 from .hair_strands import prepare_scalp_binding, make_native_hair_object, update_native_hair_object, set_native_hair_color
 from .hair_rest_comb import build_scalp_rest_comb
+from .scalp_position_refresh_research import attach_position_refresh
 from .facial_controls import REGIONS as FACE_REGIONS
 from .facial_runtime import FacialRuntime
 from .looks import LOOKS, canonical_look
@@ -27,6 +28,11 @@ def _clear_scene() -> None:
     for block in (bpy.data.meshes, getattr(bpy.data, "hair_curves", ()), bpy.data.materials, bpy.data.cameras, bpy.data.lights, bpy.data.curves):
         for item in list(block):
             block.remove(item)
+    # Only own unused research groups; never unrelated Geometry Nodes.
+    for group in list(bpy.data.node_groups):
+        if (group.name.startswith("MS_ScalpPositionRefresh")
+                and group.get("morphstage_scalp_position_refresh_research") == True and group.users == 0):
+            bpy.data.node_groups.remove(group)
 
 
 def _yup_to_blender(positions: np.ndarray) -> list[tuple[float, float, float]]:
@@ -199,6 +205,7 @@ class GnmScene:
         self._hair_modes = {}
         self._hair_bindings = {}
         self._hair_colors = {}
+        self._scalp_refresh = {}
         self.hair_diagnostics = {}
         self._facial_runtime = FacialRuntime()
 
@@ -210,6 +217,7 @@ class GnmScene:
 
         obj = self.objects.get(key)
         mode = self._hair_modes.get(key, "legacy")
+        refresh = self._scalp_refresh.pop(key, None)
         if obj is not None:
             data = obj.data
             materials = list(data.materials)
@@ -223,12 +231,14 @@ class GnmScene:
                 if material is not None and material.users == 0:
                     bpy.data.materials.remove(material)
             self.objects.pop(key, None)
+        if refresh is not None and refresh.users == 0:
+            bpy.data.node_groups.remove(refresh)
         self._hair_modes.pop(key, None)
         self._hair_bindings.pop(key, None)
         self._hair_colors.pop(key, None)
         self.hair_diagnostics.pop(key, None)
 
-    def _install_scalp(self, key, obj, mode, color, binding=None):
+    def _install_scalp(self, key, obj, mode, color, binding=None, refresh=None):
         # Build replacement before dropping the old owned object; on failure
         # the renderer raises rather than recording/saving a stale success.
         if self._root is not None:
@@ -240,6 +250,8 @@ class GnmScene:
         self._hair_colors[key] = color
         if binding is not None:
             self._hair_bindings[key] = binding
+        if refresh is not None:
+            self._scalp_refresh[key] = refresh
 
     def _sync_scalp(self, evaluated):
         member_id = evaluated.get("id") or "hero"
@@ -299,9 +311,27 @@ class GnmScene:
             )
         if rebuild:
             obj = make_native_hair_object(f"MS_NativeHair_{member_id}",result.bundle,color)
-            self._install_scalp(key,obj,"native_strands",authored_color,binding)
+            try:
+                refresh = attach_position_refresh(obj)
+            except Exception:
+                import bpy
+                data = obj.data
+                mat = data.materials[0]
+                bpy.data.objects.remove(obj, do_unlink=True)
+                if data.users == 0:
+                    bpy.data.hair_curves.remove(data)
+                if mat.users == 0:
+                    bpy.data.materials.remove(mat)
+                raise
+            self._install_scalp(key,obj,"native_strands",authored_color,binding,refresh)
         else:
+            refresh = self._scalp_refresh.get(key)
+            if (refresh is None or len(obj.modifiers) != 1 or obj.modifiers[0].node_group != refresh
+                    or not obj.modifiers[0].show_viewport or not obj.modifiers[0].show_render):
+                self._drop_scalp(key)
+                raise ValueError("Native scalp evaluated-position refresh is missing")
             update_native_hair_object(obj,result.bundle)
+            obj.update_tag(refresh={"DATA"})
             set_native_hair_color(obj,color)
         actual = len(obj.data.curves)
         if actual != wanted:
@@ -472,6 +502,7 @@ class GnmScene:
         self._hair_modes = {}
         self._hair_bindings = {}
         self._hair_colors = {}
+        self._scalp_refresh = {}
         self.hair_diagnostics = {}
         self._facial_runtime = FacialRuntime()
         self.look = canonical_look(scene.get("look") or scene.get("character", {}).get("look") or scene.get("render", {}).get("look") or "photoreal")
