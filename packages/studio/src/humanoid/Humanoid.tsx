@@ -11,10 +11,13 @@ import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather,
 import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
 import { buildHairGroom, applyGroomWind, groomSurface } from '../wardrobe/hairGroom';
 import type { HairDetail } from '../contract/hairControls';
+import { FACIAL_REGIONS, facialRegionActive, facialPreviewKey, resolveFacialControls, type FacialControls, type FacialRegion } from '../contract/facialControls';
+import { bindFacialPreview, buildFacialPreview, requestedFacialCount } from '../wardrobe/facialPreview';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
 
 export type HairPreviewCount = {kind:'legacy_cards'|'groom_clumps'|'off';count:number};
+export type FacialPreviewReport={key:string; state:'legacy'|'off'|'hidden'|'unsupported'|'ready'; counts:Record<FacialRegion,number>; requested:Record<FacialRegion,number>; reason?:string};
 
 export interface HumanoidProps {
   morphs: MorphState;
@@ -32,6 +35,8 @@ export interface HumanoidProps {
   hairDetail?: HairDetail;
   hairLengthM?: number;
   onHairPreviewCount?: (count:HairPreviewCount)=>void;
+  facialControls?: FacialControls;
+  onFacialPreviewReport?: (report:FacialPreviewReport)=>void;
   beard: string;
   beardColor: string;
   eyeColor: string;
@@ -107,6 +112,17 @@ export function Humanoid(props: HumanoidProps) {
     const label=value.kind+':'+value.count;
     if(countRef.current!==label){countRef.current=label;props.onHairPreviewCount?.(value);}
   };
+  const faceReportRef=useRef('');
+  const reportFace=(value:FacialPreviewReport)=>{
+    const label=JSON.stringify(value);
+    if(faceReportRef.current!==label){faceReportRef.current=label;props.onFacialPreviewReport?.(value);}
+  };
+  const faceControls=props.facialControls??resolveFacialControls({});
+  const faceBinding=useMemo(()=>{
+    if(!asset||faceControls.detail!=='native_strands')return {binding:null,reason:undefined};
+    try{return {binding:bindFacialPreview(asset),reason:undefined};}
+    catch(e){return {binding:null,reason:e instanceof Error?e.message:'Facial preview unsupported'};}
+  },[asset,faceControls.detail]);
   const look = canonicalLook(props.look);
   const anatomy = useMemo(() => (asset ? anatomyColors(asset) : null), [asset]);
 
@@ -130,6 +146,9 @@ export function Humanoid(props: HumanoidProps) {
       teeth: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.teeth, asset.normals), new THREE.MeshStandardMaterial({ color: '#f3efe4', roughness: 0.28 })),
       tongue: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.tongue, asset.normals), new THREE.MeshStandardMaterial({ color: '#b85b62', roughness: 0.4 })),
       hair: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: props.hairColor, roughness: 0.48, side: THREE.DoubleSide })),
+      facialBrows:new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.58})),
+      facialJaw:new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.58})),
+      facialMustache:new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.58})),
       rain: new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#d5e4f2', transparent: true, opacity: 0.55 })),
       garments: new THREE.Group(),
     };
@@ -143,7 +162,9 @@ export function Humanoid(props: HumanoidProps) {
     parts.skin.castShadow = true;
     parts.skin.receiveShadow = true;
     parts.hair.castShadow = true;
+    for(const mesh of [parts.facialBrows,parts.facialJaw,parts.facialMustache]){mesh.castShadow=true;mesh.visible=false;}
     return () => {
+      for(const mesh of [parts.facialBrows,parts.facialJaw,parts.facialMustache]){mesh.geometry.dispose();mesh.material.dispose();}
       root.clear();
     };
   }, [parts]);
@@ -318,6 +339,44 @@ export function Humanoid(props: HumanoidProps) {
       }
       parts.hair.visible=false;
     }
+
+    // Independent semantic guide ribbons on the *final* posed body. The
+    // preview is deliberately not a native-strand/contact simulation.
+    const faceMeshes={brows:parts.facialBrows,jaw:parts.facialJaw,mustache:parts.facialMustache};
+    const counts={brows:0,jaw:0,mustache:0},requested={brows:0,jaw:0,mustache:0};
+    const report:FacialPreviewReport={key:facialPreviewKey(faceControls),state:'legacy',counts,requested};
+    const clearFace=(region:FacialRegion)=>{
+      const mesh=faceMeshes[region];
+      if(mesh.visible){mesh.geometry.dispose();mesh.geometry=new THREE.BufferGeometry();}
+      mesh.visible=false;
+    };
+    if(faceControls.detail==='native_strands'){
+      if(hideClothes)report.state='hidden';
+      else if(!FACIAL_REGIONS.some(r=>facialRegionActive(faceControls,r)))report.state='off';
+      else if(!faceBinding.binding){report.state='unsupported';report.reason=faceBinding.reason??'Optional facial semantic pack missing';}
+      else {
+        try{
+          for(const region of FACIAL_REGIONS){
+            if(!facialRegionActive(faceControls,region)){clearFace(region);continue;}
+            const control=faceControls.regions[region],binding=faceBinding.binding[region];
+            const preview=buildFacialPreview(binding,body,normals,control);
+            const mesh=faceMeshes[region];
+            mesh.geometry.dispose();
+            mesh.geometry=geometryFrom(preview.positions,preview.indices);
+            mesh.material.color.set(control.color);
+            mesh.visible=preview.count>0;
+            counts[region]=preview.count;
+            requested[region]=requestedFacialCount(binding,control);
+          }
+          report.state='ready';
+        }catch(e){
+          report.state='unsupported';report.reason=e instanceof Error?e.message:'Facial guide build failed';
+          for(const r of FACIAL_REGIONS){counts[r]=0;requested[r]=0;}
+        }
+      }
+    }
+    if(report.state!=='ready')for(const region of FACIAL_REGIONS)clearFace(region);
+    reportFace(report);
 
     const skinMat = parts.skin.material as THREE.MeshPhysicalMaterial;
     if (look === 'ecorche') {
