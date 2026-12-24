@@ -27,7 +27,12 @@ EVENTS=(("right",2793,2871),("left",2859,2941),
 CYCLE=(2859,3003)
 DS_TICKS=12
 
-def _event(data,asset,side,first,last,mask):
+class TailPitchRejected(RetargetError):
+    def __init__(self,attempts):
+        super().__init__("declared source-pitch terminal search found no 1-degree twist candidate")
+        self.attempts=attempts
+
+def _event(data,asset,side,first,last,mask,fit_ds_tail=False):
     pos=asset["positions"].astype(np.float64);ids=np.flatnonzero(mask)
     foot=pos[ids];tn=data["tn"];lookup=data["names"];bind=data["bind"]
     ankle=bind[tn[side+"_foot"]];q=foot-ankle
@@ -48,12 +53,57 @@ def _event(data,asset,side,first,last,mask):
     elif heel_region:marker=heel[0].copy();category="heel_preplanned"
     else:raise RetargetError("initial rigid contact is neither declared heel nor toe semantic")
     marker[1]=FLOOR
+    observed_pitch=pitch.copy();pitch_fit=None
+    if fit_ds_tail and side=="left" and (first,last)==(2859,2941):
+        # The only exact rejected sample is the hypothetical DS endpoint.
+        # One finite source-angle preference search; no support/root/ROM
+        # change and no silently clipped source angles.
+        tail_start=2919
+        pref=pitch.copy();world_h=data["root"][last]+data["pelvis"][last]@(bind[tn[side+"_leg"]]-bind[tn["hips"]])
+        h,k,a=[bind[tn[side+"_"+j]] for j in ("leg","knee","foot")]
+        axis=data["tf"][side+"_knee"][:,0]
+        prefs=[data["prefs"][side+"_"+j][last] for j in ("leg","knee","foot")]
+        chosen=None;attempts=[]
+        # Declared finite 0.25 degree grid, up to 10 degree source departure.
+        # Select first exact existing-ROM terminal decode. One whole
+        # sequence then evaluated; no alternative support timing or retries.
+        for delta_deg in np.arange(0.,10.0001,.25):
+            endpoint=pref[-1]-math.radians(float(delta_deg))
+            trial=rigid_sagittal_roll(q,[pref[0],endpoint],R,marker,FLOOR)
+            c,rc=fit_leg_candidates(side,k-h,a-k,axis,data["pelvis"][last],world_h,trial.ankle[-1],
+                                    trial.rotation[-1],prefs,asset["rig"]["rom"])
+            audit=continuous_twist_diagnostic(side,k-h,a-k,axis,data["pelvis"][last],world_h,trial.ankle[-1],
+                trial.rotation[-1],prefs,asset["rig"]["rom"],dense_grid=False) if rc and not c else []
+            attempts.append({"source_departure_deg":float(delta_deg),"terminal_reach":bool(rc),"terminal_ROM_grid_candidates":len(c),
+                             "continuous_twist_audit":audit})
+            if c:
+                chosen=float(delta_deg);break
+        if chosen is None:
+            raise TailPitchRejected(attempts)
+        # C2 join to unchanged source at actual toe-estimate endpoint.
+        # Smoothstep alters angle, not phase, frame count, or the support
+        # station. Reintegrate no-slip full roll, not post-FK corrections.
+        t=np.maximum(0.,(np.arange(first,last+1)-tail_start)/(last-tail_start))
+        basis=t**3*(10.+t*(-15.+6.*t))
+        pitch=pref-math.radians(chosen)*basis
+        if not np.allclose(pitch[:tail_start-first+1],pref[:tail_start-first+1],rtol=0,atol=1e-12):
+            raise RetargetError("tail fit changed prefix")
+        if pitch.min()<pref.min()-1e-12 or pitch.max()>pref.max()+1e-12:
+            raise RetargetError("tail fit left observed source angle extent")
+        pitch_fit={"source_tail_anchor_frame":tail_start,"source_departure_search_step_deg":.25,
+                   "search_cap_deg":10.,"terminal_search":attempts,"selected_departure_deg":chosen,
+                   "max_source_pitch_deviation_deg":float(np.rad2deg(np.max(np.abs(pitch-pref)))),
+                   "source_pitch_third_difference_deg":float(np.rad2deg(np.max(np.abs(np.diff(pref,n=3))))),
+                   "fitted_pitch_third_difference_deg":float(np.rad2deg(np.max(np.abs(np.diff(pitch,n=3))))),
+                   "fixed_clock_support_and_prefix":True}
     roll=rigid_sagittal_roll(q,pitch,R,marker,FLOOR)
     summary={"side":side,"source_samples":[first,last],"initial_pivot_category":category,
-             "initial_toe_weight":toe_weight,"source_pitch_deg_range":np.rad2deg([pitch.min(),pitch.max()]).tolist(),
+             "initial_toe_weight":toe_weight,"source_pitch_deg_range":np.rad2deg([observed_pitch.min(),observed_pitch.max()]).tolist(),
+             "target_pitch_deg_range":np.rad2deg([pitch.min(),pitch.max()]).tolist(),
              "fixed_yaw_source_world_rotation_max_deviation_deg":max(math.degrees(rotation_distance(a,b)) for a,b in zip(roll.rotation,src,strict=True)),
              "rigid_roll_floor_max_error_m":roll.floor_error_max_m,"rigid_roll_fixed_subsegment_anchor_error_m":roll.segment_anchor_error_max_m,
-             "hull_vertices":roll.hull_vertices,"pivot_switches":roll.pivot_switches,"pitch_breakpoints":roll.pitch_breakpoints}
+             "hull_vertices":roll.hull_vertices,"pivot_switches":roll.pivot_switches,"pitch_breakpoints":roll.pitch_breakpoints,
+             "explicit_source_pitch_fit":pitch_fit}
     return roll,ids,q,summary
 
 def _weighted_cycle(data,asset,plans,events,masks,dt):
@@ -105,10 +155,21 @@ def _weighted_cycle(data,asset,plans,events,masks,dt):
             "fixed_pivot_residual":q["actual_pivot_residual_max_m"]/L<=.02,
             "same_material_slip":len(slip[s])>=2 and max(slip[s])/L<=.30,
             "source_relative_jerk":q["retarget_ankle_jerk_m_s3"]<=1.15*q["source_ankle_jerk_m_s3"]}
+        # Mid-swing defined on the contiguous assumed-swing sequence,
+        # not inferred original GRF. Prior .004 L lower bound retained.
+        event_mask=np.array([i not in events[s] for i in range(first,last+1)])
+        edges=np.flatnonzero(np.diff(np.r_[False,event_mask,False]))
+        mids=[]
+        for start,stop in zip(edges[::2],edges[1::2],strict=True):
+            if stop-start>=5:
+                a=start+math.ceil(.4*(stop-start-1));b=start+math.floor(.6*(stop-start-1))
+                mids.extend(floor[s][a:b+1])
+        q["assumed_mid_swing_min_floor_m"]=min(mids) if mids else None
+        q["partial_numeric_gates"]["assumed_mid_swing_clearance"]=bool(mids and min(mids)/L>.004)
         out[s]=q
     return out
 
-def diagnose_cycle_geometry(clip,asset):
+def diagnose_cycle_geometry(clip,asset,fit_ds_tail=False):
     if reference_id_for_clip(clip)!="004":raise RetargetError("exact source004 required")
     manifest=asset["manifest"]
     if (manifest.get("sourceWeightsSha256")!=SOURCE_WEIGHTS or
@@ -120,16 +181,18 @@ def diagnose_cycle_geometry(clip,asset):
     count=last-first+1; masks=dict(zip(SIDES,foot_masks(asset["positions"]),strict=True))
     result={"source_frames":[first,last],"source_dt_s":dt,"frames":count,
             "source_span_s":(count-1)*dt,"source_cycle_displacement_m":float(np.linalg.norm(data["root"][last,[0,2]]-data["root"][first,[0,2]])),
-            "simulated_ds_ticks":DS_TICKS,"simulated_ds_span_s":DS_TICKS*dt,
+            "explicit_ds_tail_pitch_fit":bool(fit_ds_tail),"simulated_ds_ticks":DS_TICKS,"simulated_ds_span_s":DS_TICKS*dt,
             "contact_schedule_is_simulated_not_source_ground_truth":True,
             "toe_joint_neutral_no_ROM":True,"fixed_source_pelvis_XYZ_and_clock":True,
             "events":[],"actual_weighted_skin_contact_evaluated":False,"whole_gait_adopted":False}
     events={s:{} for s in SIDES}
     for event,(s,a,b) in enumerate(EVENTS):
         try:
-            roll,ids,q,summary=_event(data,asset,s,a,b,masks[s])
+            roll,ids,q,summary=_event(data,asset,s,a,b,masks[s],fit_ds_tail)
         except RetargetError as exc:
-            result["events"].append({"side":s,"source_samples":[a,b],"rejection":str(exc)})
+            failed={"side":s,"source_samples":[a,b],"rejection":str(exc)}
+            if isinstance(exc,TailPitchRejected):failed["terminal_pitch_attempts"]=exc.attempts
+            result["events"].append(failed)
             continue
         result["events"].append(summary)
         for i in range(max(first,a),min(last,b)+1):
