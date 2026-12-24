@@ -1,0 +1,7 @@
+# Authentic dressed-mesh diagnostic
+
+A small, dependency-free CPU orthographic rasterizer in the regression test inspects authentic GNM-derived meshes after Morphstage's pose, wardrobe and collision path. The public CI diagnostic is derived from the official verified input using existing character code, not a substitute mesh or a reproduction of a museum sculpture.
+
+The contact sheet panels are, left to right: business wardrobe front and three-quarter, Greek chiton in the safe coverage mode front and three-quarter. All panels share the same 2-metre aperture, simple directional flat shading, and diagnostic colors (body stone, garment blue, hair dark). Depth testing makes gross shape/coverage and silhouette observable. The finite-geometry and visible-surface checks plus the actual image are evidence of a real geometry evaluation. They do not prove exact collision clearance, beauty, natural cloth dynamics, materials, lighting, accurate anatomy or commercial quality. The diagnostic is intentionally not Three.js, Blender, Cycles or a production renderer. Do not confuse the simple debug shading with the project's intended looks.
+
+Use the actual visual comparison gates in [reference-quality-gates.md](reference-quality-gates.md). The test does not obtain a new source or publish external model data. The existing authorized official preparation step must have produced the real runtime pack first; no placeholder or skipped authentic test is allowed. Keep CI output bounded and keep private assets out of this diagnostic.

@@ -54,7 +54,10 @@ jobs:
           printf '%s  %s\n' "$GNM_WEIGHT_SHA256" "$gnm_npz.partial" | sha256sum --check --strict
           mv "$gnm_npz.partial" "$gnm_npz"
           # The exporter repeats the digest check and loads that exact local archive.
-          PYTHONPATH="$gnm_src" python tools/export_gnm.py --weights "$gnm_npz"
+          test "$(git -C "$gnm_src" hash-object "$gnm_src/LICENSE")" = 4a7b3523e1405d867e2fc65e3d58c3346b565236
+          PYTHONPATH="$gnm_src" python tools/export_gnm.py --weights "$gnm_npz" --license-file "$gnm_src/LICENSE"
+          cmp "$gnm_src/LICENSE" assets/gnm/LICENSE.GNM.txt
+          cmp "$gnm_src/LICENSE" packages/studio/public/gnm/LICENSE.GNM.txt
           python tools/check_gnm_pack.py
       - run: python -m pytest tests -q
       - run: python tools/bake_assets.py --out /tmp/morphstage-baked
