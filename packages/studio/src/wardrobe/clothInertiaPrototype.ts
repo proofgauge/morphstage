@@ -111,7 +111,7 @@ export class ClothStrip {
 
   private reset(): void {
     this.tick = 0;
-    this.positions = this.rest.map(p => [...p]);
+    this.positions = this.rest.map(p => [...p] as Vec);
     this.velocities = this.rest.map(() => zero());
     this.contacts = 0;
   }
@@ -178,7 +178,7 @@ export class ClothStrip {
       this.velocities[i] = mul(this.velocities[i], damping);
       this.positions[i] = add(this.positions[i], mul(this.velocities[i], dt));
     }
-    for (const i of this.pins) this.positions[i] = [...this.rest[i]];
+    for (const i of this.pins) this.positions[i] = [...this.rest[i]] as Vec;
     const lambdas = new Float64Array(this.constraints.length), normals = this.rest.map(() => zero());
     this.contacts = 0;
     for (let i = 0; i < spec.iterations; i++) {
