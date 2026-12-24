@@ -39,7 +39,7 @@ def main():
     lower = next(l for l in evaluated["layers"] if l["name"]=="bottom")
     obj = model.objects[model._prefix(evaluated["id"],"top")]
     plan = build_plan(evaluated["asset"],top,lower)
-    new = apply_plan(plan,top["posed"],lower["posed"])
+    new = apply_plan(plan,top["posed"],lower["posed"])[plan["display_rows"]]
     outline = top["posed"][plan["waist"]]
     center = (outline.min(0)+outline.max(0))*.5
     anchor = Vector((float(center[0]),float(-center[2]),float(center[1]+.055)))
@@ -53,7 +53,7 @@ def main():
     bpy.context.collection.objects.link(camera);bpy.context.scene.camera=camera
     configure_render(scene,out)
     if bpy.context.scene.render.engine=="CYCLES": bpy.context.scene.cycles.seed=1429
-    for name,vs,fs in [("old",top["posed"],top["indices"]),("cut",new,plan["faces"].reshape(-1))]:
+    for name,vs,fs in [("old",top["posed"],top["indices"]),("cut",new,plan["display_indices"])]:
         _update_evaluated_surface(obj,vs,fs)
         for view,angle in [("front",15),("side",90)]:
             r=math.radians(angle)

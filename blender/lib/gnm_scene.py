@@ -4,6 +4,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .sport_continuous_hem import sport_hem_surface
+
 from .character import cast_members, evaluate_character
 from .looks import LOOKS, canonical_look
 from .materials import hex_to_rgb, principled
@@ -228,6 +230,7 @@ class GnmScene:
             self.objects[self._prefix(member_id, "beard")] = _make_mesh(f"MS_Beard_{tag}", evaluated["beard"], evaluated["beard_indices"], beard_mat)
 
         if not hide_clothes:
+            hem = sport_hem_surface(evaluated["asset"], evaluated["wardrobe"], evaluated["layers"])
             for layer in evaluated["layers"]:
                 key = layer["color_key"]
                 color = colors.get(key, colors["primary"])
@@ -247,7 +250,8 @@ class GnmScene:
                         0.16 if marble else 0.0,
                         float(wet_fabric.get("clearcoat", 0.0)),
                     )
-                self.objects[layer_name] = _make_mesh(f"MS_{layer_name}", layer["posed"], layer["indices"], mat)
+                surface = hem if hem is not None and layer["name"] == "top" else (layer["posed"], layer["indices"])
+                self.objects[layer_name] = _make_mesh(f"MS_{layer_name}", *surface, mat)
 
     def build(self, scene: dict, time: float = 0.0):
         import bpy
@@ -297,10 +301,13 @@ class GnmScene:
             beard = self.objects.get(self._prefix(member_id, "beard"))
             if beard is not None:
                 _update_evaluated_surface(beard, evaluated["beard"], evaluated["beard_indices"])
+            hem = (sport_hem_surface(evaluated["asset"], evaluated["wardrobe"], evaluated["layers"])
+                   if self._prefix(member_id, "top") in self.objects else None)
             for layer in evaluated["layers"]:
                 obj = self.objects.get(self._prefix(member_id, layer["name"]))
                 if obj is not None:
-                    _update_evaluated_surface(obj, layer["posed"], layer["indices"])
+                    surface = hem if hem is not None and layer["name"] == "top" else (layer["posed"], layer["indices"])
+                    _update_evaluated_surface(obj, *surface)
         rain_pos, _rain_idx = (first or {}).get("rain") or (None, None)
         if "rain" in self.objects and rain_pos is not None and rain_pos.shape[0] > 0:
             cards, _idx = _rain_cards(rain_pos)

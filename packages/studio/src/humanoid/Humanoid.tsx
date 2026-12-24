@@ -9,6 +9,7 @@ import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
 import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
 import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
+import { sportHemSurface } from '../wardrobe/sportContinuousHem';
 import { windOnMaterial } from '../wardrobe/sportWaistEase';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
@@ -234,7 +235,9 @@ export function Humanoid(props: HumanoidProps) {
       }
       const collisionNormals = orientPoints(skinNormals(asset.normals, asset.skinIndex, asset.skinWeight, fk.rotations), [0, 0, 0], pose.orient);
       const collisionJoints = shiftXYZ(shiftY(orientPoints(fk.joints, pivot, pose.orient), dy), plant);
-      for (const { layer, posed } of resolveGarmentCollisions(body, collisionNormals, asset.masks.skin, posedLayers, collisionJoints, asset.manifest.jointNames)) {
+      const resolved = resolveGarmentCollisions(body, collisionNormals, asset.masks.skin, posedLayers, collisionJoints, asset.manifest.jointNames);
+      const hem = sportHemSurface(asset, wardrobe.preset, resolved);
+      for (const { layer, posed } of resolved) {
         const color =
           layer.colorKey === 'secondary'
             ? wardrobe.secondary
@@ -247,7 +250,7 @@ export function Humanoid(props: HumanoidProps) {
                   : wardrobe.primary;
         const fabric = FABRIC_SPECS[wardrobe.fabric] ?? FABRIC_SPECS.cotton;
         const mesh = new THREE.Mesh(
-          geometryFrom(posed, layer.indices),
+          hem && layer.name === 'top' ? geometryFrom(hem.positions, hem.indices) : geometryFrom(posed, layer.indices),
           new THREE.MeshPhysicalMaterial({
             color: darkenHex(color, weather.wetness, layer.material === 'fabric' ? 0.34 : 0.1),
             roughness: layer.material === 'metal' ? 0.34 : fabric.roughness - weather.wetness * 0.25,
