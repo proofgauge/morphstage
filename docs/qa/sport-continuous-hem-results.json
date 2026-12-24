@@ -1,0 +1,475 @@
+{
+  "units": "millimetres unless stated",
+  "implementation": "afb4080fffc67958fe208185add8640654b9b19a",
+  "physical_parent": "92cce1fa90ca85133b3b039a5839e3caacdf171f",
+  "pack": "Official GNM Body 4.0, verified morph-aware pack; no raw geometry in this record.",
+  "scope": "New cut surface only. Distances between triangles plus discrete samples at frames; not swept between frames.",
+  "summary": {
+    "zero": {
+      "n": 8,
+      "surfaces": 16,
+      "sum_reversals": 0,
+      "sum_strict_crossings": 0,
+      "sum_triangle_clearance_deficits": 0,
+      "sum_point_clearance_deficits": 0,
+      "body_pairs_tested": 42,
+      "lower_pairs_tested": 5086,
+      "posed_p95_cut_mm": [
+        0.226,
+        0.386
+      ],
+      "posed_p95_old_mm": [
+        19.196,
+        23.104
+      ],
+      "mean_height_change_mm": [
+        -0.495,
+        -0.193
+      ],
+      "min_tri_area_mm2": 0.00124
+    },
+    "wind": {
+      "n": 3,
+      "surfaces": 6,
+      "sum_reversals": 0,
+      "sum_strict_crossings": 0,
+      "sum_triangle_clearance_deficits": 0,
+      "sum_point_clearance_deficits": 0,
+      "body_pairs_tested": 95,
+      "lower_pairs_tested": 2030,
+      "posed_p95_cut_mm": [
+        0.285,
+        1.403
+      ],
+      "posed_p95_old_mm": [
+        21.852,
+        25.628
+      ],
+      "mean_height_change_mm": [
+        -0.733,
+        -0.36
+      ],
+      "min_tri_area_mm2": 0.00163
+    },
+    "stress": {
+      "n": 2,
+      "surfaces": 4,
+      "sum_reversals": 0,
+      "sum_strict_crossings": 0,
+      "sum_triangle_clearance_deficits": 0,
+      "sum_point_clearance_deficits": 0,
+      "body_pairs_tested": 182,
+      "lower_pairs_tested": 1661,
+      "posed_p95_cut_mm": [
+        1.193,
+        1.334
+      ],
+      "posed_p95_old_mm": [
+        25.017,
+        27.426
+      ],
+      "mean_height_change_mm": [
+        -0.867,
+        -0.668
+      ],
+      "min_tri_area_mm2": 0.00189
+    },
+    "sequence": {
+      "n": 25,
+      "surfaces": 25,
+      "sum_reversals": 0,
+      "sum_strict_crossings": 0,
+      "sum_triangle_clearance_deficits": 0,
+      "sum_point_clearance_deficits": 0,
+      "body_pairs_tested": 1325,
+      "lower_pairs_tested": 9970,
+      "posed_p95_cut_mm": [
+        0.342,
+        1.172
+      ],
+      "posed_p95_old_mm": [
+        21.875,
+        25.887
+      ],
+      "mean_height_change_mm": [
+        -0.731,
+        -0.336
+      ],
+      "min_tri_area_mm2": 0.00148
+    }
+  },
+  "snapshots": [
+    {
+      "shape": "neutral",
+      "clip": "walk",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 19.196,
+      "cut_p95": 0.272,
+      "old_mean_y": 981.164,
+      "cut_mean_y": 980.669
+    },
+    {
+      "shape": "default",
+      "clip": "walk",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 21.853,
+      "cut_p95": 0.304,
+      "old_mean_y": 1048.825,
+      "cut_mean_y": 1048.441
+    },
+    {
+      "shape": "athletic",
+      "clip": "walk",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 21.94,
+      "cut_p95": 0.308,
+      "old_mean_y": 1061.528,
+      "cut_mean_y": 1061.132
+    },
+    {
+      "shape": "tall_feminine",
+      "clip": "walk",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 23.104,
+      "cut_p95": 0.308,
+      "old_mean_y": 1107.405,
+      "cut_mean_y": 1107.119
+    },
+    {
+      "shape": "weight_only_heavy",
+      "clip": "walk",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 21.692,
+      "cut_p95": 0.386,
+      "old_mean_y": 1000.513,
+      "cut_mean_y": 1000.034
+    },
+    {
+      "shape": "belly_only_low_weight",
+      "clip": "walk",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 20.612,
+      "cut_p95": 0.384,
+      "old_mean_y": 1001.296,
+      "cut_mean_y": 1000.845
+    },
+    {
+      "shape": "athletic",
+      "clip": "pray_orans",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 20.997,
+      "cut_p95": 0.259,
+      "old_mean_y": 1025.017,
+      "cut_mean_y": 1024.761
+    },
+    {
+      "shape": "tall_feminine",
+      "clip": "pray_orans",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0,
+        "turbulence": 0,
+        "direction_deg": 40
+      },
+      "old_p95": 22.153,
+      "cut_p95": 0.226,
+      "old_mean_y": 1069.883,
+      "cut_mean_y": 1069.69
+    },
+    {
+      "shape": "athletic",
+      "clip": "walk_cycle",
+      "time": 0.36,
+      "wind": {
+        "strength": 0,
+        "gust": 0.25,
+        "turbulence": 0.2,
+        "direction_deg": 40
+      },
+      "old_p95": 21.852,
+      "cut_p95": 0.285,
+      "old_mean_y": 1061.738,
+      "cut_mean_y": 1061.378
+    },
+    {
+      "shape": "athletic",
+      "clip": "walk_cycle",
+      "time": 0.36,
+      "wind": {
+        "strength": 0.8,
+        "gust": 0.35,
+        "turbulence": 0.25,
+        "direction_deg": 40
+      },
+      "old_p95": 25.628,
+      "cut_p95": 1.3,
+      "old_mean_y": 1066.857,
+      "cut_mean_y": 1066.124
+    },
+    {
+      "shape": "athletic",
+      "clip": "pray_orans",
+      "time": 0.36,
+      "wind": {
+        "strength": 0.85,
+        "gust": 0.35,
+        "turbulence": 0.3,
+        "direction_deg": 40
+      },
+      "old_p95": 23.831,
+      "cut_p95": 1.403,
+      "old_mean_y": 1029.762,
+      "cut_mean_y": 1029.043
+    },
+    {
+      "shape": "short_heavy",
+      "clip": "walk_cycle",
+      "time": 0.36,
+      "wind": {
+        "strength": 0.8,
+        "gust": 0.35,
+        "turbulence": 0.25,
+        "direction_deg": 40
+      },
+      "old_p95": 25.017,
+      "cut_p95": 1.334,
+      "old_mean_y": 1008.695,
+      "cut_mean_y": 1008.027
+    },
+    {
+      "shape": "broad_muscular",
+      "clip": "walk_cycle",
+      "time": 0.36,
+      "wind": {
+        "strength": 0.8,
+        "gust": 0.35,
+        "turbulence": 0.25,
+        "direction_deg": 40
+      },
+      "old_p95": 27.426,
+      "cut_p95": 1.193,
+      "old_mean_y": 1060.929,
+      "cut_mean_y": 1060.062
+    }
+  ],
+  "per_frame": [
+    {
+      "frame": 0,
+      "old_p95": 22.76,
+      "cut_p95": 1.172,
+      "old_mean_y": 1040.074,
+      "cut_mean_y": 1039.418
+    },
+    {
+      "frame": 1,
+      "old_p95": 22.564,
+      "cut_p95": 0.81,
+      "old_mean_y": 1043.737,
+      "cut_mean_y": 1043.13
+    },
+    {
+      "frame": 2,
+      "old_p95": 22.46,
+      "cut_p95": 0.861,
+      "old_mean_y": 1042.318,
+      "cut_mean_y": 1041.651
+    },
+    {
+      "frame": 3,
+      "old_p95": 22.104,
+      "cut_p95": 0.493,
+      "old_mean_y": 1039.123,
+      "cut_mean_y": 1038.787
+    },
+    {
+      "frame": 4,
+      "old_p95": 21.944,
+      "cut_p95": 0.486,
+      "old_mean_y": 1041.003,
+      "cut_mean_y": 1040.648
+    },
+    {
+      "frame": 5,
+      "old_p95": 21.875,
+      "cut_p95": 0.457,
+      "old_mean_y": 1044.059,
+      "cut_mean_y": 1043.643
+    },
+    {
+      "frame": 6,
+      "old_p95": 22.744,
+      "cut_p95": 0.582,
+      "old_mean_y": 1049.673,
+      "cut_mean_y": 1049.134
+    },
+    {
+      "frame": 7,
+      "old_p95": 22.847,
+      "cut_p95": 0.634,
+      "old_mean_y": 1055.456,
+      "cut_mean_y": 1054.839
+    },
+    {
+      "frame": 8,
+      "old_p95": 22.974,
+      "cut_p95": 0.615,
+      "old_mean_y": 1058.527,
+      "cut_mean_y": 1057.851
+    },
+    {
+      "frame": 9,
+      "old_p95": 23.231,
+      "cut_p95": 0.647,
+      "old_mean_y": 1072.8,
+      "cut_mean_y": 1072.101
+    },
+    {
+      "frame": 10,
+      "old_p95": 23.909,
+      "cut_p95": 0.757,
+      "old_mean_y": 1086.222,
+      "cut_mean_y": 1085.501
+    },
+    {
+      "frame": 11,
+      "old_p95": 24.767,
+      "cut_p95": 0.692,
+      "old_mean_y": 1082.053,
+      "cut_mean_y": 1081.322
+    },
+    {
+      "frame": 12,
+      "old_p95": 24.762,
+      "cut_p95": 0.596,
+      "old_mean_y": 1067.232,
+      "cut_mean_y": 1066.572
+    },
+    {
+      "frame": 13,
+      "old_p95": 23.281,
+      "cut_p95": 0.54,
+      "old_mean_y": 1040.284,
+      "cut_mean_y": 1039.874
+    },
+    {
+      "frame": 14,
+      "old_p95": 25.375,
+      "cut_p95": 0.502,
+      "old_mean_y": 1044.965,
+      "cut_mean_y": 1044.54
+    },
+    {
+      "frame": 15,
+      "old_p95": 25.887,
+      "cut_p95": 0.558,
+      "old_mean_y": 1042.976,
+      "cut_mean_y": 1042.538
+    },
+    {
+      "frame": 16,
+      "old_p95": 24.842,
+      "cut_p95": 0.425,
+      "old_mean_y": 1040.152,
+      "cut_mean_y": 1039.715
+    },
+    {
+      "frame": 17,
+      "old_p95": 24.708,
+      "cut_p95": 0.4,
+      "old_mean_y": 1041.963,
+      "cut_mean_y": 1041.5
+    },
+    {
+      "frame": 18,
+      "old_p95": 24.236,
+      "cut_p95": 0.383,
+      "old_mean_y": 1045.961,
+      "cut_mean_y": 1045.405
+    },
+    {
+      "frame": 19,
+      "old_p95": 23.83,
+      "cut_p95": 0.369,
+      "old_mean_y": 1052.293,
+      "cut_mean_y": 1051.64
+    },
+    {
+      "frame": 20,
+      "old_p95": 23.539,
+      "cut_p95": 0.379,
+      "old_mean_y": 1057.63,
+      "cut_mean_y": 1056.932
+    },
+    {
+      "frame": 21,
+      "old_p95": 23.032,
+      "cut_p95": 0.342,
+      "old_mean_y": 1060.026,
+      "cut_mean_y": 1059.36
+    },
+    {
+      "frame": 22,
+      "old_p95": 22.679,
+      "cut_p95": 0.395,
+      "old_mean_y": 1074.205,
+      "cut_mean_y": 1073.575
+    },
+    {
+      "frame": 23,
+      "old_p95": 22.866,
+      "cut_p95": 0.424,
+      "old_mean_y": 1086.968,
+      "cut_mean_y": 1086.271
+    },
+    {
+      "frame": 24,
+      "old_p95": 23.2,
+      "cut_p95": 0.472,
+      "old_mean_y": 1081.862,
+      "cut_mean_y": 1081.191
+    }
+  ]
+}

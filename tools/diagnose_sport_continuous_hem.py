@@ -110,7 +110,7 @@ def inspect(a,base,key,clip,prof,time,wind,states=None):
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--suite',choices=('zero','wind','sequence','all'),default='all')
+ parser.add_argument('--suite',choices=('zero','wind','sequence','stress','all'),default='all')
  args=parser.parse_args()
  a=d.load_gnm_asset()
  if not a['joint_morphs']:raise SystemExit('Use the verified morph-aware GNM pack')
@@ -124,6 +124,9 @@ def main():
  if args.suite in ('wind','all'):
   for clip,w in [('walk_cycle',default),('walk_cycle',strong),('pray_orans',raised)]:
    inspect(a,base,'athletic',clip,ps['athletic'],.36,w)
+ if args.suite in ('stress','all'):
+  for key in ('short_heavy','broad_muscular'):
+   inspect(a,base,key,'walk_cycle',ps[key],.36,strong)
  if args.suite in ('sequence','all'):
   states=({}, {})
   for frame in range(25):inspect(a,base,'athletic','walk_cycle',ps['athletic'],frame/24,strong,states)

@@ -1,0 +1,33 @@
+{
+  "scope": "Official morph-aware GNM local source; sha256 of little-endian uint32 indices and deterministic, synthetic float32 material positions (not model coordinates).",
+  "cases": [
+    {
+      "sleeve": 0,
+      "vertices": 3302,
+      "triangles": 6277,
+      "indices_sha256": "af7c1c2dbe7642dcdcb9f2f7bf7671fbd7becee6850de075943373be60328fe4",
+      "synthetic_xyz_sha256": "2096f48395d2cf84945f75303cc53ab155fc2a67fa7a6fc9c7760168b0e44e5e"
+    },
+    {
+      "sleeve": 0.22,
+      "vertices": 4215,
+      "triangles": 8117,
+      "indices_sha256": "cc4bf6a2b94b976a9dff59ddff18b2e9c5d19ed9e0eb6e7a3bb62027ac747857",
+      "synthetic_xyz_sha256": "c9ebe6b2648a21a3ccef51211e1a07cab77d928e21c772827624db2e6daa0380"
+    },
+    {
+      "sleeve": 0.55,
+      "vertices": 5391,
+      "triangles": 10469,
+      "indices_sha256": "0ee457650770d0779abf9129037a893f286123666a8ec60e0557a8eb35024bed",
+      "synthetic_xyz_sha256": "edae06c3ff52ba3281e1ad8762123785708521443e9d3ab66599deb1dfcf1cd8"
+    },
+    {
+      "sleeve": 1,
+      "vertices": 7564,
+      "triangles": 14817,
+      "indices_sha256": "3a625ea852a954ace0c8d5ee04729c15cfc8dfa16610beabb09b4c8f28a93f40",
+      "synthetic_xyz_sha256": "0348a579b03eb211ea6331071f8d06ac451881fb3d2b6ec292d85d7bffd00563"
+    }
+  ]
+}

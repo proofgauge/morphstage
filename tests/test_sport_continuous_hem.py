@@ -1,6 +1,8 @@
 """Display-only sport hem: synthetic material ring and optional real pack."""
 from pathlib import Path
 import sys
+import hashlib
+import json
 import numpy as np
 import pytest
 
@@ -59,3 +61,11 @@ def test_real_source_sleeve_changes_keep_exactly_one_hem(sleeve):
     p=build_plan(a,t,b)
     assert len(p["waist"])==80 and len(p["loop"])==131 and len(p["ext"])==27
     assert len(p["display_rows"])==len(np.unique(p["display_indices"]))
+    expected = next(row for row in json.loads((ROOT/"tests"/"fixtures"/"sport_continuous_hem_hashes.json").read_text())["cases"]
+                    if row["sleeve"]==sleeve)
+    for layer,phase in ((t,7),(b,28)):
+        ids=layer["sources"].astype(np.int64)
+        layer["posed"]=np.stack([(((ids*13+phase+c*123)%1024)-512)/256 for c in range(3)],axis=1).astype(np.float32)
+    xyz,idx=sport_hem_surface(a,w,[t,b])
+    assert hashlib.sha256(idx.astype("<u4").tobytes()).hexdigest()==expected["indices_sha256"]
+    assert hashlib.sha256(xyz.astype("<f4").tobytes()).hexdigest()==expected["synthetic_xyz_sha256"]

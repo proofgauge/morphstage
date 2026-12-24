@@ -66,9 +66,36 @@ be reused; current garment positions never enter the topology cache.
   object retained exact new mesh coordinates and triangle order, with
   unchanged physical top and exact existing lower garment.
 
+## Ordered motion and shape stress
+
+25 consecutive samples at 24 fps (0.0–1.0 s), with a single evolving
+wind and plant state, athletic walk, strength .8, gust .35, turbulence
+.25, direction 40°. All 25 poses had zero strict crossings, winding
+reversals and added 8/6-mm body/lower triangle-distance deficits.
+The 89 newly exposed faces were checked against actual triangles:
+1,325 body and 9,970 lower triangle pairs survived the distance AABB
+culls. All other pairs were bounded outside their check radius.
+Old contour p95 teeth ranged 21.875–25.887 mm; new 0.342–1.172 mm.
+The weighted mean height shifted -0.731 to -0.336 mm. This is a sequence
+of checked frames, not swept continuous collision detection between them.
+At .36 s, separate strong-wind broad-muscular and full short-heavy
+states passed the same local new-panel gates without declaring those
+complete bodies or outfits free of pre-existing issues. Smallest
+positive cut face in the eight zero states: 0.00124 mm². Sliver triangles
+are a potential issue for downstream remeshing, even without inversions.
+No new motion solver or filtering hides old gait issues.
+
+The change from the physical-wind parent to the implementation affects
+only Python's scene mesh hookup, Studio's displayed Humanoid and their
+new cut helpers, diagnostics, docs and tests. The underlying physical
+Python/Studio wardrobe, collision, wind and character files are
+identical Git blobs; no acceptance threshold was modified.
+
 ## Visual review and limits
 
-In the matched 1200×900 CPU Blender front comparison the right and
+In four matched 1200×900 CPU Blender renders (old/cut × front/side,
+24 samples; actual four-render elapsed 7 min 22.7 s), both silhouettes
+lose the sawtooth shadow. In the front view the right and
 central teeth and their sawtooth shadow disappear. The bottom edge
 still rises and falls in a broad curve; it is not a horizontal trim
 painted over the image.
@@ -96,6 +123,7 @@ Worst remaining faults, in order:
 ```sh
 python -m pytest tests/test_sport_continuous_hem.py
 python tools/diagnose_sport_continuous_hem.py --suite all
+node tools/diagnose_sport_continuous_hem_studio.cjs
 python tools/preview_sport_continuous_hem.py --out local-review/hem
 cd packages/studio
 npm run typecheck
