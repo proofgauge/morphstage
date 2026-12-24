@@ -6,7 +6,7 @@ const SIDES = ['left', 'right'] as const;
 const COLORS = { left: '#65caff', right: '#ffd179' };
 const exampleText = () => JSON.stringify(defaultRoutePreview(), null, 2);
 
-function RouteMap({ result, time }: { result: RoutePreview; time: number }) {
+export function RoutePreviewMap({ result, time }: { result: RoutePreview; time: number }) {
   const { route, plan, document } = result;
   const points = document.waypoints;
   const xs = points.map(p => p.x), zs = points.map(p => p.z);
@@ -26,7 +26,7 @@ function RouteMap({ result, time }: { result: RoutePreview; time: number }) {
     <svg role="img" aria-label="Top-down route planning preview with corridor and sole anchor points"
       viewBox={`${minX} ${-maxZ} ${maxX-minX} ${maxZ-minZ}`}
       style={{width:'100%', display:'block', background:'#111b24', border:'1px solid #647785', borderRadius:4}}>
-      <polyline points={points.map(p => `${p.x},${-p.z}`).join(' ')}
+      <polyline data-layer="corridor" points={points.map(p => `${p.x},${-p.z}`).join(' ')}
         fill="none" stroke="#374b5a" strokeWidth={document.width_m}
         strokeLinejoin="round" strokeLinecap="round" />
       <polyline points={points.map(p => `${p.x},${-p.z}`).join(' ')}
@@ -36,16 +36,16 @@ function RouteMap({ result, time }: { result: RoutePreview; time: number }) {
       {points.map((p,i) => <rect key={i} x={p.x-marker/2} y={-p.z-marker/2}
         width={marker} height={marker} fill={p.stop || (p.hold_s ?? 0)>0 ? '#e5a8dc' : '#a1adb6'} />)}
       {record && <>
-        {SIDES.map(side => <circle key={side} cx={record.initial[side].position[0]}
+        {SIDES.map(side => <circle data-layer="initial-anchor" key={side} cx={record.initial[side].position[0]}
           cy={-record.initial[side].position[2]} r={marker*.65} fill={COLORS[side]} opacity={.65} />)}
-        {record.events.map((event,i)=><circle key={i} cx={event.target.position[0]}
+        {record.events.map((event,i)=><circle data-layer="touchdown-anchor" key={i} cx={event.target.position[0]}
           cy={-event.target.position[2]} r={marker*.65} fill={COLORS[event.side]} opacity={.65} />)}
       </>}
       {feet && SIDES.map(side => {
         const foot = feet[side];
         const ref = foot.state === 'stance' ? foot.anchor : foot.target;
         if (!ref) return null;
-        return <circle key={side} cx={ref.position[0]} cy={-ref.position[2]}
+        return <circle data-layer={foot.state==='stance'?'current-anchor':'swing-target'} key={side} cx={ref.position[0]} cy={-ref.position[2]}
           r={marker*1.6} stroke={COLORS[side]} strokeWidth="2" vectorEffect="non-scaling-stroke"
           fill={foot.state==='stance' ? COLORS[side] : 'none'} />;
       })}
@@ -96,7 +96,7 @@ export function RoutePlanningPreview() {
           {result.plan?'Anchor schedule found / 足配置案あり':'No bounded anchor plan / 足配置未成立'}
         </p>
         {result.reason && <p className="hint">{result.reason}（道路参考線のみ。人体が歩けるとは限りません。）</p>}
-        <RouteMap result={result} time={time} />
+        <RoutePreviewMap result={result} time={time} />
         <p className="hint">灰色の帯＝平面道路幅、緑＝計画経路、白＝中心位置の目安、<span style={{color:COLORS.left}}>青＝左足</span>、<span style={{color:COLORS.right}}>黄＝右足</span>。太円＝支持位置、空円＝次の目標（足の実形状・移動軌跡ではありません）。</p>
         <label htmlFor="route-preview-time">Preview time {sample.time_s.toFixed(2)} / {result.route.duration_s.toFixed(2)} s</label>
         <input id="route-preview-time" type="range" min={0} max={result.route.duration_s}
