@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -10,6 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "blender"))
 
+from lib.orient import apply_orient_and_plant  # noqa: E402
 from lib.plant import plant_locomotion, shift_xyz  # noqa: E402
 
 
@@ -69,3 +71,47 @@ def test_missing_stance_candidates_do_not_invent_or_reuse_a_contact():
 def test_stance_requires_corresponding_vertices():
     with pytest.raises(ValueError, match="vertices must match"):
         plant_locomotion(BIND, BIND[:3], "walk", 0.0, "mismatch")
+
+
+@pytest.mark.parametrize(("support", "period"), [("walk", 1.08), ("run", 0.70)])
+def test_forward_seek_into_same_side_does_not_reuse_previous_stride(support, period):
+    key = f"synthetic-seek-{support}"
+    plant_locomotion(BIND, BIND, support, 0.0, key)
+    moving = shift_xyz(BIND, (0.2, 0, 0.3))
+    np.testing.assert_allclose(plant_locomotion(moving, BIND, support, 0.1, key), (-0.2, -0.008, -0.3), atol=1e-6)
+    # The same side in a later stride is not the same support interval.
+    seek = shift_xyz(BIND, (0.5, 0, 0.9))
+    np.testing.assert_allclose(plant_locomotion(seek, BIND, support, period + 0.1, key), (0, -0.008, 0), atol=1e-6)
+    next_pose = shift_xyz(seek, (0.1, 0, 0.2))
+    np.testing.assert_allclose(plant_locomotion(next_pose, BIND, support, period + 0.2, key), (-0.1, -0.008, -0.2), atol=1e-6)
+    np.testing.assert_allclose(plant_locomotion(moving, BIND, support, 0.1, key), (0, -0.008, 0), atol=1e-6)
+
+
+def test_blender_nonwalking_frame_clears_only_its_own_stance_anchor():
+    # Run the actual orientation/plant adapter on independent points and
+    # triangles. The other character's state must remain planted.
+    def frame(body, support, time, key):
+        evaluated = {
+            "pose": SimpleNamespace(support=support, orient=np.zeros(3)),
+            "asset": {
+                "manifest": {"jointNames": ["hips"]},
+                "positions": BIND,
+                "indices": np.array([0, 1, 2, 3, 4, 5], dtype=np.int32),
+            },
+            "joints": np.array([[0, 0.9, 0]], dtype=np.float32),
+            "body": body,
+            "hair": np.empty((0, 3), dtype=np.float32),
+            "beard": np.empty((0, 3), dtype=np.float32),
+            "layers": [],
+            "id": key,
+            "time": time,
+        }
+        return apply_orient_and_plant(evaluated)["body"]
+
+    first = frame(BIND, "walk", 0.0, "synthetic-reset-A")
+    frame(BIND, "walk", 0.0, "synthetic-reset-B")
+    moved = shift_xyz(BIND, (0.4, 0, 0.3))
+    np.testing.assert_allclose(frame(moved, "stand", 0.1, "synthetic-reset-A"), moved, atol=1e-6)
+    resumed = frame(moved, "walk", 0.2, "synthetic-reset-A")
+    np.testing.assert_allclose(resumed, shift_xyz(moved, (0, -0.008, 0)), atol=1e-6)
+    np.testing.assert_allclose(frame(moved, "walk", 0.2, "synthetic-reset-B"), first, atol=1e-6)
