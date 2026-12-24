@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
+import { actorEyeAsset, applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
 import { eyeMaterialGroups } from '../gnm/eyeMaterials';
 import { skinSurface } from '../gnm/skinReflectance';
 import { forwardKinematics, linearBlendSkin, recomputeNormals, skinNormals } from '../gnm/lbs';
@@ -154,7 +154,9 @@ export function Humanoid(props: HumanoidProps) {
     };
   }, [parts]);
 
+  const actor = useMemo(() => asset ? actorEyeAsset(asset, props.morphs) : null, [asset, props.morphs]);
   useFrame(() => {
+    const asset = actor;
     if (!asset || !parts) return;
     const t = props.playing || props.clip !== 'none' ? props.time : 0;
     let pose = evaluateAnimation(props.clip, t, props.sequence, props.posture, props.gait, props.pose);
