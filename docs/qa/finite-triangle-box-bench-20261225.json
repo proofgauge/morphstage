@@ -1,0 +1,117 @@
+{
+  "box_height_mm": "10",
+  "box_top_start_mm": "-10",
+  "box_xy_rect_mm": [
+    "-5",
+    "5",
+    "40",
+    "47"
+  ],
+  "controls": "disjoint/identity/quadratic interior minimum/fixed anchors PASS",
+  "fixed_vertices": [
+    0,
+    1
+  ],
+  "fixture_length_area_ratio_upper": "27/25",
+  "gap_mm": "8",
+  "moving_vertex": 2,
+  "negative_box_top_end_mm": "12",
+  "negative_support_trial": {
+    "area_sq_ratio_range": [
+      "1",
+      "89/64"
+    ],
+    "edge_sq_ratio_ranges": {
+      "0-1": [
+        "1",
+        "1"
+      ],
+      "0-2": [
+        "1",
+        "21/16"
+      ],
+      "1-2": [
+        "1",
+        "21/16"
+      ]
+    },
+    "lift_mm": "75/2",
+    "min_apex_weight": "8/15",
+    "polygon_vertices": 6,
+    "status": "SUPPORT_CANDIDATE_REJECTED_MATERIAL",
+    "support_gap_lower_bound_mm": "8"
+  },
+  "negative_true_finite_obstacle_proof": {
+    "max_allowed_sq_ratio": "729/625",
+    "minimum_necessary_apex_lift_mm": "200/7",
+    "necessary_area_sq_ratio": "541/441",
+    "necessary_edge_sq_ratio": {
+      "0-2": "521/441",
+      "1-2": "521/441"
+    },
+    "status": "INFEASIBLE_FIXED_XY_ANCHOR_MODEL",
+    "witness_xy_mm": [
+      "0",
+      "42"
+    ]
+  },
+  "positive": {
+    "area_sq_ratio_range": [
+      "1",
+      "73/64"
+    ],
+    "edge_sq_ratio_ranges": {
+      "0-1": [
+        "1",
+        "1"
+      ],
+      "0-2": [
+        "1",
+        "89/80"
+      ],
+      "1-2": [
+        "1",
+        "89/80"
+      ]
+    },
+    "lift_mm": "45/2",
+    "min_apex_weight": "8/15",
+    "polygon_vertices": 6,
+    "status": "CERTIFIED_CANDIDATE",
+    "support_gap_lower_bound_mm": "8"
+  },
+  "positive_box_top_end_mm": "4",
+  "scope": "restricted fixed-XY triangle + vertical finite box; ours; mm",
+  "seconds": 0.05002854299891624,
+  "seven_sample_counterexample": {
+    "actual_triangle_box_gap_mm": "0",
+    "all_7_true_point_clear": true,
+    "interior_witness_mm": [
+      "22",
+      "17",
+      "0"
+    ],
+    "min_7_gap_mm": 17.104255480889996,
+    "min_7_gap_sq_mm2": "2633/9"
+  },
+  "temporal_counterexample": {
+    "continuous_safe": false,
+    "endpoint_gap_mm": 10,
+    "first_offset_boundary_t_fraction": "1/15",
+    "middle_intersection_t_fraction": "1/2"
+  },
+  "triangle_xy_mm": [
+    [
+      "-30",
+      "0"
+    ],
+    [
+      "30",
+      "0"
+    ],
+    [
+      "0",
+      "60"
+    ]
+  ]
+}
