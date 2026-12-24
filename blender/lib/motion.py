@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .shoulder_proxy import bounded, finite, shoulder_drive
+
 CLIP_ALIASES = {
     "walk_cycle": "walk",
     "turntable": "idle",
@@ -99,6 +101,7 @@ class BodyPose:
     orient: np.ndarray = field(default_factory=lambda: np.zeros(3, dtype=np.float32))
     support: str = "stand"
     expression: dict[str, float] = field(default_factory=dict)
+    continuous_contact: bool = False
 
     def joint(self, name: str) -> JointPose:
         if name not in self.joints:
@@ -212,6 +215,11 @@ def _lerp_keys(u: float, keys: list[tuple[float, float]]) -> float:
 # and positive for heel-up plantarflexion on this GNM rig.
 _WALK_LEG = [(0.0, 20.0), (0.10, 16.0), (0.30, 4.0), (0.48, -8.0), (0.62, -16.0), (0.76, 8.0), (0.90, 18.0), (1.0, 20.0)]
 _WALK_KNEE = [(0.0, 5.0), (0.10, 16.0), (0.30, 7.0), (0.48, 26.0), (0.62, 40.0), (0.76, 68.0), (0.90, 24.0), (1.0, 5.0)]
+# Experimental ordinary-walk profile. Keep late-stance knee quieter and move
+# the thigh into forward recovery earlier; do not flatten the ankle/toe roll.
+# Specialized gait and run retain their existing curves.
+_WALK_RECOVERY_LEG = [(0.0, 20.0), (0.10, 16.0), (0.30, 4.0), (0.48, -8.0), (0.55, -12.0), (0.62, -5.0), (0.76, 18.0), (0.90, 18.0), (1.0, 20.0)]
+_WALK_RECOVERY_KNEE = [(0.0, 5.0), (0.10, 16.0), (0.30, 7.0), (0.48, 12.0), (0.55, 20.0), (0.62, 36.0), (0.76, 58.0), (0.90, 24.0), (1.0, 5.0)]
 _WALK_FOOT = [(0.0, -14.0), (0.10, -3.0), (0.30, 1.0), (0.48, 10.0), (0.62, 18.0), (0.76, -8.0), (0.90, -14.0), (1.0, -14.0)]
 _WALK_TOE = [(0.0, -6.0), (0.30, 0.0), (0.48, 8.0), (0.62, 16.0), (0.80, 2.0), (1.0, -6.0)]
 _RUN_LEG = [(0.0, 28.0), (0.12, 18.0), (0.32, 2.0), (0.46, -16.0), (0.58, -26.0), (0.74, -4.0), (0.90, 20.0), (1.0, 28.0)]
@@ -233,9 +241,9 @@ def locomotion_travel(clip: str, time: float) -> tuple[float, float]:
     return 0.0, 0.0
 
 
-def _apply_leg(pose: BodyPose, side: str, u: float, run: bool) -> None:
-    leg = _RUN_LEG if run else _WALK_LEG
-    knee = _RUN_KNEE if run else _WALK_KNEE
+def _apply_leg(pose: BodyPose, side: str, u: float, run: bool, recovery: bool = False) -> None:
+    leg = _RUN_LEG if run else (_WALK_RECOVERY_LEG if recovery else _WALK_LEG)
+    knee = _RUN_KNEE if run else (_WALK_RECOVERY_KNEE if recovery else _WALK_KNEE)
     foot = _RUN_FOOT if run else _WALK_FOOT
     pose.joint(f"{side}_leg").flex = _lerp_keys(u, leg)
     pose.joint(f"{side}_knee").flex = _lerp_keys(u, knee)
@@ -243,13 +251,13 @@ def _apply_leg(pose: BodyPose, side: str, u: float, run: bool) -> None:
     pose.joint(f"{side}_toe_base").flex = _lerp_keys(u, _WALK_TOE) * (1.15 if run else 1.0)
 
 
-def _gait(t: float, run: bool = False) -> BodyPose:
+def _gait(t: float, run: bool = False, recovery: bool = False, continuous_contact: bool = False) -> BodyPose:
     pose = empty_pose()
     period = RUN_PERIOD if run else WALK_PERIOD
     step = RUN_STEP if run else WALK_STEP
     phase = (t / period) % 1.0
-    _apply_leg(pose, "left", phase, run)
-    _apply_leg(pose, "right", phase + 0.5, run)
+    _apply_leg(pose, "left", phase, run, recovery)
+    _apply_leg(pose, "right", phase + 0.5, run, recovery)
     # Arms and shoulders counter-rotate against the legs and pelvis.
     left_swing = math.sin(phase * math.pi * 2.0)
     arm = 34.0 if run else 20.0
@@ -269,15 +277,23 @@ def _gait(t: float, run: bool = False) -> BodyPose:
     bob = 0.5 - 0.5 * math.cos(phase * math.pi * 4.0)
     pose.root[1] = (-0.016 if run else -0.010) + (0.028 if run else 0.018) * bob
     stance_left = phase < 0.5
-    pose.root[0] = (-0.028 if stance_left else 0.028) * (0.55 + 0.45 * math.sin((phase % 0.5) / 0.5 * math.pi))
-    pose.joint("hips").roll = (-4.2 if stance_left else 4.2)
+    if continuous_contact and not run:
+        # Smooth the weight transfer around the half-cycle boundary, retaining
+        # the prior peak amplitudes and anticipating the next support.
+        transfer = -math.sin(phase * math.tau + math.pi / 6)
+        pose.root[0] = 0.028 * transfer
+        pose.joint("hips").roll = 4.2 * transfer
+        pose.continuous_contact = True
+    else:
+        pose.root[0] = (-0.028 if stance_left else 0.028) * (0.55 + 0.45 * math.sin((phase % 0.5) / 0.5 * math.pi))
+        pose.joint("hips").roll = (-4.2 if stance_left else 4.2)
     pose.root[2] = (step / (period * 0.5)) * max(0.0, t)
     pose.support = "run" if run else "walk"
     return pose
 
 
 def pose_walk(t: float) -> BodyPose:
-    return _gait(t, False)
+    return _gait(t, recovery=True, continuous_contact=True)
 
 
 def pose_run(t: float) -> BodyPose:
@@ -608,7 +624,7 @@ def pose_limp(t: float, gait: dict | None = None) -> BodyPose:
     bias = float(gait.get("limp_bias", 0.62))
     drop = float(gait.get("hip_drop", 0.5))
     compensate = float(gait.get("stride_compensation", 0.55))
-    pose = pose_walk(t)
+    pose = _gait(t)
     weak = "left" if side == "left" else "right"
     strong = "right" if weak == "left" else "left"
     phase = math.sin(_cycle(t, WALK_PERIOD))
@@ -633,7 +649,7 @@ def pose_limp(t: float, gait: dict | None = None) -> BodyPose:
 def pose_walk_cane(t: float, gait: dict | None = None) -> BodyPose:
     incoming = dict(gait or {})
     gait = resolve_gait(incoming, force_limp=incoming.get("limp_side", "none") not in {None, "none"})
-    pose = pose_limp(t, gait) if gait.get("limp_side", "none") != "none" else pose_walk(t)
+    pose = pose_limp(t, gait) if gait.get("limp_side", "none") != "none" else _gait(t)
     hand = gait.get("cane_hand", "right")
     phase = math.sin(_cycle(t, WALK_PERIOD))
     plant = 0.5 + 0.5 * (phase if hand == "right" else -phase)
@@ -655,6 +671,7 @@ def clone_pose(pose: BodyPose) -> BodyPose:
         root=pose.root.copy(),
         orient=pose.orient.copy(),
         support=pose.support,
+        continuous_contact=pose.continuous_contact,
         expression=dict(pose.expression),
     )
     return cloned
@@ -724,15 +741,17 @@ def canonical_clip(name: str) -> str:
     return CLIP_ALIASES.get(name, name)
 
 
-def evaluate_clip(name: str, time: float, gait: dict | None = None) -> BodyPose:
+def evaluate_clip(name: str, time: float, gait: dict | None = None, *, contact_experiment: bool = True) -> BodyPose:
     key = canonical_clip(name)
     if key == "limp":
         return pose_limp(time, gait)
     if key == "walk_cane":
         return pose_walk_cane(time, gait)
     fn = POSE_FNS.get(key, pose_idle)
-    pose = fn(time)
+    pose = _gait(time) if key == "walk" and not contact_experiment else fn(time)
     if gait and gait.get("limp_side", "none") != "none" and key in {"walk", "run"}:
+        if key == "walk":
+            pose = _gait(time)
         limp = pose_limp(time, gait)
         pose = blend_poses(pose, limp, float(gait.get("limp_bias", 0.5)))
     return pose
@@ -775,13 +794,36 @@ def apply_spine_coupling(pose: BodyPose) -> BodyPose:
     return pose
 
 
-def apply_scapulohumeral(pose: BodyPose, onset: float = 30.0, ratio: float = 0.33) -> BodyPose:
+def apply_scapulohumeral(
+    pose: BodyPose, onset: float = 30.0, ratio: float = 0.33, *,
+    joint_names: list[str] | None = None,
+    bind: np.ndarray | None = None,
+    rom: dict | None = None,
+    overrides: dict | None = None,
+) -> BodyPose:
+    ratio = bounded(ratio, 0.0, 1.0, 0.33)
     for side in ("left", "right"):
-        arm = pose.joint(f"{side}_arm")
-        elevation = max(0.0, arm.flex - onset)
-        clav = pose.joint(f"{side}_shoulder")
-        clav.roll += ratio * elevation * 0.35
-        clav.flex += ratio * elevation * 0.25
+        arm_name, shoulder_name = f"{side}_arm", f"{side}_shoulder"
+        arm = pose.joint(arm_name)
+        limits = (rom or {}).get(arm_name, {})
+        angles = []
+        for axis in ("flex", "yaw", "roll"):
+            limit = limits.get(axis)
+            value = finite(getattr(arm, axis))
+            if limit and len(limit) == 2 and all(math.isfinite(v) for v in limit) and limit[0] <= limit[1]:
+                value = bounded(value, limit[0], limit[1])
+            angles.append(value)
+        direction = None
+        if bind is not None and joint_names and arm_name in joint_names and f"{side}_elbow" in joint_names:
+            direction = bind[joint_names.index(f"{side}_elbow")] - bind[joint_names.index(arm_name)]
+        elevation = shoulder_drive(angles, SIGN[arm_name], direction, onset)
+        clav = pose.joint(shoulder_name)
+        authored = (overrides or {}).get(shoulder_name, {})
+        # An explicit shoulder axis is authored control, not an additive pose.
+        if "roll" not in authored:
+            clav.roll = finite(clav.roll) + ratio * elevation * 0.35
+        if "flex" not in authored:
+            clav.flex = finite(clav.flex) + ratio * elevation * 0.25
     return pose
 
 
@@ -809,18 +851,18 @@ def sample_sequence(sequence: list[dict], time: float, gait: dict | None = None)
     if not sequence:
         return pose_idle(time)
     cursor = 0.0
-    current = evaluate_clip(sequence[0].get("clip", "idle"), time, gait)
+    current = evaluate_clip(sequence[0].get("clip", "idle"), time, gait, contact_experiment=False)
     for i, item in enumerate(sequence):
         duration = float(item.get("duration", 1.0))
         blend = float(item.get("blend", 0.35))
         start = cursor
         end = cursor + duration
         local_t = time - start
-        pose = evaluate_clip(item.get("clip", "idle"), max(0.0, local_t), gait)
+        pose = evaluate_clip(item.get("clip", "idle"), max(0.0, local_t), gait, contact_experiment=False)
         if i == 0:
             current = pose
         else:
-            prev = evaluate_clip(sequence[i - 1].get("clip", "idle"), max(0.0, time - (start - float(sequence[i - 1].get("duration", 1.0)))), gait)
+            prev = evaluate_clip(sequence[i - 1].get("clip", "idle"), max(0.0, time - (start - float(sequence[i - 1].get("duration", 1.0)))), gait, contact_experiment=False)
             if local_t < blend:
                 current = blend_poses(prev, pose, local_t / max(blend, 1e-4))
             else:
@@ -909,12 +951,15 @@ def balance_root(pose: BodyPose, posed_joints: np.ndarray, joint_names: list[str
     return shift
 
 
-def solve_pose(asset: dict, pose: BodyPose) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, float]]:
+def solve_pose(asset: dict, pose: BodyPose, *, overrides: dict | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, float]]:
     rig = asset["rig"]
-    pose = apply_spine_coupling(pose)
-    pose = apply_scapulohumeral(pose, rig["scapulohumeral"]["onset_deg"], rig["scapulohumeral"]["ratio"])
-    pose = apply_rom(pose, rig["rom"])
     names = asset["manifest"]["jointNames"]
+    pose = apply_spine_coupling(pose)
+    pose = apply_scapulohumeral(
+        pose, rig["scapulohumeral"]["onset_deg"], rig["scapulohumeral"]["ratio"],
+        joint_names=names, bind=asset["joint_bind"], rom=rig["rom"], overrides=overrides,
+    )
+    pose = apply_rom(pose, rig["rom"])
     local = pose_to_local_eulers(pose, names)
     from .lbs import forward_kinematics
 
@@ -1092,6 +1137,10 @@ def evaluate_animation(scene_anim: dict, time: float, motion_root: Path | None =
             pose = sample_sequence(sequence, loop_t, scene_anim.get("gait"))
     if pose is None:
         pose = evaluate_clip(scene_anim.get("clip", "idle"), time, scene_anim.get("gait"))
+    else:
+        # A sequence or authored source has its own time origin. Do not use
+        # the direct ordinary-walk contact history with its global clock.
+        pose.continuous_contact = False
     pose = apply_posture(pose, scene_anim.get("posture"))
     pose = apply_joint_overrides(pose, scene_anim.get("pose"))
     jaw = scene_anim.get("jaw_open")
