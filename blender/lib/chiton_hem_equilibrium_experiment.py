@@ -160,21 +160,29 @@ def coarse_hem_initial(rest, indices, pre, pins, frame: BodyTick, checkpoint=Non
     def inspect(sweep):
         rows.cloth.x = rows.positions()
         out = feasibility_report(rows.cloth, frame, pre)
+        same = rows.tracked & (rows.row_of[rows.cloth.i] == rows.row_of[rows.cloth.j])
+        before = np.linalg.norm(rows.base[rows.cloth.i[same]] - rows.base[rows.cloth.j[same]], axis=1)
+        after = np.linalg.norm(rows.cloth.x[rows.cloth.i[same]] - rows.cloth.x[rows.cloth.j[same]], axis=1)
         out.update(sweep=sweep, trust_bound_m=rows.bound, contact_step_cap_m=rows.step_cap,
                    blocked_horizontal_contacts=blocked,
                    maximum_row_offset_m=float(np.linalg.norm(rows.offset, axis=1).max()),
-                   maximum_row_vertical_offset_m=float(np.abs(rows.offset[:, 1]).max()))
+                   maximum_row_vertical_offset_m=float(np.abs(rows.offset[:, 1]).max()),
+                   max_same_row_length_delta_m=float(np.max(np.abs(after - before))))
+        out["coarse_trust_gate"] = bool(out["maximum_row_offset_m"] <= rows.bound + 1e-12
+                                        and out["maximum_row_vertical_offset_m"] == 0
+                                        and out["max_same_row_length_delta_m"] <= 1e-12)
         history.append(out)
         if checkpoint:
             checkpoint(out)
-        return out["material_hem_body_gate"]
+        return out["material_hem_body_gate"] and out["coarse_trust_gate"]
 
     if inspect(0):
         return rows.positions(), history, True
     for sweep in range(1, COARSE_SWEEPS + 1):
         rows.offset *= 1 - RETURN_GAIN
         rows.regularize_offset()
-        rows.offset[:, 1] = 0
+        free_rows = np.arange(rows.fixed, rows.rows)
+        rows._apply(free_rows, np.zeros((len(free_rows), 3), dtype=np.float64))
         count, knees, projection, blocked = rows.project_horizontal(surface, low, high, frame.knee_region)
         rows.cloth.last = dict(contacts=count, knee_contacts=knees, knee_projection_m=projection)
         rows.limit_horizontal()
