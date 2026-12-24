@@ -261,12 +261,38 @@ def rig_proxy(joints, names, side):
     }
 
 
+def _same_numeric_bytes(a, b):
+    return (isinstance(a, np.ndarray) and isinstance(b, np.ndarray)
+            and a.shape == b.shape and a.dtype == b.dtype and a.tobytes() == b.tobytes())
+
+
+def require_asset_correspondence(cases):
+    """One source pack and exactly the same actor bind in all measured poses.
+
+    An ocular-morph actor can be a shallow runtime view of the shared source
+    pack. Require identity of EVERY non-bind source object; equal names, counts
+    or checksums alone cannot authorize measurements against a different pack.
+    Also check the captured bind snapshots, so neither changed body/eye pivots
+    nor an in-place bind edit between poses can masquerade as correspondence.
+    """
+    reference = cases["idle"]
+    source = reference["evaluated"]["asset"]
+    reference_bind = source["joint_bind"]
+    expected_capture = np.asarray(reference_bind, dtype=np.float64)
+    for case in cases.values():
+        asset = case["evaluated"]["asset"]
+        if (set(source) != set(asset)
+                or any(source[key] is not asset[key] for key in source if key != "joint_bind")
+                or not _same_numeric_bytes(reference_bind, asset["joint_bind"])
+                or not _same_numeric_bytes(expected_capture, case["bind_joints"])):
+            raise ValueError("Asset correspondence across poses is not established")
+    return source
+
+
 def summarize(cases, time):
     reference = cases["idle"]
-    asset = reference["evaluated"]["asset"]
+    asset = require_asset_correspondence(cases)
     names = asset["manifest"]["jointNames"]
-    if any(case["evaluated"]["asset"] is not asset for case in cases.values()):
-        raise ValueError("Asset correspondence across poses is not established")
     source_sets = {clip: set(case["sources"].tolist()) for clip, case in cases.items()}
     edge_sets = {clip: source_edges(case) for clip, case in cases.items()}
     common_ids = np.asarray(sorted(set.intersection(*source_sets.values())), dtype=np.int64)
