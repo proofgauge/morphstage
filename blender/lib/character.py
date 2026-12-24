@@ -9,10 +9,12 @@ from .orient import apply_orient_and_plant, orient_points
 from .collide import couple_shell_wind, resolve_garment_collisions
 from .wardrobe import build_beard, build_hair, build_wardrobe, plant_staff, resolve_wardrobe, skin_layer
 from .weather import darken_hex, rain_streaks, resolve_weather, wet_surface, wind_damp_factor
-from .wind import apply_wind_to_cards, apply_wind_to_garment, body_velocity, resolve_wind, wind_vector
+from .wind import apply_wind_to_cards, apply_wind_to_garment, sample_root_velocity, resolve_wind, wind_vector
 
 
 _ASSET = None
+# Backward compatibility for the opt-in motion diagnostics that isolate this
+# name. Wind no longer reads or writes prior evaluation state.
 _WIND_STATE: dict[str, tuple] = {}
 
 
@@ -79,16 +81,13 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     wind = resolve_wind(scene)
     weather = resolve_weather(scene, time)
     key = str(character.get("id") or "hero")
-    prev_root, prev_time = _WIND_STATE.get(key, (None, None))
-    # A repeated or rewound timestamp is a new evaluation, not a 0.1 ms leap.
-    if prev_time is None or time <= prev_time + 1e-6:
-        velocity = np.zeros(3, dtype=np.float32)
-    else:
-        velocity = body_velocity(prev_root, pose.root, time - prev_time)
-        speed = float(np.linalg.norm(velocity))
-        if speed > 3.0:
-            velocity *= 3.0 / speed
-    _WIND_STATE[key] = (pose.root.copy(), time)
+    # Evaluate the authored motion at a fixed neighboring time. Repeated,
+    # rewound or skipped frames now have the same apparent wind at the same
+    # time; the separate planting state still needs its own continuity tests.
+    velocity = sample_root_velocity(
+        lambda t: evaluate_animation(animation, t, motion_root=_repo_root()).root,
+        time, pose.root,
+    )
     force = wind_vector(wind, time, velocity)
     damp = wind_damp_factor(weather["wetness"], wardrobe["fabric"])
     force = force * damp
