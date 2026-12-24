@@ -1,0 +1,1048 @@
+{
+  "diagnostics": [
+    {
+      "pool_id": 2013,
+      "status": "proposed_same_source_angle_and_exact_finite_preflight",
+      "first_length_m": 0.00017832878510704565,
+      "design_first_link_m": 0.00017832878510704565,
+      "required_angle_deg": 31.340097343446317,
+      "current_angle_deg": 21.813857674829084,
+      "before": {
+        "source": {
+          "face_index": 11203,
+          "source_face": true,
+          "shared_source_vertices": 3,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.008691270804983595,
+          "projected_inside": false,
+          "squared_distance_exact": "3640256949290889462389667810558453065/2314155828979559130558196782669248357042487296",
+          "exact_gap_um": 12.435847590622625,
+          "tag": "safe"
+        },
+        "nearest": {
+          "face_index": 20745,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "face"
+          ],
+          "degenerate": false,
+          "projected_bary_min": 0.006984118140439754,
+          "projected_inside": true,
+          "squared_distance_exact": "415132213736486128585974539280803665742256601/947035830979332299024818763121761422846623602115084288",
+          "exact_gap_um": -6.288919888659567,
+          "tag": "collision"
+        },
+        "adjacent_edges": [
+          {
+            "face_index": 11265,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "vertex"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.811916197576867,
+            "projected_inside": false,
+            "squared_distance_exact": "348226782868217811549548718489/20769187434139310514121985316880384",
+            "exact_gap_um": 4067.4671659607748,
+            "tag": "safe"
+          },
+          {
+            "face_index": 20745,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.006984118140439754,
+            "projected_inside": true,
+            "squared_distance_exact": "415132213736486128585974539280803665742256601/947035830979332299024818763121761422846623602115084288",
+            "exact_gap_um": -6.288919888659567,
+            "tag": "collision"
+          },
+          {
+            "face_index": 23613,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "edge"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.1410515569637453,
+            "projected_inside": false,
+            "squared_distance_exact": "139444650009074147898705569341511858369/548008482104108906232626582778150548605501440",
+            "exact_gap_um": 477.2117051800692,
+            "tag": "safe"
+          }
+        ],
+        "all_exact_candidates": 13,
+        "broadphase_n": 2,
+        "incident_n": 13,
+        "bad_faces": [
+          {
+            "face_index": 20745,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.006984118140439754,
+            "projected_inside": true,
+            "squared_distance_exact": "415132213736486128585974539280803665742256601/947035830979332299024818763121761422846623602115084288",
+            "exact_gap_um": -6.288919888659567,
+            "tag": "collision"
+          }
+        ],
+        "exact_all_safe": false,
+        "strict_point_tag": "collision",
+        "strict_point_gap_um": -6.288919888659573,
+        "point_guard_um": 0.10099999999999999
+      },
+      "predicted": {
+        "source": {
+          "face_index": 11203,
+          "source_face": true,
+          "shared_source_vertices": 3,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.00781981864237061,
+          "projected_inside": false,
+          "squared_distance_exact": "4036356885083257561312928613648535153/2314155828979559130558196782669248357042487296",
+          "exact_gap_um": 14.537947259327984,
+          "tag": "safe"
+        },
+        "nearest": {
+          "face_index": 20745,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "face"
+          ],
+          "degenerate": false,
+          "projected_bary_min": 0.006240684082409154,
+          "projected_inside": true,
+          "squared_distance_exact": "793827367219774207027794751491155080951890625/947035830979332299024818763121761422846623602115084288",
+          "exact_gap_um": 1.726378064217414,
+          "tag": "safe"
+        },
+        "adjacent_edges": [
+          {
+            "face_index": 11265,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "vertex"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.8120042080209373,
+            "projected_inside": false,
+            "squared_distance_exact": "87149514337149308417078129749/5192296858534827628530496329220096",
+            "exact_gap_um": 4069.6494363091933,
+            "tag": "safe"
+          },
+          {
+            "face_index": 20745,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.006240684082409154,
+            "projected_inside": true,
+            "squared_distance_exact": "793827367219774207027794751491155080951890625/947035830979332299024818763121761422846623602115084288",
+            "exact_gap_um": 1.726378064217414,
+            "tag": "safe"
+          },
+          {
+            "face_index": 23613,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "edge"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.1400257783701101,
+            "projected_inside": false,
+            "squared_distance_exact": "183245225880929272538126027539970336723/730677976138811874976835443704200731474001920",
+            "exact_gap_um": 473.5616162921623,
+            "tag": "safe"
+          }
+        ],
+        "all_exact_candidates": 13,
+        "broadphase_n": 3,
+        "incident_n": 13,
+        "bad_faces": [],
+        "exact_all_safe": true,
+        "strict_point_tag": "safe",
+        "strict_point_gap_um": 1.7263780642174174,
+        "point_guard_um": 0.10099999999999999
+      },
+      "predicted_first_link": {
+        "radius_spans": [
+          1,
+          0,
+          0
+        ],
+        "prox_events": [
+          0,
+          0,
+          0
+        ],
+        "mid_events": [
+          0,
+          0,
+          0
+        ],
+        "root_storage_crossings_um": [],
+        "root_other_hits": [],
+        "root_source_status": "outward",
+        "negative_dense_signed": 0,
+        "centerline_uncertain": 0,
+        "centerline_intersection_spans": 0,
+        "centerline_min_signed_m": 0.00009520773745919087,
+        "first_bad": null,
+        "worst": null,
+        "source_departure_dot": 0.00009275182578668933
+      },
+      "old_face_projection_HOLD": true,
+      "first_control_shift_mm": 0.5415298240902409
+    },
+    {
+      "pool_id": 4708,
+      "status": "proposed_same_source_angle_and_exact_finite_preflight",
+      "first_length_m": 0.00017963661575840778,
+      "design_first_link_m": 0.00017963661575840778,
+      "required_angle_deg": 30.946992286600054,
+      "current_angle_deg": 21.558332793552328,
+      "before": {
+        "source": {
+          "face_index": 11204,
+          "source_face": true,
+          "shared_source_vertices": 3,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.0056424282214527525,
+          "projected_inside": false,
+          "squared_distance_exact": "105376827949146991125482862987869969/72060418024333195867677399899833470581473280",
+          "exact_gap_um": -0.3554744527862756,
+          "tag": "collision"
+        },
+        "nearest": {
+          "face_index": 23613,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "face"
+          ],
+          "degenerate": false,
+          "projected_bary_min": 0.004943469165774605,
+          "projected_inside": true,
+          "squared_distance_exact": "40694878380748153028477880893607346421169/46876288485069700452342384679943991532819144769536",
+          "exact_gap_um": -9.131922160965503,
+          "tag": "collision"
+        },
+        "adjacent_edges": [
+          {
+            "face_index": 23067,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "vertex"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.7277758036613409,
+            "projected_inside": false,
+            "squared_distance_exact": "61991235715863089578309776709/5192296858534827628530496329220096",
+            "exact_gap_um": 3416.7010235356443,
+            "tag": "safe"
+          },
+          {
+            "face_index": 23613,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.004943469165774605,
+            "projected_inside": true,
+            "squared_distance_exact": "40694878380748153028477880893607346421169/46876288485069700452342384679943991532819144769536",
+            "exact_gap_um": -9.131922160965503,
+            "tag": "collision"
+          },
+          {
+            "face_index": 23614,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "edge"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.2792247293912178,
+            "projected_inside": false,
+            "squared_distance_exact": "103032931471262711958646437907522371509/87590387309987798627068529397777952476758016",
+            "exact_gap_um": 1045.9795096568423,
+            "tag": "safe"
+          }
+        ],
+        "all_exact_candidates": 12,
+        "broadphase_n": 2,
+        "incident_n": 12,
+        "bad_faces": [
+          {
+            "face_index": 11204,
+            "source_face": true,
+            "shared_source_vertices": 3,
+            "broadphase_candidate": true,
+            "feature": [
+              "edge"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.0056424282214527525,
+            "projected_inside": false,
+            "squared_distance_exact": "105376827949146991125482862987869969/72060418024333195867677399899833470581473280",
+            "exact_gap_um": -0.3554744527862756,
+            "tag": "collision"
+          },
+          {
+            "face_index": 23613,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.004943469165774605,
+            "projected_inside": true,
+            "squared_distance_exact": "40694878380748153028477880893607346421169/46876288485069700452342384679943991532819144769536",
+            "exact_gap_um": -9.131922160965503,
+            "tag": "collision"
+          }
+        ],
+        "exact_all_safe": false,
+        "strict_point_tag": "collision",
+        "strict_point_gap_um": -9.131922160965507,
+        "point_guard_um": 0.10099999999999999
+      },
+      "predicted": {
+        "source": {
+          "face_index": 11204,
+          "source_face": true,
+          "shared_source_vertices": 3,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.004722993315886946,
+          "projected_inside": false,
+          "squared_distance_exact": "2293209957074963545432606946722421/1125944031630206185432459373434897977835520",
+          "exact_gap_um": 6.533782119016226,
+          "tag": "safe"
+        },
+        "nearest": {
+          "face_index": 23613,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "face"
+          ],
+          "degenerate": false,
+          "projected_bary_min": 0.003995887603002568,
+          "projected_inside": true,
+          "squared_distance_exact": "22583232805578440385252836121261998915289249/13699595309761619957197061922713631525466395058896896",
+          "exact_gap_um": 2.005201477140668,
+          "tag": "safe"
+        },
+        "adjacent_edges": [
+          {
+            "face_index": 23067,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "vertex"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.7282156565296107,
+            "projected_inside": false,
+            "squared_distance_exact": "248509712233231681980989877645/20769187434139310514121985316880384",
+            "exact_gap_um": 3420.4945179962674,
+            "tag": "safe"
+          },
+          {
+            "face_index": 23613,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.003995887603002568,
+            "projected_inside": true,
+            "squared_distance_exact": "22583232805578440385252836121261998915289249/13699595309761619957197061922713631525466395058896896",
+            "exact_gap_um": 2.005201477140668,
+            "tag": "safe"
+          },
+          {
+            "face_index": 23614,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "edge"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.2777651202264716,
+            "projected_inside": false,
+            "squared_distance_exact": "233249989116964552051579524569795067095/200206599565686396861870924337778177089732608",
+            "exact_gap_um": 1040.7771487908471,
+            "tag": "safe"
+          }
+        ],
+        "all_exact_candidates": 12,
+        "broadphase_n": 2,
+        "incident_n": 12,
+        "bad_faces": [],
+        "exact_all_safe": true,
+        "strict_point_tag": "safe",
+        "strict_point_gap_um": 2.005201477140654,
+        "point_guard_um": 0.10099999999999999
+      },
+      "predicted_first_link": {
+        "radius_spans": [
+          1,
+          0,
+          0
+        ],
+        "prox_events": [
+          0,
+          0,
+          0
+        ],
+        "mid_events": [
+          0,
+          0,
+          0
+        ],
+        "root_storage_crossings_um": [],
+        "root_other_hits": [],
+        "root_source_status": "outward",
+        "negative_dense_signed": 0,
+        "centerline_uncertain": 0,
+        "centerline_intersection_spans": 0,
+        "centerline_min_signed_m": 0.00009611623094940569,
+        "first_bad": null,
+        "worst": null,
+        "source_departure_dot": 0.00009237720245134371
+      },
+      "old_face_projection_HOLD": true,
+      "first_control_shift_mm": 0.5376468359911685
+    }
+  ],
+  "trials": [
+    {
+      "pool_id": 2013,
+      "retained": true,
+      "shape": {
+        "unchanged_fixed_knots": true,
+        "unchanged_after_third_knot": true,
+        "strict_half_um_root": true,
+        "shift_knot1_mm": 0.5415298240902409,
+        "max_shift_mm": 0.5415298240902409,
+        "arc_ratio": 1.0007385815370782,
+        "max_added_turn_deg": 2.096269096248836,
+        "turn_total_ratio": 1.0745651358670696,
+        "turn_total_pass": true,
+        "new_angle": 31.340426497640884,
+        "added_angle": 9.5265688228118,
+        "curvature_min_m": 0.004995490138882566,
+        "curvature_floor_m": 0.001,
+        "first_length_delta_um": 0.004151915543928195,
+        "failed": []
+      },
+      "actual_exposure": {
+        "source": {
+          "face_index": 11203,
+          "source_face": true,
+          "shared_source_vertices": 3,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.007819798768554213,
+          "projected_inside": false,
+          "squared_distance_exact": "4036380834704328609639158904125933697/2314155828979559130558196782669248357042487296",
+          "exact_gap_um": 14.53807116106092,
+          "tag": "safe"
+        },
+        "nearest": {
+          "face_index": 20745,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "face"
+          ],
+          "degenerate": false,
+          "projected_bary_min": 0.006240666775176575,
+          "projected_inside": true,
+          "squared_distance_exact": "264613975733308785558565576707394996569412347/315678610326444099674939587707253807615541200705028096",
+          "exact_gap_um": 1.7266435753702796,
+          "tag": "safe"
+        },
+        "adjacent_edges": [
+          {
+            "face_index": 11265,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "vertex"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.8120042307592557,
+            "projected_inside": false,
+            "squared_distance_exact": "348598088386335630717378254913/20769187434139310514121985316880384",
+            "exact_gap_um": 4069.649618693781,
+            "tag": "safe"
+          },
+          {
+            "face_index": 20745,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.006240666775176575,
+            "projected_inside": true,
+            "squared_distance_exact": "264613975733308785558565576707394996569412347/315678610326444099674939587707253807615541200705028096",
+            "exact_gap_um": 1.7266435753702796,
+            "tag": "safe"
+          },
+          {
+            "face_index": 23613,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "edge"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.1400257361411133,
+            "projected_inside": false,
+            "squared_distance_exact": "34358459525101141048391982667328760929/137002120526027226558156645694537637151375360",
+            "exact_gap_um": 473.5614681513895,
+            "tag": "safe"
+          }
+        ],
+        "all_exact_candidates": 13,
+        "broadphase_n": 3,
+        "incident_n": 13,
+        "bad_faces": [],
+        "exact_all_safe": true,
+        "strict_point_tag": "safe",
+        "strict_point_gap_um": 1.7266435753702796,
+        "point_guard_um": 0.10099999999999999
+      },
+      "before_radius": [
+        83,
+        0,
+        1
+      ],
+      "after_radius": [
+        84,
+        0,
+        0
+      ],
+      "before_rootH": false,
+      "after_rootH": false,
+      "before_strict_H": true,
+      "after_strict_H": false,
+      "before_old": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "after_old": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_legacy_slots": [],
+      "before_bad_spans": {
+        "0": [
+          "collision",
+          -0.000006288919888663114
+        ]
+      },
+      "after_bad_spans": {}
+    },
+    {
+      "pool_id": 4708,
+      "retained": true,
+      "shape": {
+        "unchanged_fixed_knots": true,
+        "unchanged_after_third_knot": true,
+        "strict_half_um_root": true,
+        "shift_knot1_mm": 0.5376468359911685,
+        "max_shift_mm": 0.5376468359911685,
+        "arc_ratio": 1.00160678611016,
+        "max_added_turn_deg": 2.1369537554103717,
+        "turn_total_ratio": 1.0716942110440397,
+        "turn_total_pass": true,
+        "new_angle": 30.947953382408464,
+        "added_angle": 9.389620588856136,
+        "curvature_min_m": 0.0030783049032200903,
+        "curvature_floor_m": 0.001,
+        "first_length_delta_um": 0.0021297724889560686,
+        "failed": []
+      },
+      "actual_exposure": {
+        "source": {
+          "face_index": 11204,
+          "source_face": true,
+          "shared_source_vertices": 3,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.004723008029598462,
+          "projected_inside": false,
+          "squared_distance_exact": "587087990599788015885803288816279561/288241672097332783470709599599333882325893120",
+          "exact_gap_um": 6.534790756104925,
+          "tag": "safe"
+        },
+        "nearest": {
+          "face_index": 23613,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "face"
+          ],
+          "degenerate": false,
+          "projected_bary_min": 0.0039958912653244765,
+          "projected_inside": true,
+          "squared_distance_exact": "22584470270430476432520052608255539464716129/13699595309761619957197061922713631525466395058896896",
+          "exact_gap_um": 2.0063138488748815,
+          "tag": "safe"
+        },
+        "adjacent_edges": [
+          {
+            "face_index": 23067,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "vertex"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.7282158285103953,
+            "projected_inside": false,
+            "squared_distance_exact": "248509869033900182500622741173/20769187434139310514121985316880384",
+            "exact_gap_um": 3420.4956092766565,
+            "tag": "safe"
+          },
+          {
+            "face_index": 23613,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": true,
+            "feature": [
+              "face"
+            ],
+            "degenerate": false,
+            "projected_bary_min": 0.0039958912653244765,
+            "projected_inside": true,
+            "squared_distance_exact": "22584470270430476432520052608255539464716129/13699595309761619957197061922713631525466395058896896",
+            "exact_gap_um": 2.0063138488748815,
+            "tag": "safe"
+          },
+          {
+            "face_index": 23614,
+            "source_face": false,
+            "shared_source_vertices": 2,
+            "broadphase_candidate": false,
+            "feature": [
+              "edge"
+            ],
+            "degenerate": false,
+            "projected_bary_min": -0.27776496845892207,
+            "projected_inside": false,
+            "squared_distance_exact": "408187074288040952263614953262452308853/350361549239951194508274117591111809907032064",
+            "exact_gap_um": 1040.7766111147528,
+            "tag": "safe"
+          }
+        ],
+        "all_exact_candidates": 12,
+        "broadphase_n": 2,
+        "incident_n": 12,
+        "bad_faces": [],
+        "exact_all_safe": true,
+        "strict_point_tag": "safe",
+        "strict_point_gap_um": 2.006313848874875,
+        "point_guard_um": 0.10099999999999999
+      },
+      "before_radius": [
+        83,
+        0,
+        1
+      ],
+      "after_radius": [
+        84,
+        0,
+        0
+      ],
+      "before_rootH": false,
+      "after_rootH": false,
+      "before_strict_H": true,
+      "after_strict_H": false,
+      "before_old": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "after_old": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_legacy_slots": [],
+      "before_bad_spans": {
+        "0": [
+          "collision",
+          -0.000009131922160965506
+        ]
+      },
+      "after_bad_spans": {}
+    }
+  ],
+  "final": {
+    "applied": 2,
+    "roots_and_radii_unchanged": true,
+    "unchanged_rows_native_bit_exact": true,
+    "other_authored_knots_unchanged": true,
+    "groups": {
+      "historical_retained": {
+        "n": 65,
+        "radius_clear": 60,
+        "radius_collisions": 5,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          5443,
+          0,
+          13
+        ],
+        "hard_HOLD": 39,
+        "root_HOLD": 36,
+        "old_fail_rows": 52,
+        "old_counts": [
+          9,
+          4,
+          46,
+          65,
+          0
+        ]
+      },
+      "migration_strata": {
+        "n": 54,
+        "radius_clear": 53,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          4535,
+          1,
+          0
+        ],
+        "hard_HOLD": 28,
+        "root_HOLD": 28,
+        "old_fail_rows": 39,
+        "old_counts": [
+          0,
+          0,
+          0,
+          50,
+          0
+        ]
+      },
+      "historical_relocated": {
+        "n": 6,
+        "radius_clear": 6,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          504,
+          0,
+          0
+        ],
+        "hard_HOLD": 3,
+        "root_HOLD": 3,
+        "old_fail_rows": 4,
+        "old_counts": [
+          0,
+          0,
+          0,
+          6,
+          0
+        ]
+      },
+      "new_edge_faces": {
+        "n": 45,
+        "radius_clear": 41,
+        "radius_collisions": 4,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          3760,
+          0,
+          15
+        ],
+        "hard_HOLD": 22,
+        "root_HOLD": 19,
+        "old_fail_rows": 8,
+        "old_counts": [
+          10,
+          4,
+          54,
+          6,
+          0
+        ]
+      },
+      "historical_source_drift": {
+        "n": 0,
+        "radius_clear": 0,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          0,
+          0,
+          0
+        ],
+        "hard_HOLD": 0,
+        "root_HOLD": 0,
+        "old_fail_rows": 0,
+        "old_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stable": {
+        "n": 94,
+        "radius_clear": 88,
+        "radius_collisions": 6,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          7877,
+          0,
+          14
+        ],
+        "hard_HOLD": 54,
+        "root_HOLD": 50,
+        "old_fail_rows": 55,
+        "old_counts": [
+          9,
+          4,
+          47,
+          68,
+          0
+        ]
+      },
+      "relocated": {
+        "n": 69,
+        "radius_clear": 66,
+        "radius_collisions": 2,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          5784,
+          1,
+          8
+        ],
+        "hard_HOLD": 34,
+        "root_HOLD": 33,
+        "old_fail_rows": 43,
+        "old_counts": [
+          5,
+          2,
+          26,
+          53,
+          0
+        ]
+      },
+      "all": {
+        "n": 163,
+        "radius_clear": 154,
+        "radius_collisions": 8,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          13661,
+          1,
+          22
+        ],
+        "hard_HOLD": 88,
+        "root_HOLD": 83,
+        "old_fail_rows": 98,
+        "old_counts": [
+          14,
+          6,
+          73,
+          121,
+          0
+        ]
+      },
+      "targeted": {
+        "n": 2,
+        "radius_clear": 2,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          168,
+          0,
+          0
+        ],
+        "hard_HOLD": 0,
+        "root_HOLD": 0,
+        "old_fail_rows": 0,
+        "old_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "applied": {
+        "n": 2,
+        "radius_clear": 2,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          168,
+          0,
+          0
+        ],
+        "hard_HOLD": 0,
+        "root_HOLD": 0,
+        "old_fail_rows": 0,
+        "old_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "transitions": [
+      {
+        "pool_id": 2013,
+        "modified": true,
+        "before_radius": [
+          83,
+          0,
+          1
+        ],
+        "after_radius": [
+          84,
+          0,
+          0
+        ],
+        "before_rootH": false,
+        "after_rootH": false,
+        "before_strict_H": true,
+        "after_strict_H": false,
+        "before_old": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "after_old": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "pool_id": 4708,
+        "modified": true,
+        "before_radius": [
+          83,
+          0,
+          1
+        ],
+        "after_radius": [
+          84,
+          0,
+          0
+        ],
+        "before_rootH": false,
+        "after_rootH": false,
+        "before_strict_H": true,
+        "after_strict_H": false,
+        "before_old": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "after_old": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "synthetic": "5 exact face/edge/vertex/degenerate tests passed"
+}
