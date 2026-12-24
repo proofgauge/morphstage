@@ -178,6 +178,92 @@ def _assert_business_trouser_comparison(before, after):
     return extents, (len(old["sources"]), len(new["sources"])), float(gaps.min())
 
 
+def _weight_sum(asset, group):
+    joints = [i for i, name in enumerate(asset["manifest"]["jointNames"]) if name in group]
+    return np.sum(
+        np.where(np.isin(asset["skin_index"], joints), asset["skin_weight"], 0.0),
+        axis=1, dtype=np.float64,
+    )
+
+
+def _assert_business_source_comparison(before, after, capsys):
+    # Independent explicit list of the authentic rig's anatomical families.
+    hands = {
+        f"{side}_hand" for side in ("left", "right")
+    } | {
+        f"{side}_hand_{finger}_{part}"
+        for side in ("left", "right")
+        for finger in ("thumb", "index", "middle", "ring", "pinky")
+        for part in (1, 2, 3, 4)
+    }
+    arms = hands | {
+        f"{side}_{part}" for side in ("left", "right")
+        for part in ("shoulder", "arm", "elbow")
+    }
+    pelvis_and_legs = {"hips", "spine_1", "spine_2", "spine_3"} | {
+        f"{side}_{part}" for side in ("left", "right")
+        for part in ("leg", "knee", "foot", "toe_base")
+    }
+    asset = after["asset"]
+    assert (arms | pelvis_and_legs).issubset(asset["manifest"]["jointNames"])
+    upper_weight = _weight_sum(asset, arms)
+    hand_weight = _weight_sum(asset, hands)
+    lower_weight = _weight_sum(asset, pelvis_and_legs)
+    assert before["wardrobe"] == after["wardrobe"]
+    np.testing.assert_array_equal(before["body"], after["body"])
+    old_layers = {layer["name"]: layer for layer in before["layers"]}
+    new_layers = {layer["name"]: layer for layer in after["layers"]}
+    assert old_layers.keys() == new_layers.keys()
+    for name in old_layers.keys() - {"bottom"}:
+        for field in ("positions", "indices", "skin_index", "skin_weight"):
+            np.testing.assert_array_equal(old_layers[name][field], new_layers[name][field])
+
+    old, new = old_layers["bottom"], new_layers["bottom"]
+    old_sources, new_sources = old["sources"], new["sources"]
+    old_upper = upper_weight[old_sources]
+    new_upper = upper_weight[new_sources]
+    old_hand = int(np.count_nonzero(hand_weight[old_sources] >= .5))
+    new_hand = int(np.count_nonzero(hand_weight[new_sources] >= .5))
+    old_lower = old_sources[lower_weight[old_sources] >= .99]
+    lost_lower = int(np.count_nonzero(~np.isin(old_lower, new_sources)))
+    bins = [0., .01, .5, .9, np.inf]
+    # Record the measured distribution even if this provisional cut is rejected.
+    with capsys.disabled():
+        print(
+            "MORPHSTAGE_BUSINESS_SOURCE_WEIGHTS "
+            f"old_vertices={len(old_sources)} new_vertices={len(new_sources)} "
+            f"old_upper_bins={np.histogram(old_upper, bins)[0].tolist()} "
+            f"new_upper_bins={np.histogram(new_upper, bins)[0].tolist()} "
+            f"old_hand_dominant={old_hand} new_hand_dominant={new_hand} "
+            f"pure_lower={len(old_lower)} lost_lower={lost_lower} "
+            f"new_max_upper={float(new_upper.max()):.7f}"
+        )
+
+    assert old_hand > 0, "The authentic old selector must demonstrate the defect"
+    assert new_hand == 0 and not np.any(new_upper >= .5)
+    assert len(new_sources) < len(old_sources)
+    assert len(old_lower) > 0 and lost_lower == 0
+    shared = np.searchsorted(old_sources, new_sources)
+    assert np.all(shared < len(old_sources))
+    np.testing.assert_array_equal(old_sources[shared], new_sources)
+    for field in ("positions", "skin_index", "skin_weight"):
+        np.testing.assert_array_equal(old[field][shared], new[field])
+    # Removing only triangles that touch a disallowed source must retain the
+    # precise source topology of the other old triangles, including the waist.
+    old_faces = old_sources[old["indices"].reshape(-1, 3)]
+    expected_faces = old_faces[np.all(upper_weight[old_faces] < .5, axis=1)]
+    new_faces = new_sources[new["indices"].reshape(-1, 3)]
+    np.testing.assert_array_equal(new_faces, expected_faces)
+
+    # Reuse the authentic source-clearance contract for the retained shell.
+    normals = skin_normals(asset["normals"], asset["skin_index"], asset["skin_weight"], after["rotations"])
+    orient = np.asarray(getattr(after["pose"], "orient", np.zeros(3)), dtype=np.float32)
+    normals = orient_points(normals, np.zeros(3, dtype=np.float32), orient)
+    gaps = source_gaps(new["posed"], after["body"], normals, np.asarray(new_sources))
+    assert float(gaps.min()) >= BODY_CLEARANCE - 1e-4
+    assert int(np.count_nonzero(gaps < .001)) == 0
+
+
 def test_authentic_gnm_dressed_geometry_diagnostic(capsys, monkeypatch):
     # Missing genuine files fail via the real loader; do not generate a dummy.
     business = load_scene(ROOT / "presets" / "business_portrait.json")
@@ -193,6 +279,14 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys, monkeypatch):
     before = evaluate_character(prior_business, 0.0)
     after = evaluate_character(business, 0.0)
     extents, counts, min_gap = _assert_business_trouser_comparison(before, after)
+    # Reconstruct exactly the previous business selector at the same long hem.
+    # There is no production bypass: the original helper is restored on exit.
+    with monkeypatch.context() as prior_sources:
+        prior_sources.setattr(
+            wardrobe_module, "_business_bottom_skin_mask", lambda asset: asset["masks"]["skin"],
+        )
+        old_sources_business = evaluate_character(deepcopy(business), 0.0)
+    _assert_business_source_comparison(old_sources_business, after, capsys)
     # Use the same real model and solver with just the prior trim policy restored.
     # The context restores the production rule even if the diagnostic fails.
     with monkeypatch.context() as prior_policy:
@@ -213,9 +307,11 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys, monkeypatch):
     # Separate bounded, equally lit old/new images, not a production renderer.
     business_panels = [_project(_meshes(e), yaw) for e in (before, after) for yaw in (0, 45)]
     classic_panels = [_project(_meshes(e), yaw) for e in (old_classic, new_classic) for yaw in (0, 45)]
+    source_panels = [_project(_meshes(e), yaw) for e in (old_sources_business, after) for yaw in (0, 45)]
     encoded = base64.b64encode(_png(np.concatenate(business_panels, axis=1))).decode("ascii")
     greek_encoded = base64.b64encode(_png(np.concatenate(classic_panels, axis=1))).decode("ascii")
-    assert len(encoded) <= 180_000 and len(greek_encoded) <= 180_000
+    source_encoded = base64.b64encode(_png(np.concatenate(source_panels, axis=1))).decode("ascii")
+    assert all(len(encoded_png) <= 180_000 for encoded_png in (encoded, greek_encoded, source_encoded))
     with capsys.disabled():
         print(
             "MORPHSTAGE_BUSINESS_HEM "
@@ -226,3 +322,4 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys, monkeypatch):
         print(f"MORPHSTAGE_GREEK_HEM old_trim_vertices={len(trim)} new_trim_vertices=0")
         print("MORPHSTAGE_DRESSED_MESH_DIAGNOSTIC_PNG " + encoded)
         print("MORPHSTAGE_GREEK_HEM_DIAGNOSTIC_PNG " + greek_encoded)
+        print("MORPHSTAGE_BUSINESS_SOURCE_DIAGNOSTIC_PNG " + source_encoded)
