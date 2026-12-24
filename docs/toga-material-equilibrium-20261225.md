@@ -1,6 +1,6 @@
 # True-material toga equilibrium: isolated failed one-pose experiment
 
-This candidate is not a production caller or a historical-to-ga claim. It
+This candidate is not a production caller or a historical garment reconstruction claim. It
 starts from the genuine 17-by-15 open material panel **before** collision
 repair rather than treating a severely distorted post-solver shape as a
 new rest reference. It extends the rejected PR9 wind/contact diagnostics
