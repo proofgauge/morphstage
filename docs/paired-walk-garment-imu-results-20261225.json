@@ -1,0 +1,188 @@
+{
+  "days": [
+    {
+      "source": "https://doi.org/10.3390/s22176605",
+      "archive_url": "https://mdpi-res.com/d_attachment/sensors/sensors-22-06605/article_deploy/sensors-22-06605-s001.zip",
+      "archive_sha256": "c5c99a75c3c37747558e0c28c09b036a186999c6397eaac9f11bc0d41c4fc3a4",
+      "source_dataset_license": "CC BY (archive readme); article CC BY 4.0",
+      "scope": "P2 loose cotton slacks day 1",
+      "mat_sha256": "4220a4196c6c2ff3229b849fdb99cd714ca17c0b42b4ebfa731d97723e2ad925",
+      "sample_rate_hz": 50,
+      "measured_derived_estimated_sensor_angles_not_raw_pose": true,
+      "regions": [
+        "waist",
+        "thigh",
+        "lower_shank"
+      ],
+      "source_samples": 5946,
+      "source_paired_mid_swing_indices": 53,
+      "repeated_adjacent_body_event_count": 1,
+      "repeated_adjacent_clothing_event_count": 1,
+      "body_event_intervals": 52,
+      "screened_body_intervals": 39,
+      "excluded_interval_count": 13,
+      "screened_samples": 2005,
+      "excluded_interval_screen_samples": [
+        25,
+        100
+      ],
+      "included_interval_duration_min_median_max_s": [
+        0.86,
+        0.96,
+        1.86
+      ],
+      "same_time_point_metrics": {
+        "pointwise_rms_deg": [
+          6.425702036467188,
+          13.456644220135429,
+          6.037248984933687
+        ],
+        "pointwise_p95_absolute_deg": [
+          11.549972240578043,
+          24.283272637673374,
+          10.613942812157324
+        ],
+        "pointwise_mean_signed_deg": [
+          3.4334923341340287,
+          10.99343679293725,
+          -1.3358791123224605
+        ],
+        "zero_retiming_pearson": [
+          0.6436671455164376,
+          0.8815554711257882,
+          0.9777243635331364
+        ]
+      },
+      "cloth_body_range_ratio_median": [
+        1.6609389591312276,
+        1.0758264119810697,
+        1.1543710062016166
+      ],
+      "fraction_cloth_range_larger": [
+        1,
+        0.6923076923076923,
+        1
+      ],
+      "event_offset_s": {
+        "min": 0,
+        "median": 0,
+        "max": 0.04,
+        "positive_count": 24,
+        "zero_count": 29,
+        "negative_count": 0
+      },
+      "diagnostic_controls": {
+        "rigid_body_self_rms_deg": [
+          0,
+          0,
+          0
+        ],
+        "one_degree_offset_rms_deg": [
+          1,
+          1,
+          1
+        ]
+      },
+      "no_time_warp_or_angle_alignment": true,
+      "source_video_in_archive": false,
+      "garment_surface_geometry": "UNOBSERVED",
+      "material_force_contact": "UNOBSERVED",
+      "hem_motion_timing": "UNOBSERVED",
+      "sleeve_length": "UNOBSERVED",
+      "physical_simulation_status": "HOLD"
+    },
+    {
+      "source": "https://doi.org/10.3390/s22176605",
+      "archive_url": "https://mdpi-res.com/d_attachment/sensors/sensors-22-06605/article_deploy/sensors-22-06605-s001.zip",
+      "archive_sha256": "c5c99a75c3c37747558e0c28c09b036a186999c6397eaac9f11bc0d41c4fc3a4",
+      "source_dataset_license": "CC BY (archive readme); article CC BY 4.0",
+      "scope": "P2 loose cotton slacks day 2",
+      "mat_sha256": "af4c5e7e96aa24974135a55d37ad7c44046e36873144806f1f54958fe2faddee",
+      "sample_rate_hz": 50,
+      "measured_derived_estimated_sensor_angles_not_raw_pose": true,
+      "regions": [
+        "waist",
+        "thigh",
+        "lower_shank"
+      ],
+      "source_samples": 9022,
+      "source_paired_mid_swing_indices": 67,
+      "repeated_adjacent_body_event_count": 0,
+      "repeated_adjacent_clothing_event_count": 0,
+      "body_event_intervals": 66,
+      "screened_body_intervals": 54,
+      "excluded_interval_count": 12,
+      "screened_samples": 3426,
+      "excluded_interval_screen_samples": [
+        25,
+        100
+      ],
+      "included_interval_duration_min_median_max_s": [
+        1.16,
+        1.26,
+        1.44
+      ],
+      "same_time_point_metrics": {
+        "pointwise_rms_deg": [
+          2.111100528994743,
+          2.5159019181789932,
+          11.723330100170516
+        ],
+        "pointwise_p95_absolute_deg": [
+          4.551311286792284,
+          4.668157841281243,
+          16.811871825394036
+        ],
+        "pointwise_mean_signed_deg": [
+          0.042250065659523085,
+          -1.6006273705795968,
+          -11.23666719691269
+        ],
+        "zero_retiming_pearson": [
+          0.8581583751378081,
+          0.9754650093116285,
+          0.9882560364279143
+        ]
+      },
+      "cloth_body_range_ratio_median": [
+        1.0389928461640556,
+        0.9964531113771917,
+        1.0771823210342224
+      ],
+      "fraction_cloth_range_larger": [
+        0.6111111111111112,
+        0.5,
+        0.9629629629629629
+      ],
+      "event_offset_s": {
+        "min": 0,
+        "median": 0.02,
+        "max": 0.04,
+        "positive_count": 66,
+        "zero_count": 1,
+        "negative_count": 0
+      },
+      "diagnostic_controls": {
+        "rigid_body_self_rms_deg": [
+          0,
+          0,
+          0
+        ],
+        "one_degree_offset_rms_deg": [
+          1,
+          1,
+          1
+        ]
+      },
+      "no_time_warp_or_angle_alignment": true,
+      "source_video_in_archive": false,
+      "garment_surface_geometry": "UNOBSERVED",
+      "material_force_contact": "UNOBSERVED",
+      "hem_motion_timing": "UNOBSERVED",
+      "sleeve_length": "UNOBSERVED",
+      "physical_simulation_status": "HOLD"
+    }
+  ],
+  "wrong_archive_rejected": true,
+  "analysis_wall_seconds": 0.4341586359987559
+}
