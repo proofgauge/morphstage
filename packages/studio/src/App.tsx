@@ -6,6 +6,9 @@ import { LIGHTING_LABELS, lightingForPreset } from './lighting/rig';
 import { decodeLipEnvelope, sampleEnvelope } from './motion/life';
 import { CompositionGuide, type GuideId } from './scene/CompositionGuide';
 import { downloadBlob, exportCharacterGlb } from './export/glb';
+import { loadGnmAsset } from './gnm/load';
+import { AssetViewport } from './gnm/AssetViewport';
+import { checkGnmReadiness, gnmReady, requestBodyGlb, type GnmReadiness } from './gnm/readiness';
 import {
   ACCESSORIES,
   BEARD_STYLES,
@@ -123,7 +126,7 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [orbitEnabled, setOrbitEnabled] = useState(true);
-  const [status, setStatus] = useState('Ready');
+  const [status, setStatus] = useState('Scene JSON editable');
   const fileRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLInputElement>(null);
   const raf = useRef<number>(0);
@@ -131,6 +134,25 @@ export default function App() {
   const [lip, setLip] = useState<Float32Array | null>(null);
   const [plateUrl, setPlateUrl] = useState<string | null>(null);
   const [plate, setPlate] = useState<PlateSample | null>(null);
+  const [assetState, setAssetState] = useState<GnmReadiness>({ phase: 'loading' });
+  const [assetAttempt, setAssetAttempt] = useState(0);
+  const [glbExporting, setGlbExporting] = useState(false);
+  const glbBusy = useRef(false);
+  const assetReady = gnmReady(assetState);
+
+  useEffect(() => {
+    let live = true;
+    void checkGnmReadiness(loadGnmAsset).then((state) => {
+      if (live) setAssetState(state);
+    });
+    return () => { live = false; };
+  }, [assetAttempt]);
+
+  const retryGnm = () => {
+    if (assetState.phase !== 'error') return;
+    setAssetState({ phase: 'loading' });
+    setAssetAttempt((value) => value + 1);
+  };
 
   const liveMorphs = useMemo(() => {
     if (playing && scene.animation.morph_keys && scene.animation.morph_keys.length > 0) {
@@ -227,19 +249,26 @@ export default function App() {
   const exportJson = () => {
     const blob = new Blob([JSON.stringify(scene, null, 2)], { type: 'application/json' });
     downloadBlob(blob, `${(scene.name || 'morphstage_scene').replace(/\s+/g, '_').toLowerCase()}.json`);
-    setStatus('Exported scene JSON');
+    setStatus('Scene JSON download requested');
   };
 
   const exportGlb = async () => {
-    setStatus('Exporting GLB…');
-    const blob = await exportCharacterGlb(
-      scene.character.outfit,
-      scene.character.morphs,
-      scene.character.outfit_color,
-      sceneSkinHex(scene),
-    );
-    downloadBlob(blob, 'morphstage_character.glb');
-    setStatus('Exported GNM character GLB');
+    if (!assetReady || glbBusy.current) return;
+    glbBusy.current = true;
+    setGlbExporting(true);
+    setStatus('Preparing static body GLB…');
+    try {
+      const result = await requestBodyGlb(assetState, () => exportCharacterGlb(
+        scene.character.outfit,
+        scene.character.morphs,
+        scene.character.outfit_color,
+        sceneSkinHex(scene),
+      ), downloadBlob);
+      setStatus(result);
+    } finally {
+      glbBusy.current = false;
+      setGlbExporting(false);
+    }
   };
 
   const onImport = useCallback(async (file: File) => {
@@ -320,8 +349,14 @@ export default function App() {
           <button type="button" onClick={exportJson}>
             Export JSON
           </button>
-          <button type="button" className="primary" onClick={() => void exportGlb()}>
-            Export GLB
+          <button
+            type="button"
+            className="primary"
+            disabled={!assetReady || glbExporting}
+            aria-label="Export static body GLB, without wardrobe, rig or animation"
+            onClick={() => void exportGlb()}
+          >
+            {glbExporting ? 'Preparing body GLB…' : 'Export body GLB'}
           </button>
           <input
             ref={fileRef}
@@ -670,6 +705,7 @@ export default function App() {
         </aside>
 
         <main className="viewport">
+          <AssetViewport state={assetState} onRetry={retryGnm}>
           <Canvas shadows="soft" gl={{ preserveDrawingBuffer: true, antialias: true }} camera={{ position: [0.35, 1.12, 4.6], fov: 30, near: 0.05, far: 40 }}>
             <StudioScene
               morphs={liveMorphs}
@@ -715,6 +751,7 @@ export default function App() {
             <span>{LOOK_LABELS[(scene.look ?? 'photoreal') as LookId]?.ja ?? scene.look}</span>
             <span>{playing ? 'PLAY' : 'LIVE'}</span>
           </div>
+          </AssetViewport>
         </main>
 
         <aside className="panel right">
@@ -1253,7 +1290,7 @@ export default function App() {
       </div>
 
       <footer className="timeline">
-        <button type="button" className="primary" onClick={() => setPlaying((value) => !value)}>
+        <button type="button" className="primary" disabled={!assetReady} onClick={() => setPlaying((value) => !value)}>
           {playing ? 'Pause' : 'Play'}
         </button>
         <input
@@ -1286,7 +1323,7 @@ export default function App() {
         >
           Reset
         </button>
-        <span className="status">{status}</span>
+        <span className="status" role="status">{status}</span>
       </footer>
     </div>
   );
