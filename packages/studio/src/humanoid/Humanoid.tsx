@@ -139,7 +139,10 @@ export function Humanoid(props: HumanoidProps) {
     const t = props.playing || props.clip !== 'none' ? props.time : 0;
     let pose = evaluateAnimation(props.clip, t, props.sequence, props.posture, props.gait, props.pose);
     pose = applyLife(pose, t, props.life, props.jawOpen);
-    pose = applyAnatomy(pose);
+    pose = applyAnatomy(pose, {
+      jointNames: asset.manifest.jointNames, jointBind: asset.jointBind,
+      ...asset.rig.scapulohumeral, rom: asset.rig.rom,
+    }, props.pose);
     pose = applyRom(pose, asset.rig.rom);
     const extras = correctiveWeights(pose);
     const rest = applyMorphs(asset, props.morphs, extras);
