@@ -706,7 +706,7 @@ export default function App() {
             </select>
           </label>
           <label className="field">
-            Legacy beard preset (not semantic facial preview)
+            Legacy offline beard preset (not shown in Studio)
             <select
               disabled={shownFacialControls.detail==='native_strands'}
               value={scene.character.beard ?? 'none'}
@@ -756,10 +756,10 @@ export default function App() {
           </label>
           <p className="hint" role="status">
             {!assetReady?'Body asset not ready; facial preview unavailable.':facialPack!=='ready'
-              ?'Unsupported: optional verified facial semantic pack missing. Re-export with --facial-groom-masks; no guessed or legacy stand-in geometry.'
-              :'Optional facial semantic pack loaded.'}
+              ?'Unsupported: compatible facial semantic extension missing. Re-export verified local GNM with --facial-groom-masks; no guessed or legacy stand-in geometry.'
+              :'Compatible facial semantic extension decoded. This checks structure/compatibility, not the pack's independent provenance; use the verified local exporter.'}
             {' '}First shown character. Studio renders reduced source-bound guide ribbons, not native strands or collision-validated hair.
-            {' '}This isolated candidate does not wire offline facial rendering. Requested native counts are estimates from verified neutral area; GLB is body-only.
+            {' '}This isolated Studio candidate does not wire offline facial rendering or the shared scene schema. Requested native counts are estimates from loaded neutral semantic area; GLB is body-only.
           </p>
           {shownFaceReport?.state==='unsupported'&&<p role="alert" className="asset-error">Facial preview unavailable: {shownFaceReport.reason}</p>}
           {shownFaceReport?.state==='hidden'&&<p className="hint">Facial guide ribbons hidden in the selected anatomical/sculpture look.</p>}
