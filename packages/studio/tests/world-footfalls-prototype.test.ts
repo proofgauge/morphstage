@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../tests/fixtures/world_footfalls_v1.json';
 import { RouteTrajectory, type RouteSettings, type RouteWaypoint } from '../src/motion/routeTrajectoryPrototype';
@@ -33,7 +32,7 @@ function corridor(p:readonly number[],points:RouteWaypoint[]){
   return best;
 }
 describe('isolated world sole-reference footfall events',()=>{
-  for(const item of fixture.cases as Case[])it(item.id,()=>{
+  for(const item of fixture.cases as Case[])it(item.id,async()=>{
     const [route,plan]=build(item),c=plan.settings,record=plan.record(),expected=item.expected!;
     expect(fixture.version).toBe(1);
     if(expected.total_steps!==undefined)expect(record.total_steps).toBe(expected.total_steps);
@@ -122,7 +121,9 @@ describe('isolated world sole-reference footfall events',()=>{
       expect(plan.at(4*k/24)).toEqual(a);expect(plan.at(5*k/30)).toEqual(a);expect(plan.at(10*k/60)).toEqual(a);
     }
     const parity={record,samples:Array.from({length:101},(_,i)=>plan.at(route.duration_s*i/100))};
-    const digest=createHash('sha256').update(JSON.stringify(quantized(parity))).digest('hex');
+    const bytes=new TextEncoder().encode(JSON.stringify(quantized(parity)));
+    const digest=Array.from(new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes)))
+      .map(value=>value.toString(16).padStart(2,'0')).join('');
     console.log('FOOTFALL_PARITY',item.id,plan.events.length,digest);
     const mutable=record.events[0].target as {yaw_rad:number};
     mutable.yaw_rad+=100;
