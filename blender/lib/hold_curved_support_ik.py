@@ -246,7 +246,7 @@ def _block_pass(block):
         for s in block["sides"].values())
 
 
-def diagnose_curve_ik(clip,asset,turn=1):
+def diagnose_curve_ik(clip,asset,turn=1,geometry_factory=None):
     trace=[]
     core=diagnose_support_roll(clip,asset,support_trace_callback=lambda *x:trace.append(x))
     if not core["conditional_discrete_and_one_subtick_numeric_pass"] or [r[0] for r in trace]!=list(range(FIRST,LAST+1)):
@@ -257,7 +257,7 @@ def diagnose_curve_ik(clip,asset,turn=1):
     data=_source_frames(clip,asset,"right")
     ticks=np.arange(FIRST,LAST+1);dt=clip.frame_time_s
     masks=dict(zip(SIDES,foot_masks(apply_morphs(asset,{})),strict=True))
-    route,arc=illustrative_curve(turn)
+    route,arc=illustrative_curve(turn) if geometry_factory is None else geometry_factory()
     curve,map_,origin,yaw,root_local,heading,delta,speed=_map_context(data,ticks,route,arc,dt)
     targets,oo,nn,gap,cross,crossmeta=_prepare_targets(data,curve,asset,local,masks,ticks,
                                                         trace,map_,delta,route,arc,origin,yaw,dt)
