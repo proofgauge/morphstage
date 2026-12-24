@@ -1,3 +1,5 @@
+import { bounded, finite, shoulderDrive, type Vec3 } from './shoulderProxy';
+
 export interface JointPose {
   flex: number;
   yaw: number;
@@ -614,15 +616,45 @@ export function applyRom(
   return pose;
 }
 
-export function applyAnatomy(pose: BodyPose): BodyPose {
+export interface ShoulderRigContext {
+  jointNames: string[];
+  jointBind: Float32Array;
+  onset_deg: number;
+  ratio: number;
+  rom?: Record<string, { flex: [number, number]; yaw: [number, number]; roll: [number, number] }>;
+}
+
+export function applyAnatomy(pose: BodyPose, rig?: ShoulderRigContext, overrides?: JointOverrides): BodyPose {
   const hips = joint(pose, 'hips');
   joint(pose, 'spine_1').yaw += -0.35 * hips.yaw;
   joint(pose, 'spine_2').yaw += -0.25 * hips.yaw;
   joint(pose, 'spine_3').flex += 0.15 * hips.flex;
+  const ratio = bounded(rig?.ratio ?? 0.33, 0, 1, 0.33);
   for (const side of ['left', 'right'] as const) {
-    const elevation = Math.max(0, joint(pose, `${side}_arm`).flex - 30);
-    joint(pose, `${side}_shoulder`).roll += 0.33 * elevation * 0.35;
-    joint(pose, `${side}_shoulder`).flex += 0.33 * elevation * 0.25;
+    const armName = `${side}_arm`, shoulderName = `${side}_shoulder`;
+    const arm = joint(pose, armName);
+    const angles = (['flex', 'yaw', 'roll'] as const).map(axis => {
+      const limit = rig?.rom?.[armName]?.[axis];
+      return limit && limit.every(Number.isFinite) && limit[0] <= limit[1]
+        ? bounded(arm[axis], limit[0], limit[1]) : finite(arm[axis]);
+    }) as [number, number, number];
+    let direction: Vec3 | undefined;
+    if (rig) {
+      const armIndex = rig.jointNames.indexOf(armName);
+      const elbowIndex = rig.jointNames.indexOf(`${side}_elbow`);
+      if (armIndex >= 0 && elbowIndex >= 0) {
+        direction = [
+          rig.jointBind[elbowIndex * 3] - rig.jointBind[armIndex * 3],
+          rig.jointBind[elbowIndex * 3 + 1] - rig.jointBind[armIndex * 3 + 1],
+          rig.jointBind[elbowIndex * 3 + 2] - rig.jointBind[armIndex * 3 + 2],
+        ];
+      }
+    }
+    const elevation = shoulderDrive(angles, SIGN[armName], direction, rig?.onset_deg ?? 30);
+    const clav = joint(pose, shoulderName);
+    const authored = overrides?.[shoulderName];
+    if (authored?.roll === undefined) clav.roll = finite(clav.roll) + ratio * elevation * 0.35;
+    if (authored?.flex === undefined) clav.flex = finite(clav.flex) + ratio * elevation * 0.25;
   }
   return pose;
 }
