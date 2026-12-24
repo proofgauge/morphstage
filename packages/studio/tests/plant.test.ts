@@ -71,3 +71,28 @@ describe('stance geometry on independent synthetic points', () => {
     expect(() => plantLocomotion(bind, 'walk', 0, 'mismatch', bind.slice(0, 9))).toThrow(/vertices must match/);
   });
 });
+
+describe('stance anchor lifetime', () => {
+  it.each([{ support: 'walk', period: 1.08 }, { support: 'run', period: 0.70 }])('reanchors after a same-side $support seek', ({ support, period }) => {
+    const key = `synthetic-seek-${support}`;
+    plantLocomotion(bind, support, 0, key, bind);
+    const moving = shiftXYZ(bind, [0.2, 0, 0.3]);
+    close(plantLocomotion(moving, support, 0.1, key, bind), [-0.2, -0.008, -0.3]);
+    const seek = shiftXYZ(bind, [0.5, 0, 0.9]);
+    close(plantLocomotion(seek, support, period + 0.1, key, bind), [0, -0.008, 0]);
+    const next = shiftXYZ(seek, [0.1, 0, 0.2]);
+    close(plantLocomotion(next, support, period + 0.2, key, bind), [-0.1, -0.008, -0.2]);
+    close(plantLocomotion(moving, support, 0.1, key, bind), [0, -0.008, 0]);
+  });
+
+  it('discards the anchor after nonwalking support, without clearing another key', () => {
+    const keyA = 'synthetic-reset-A';
+    const keyB = 'synthetic-reset-B';
+    plantLocomotion(bind, 'walk', 0, keyA, bind);
+    plantLocomotion(bind, 'walk', 0, keyB, bind);
+    const moved = shiftXYZ(bind, [0.4, 0, 0.3]);
+    expect(plantLocomotion(moved, 'stand', 0.1, keyA, bind)).toEqual([0, 0, 0]);
+    close(plantLocomotion(moved, 'walk', 0.2, keyA, bind), [0, -0.008, 0]);
+    close(plantLocomotion(moved, 'walk', 0.2, keyB, bind), [-0.4, -0.008, -0.3]);
+  });
+});
