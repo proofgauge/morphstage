@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit fixed-world baseline/arm-only walking comparison."""
+"""Explicit fixed-world baseline/arm-only/shoulder-rest-corrective comparison."""
 from __future__ import annotations
 
 import json
@@ -58,8 +58,8 @@ def fixed_world_camera(cam_obj, scene_doc):
 
 def run():
     variant = os.environ.get("MORPHSTAGE_PREVIEW_VARIANT", "arm")
-    if variant not in {"baseline", "arm"}:
-        raise ValueError("Arm comparison variant must be baseline or arm")
+    if variant not in {"baseline", "arm", "shoulder"}:
+        raise ValueError("Arm comparison variant must be baseline, arm or shoulder")
     # Camera setup is identical in both arms; baseline has no pose patch.
     with patch.object(renderer, "keyframe_camera", fixed_world_camera):
         if variant == "baseline":
@@ -70,7 +70,13 @@ def run():
             raise ValueError("Experimental arm splay must be in [0, 25] degrees")
 
         def preview(scene, time=0., character=None):
-            return evaluate_arm_only_preview(scene, time, character, splay_deg=angle)
+            result = evaluate_arm_only_preview(scene, time, character, splay_deg=angle,
+                                               shoulder_corrective=variant == "shoulder")
+            if variant == "shoulder":
+                print("MORPHSTAGE_SHOULDER_PREVIEW_FRAME "+json.dumps({
+                    "time":time, **result["shoulder_comparison"],
+                }, allow_nan=False, separators=(",",":")))
+            return result
 
         with patch.object(gnm_scene, "evaluate_character", preview):
             renderer.main()
