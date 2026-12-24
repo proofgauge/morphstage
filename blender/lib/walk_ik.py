@@ -137,17 +137,18 @@ def plan_foot(g, time, side, *, period=PERIOD, step=STEP, floor=FLOOR, clearance
     }
 
 
-def solve_walk(legs, time, *, period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE):
-    """Solve both 2-bone chains for one pelvis before skinning, not two root shifts."""
-    plans = {side: plan_foot(legs[side], time, side, period=period, step=step,
-                             floor=floor, clearance=clearance) for side in ("left", "right")}
+def solve_walk_targets(legs, time, plans, ankles, *, period=PERIOD, step=STEP):
+    """Solve both chains against specified world ankle targets and one pelvis."""
+    if not all(np.asarray(ankles[side]).shape == (3,) and np.isfinite(ankles[side]).all()
+               for side in ("left", "right")):
+        raise ValueError("Invalid adjusted ankle target")
     phase = (time / period) % 1.0
     root = np.array([-0.018*math.sin(math.tau*phase + math.pi/6), 0., 2*step*time/period])
     lower, upper = -math.inf, math.inf
     for side, plan in plans.items():
         g = legs[side]
         h = g["hip"] + root
-        ankle = plan["ankle"]
+        ankle = np.asarray(ankles[side], dtype=np.float64)
         horizontal2 = float((h[0]-ankle[0])**2 + (h[2]-ankle[2])**2)
         a, b = g["lengths"]
         max_d = a+b-0.002
@@ -164,12 +165,23 @@ def solve_walk(legs, time, *, period=PERIOD, step=STEP, floor=FLOOR, clearance=C
     for side, plan in plans.items():
         g = legs[side]
         h = g["hip"] + root
-        ankle = plan["ankle"]
+        ankle = np.asarray(ankles[side], dtype=np.float64)
         a, b = g["lengths"]
         knee, flex = solve_two_bone(h, ankle, a, b)
+        shift = ankle - plan["ankle"]
         result[side] = {
-            **plan, "hip": h, "knee": knee, "knee_flex": flex,
+            **plan, "ankle": ankle, "toe_joint": plan["toe_joint"] + shift,
+            "landmarks": {name: point + shift for name, point in plan["landmarks"].items()},
+            "hip": h, "knee": knee, "knee_flex": flex,
             "upper_rotation": _align(g["knee"]-g["hip"], knee-h),
             "lower_rotation": _align(g["ankle"]-g["knee"], ankle-knee),
         }
     return root, result
+
+
+def solve_walk(legs, time, *, period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE):
+    """Solve the original rigid landmark target experiment."""
+    plans = {side: plan_foot(legs[side], time, side, period=period, step=step,
+                             floor=floor, clearance=clearance) for side in ("left", "right")}
+    return solve_walk_targets(legs, time, plans, {side: plan["ankle"] for side, plan in plans.items()},
+                              period=period, step=step)
