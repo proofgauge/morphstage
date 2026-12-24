@@ -56,13 +56,20 @@ muscular `sport_set` scene (same baseline), before any visual approval:
   clavicle depressions 4–20° did not resolve it. A read-only diagnostic
   smoothing 914 shoulder blend weights reduced relative stretch but
   increased absolute worst stretch and modified existing weights;
-  this is **not included or accepted**.
+  this is **not included or accepted**. A read-only dual-quaternion
+  skinning diagnostic on arm-affected vertices also worsened the four-phase
+  8° peak edge ratio (5.26→5.47) and maximum absolute stretch
+  (14.27→15.80 mm); the 12° alternative likewise regressed. Neither
+  shoulder weight smoothing nor dual-quaternion skinning is included.
 - More sampled phases, body/garment self-collision, neighborhood edge and
   triangle deformation, arm silhouette, arm/cloth/hair interaction and
   actual full-speed motion are needed. Do not hide shoulder deformation,
   change source weights by fiat, lower gates or adopt merely on a useful
   still image. The foot-only solver and this arm-only experiment have not
   been combined. No additional assets or audio are involved.
+- The isolated actual-bind regression evaluated 25 phase times and six
+  unsupported/override cases (seven direct test cases passed read-only;
+  not formal pytest collection or official CI).
 
 ## Optional diagnostic renderer
 
