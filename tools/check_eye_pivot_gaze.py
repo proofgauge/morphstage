@@ -56,11 +56,52 @@ def center(points):
     return avg + np.linalg.lstsq(2 * q, radii2 - radii2.mean(), rcond=None)[0]
 
 
+def posed_body(asset, state, animation, time):
+    pose = evaluate_animation(animation, time)
+    joints, rotations, _, extras = solve_pose(asset, pose)
+    body = linear_blend_skin(apply_morphs(asset, state, extras), asset["joint_bind"],
+                             asset["skin_index"], asset["skin_weight"], joints, rotations)
+    return body, joints, rotations
+
+
+def moving_pivot_check(base, new, profiles, anim, ids, sides, nonocular, other):
+    # The fitted centre is not the absolute world position of a walking head.
+    # Express its offset in the ocular joint's rotating frame before comparison.
+    for label in ("athletic", "tall"):
+        state = profiles[label]
+        actor = actor_eye_asset(new, state)
+        for clip in ("walk", "run"):
+            reference = None
+            residual = offset = 0.
+            for frame in range(49):
+                t = frame / 24
+                angle = np.pi * t
+                eyes = {"yaw": 8 * np.sin(angle), "flex": 5 * np.sin(2 * angle - .35)}
+                animation = {**anim, "clip": clip, "pose": {
+                    "neck": {"yaw": 14 * np.sin(angle + .5)},
+                    "head": {"yaw": 15 * np.cos(angle - .2), "flex": 7 * np.sin(angle)},
+                    "left_eye": eyes, "right_eye": eyes,
+                }}
+                body, joints, rotations = posed_body(actor, state, animation, t)
+                oldbody, oldj, _ = posed_body(base, state, animation, t)
+                require(np.array_equal(body[nonocular], oldbody[nonocular])
+                        and np.array_equal(joints[other], oldj[other]), "Changed nonocular motion")
+                diff = np.array([center(body[vertices]) for vertices in sides]) - joints[ids]
+                local = np.einsum("nij,ni->nj", rotations[ids], diff)
+                if reference is None:
+                    reference = local
+                offset = max(offset, float(np.linalg.norm(diff, axis=1).max()) * 1000)
+                residual = max(residual, float(np.linalg.norm(local - reference, axis=1).max()) * 1000)
+            print(f"{label}/{clip}: 49 frames, pivot offset <= {offset:.4f} mm, local drift <= {residual:.6f} mm")
+            require(offset < .4 and residual < .0002, "Eye rigid-transport check failed")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--legacy", type=Path, required=True)
     ap.add_argument("--candidate", type=Path, required=True)
     ap.add_argument("--studio", action="store_true", help="Also check the real Studio loader and bind, with Node 22.18+")
+    ap.add_argument("--motion", action="store_true", help="Check two seconds of animated head/gaze during walk and run")
     args = ap.parse_args()
     check_original_files(args.legacy, args.candidate)
     base, new = (load_gnm_asset(d) for d in (args.legacy, args.candidate))
@@ -86,19 +127,12 @@ def main():
         expected[label] = hashlib.sha256(actor["joint_bind"].tobytes()).hexdigest()
         require(np.array_equal(actor["joint_bind"][other], base["joint_bind"][other]), "Nonocular bind changed")
 
-        def pose(asset, yaw, flex):
-            posed = evaluate_animation({**anim, "pose": {name: {"yaw": yaw, "flex": flex}
-                                      for name in ("left_eye", "right_eye")}}, 0.)
-            j, r, _, extras = solve_pose(asset, posed)
-            body = linear_blend_skin(apply_morphs(asset, state, extras), asset["joint_bind"],
-                                     asset["skin_index"], asset["skin_weight"], j, r)
-            return body, j
-
         reference = None
         offset = travel = 0.
         for yaw, flex in GAZE:
-            oldbody, oldj = pose(base, yaw, flex)
-            body, joints = pose(actor, yaw, flex)
+            fixed = {**anim, "pose": {name: {"yaw": yaw, "flex": flex} for name in ("left_eye", "right_eye")}}
+            oldbody, oldj, _ = posed_body(base, state, fixed, 0.)
+            body, joints, _ = posed_body(actor, state, fixed, 0.)
             require(np.array_equal(oldbody[nonocular], body[nonocular])
                     and np.array_equal(oldj[other], joints[other]), "Changed nonocular geometry")
             centres = np.array([center(body[vertices]) for vertices in sides])
@@ -108,6 +142,8 @@ def main():
             travel = max(travel, float(np.linalg.norm(centres - reference, axis=1).max()) * 1000)
         print(f"{label}: fitted-center to pivot <= {offset:.4f} mm; gaze travel <= {travel:.4f} mm")
         require(offset < .4 and travel < .09, f"Ocular centre gate failed: {label}")
+    if args.motion:
+        moving_pivot_check(base, new, profiles, anim, ids, sides, nonocular, other)
     if args.studio:
         # Only slider values and hashes cross this local pipe, never model arrays.
         subprocess.run(["node", "--experimental-strip-types", str(ROOT / "tools/check_eye_pivot_studio.mjs"),

@@ -6,6 +6,9 @@ pack using verified official weights. The guide and the checker do not create,
 substitute, download, or publish mesh data. The repository is still a
 work-in-progress prototype, not a production character renderer.
 
+For the optional two-eye, identity-matched rotation pivots and the private pack
+comparison, see [eye pivots](gnm-eye-pivots.md). Ordinary export remains unchanged.
+
 ## Current evidence
 
 At the starting revision `3cafbfeeea99224ab1cbeaf635543f79d58617c6`:

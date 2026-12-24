@@ -32,7 +32,7 @@ The normal studio-installing CLI also accepts `--eye-pivots`; it copies the
 assets to Studio as usual. Do not commit raw weights, exported geometry or packs.
 
 ```sh
-python tools/check_eye_pivot_gaze.py --legacy /private/legacy --candidate /private/ocular --studio
+python tools/check_eye_pivot_gaze.py --legacy /private/legacy --candidate /private/ocular --studio --motion
 ```
 
 This verifies the entire original pack, byte-identical except for the append,
@@ -54,11 +54,41 @@ The real Studio loader and Python produced identical f32 bind bytes for all
 eight profiles. The Blender-side character entry point preserved the athletic
 actor's rest geometry, hair, beard, and two garment layers at (5,3).
 
+The two-second motion check samples 49 frames each for athletic/tall × walk/run,
+with the neck and head turning and both eyes scanning. All 196 sampled frames
+kept nonocular vertices and joints identical. After removing head translation
+and ocular rotation, change of the fitted center offset from its initial local
+value was at most **0.000030 mm** (numerical stability of rigid skinning, not a
+human biological measurement). The actual legacy exporter and opt-in exporter
+preserved all six existing pack files / data, except for the 480-byte data +
+3-byte alignment and the corresponding manifest descriptor.
+
+A separate, **diagnostic-only** eyelid solver at
+[`cd3e6ac4`](https://github.com/proofgauge/morphstage/commit/cd3e6ac4a6cd9ca7ee90163cb64a51e40464f514)
+was rerun with the actual candidate actor bind (without applying its own
+matched-bind workaround). Athletic +5°/+3° and tall −5°/−3° both passed its
+61 sampled phases, strict self-contact and rounded shape constraints. Worst
+rounded radial deficits were 2.23e−9 m and 1.18e−8 m respectively, under the
+unchanged 1e−7 m bound. At peak closure both eyes had zero visible corneal
+samples at 768/1536/3072 pixels in each of three views. The athletic open and
+closed f32 vertices matched those used for the earlier private render byte for
+byte. The solver is not included in this runtime change.
+
+**Human-reference caveat.** We visually inspected Fig. 1 of
+[Demer & Clark 2019](https://escholarship.org/uc/item/3f84k8sr) (25 Dec 2026
+JST). Their registered axial MR images overlay opposite gaze directions: the
+lens/visual axes turn, but the globe outlines and indicated centers do not
+coincide exactly. For large horizontal ductions their data show direction-
+dependent globe translation. We do not extrapolate those large-angle results
+to this ±8° fixture. Our stability bounds catch a wrong rig origin, **not** a
+claim that real eyes rotate about a perfectly stationary sphere center. No
+study image, texture or geometry is redistributed.
+
 **Not a production blink or an artistic pass.** Worst outstanding limitations:
 
 1. Eyelid animation is separate. Pivot alignment does not make the existing
    automatic blink anatomically correct across arbitrary expressions and motion.
-2. The test samples fixed gazes in one pose; head turns, animated gaze changes,
-   extremes and combinations over long shots need their own temporal checks.
+2. Motion coverage is two short, controlled clips on two profiles. Long shots,
+   unscripted turns, vergence and large eccentric gazes are not validated.
 3. Sphere fitting tests pivot stability, not wet eye materials, emotional gaze,
    or the visual judgment of independent viewers. No commercial score is assigned.
