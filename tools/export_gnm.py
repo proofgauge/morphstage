@@ -18,6 +18,11 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .gnm_license import LICENSE_NAME, license_metadata, select_export_license
+else:
+    from gnm_license import LICENSE_NAME, license_metadata, select_export_license
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "gnm"
 STUDIO_DIR = ROOT / "packages" / "studio" / "public" / "gnm"
@@ -628,7 +633,11 @@ def write_glb(path: Path, positions, normals, uvs, indices, morphs: dict[str, np
     )
 
 
-def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
+def export(
+    out_dir: Path, weights: Path = DEFAULT_WEIGHTS, *, license_file: Path | None = None,
+) -> None:
+    # Verify an explicitly supplied license before model evaluation or writes.
+    license_bytes = select_export_license(license_file)
     model = _load_gnm(weights)
     out_dir.mkdir(parents=True, exist_ok=True)
     triangles = np.asarray(model.triangles, dtype=np.uint32).reshape(-1)
@@ -730,6 +739,8 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         "source": "google/GNM Body v4",
         "sourceWeightsSha256": BODY_V4_SHA256,
         "license": "Apache-2.0",
+        **license_metadata(license_bytes),
+        "derivedBy": "morphstage: exported GNM geometry, morphs, anatomy and rig metadata",
         "vertexCount": int(basis.shape[0]),
         "triangleCount": int(triangles.size // 3),
         "jointCount": int(model.num_joints),
@@ -788,16 +799,9 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         },
     }
     (out_dir / "rig.json").write_text(json.dumps(rig, indent=2) + "\n", encoding="utf-8")
-    (out_dir / "LICENSE.GNM.txt").write_text(
-        "GNM Body mesh data exported from google/GNM.\n"
-        "Copyright Google LLC.\n"
-        "Licensed under the Apache License, Version 2.0.\n"
-        "https://github.com/google/GNM\n"
-        "https://www.apache.org/licenses/LICENSE-2.0\n"
-        "Before redistribution, include the complete upstream LICENSE, "
-        "including its third-party MIT notice.\n",
-        encoding="utf-8",
-    )
+    (out_dir / LICENSE_NAME).write_bytes(license_bytes)
+    if license_file is None:
+        print("Warning: only a GNM attribution reminder is included; not a distribution-ready license.")
     print(f"Wrote GNM assets to {out_dir}")
 
 
@@ -806,11 +810,13 @@ def main() -> None:
     parser.add_argument("--out", default=str(OUT_DIR))
     parser.add_argument("--weights", default=str(DEFAULT_WEIGHTS), type=Path,
                         help="Local official Body 4.0 NPZ; SHA-256 checked, no automatic download")
+    parser.add_argument("--license-file", type=Path, default=None,
+                        help="Exact LICENSE from the pinned official GNM source checkout")
     args = parser.parse_args()
     out = Path(args.out)
-    export(out, args.weights)
+    export(out, args.weights, license_file=args.license_file)
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", "LICENSE.GNM.txt"):
+    for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", LICENSE_NAME):
         shutil.copy2(out / name, STUDIO_DIR / name)
     print(f"Copied studio assets to {STUDIO_DIR}")
 

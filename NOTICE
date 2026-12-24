@@ -10,8 +10,13 @@ Third-party assets and optional data sources
    Source: https://github.com/google/GNM
    License: Apache License 2.0
    Used by: tools/export_gnm.py, assets/gnm/, packages/studio/public/gnm/
-   morphstage vendors the exported runtime pack (body.bin, parts.bin, JSON, GLB)
-   and the Apache-2.0 license text. It does not vendor SMPL / SMPL-X.
+   The checked-in metadata is not a complete runtime pack. The exporter derives
+   meshes and locally authored morphs, anatomy and rig metadata from Google GNM
+   Body 4.0; the raw weights are not part of the generated runtime pack.
+   A verified full LICENSE from the pinned Google GNM source revision preserves
+   Apache-2.0 and the third-party MIT notice for Salvador Medina's tongue meshes.
+   A short attribution reminder alone is not the full license.
+   morphstage does not vendor SMPL / SMPL-X.
 
 2. Poly Haven HDRIs (https://polyhaven.com)
    License: CC0 1.0 Universal (public domain dedication)

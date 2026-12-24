@@ -25,7 +25,7 @@ The intended character mesh is Google GNM Body (Apache-2.0), exported without pi
 ```bash
 # After installing the official Google GNM checkout's requirements,
 # make that checkout available on PYTHONPATH and provide the verified official weights.
-python3 tools/export_gnm.py --weights /path/to/gnm_body.npz
+python3 tools/export_gnm.py --weights /path/to/gnm_body.npz --license-file /path/to/GNM/LICENSE
 
 # Studio
 npm --prefix packages/studio install
@@ -44,8 +44,8 @@ blender -b -P blender/morphstage_render.py -- presets/church_fresco.json --out o
 
 The export script expects an official [google/GNM](https://github.com/google/GNM)
 checkout on the Python import path. On Linux/macOS, for example, use
-`PYTHONPATH=/path/to/GNM python3 tools/export_gnm.py --weights /path/to/gnm_body.npz`; on Windows PowerShell,
-set `$env:PYTHONPATH="C:\path\to\GNM"` then run `python tools/export_gnm.py --weights C:\\path\\to\\gnm_body.npz`.
+`PYTHONPATH=/path/to/GNM python3 tools/export_gnm.py --weights /path/to/gnm_body.npz --license-file /path/to/GNM/LICENSE`; on Windows PowerShell,
+set `$env:PYTHONPATH="C:\path\to\GNM"` then run `python tools/export_gnm.py --weights C:\\path\\to\\gnm_body.npz --license-file C:\\path\\to\\GNM\\LICENSE`.
 Follow the upstream setup and licensing instructions before obtaining weights. The exporter verifies the official Body v4 weight digest locally and never downloads it automatically. See [GNM recovery and pack checks](docs/gnm-recovery.md), including the explicit missing-asset baseline, and [studio import fidelity](docs/studio-import-fidelity.md).
 The default export writes `assets/gnm/` and copies the runtime files to
 `packages/studio/public/gnm/`. Confirm `body.bin` and `parts.bin` are present

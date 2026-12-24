@@ -22,7 +22,7 @@ English: [README.md](README.md)
 ## クイックスタート
 
 ```bash
-python3 tools/export_gnm.py --weights /path/to/gnm_body.npz
+python3 tools/export_gnm.py --weights /path/to/gnm_body.npz --license-file /path/to/GNM/LICENSE
 npm --prefix packages/studio install
 npm --prefix packages/studio run dev
 
@@ -31,7 +31,7 @@ blender -b -P blender/morphstage_render.py -- presets/studio_turntable.json --ou
 blender -b -P blender/morphstage_render.py -- presets/church_fresco.json --out out/fresco --look fresco
 ```
 
-公式 [google/GNM](https://github.com/google/GNM) の手順で環境を用意し、Python から公式チェックアウトを参照できるようにしてから出力します。Linux/macOS の例は `PYTHONPATH=/path/to/GNM python3 tools/export_gnm.py --weights /path/to/gnm_body.npz`、Windows PowerShell では `$env:PYTHONPATH="C:\path\to\GNM"` の後に `python tools/export_gnm.py --weights C:\\path\\to\\gnm_body.npz` を実行します。公式Body v4のハッシュをローカルで確認し、自動ダウンロードは行いません。[GNM復旧・検査手順](docs/gnm-recovery.md)と[シーン入出力検査](docs/studio-import-fidelity.md)を参照してください。
+公式 [google/GNM](https://github.com/google/GNM) の手順で環境を用意し、Python から公式チェックアウトを参照できるようにしてから出力します。Linux/macOS の例は `PYTHONPATH=/path/to/GNM python3 tools/export_gnm.py --weights /path/to/gnm_body.npz --license-file /path/to/GNM/LICENSE`、Windows PowerShell では `$env:PYTHONPATH="C:\path\to\GNM"` の後に `python tools/export_gnm.py --weights C:\\path\\to\\gnm_body.npz --license-file C:\\path\\to\\GNM\\LICENSE` を実行します。公式Body v4のハッシュをローカルで確認し、自動ダウンロードは行いません。[GNM復旧・検査手順](docs/gnm-recovery.md)と[シーン入出力検査](docs/studio-import-fidelity.md)を参照してください。
 `assets/gnm/` と `packages/studio/public/gnm/` に作成された `body.bin`・`parts.bin`・`body.json`・`rig.json` を確認してください。
 必要なら Studio を再起動・再ビルドし、画面の **Retry GNM load** で再試行できます。
 
