@@ -11,6 +11,8 @@ function meshFixture(): GnmAsset {
     -0.08, 0.35, 0.1, -0.16, 0.35, 0.1, -0.12, 0.45, 0.1,
     0.12, 0.02, 0, 0.18, 0.02, 0, 0.15, 0.03, 0.05,
     -0.12, 0.02, 0, -0.18, 0.02, 0, -0.15, 0.03, 0.05,
+    // Additional independent waist samples for the new measured profile.
+    -0.16, .93, -.10, .16, .93, -.10, 0, .96, .13,
   ]);
   const vertexCount = positions.length / 3;
   const normals = new Float32Array(positions.length);
@@ -21,11 +23,11 @@ function meshFixture(): GnmAsset {
   }
   const jointNames = [
     'hips', 'spine_3', 'spine_2', 'left_shoulder', 'left_arm',
-    'neck', 'head', 'left_foot', 'right_foot',
+    'neck', 'head', 'left_foot', 'right_foot', 'spine_1', 'left_knee', 'right_knee',
   ];
   return {
     manifest: {
-      schema: 'unit-test.geometry', vertexCount, triangleCount: 5,
+      schema: 'unit-test.geometry', vertexCount, triangleCount: vertexCount / 3,
       jointCount: jointNames.length, jointNames,
       morphs: [], correctives: [], anatomy: [], chunks: {}, parts: {},
     },
@@ -38,6 +40,7 @@ function meshFixture(): GnmAsset {
     jointBind: new Float32Array([
       0, .95, 0, 0, 1.30, 0, 0, 1.18, 0, .15, 1.42, 0, .22, 1.35, 0,
       0, 1.48, 0, 0, 1.62, 0, .15, .06, 0, -.15, .06, 0,
+      0, 1.02, 0, .12, .45, 0, -.12, .45, 0,
     ]),
     jointParent: new Int16Array(jointNames.length).fill(-1),
     morphs: {}, correctives: {}, anatomy: {}, masks: { skin: new Uint8Array(vertexCount).fill(1) },
@@ -60,6 +63,9 @@ describe('shared hem trim policy in Studio wardrobe construction', () => {
       const cloth = layers.find((layer) => layer.name === 'chiton');
       expect(cloth?.indices.length).toBeGreaterThan(0);
       expect(cloth?.sources?.length).toBeGreaterThan(0);
+      const lower = layers.find(layer => layer.name === 'chiton_lower');
+      expect(lower?.indices.length).toBeGreaterThan(0);
+      expect(lower?.sources).toBeUndefined();
     }
     expect(classical.map((layer) => layer.name)).not.toContain('chiton_fold');
     const fold = safe.find((layer) => layer.name === 'chiton_fold');
