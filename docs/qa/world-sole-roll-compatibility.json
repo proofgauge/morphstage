@@ -1,0 +1,576 @@
+{
+  "base": "a2b7e265c5d7ab244ebce906f1e86cd57d15c141",
+  "actual_independent_fitted_runtime": "fd3324cd98b9078ffd7adaf19b2f8330a59366bd",
+  "source_weights_sha": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "scene_blob": "8f8ef3c0483d0df728f47b41c922a9dba106edbb",
+  "LBS_blob": "43e508675bd640c1645156ac80e3928d3a02ea44",
+  "plant_blob": "22704fb76efd239f50638e6113d1b7f603d96d29",
+  "local_fitted_gnm_io_blob": "a394c15806a16a05baf466c0547df5e07fc686b5",
+  "scope": "One official default real GNM foot static roll path, left/right, neutral/fitted. Source-only finite plane support geometry and previously planned roll clock; no body/pose solve, production edit, new placement or visual output.",
+  "result": "Rigid sagittal support sign applicable as a necessary control; articulated weighted toe and support temporal behavior not equivalent, current reach remains failed and direct transfer HOLD.",
+  "records": [
+    {
+      "phase": "official_3d_static_support",
+      "bind": "neutral",
+      "side": "left",
+      "actual_source_vertices": 1431,
+      "finite_foot_triangles": 2824,
+      "foot_triangle_vertex_coverage": 1431,
+      "fixed_flat_low_patch_count": 600,
+      "actual_non_foot_toe_weight_rows": 396,
+      "actual_non_foot_toe_weight_in_patch": 0,
+      "rigid_control_same_material_horizontal_velocity_per_rad_max_m": 2.7755575615628914e-11,
+      "rigid_active_support_switch_count": 7,
+      "rigid_polyhedral_support_height_slope_switch_max_m_per_rad": 0.18562067300081256,
+      "rigid_support_switches": [
+        {
+          "pitch_deg": -11.967495625162234,
+          "ankle_height_derivative_jump_m_per_rad": 0.007202772105151918,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.0043242838948472015
+        },
+        {
+          "pitch_deg": -3.643943161187491,
+          "ankle_height_derivative_jump_m_per_rad": 0.007375443980597033,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.06443715381184341
+        },
+        {
+          "pitch_deg": -2.1735231273040516,
+          "ankle_height_derivative_jump_m_per_rad": 0.005842038431574045,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.04159327644493166
+        },
+        {
+          "pitch_deg": -8.624177258072601e-7,
+          "ankle_height_derivative_jump_m_per_rad": 0.18562067300081256,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.00010612114895695843
+        },
+        {
+          "pitch_deg": 0.21880973585962282,
+          "ankle_height_derivative_jump_m_per_rad": 0.006870774363743726,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.013201935655369755
+        },
+        {
+          "pitch_deg": 4.573750343064237,
+          "ankle_height_derivative_jump_m_per_rad": 0.01343179448725873,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.13991177432017585
+        },
+        {
+          "pitch_deg": 12.464018301460877,
+          "ankle_height_derivative_jump_m_per_rad": 0.005185035705896707,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.06364771868829332
+        }
+      ],
+      "rigid_flat_projection_hull_vertices": 29,
+      "ankle_only_nonrigid_max_mm": 30.30351935758873,
+      "toe_counterroll_nonrigid_max_mm": 30.30351935758873,
+      "actual_roll_edge_abs_log_max": 0.47930924182337536,
+      "actual_flat_low_patch_edge_abs_log_max": 0.18835455269015794,
+      "degenerate_flat_edges_excluded": 0,
+      "ankle_only_low_patch_nonrigid_max_mm": 0.00002392738253591867,
+      "toe_counterroll_low_patch_nonrigid_max_mm": 22.283268980296164,
+      "toe_articulation_increment_on_patch_max_mm": 22.283272580110793,
+      "ankle_only_law_forward_residual_m_per_rad_max": 0.00008220598101615906,
+      "actual_lowest_region_counts": {
+        "heel": 240,
+        "mid": 222,
+        "toe": 179,
+        "other": 0
+      },
+      "existing_operator_static_poses": [
+        {
+          "label": "heel",
+          "actual_lowest_region": "heel",
+          "ankle_to_floor_mm": 97.88857203722
+        },
+        {
+          "label": "flat",
+          "actual_lowest_region": "toe",
+          "ankle_to_floor_mm": 91.87229060381651
+        },
+        {
+          "label": "toe",
+          "actual_lowest_region": "mid",
+          "ankle_to_floor_mm": 132.92291563749313
+        }
+      ],
+      "actual_2d_law_residual_forward_m_per_rad_max": 0.014073247089982033,
+      "actual_2d_law_residual_lateral_m_per_rad_max": 0,
+      "actual_old_anchor_validated_switches": 5,
+      "unverified_switches": 0,
+      "max_old_anchor_switch_translation_jump_mm": 0.15654414892196655,
+      "old_anchor_switches": [
+        {
+          "pitch_deg": -11.967442488670347,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.15654414892196655,
+          "actual_support_height_slope_jump_m_per_rad": 0.007227063179016113,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.00434341503576855,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -3.643946480751038,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.014916062355041504,
+          "actual_support_height_slope_jump_m_per_rad": 0.007338821887969971,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.06411721588903434,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -2.173585391044617,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.004209578037261963,
+          "actual_support_height_slope_jump_m_per_rad": 0.005811452865600586,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.04137605448507194,
+          "lowest_tie_max_mm": 0
+        },
+        {
+          "pitch_deg": -7.390975952148448e-7,
+          "from_region": "heel",
+          "to_region": "toe",
+          "old_anchor_translation_jump_mm": 0,
+          "actual_support_height_slope_jump_m_per_rad": 0.17222482711076736,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.00008884567731863852,
+          "lowest_tie_max_mm": 9.313225746154785e-7
+        },
+        {
+          "pitch_deg": 8.932640147209169,
+          "from_region": "toe",
+          "to_region": "mid",
+          "old_anchor_translation_jump_mm": 0.033289194107055664,
+          "actual_support_height_slope_jump_m_per_rad": 0.0002514570951461792,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.0031780386285670454,
+          "lowest_tie_max_mm": 0
+        }
+      ],
+      "actual_planned_rolling_speed_samples": 67,
+      "existing_slip_gate_m_per_s": 0.3,
+      "pure_support_law_estimated_actual_stance_speed_max_mps": 0.16630163427126787,
+      "pure_support_law_estimated_actual_stance_exceeds_existing_slip_count": 0,
+      "no_kinematics_or_pose_solve": true
+    },
+    {
+      "phase": "official_3d_static_support",
+      "bind": "neutral",
+      "side": "right",
+      "actual_source_vertices": 1431,
+      "finite_foot_triangles": 2824,
+      "foot_triangle_vertex_coverage": 1431,
+      "fixed_flat_low_patch_count": 596,
+      "actual_non_foot_toe_weight_rows": 396,
+      "actual_non_foot_toe_weight_in_patch": 0,
+      "rigid_control_same_material_horizontal_velocity_per_rad_max_m": 2.7755575615628914e-11,
+      "rigid_active_support_switch_count": 8,
+      "rigid_polyhedral_support_height_slope_switch_max_m_per_rad": 0.17835164332646053,
+      "rigid_support_switches": [
+        {
+          "pitch_deg": -6.084785295906526,
+          "ankle_height_derivative_jump_m_per_rad": 0.004430564047278901,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.04258738546565707
+        },
+        {
+          "pitch_deg": -3.477541975351378,
+          "ankle_height_derivative_jump_m_per_rad": 0.004563038924856801,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.03925315282600835
+        },
+        {
+          "pitch_deg": -1.6204498517527255,
+          "ankle_height_derivative_jump_m_per_rad": 0.008813940685297283,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.05458019869383888
+        },
+        {
+          "pitch_deg": -0.034550611595716804,
+          "ankle_height_derivative_jump_m_per_rad": 0.17835164332646053,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.11134947636980586
+        },
+        {
+          "pitch_deg": 1.0147605584913242,
+          "ankle_height_derivative_jump_m_per_rad": 0.0060726838521869,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.02053334989493046
+        },
+        {
+          "pitch_deg": 1.522873769289688,
+          "ankle_height_derivative_jump_m_per_rad": 0.0068516046541124975,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.02909451380603241
+        },
+        {
+          "pitch_deg": 5.827972783418589,
+          "ankle_height_derivative_jump_m_per_rad": 0.013218328731717854,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.10548351797274387
+        },
+        {
+          "pitch_deg": 13.850860011559686,
+          "ankle_height_derivative_jump_m_per_rad": 0.005073354352592263,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.041205012364305335
+        }
+      ],
+      "rigid_flat_projection_hull_vertices": 28,
+      "ankle_only_nonrigid_max_mm": 30.137362323262213,
+      "toe_counterroll_nonrigid_max_mm": 30.137362323262213,
+      "actual_roll_edge_abs_log_max": 0.4607176058265441,
+      "actual_flat_low_patch_edge_abs_log_max": 0.19752381575496225,
+      "degenerate_flat_edges_excluded": 0,
+      "ankle_only_low_patch_nonrigid_max_mm": 0.00003054047518488009,
+      "toe_counterroll_low_patch_nonrigid_max_mm": 21.173647435971112,
+      "toe_articulation_increment_on_patch_max_mm": 21.173647811182388,
+      "ankle_only_law_forward_residual_m_per_rad_max": 0.0000859573483467102,
+      "actual_lowest_region_counts": {
+        "heel": 240,
+        "mid": 401,
+        "toe": 0,
+        "other": 0
+      },
+      "existing_operator_static_poses": [
+        {
+          "label": "heel",
+          "actual_lowest_region": "heel",
+          "ankle_to_floor_mm": 97.576631128788
+        },
+        {
+          "label": "flat",
+          "actual_lowest_region": "mid",
+          "ankle_to_floor_mm": 91.48976836632937
+        },
+        {
+          "label": "toe",
+          "actual_lowest_region": "mid",
+          "ankle_to_floor_mm": 133.23968079686165
+        }
+      ],
+      "actual_2d_law_residual_forward_m_per_rad_max": 0.014173938892781734,
+      "actual_2d_law_residual_lateral_m_per_rad_max": 0,
+      "actual_old_anchor_validated_switches": 4,
+      "unverified_switches": 0,
+      "max_old_anchor_switch_translation_jump_mm": 0.024959444999694824,
+      "old_anchor_switches": [
+        {
+          "pitch_deg": -6.084669280052186,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.024959444999694824,
+          "actual_support_height_slope_jump_m_per_rad": 0.004470348358154297,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.0429698128320047,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -3.4774645566940308,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.008404254913330078,
+          "actual_support_height_slope_jump_m_per_rad": 0.0046193599700927734,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.039737349422251024,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -1.6204868555068976,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.0035241246223449707,
+          "actual_support_height_slope_jump_m_per_rad": 0.008791685104370117,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.054442996900335855,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -0.03454926013946538,
+          "from_region": "heel",
+          "to_region": "mid",
+          "old_anchor_translation_jump_mm": 0.000029802322387695312,
+          "actual_support_height_slope_jump_m_per_rad": 0.17838086932897568,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.11136493173529032,
+          "lowest_tie_max_mm": 9.313225746154785e-7
+        }
+      ],
+      "actual_planned_rolling_speed_samples": 64,
+      "existing_slip_gate_m_per_s": 0.3,
+      "pure_support_law_estimated_actual_stance_speed_max_mps": 0.1250981171183311,
+      "pure_support_law_estimated_actual_stance_exceeds_existing_slip_count": 0,
+      "no_kinematics_or_pose_solve": true
+    },
+    {
+      "phase": "official_3d_static_support",
+      "bind": "fitted",
+      "side": "left",
+      "actual_source_vertices": 1431,
+      "finite_foot_triangles": 2824,
+      "foot_triangle_vertex_coverage": 1431,
+      "fixed_flat_low_patch_count": 600,
+      "actual_non_foot_toe_weight_rows": 396,
+      "actual_non_foot_toe_weight_in_patch": 0,
+      "rigid_control_same_material_horizontal_velocity_per_rad_max_m": 1.3877787807814457e-11,
+      "rigid_active_support_switch_count": 7,
+      "rigid_polyhedral_support_height_slope_switch_max_m_per_rad": 0.18562068045139318,
+      "rigid_support_switches": [
+        {
+          "pitch_deg": -11.967495625162234,
+          "ankle_height_derivative_jump_m_per_rad": 0.007202772105151911,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.0038155446131004746
+        },
+        {
+          "pitch_deg": -3.643943161187491,
+          "ankle_height_derivative_jump_m_per_rad": 0.0073754439805970365,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.056856312186920784
+        },
+        {
+          "pitch_deg": -2.173520355993145,
+          "ankle_height_derivative_jump_m_per_rad": 0.005842045876794325,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.03669997539035096
+        },
+        {
+          "pitch_deg": -0.0000014373628186514958,
+          "ankle_height_derivative_jump_m_per_rad": 0.18562068045139318,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.00013157916235141892
+        },
+        {
+          "pitch_deg": 0.21880973585962282,
+          "ankle_height_derivative_jump_m_per_rad": 0.006870774363743698,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.012401059195103474
+        },
+        {
+          "pitch_deg": 4.573747808712149,
+          "ankle_height_derivative_jump_m_per_rad": 0.013431801914113084,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.13142427062600515
+        },
+        {
+          "pitch_deg": 12.464018301460877,
+          "ankle_height_derivative_jump_m_per_rad": 0.005185035705896707,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.05978662127214526
+        }
+      ],
+      "rigid_flat_projection_hull_vertices": 29,
+      "ankle_only_nonrigid_max_mm": 30.483826498584296,
+      "toe_counterroll_nonrigid_max_mm": 30.483826498584296,
+      "actual_roll_edge_abs_log_max": 0.4450139500888034,
+      "actual_flat_low_patch_edge_abs_log_max": 0.1939250845765611,
+      "degenerate_flat_edges_excluded": 0,
+      "ankle_only_low_patch_nonrigid_max_mm": 0.00003253049709662773,
+      "toe_counterroll_low_patch_nonrigid_max_mm": 23.36325367063519,
+      "toe_articulation_increment_on_patch_max_mm": 23.36325714038378,
+      "ankle_only_law_forward_residual_m_per_rad_max": 0.00008206535130739212,
+      "actual_lowest_region_counts": {
+        "heel": 240,
+        "mid": 247,
+        "toe": 154,
+        "other": 0
+      },
+      "existing_operator_static_poses": [
+        {
+          "label": "heel",
+          "actual_lowest_region": "heel",
+          "ankle_to_floor_mm": 97.39684116840363
+        },
+        {
+          "label": "flat",
+          "actual_lowest_region": "toe",
+          "ankle_to_floor_mm": 92.03031183034182
+        },
+        {
+          "label": "toe",
+          "actual_lowest_region": "mid",
+          "ankle_to_floor_mm": 133.0954114794731
+        }
+      ],
+      "actual_2d_law_residual_forward_m_per_rad_max": 0.014232750982046127,
+      "actual_2d_law_residual_lateral_m_per_rad_max": 0,
+      "actual_old_anchor_validated_switches": 5,
+      "unverified_switches": 0,
+      "max_old_anchor_switch_translation_jump_mm": 0.15655159950256348,
+      "old_anchor_switches": [
+        {
+          "pitch_deg": -11.967453646659852,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.15655159950256348,
+          "actual_support_height_slope_jump_m_per_rad": 0.007189810276031494,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.0038118322054573493,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -3.6439078092575086,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.014916062355041504,
+          "actual_support_height_slope_jump_m_per_rad": 0.007413327693939209,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.05714817353610157,
+          "lowest_tie_max_mm": 0
+        },
+        {
+          "pitch_deg": -2.1734923124313363,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.004202127456665039,
+          "actual_support_height_slope_jump_m_per_rad": 0.005848705768585205,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.03674159848377112,
+          "lowest_tie_max_mm": 0
+        },
+        {
+          "pitch_deg": -0.0000012636184692382831,
+          "from_region": "heel",
+          "to_region": "toe",
+          "old_anchor_translation_jump_mm": 1.3877787807814457e-14,
+          "actual_support_height_slope_jump_m_per_rad": 0.17068814486265182,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.00011104673812869721,
+          "lowest_tie_max_mm": 0
+        },
+        {
+          "pitch_deg": 7.652816510200499,
+          "from_region": "toe",
+          "to_region": "mid",
+          "old_anchor_translation_jump_mm": 0.028789043426513672,
+          "actual_support_height_slope_jump_m_per_rad": 0.0002980232238769531,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.003448103487027567,
+          "lowest_tie_max_mm": 0
+        }
+      ],
+      "actual_planned_rolling_speed_samples": 65,
+      "existing_slip_gate_m_per_s": 0.3,
+      "pure_support_law_estimated_actual_stance_speed_max_mps": 0.15781276004209022,
+      "pure_support_law_estimated_actual_stance_exceeds_existing_slip_count": 0,
+      "no_kinematics_or_pose_solve": true
+    },
+    {
+      "phase": "official_3d_static_support",
+      "bind": "fitted",
+      "side": "right",
+      "actual_source_vertices": 1431,
+      "finite_foot_triangles": 2824,
+      "foot_triangle_vertex_coverage": 1431,
+      "fixed_flat_low_patch_count": 596,
+      "actual_non_foot_toe_weight_rows": 396,
+      "actual_non_foot_toe_weight_in_patch": 0,
+      "rigid_control_same_material_horizontal_velocity_per_rad_max_m": 2.7755575615628914e-11,
+      "rigid_active_support_switch_count": 8,
+      "rigid_polyhedral_support_height_slope_switch_max_m_per_rad": 0.17835164332653075,
+      "rigid_support_switches": [
+        {
+          "pitch_deg": -6.084699701277706,
+          "ankle_height_derivative_jump_m_per_rad": 0.004430555848917148,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.03757704390577085
+        },
+        {
+          "pitch_deg": -3.477442919898903,
+          "ankle_height_derivative_jump_m_per_rad": 0.004563045909793003,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.034634852874370216
+        },
+        {
+          "pitch_deg": -1.6204982655224565,
+          "ankle_height_derivative_jump_m_per_rad": 0.008813940895991034,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.04815971241969796
+        },
+        {
+          "pitch_deg": -0.03455064899433716,
+          "ankle_height_derivative_jump_m_per_rad": 0.17835164332653075,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.0982496061143496
+        },
+        {
+          "pitch_deg": 1.0147616566977633,
+          "ankle_height_derivative_jump_m_per_rad": 0.0060726838542486394,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.01811767290800656
+        },
+        {
+          "pitch_deg": 1.522865983959324,
+          "ankle_height_derivative_jump_m_per_rad": 0.006851604629361713,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.02567155777014596
+        },
+        {
+          "pitch_deg": 5.827972783418589,
+          "ankle_height_derivative_jump_m_per_rad": 0.013218328731717854,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.09307369232889143
+        },
+        {
+          "pitch_deg": 13.850870223586783,
+          "ankle_height_derivative_jump_m_per_rad": 0.0050733545755467235,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.036357346218052325
+        }
+      ],
+      "rigid_flat_projection_hull_vertices": 28,
+      "ankle_only_nonrigid_max_mm": 30.64326112608841,
+      "toe_counterroll_nonrigid_max_mm": 30.64326112608841,
+      "actual_roll_edge_abs_log_max": 0.42924580342315344,
+      "actual_flat_low_patch_edge_abs_log_max": 0.19978290463281909,
+      "degenerate_flat_edges_excluded": 0,
+      "ankle_only_low_patch_nonrigid_max_mm": 0.00002803949843439715,
+      "toe_counterroll_low_patch_nonrigid_max_mm": 22.255804150545096,
+      "toe_articulation_increment_on_patch_max_mm": 22.25579989585101,
+      "ankle_only_law_forward_residual_m_per_rad_max": 0.00007745064795017242,
+      "actual_lowest_region_counts": {
+        "heel": 240,
+        "mid": 401,
+        "toe": 0,
+        "other": 0
+      },
+      "existing_operator_static_poses": [
+        {
+          "label": "heel",
+          "actual_lowest_region": "heel",
+          "ankle_to_floor_mm": 96.84791219234467
+        },
+        {
+          "label": "flat",
+          "actual_lowest_region": "mid",
+          "ankle_to_floor_mm": 91.40699998289347
+        },
+        {
+          "label": "toe",
+          "actual_lowest_region": "mid",
+          "ankle_to_floor_mm": 133.17161601781845
+        }
+      ],
+      "actual_2d_law_residual_forward_m_per_rad_max": 0.01408960297703743,
+      "actual_2d_law_residual_lateral_m_per_rad_max": 0,
+      "actual_old_anchor_validated_switches": 4,
+      "unverified_switches": 0,
+      "max_old_anchor_switch_translation_jump_mm": 0.024959444999694824,
+      "old_anchor_switches": [
+        {
+          "pitch_deg": -6.084617781639098,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.024959444999694824,
+          "actual_support_height_slope_jump_m_per_rad": 0.004470348358154297,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.03791454595854728,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -3.4774752378463747,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.008404254913330078,
+          "actual_support_height_slope_jump_m_per_rad": 0.004544854164123535,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.034496881065072586,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -1.6204774618148812,
+          "from_region": "heel",
+          "to_region": "heel",
+          "old_anchor_translation_jump_mm": 0.0035241246223449707,
+          "actual_support_height_slope_jump_m_per_rad": 0.008791685104370117,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.04803780056045743,
+          "lowest_tie_max_mm": 0.000007450580596923828
+        },
+        {
+          "pitch_deg": -0.03455178737640386,
+          "from_region": "heel",
+          "to_region": "mid",
+          "old_anchor_translation_jump_mm": 0.00004470348358154297,
+          "actual_support_height_slope_jump_m_per_rad": 0.17837563063949347,
+          "conditional_scheduled_max_height_speed_jump_mps": 0.09826489456298593,
+          "lowest_tie_max_mm": 0
+        }
+      ],
+      "actual_planned_rolling_speed_samples": 63,
+      "existing_slip_gate_m_per_s": 0.3,
+      "pure_support_law_estimated_actual_stance_speed_max_mps": 0.1093481047603428,
+      "pure_support_law_estimated_actual_stance_exceeds_existing_slip_count": 0,
+      "no_kinematics_or_pose_solve": true
+    },
+    {
+      "phase": "decision",
+      "transfer": "HOLD until actual articulated nonrigid dynamics and full contact are solved",
+      "rigid_2d_control_only": true,
+      "polyhedral_height_velocity_discontinuity_separate_from_nonrigid_lbs": true,
+      "no_geometry_or_actor_motion_generated": true
+    }
+  ]
+}
