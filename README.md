@@ -5,9 +5,9 @@
 
 # morphstage
 
-Parametric 3D human / character control and code-driven photoreal video and game-asset production.
+Experimental parametric 3D human / character control for code-driven video and game-asset production.
 
-Brand: **proofgauge**. License: **MIT**. Commercial-safe: no SMPL / SMPL-X, no copied GPL MakeHuman/MPFB2 code.
+Brand: **proofgauge**. Project code license: **MIT**. The design excludes SMPL / SMPL-X and copied GPL MakeHuman/MPFB2 code; third-party assets and intended uses still require their own rights checks.
 
 日本語版: [README.ja.md](README.ja.md)
 
@@ -15,15 +15,16 @@ Brand: **proofgauge**. License: **MIT**. Commercial-safe: no SMPL / SMPL-X, no c
 
 One JSON document, `morphstage.scene.v1`, drives both:
 
-1. **Web 3D Studio** (`packages/studio`) — GNM Body morphs, posture and gait, wardrobe including unclad anatomical figures and classical drapery, church-art and art-history looks, camera, lighting, wind, rain, timeline, JSON I/O, GLB export
+1. **Web 3D Studio** (`packages/studio`) — GNM Body morphs, posture and gait, wardrobe including unclad anatomical figures and classical drapery, church-art and art-history looks, camera, lighting, wind, rain, timeline, JSON I/O, static body GLB export
 2. **Blender headless renderer** (`blender/morphstage_render.py`) — the same GNM character, Cycles CPU frames, MP4, GLB/FBX
 
-The character mesh is Google GNM Body (Apache-2.0), exported without pickle. Clothing, hair, staff, and cane are generated on the morphed bind mesh and skinned to the anatomical rig.
+The intended character mesh is Google GNM Body (Apache-2.0), exported without pickle. Clothing, hair, staff, and cane are generated on the morphed bind mesh and skinned to the anatomical rig. The binary runtime asset pack is not committed, so a fresh clone cannot render the character until the pack has been exported locally. The studio shows this as loading or an actionable asset error, rather than a placeholder character or a ready viewport.
 
 ## Quick start
 
 ```bash
-# Export GNM assets once (official weights, pickle-free)
+# After installing the official Google GNM checkout's requirements,
+# make that checkout available on PYTHONPATH and export the official weights.
 python3 tools/export_gnm.py
 
 # Studio
@@ -36,10 +37,31 @@ npm --prefix packages/studio run build
 # Bake the GNM GLB
 python3 tools/bake_assets.py --out assets/baked
 
-# Photoreal or art-history render
+# Experimental studio/art-history render
 blender -b -P blender/morphstage_render.py -- presets/studio_turntable.json --out out/turntable
 blender -b -P blender/morphstage_render.py -- presets/church_fresco.json --out out/fresco --look fresco
 ```
+
+The export script expects an official [google/GNM](https://github.com/google/GNM)
+checkout on the Python import path. On Linux/macOS, for example, use
+`PYTHONPATH=/path/to/GNM python3 tools/export_gnm.py`; on Windows PowerShell,
+set `$env:PYTHONPATH="C:\path\to\GNM"` then run `python tools/export_gnm.py`.
+Follow the upstream setup and licensing instructions before obtaining weights.
+The default export writes `assets/gnm/` and copies the runtime files to
+`packages/studio/public/gnm/`. Confirm `body.bin` and `parts.bin` are present
+with `body.json` and `rig.json`; restart or rebuild the Studio if needed and use
+**Retry GNM load**. The scene parameters and JSON import/export work even when
+the character viewport and Play/GLB buttons are unavailable.
+
+The browser **Export body GLB** button currently requests a download of the
+static morphed body mesh, not a dressed character, rig, animation, or entire
+scene. A download request is not confirmation that the file was saved. Use
+JSON for editing/hand-off and see the Blender workflow for the other output
+paths; these outputs still need real asset and visual verification.
+
+[Studio reference observations and acceptance limits](docs/studio-quality.md)
+document the missing assets, the known prototype issues, and the classical
+drapery/material/light comparisons that still require rendered-frame review.
 
 ## Morphs, posture, gait
 
