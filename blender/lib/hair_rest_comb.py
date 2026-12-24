@@ -117,6 +117,53 @@ def _bounded_wind(wind):
     return w
 
 
+
+
+def _head_orientation(asset, binding, posed):
+    """Actual posed anatomical axes, no world-facing assumption for ear routing."""
+    neutral=np.asarray(asset["positions"])
+    xyz=np.asarray(posed,dtype=np.float64)
+    names=asset["manifest"]["jointNames"]
+    eyes=asset["joint_bind"][[names.index("left_eye"),names.index("right_eye")]]
+    midpoint=eyes.mean(axis=0)
+    mask=np.asarray(asset["masks"]["eye"],bool)|np.asarray(asset["masks"]["cornea"],bool)
+    left=xyz[mask&(neutral[:,0]>midpoint[0])]
+    right=xyz[mask&(neutral[:,0]<midpoint[0])]
+    if not len(left) or not len(right):
+        raise ValueError("Rest comb needs actual bilateral eye centres")
+    center=(left.mean(axis=0)+right.mean(axis=0))*.5
+    between=left.mean(axis=0)-right.mean(axis=0)
+    if np.linalg.norm(between)<1e-6:
+        raise ValueError("Collapsed actual eye axis")
+    xaxis=between/np.linalg.norm(between)
+    cap_neutral=neutral[binding.cap]
+    high_cut=np.quantile(cap_neutral[:,1],.9)
+    crown=xyz[binding.cap[cap_neutral[:,1]>=high_cut]].mean(axis=0)
+    up=crown-center
+    up=up-xaxis*np.dot(up,xaxis)
+    if np.linalg.norm(up)<1e-6:
+        raise ValueError("Collapsed actual head up axis")
+    up=up/np.linalg.norm(up)
+    forward=_unit(np.cross(xaxis,up),np.array([0.,0.,1.]))
+    if np.dot(forward,center-xyz[binding.cap].mean(axis=0))<0.:
+        forward=-forward
+    width=float(np.max(np.abs(cap_neutral[:,0]-midpoint[0])))
+    span=float(cap_neutral[:,1].max()-midpoint[1])
+    if width<=1e-8 or span<=1e-8:
+        raise ValueError("Invalid rest-comb lateral scalp landmarks")
+    lateral=np.abs(cap_neutral[:,0]-midpoint[0])/width
+    height=(cap_neutral[:,1]-midpoint[1])/span
+    sides=_smooth((lateral-.55)/.25)*(1.-_smooth((height-.45)/.35))
+    return center,xaxis,-forward,sides
+
+
+def _long_style_amount(style,length_m):
+    from .hair_groom import SPEC
+    profile=SPEC["styles"].get(style,SPEC["styles"]["short_textured"])
+    nominal=.5*(profile["length"][0]+profile["length"][1]) if length_m is None else float(length_m)
+    return float(_smooth((nominal-.055)/.045))
+
+
 def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
     old, _sides=_guide_paths(binding,rest,posed,style,length_m,(0.,0.,0.))
     # The previous genuine guide arc supplies style and nominal length. A small
@@ -132,6 +179,12 @@ def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
     rand=_random(binding.cap,0x6E624EB7)
     target=(.0018+.0022*long)*(.8+.4*rand)
     down=np.array([0.,-1.,0.])
+    style_long=_long_style_amount(style,length_m)
+    if style_long>0.:
+        _,_,back,side_weight=_head_orientation(asset,binding,posed)
+        lateral_bias=side_weight*style_long
+        rear_sweep=.85*back+.15*down
+        free_side=_unit(.90*down+.50*back,down)
     w=_bounded_wind(wind)
     path=np.empty((len(roots),steps+1,3),np.float32)
     path[:,0]=roots
@@ -140,6 +193,12 @@ def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
         distance=step*j
         q=j/steps
         fall=long*_smooth((distance-.012)/.045)
+        # Keep longer frontal fibres travelling backward across the crown
+        # before gravity pulls them over the forehead; a style choice, not
+        # a mass or length change.
+        if style_long>0.:
+            frontal_hold=style_long*binding.front*(1.-_smooth((distance-.025)/.035))
+            fall*=1.-.75*frontal_hold
         # Keep contact near the hair-bearing scalp as long as the path is
         # still in that region and within a bounded initial wrap arc.
         wrap=hit.near&hit.scalp&(distance<.075+.015*long)
@@ -150,6 +209,11 @@ def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
         grav_len=np.linalg.norm(grav,axis=1)
         grav=np.where((grav_len>.15)[:,None],_unit(grav,transported),transported)
         comb=_unit(transported*(1.-fall[:,None])+grav*fall[:,None],transported)
+        if style_long>0.:
+            rear_tangent=_unit(rear_sweep-n*(rear_sweep*n).sum(axis=1,keepdims=True),transported)
+            # The lower side scalp flows around/behind the ear, not along an
+            # arbitrary sideward tangent. Roots and actual scalp contact stay.
+            comb=_unit(comb*(1.-.70*lateral_bias[:,None])+rear_tangent*(.70*lateral_bias[:,None]),comb)
         clearance=np.minimum(target,distance*.40)
         # Follow changing local surface curvature, not a fixed initial tangent.
         # A bounded correction maintains the thin air gap over the skin.
@@ -157,12 +221,17 @@ def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
         comb=_unit(comb+n*adjust[:,None],comb)
         free=_unit(direction*(1.-.38*fall[:,None])+down*(.38*fall[:,None])
                    +w[None,:]*(.045*q*long[:,None]),direction)
+        if style_long>0.:
+            release=lateral_bias*_smooth((distance-.012)/.028)
+            free=_unit(free*(1.-.82*release[:,None])+free_side*(.82*release[:,None]),free)
         desired=np.where(wrap[:,None],comb,free)
         # At any near head/neck surface, avoid moving directly through it.
         inward=(desired*n).sum(axis=1)
         prevent=hit.near & (hit.signed<np.maximum(clearance,.0025)) & (inward<0.)
         projected=desired-n*inward[:,None]
-        desired=np.where(prevent[:,None],_unit(projected+n*.10,transported),desired)
+        fallback=(_unit(transported*(1.-lateral_bias[:,None])+rear_tangent*lateral_bias[:,None],transported)
+                  if style_long>0. else transported)
+        desired=np.where(prevent[:,None],_unit(projected+n*.10,fallback),desired)
         trial=pos+desired*step[:,None]
         trial_hit=field.query(trial)
         # Reorient a bounded arc-length step instead of teleporting a point
