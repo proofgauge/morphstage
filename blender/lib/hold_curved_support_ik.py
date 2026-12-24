@@ -40,13 +40,15 @@ def _range(v):
     return [float(np.min(v)),float(np.max(v))]
 
 
-def illustrative_curve():
+def illustrative_curve(turn=1):
+    if type(turn) is not int or turn not in (-1,1):
+        raise ValueError("expected one declared road-turn direction")
     # Ours, not a surveyed road or a planner cadence adjustment. The 5 m
     # straight approach/exit and .5 m centerline allowance permit the
     # explicitly requested 1.5 m fillet under existing RouteTrajectory.
     route=RouteTrajectory([{"x":0,"z":0,"speed_mps":1.4},
         {"x":0,"z":5,"speed_mps":1.4,"round_radius_m":RADIUS},
-        {"x":5,"z":5,"speed_mps":1.4}],{"corridor_m":.5,
+        {"x":turn*5,"z":5,"speed_mps":1.4}],{"corridor_m":.5,
           "yaw_rate_rad_s":1.5,"lateral_accel_mps2":1.5})
     arcs=[q for q in route.primitives if q["kind"]=="arc"]
     if len(arcs)!=1 or abs(arcs[0]["radius_m"]-RADIUS)>1e-12:
@@ -244,7 +246,7 @@ def _block_pass(block):
         for s in block["sides"].values())
 
 
-def diagnose_curve_ik(clip,asset):
+def diagnose_curve_ik(clip,asset,turn=1):
     trace=[]
     core=diagnose_support_roll(clip,asset,support_trace_callback=lambda *x:trace.append(x))
     if not core["conditional_discrete_and_one_subtick_numeric_pass"] or [r[0] for r in trace]!=list(range(FIRST,LAST+1)):
@@ -255,7 +257,7 @@ def diagnose_curve_ik(clip,asset):
     data=_source_frames(clip,asset,"right")
     ticks=np.arange(FIRST,LAST+1);dt=clip.frame_time_s
     masks=dict(zip(SIDES,foot_masks(apply_morphs(asset,{})),strict=True))
-    route,arc=illustrative_curve()
+    route,arc=illustrative_curve(turn)
     curve,map_,origin,yaw,root_local,heading,delta,speed=_map_context(data,ticks,route,arc,dt)
     targets,oo,nn,gap,cross,crossmeta=_prepare_targets(data,curve,asset,local,masks,ticks,
                                                         trace,map_,delta,route,arc,origin,yaw,dt)
@@ -272,7 +274,7 @@ def diagnose_curve_ik(clip,asset):
                   for n,i in enumerate(ticks)])
     blocks=_runs(good,FIRST)
     report={"source_sha256":clip.sha256,"target_source_weights_sha256":SOURCE_WEIGHTS,"window":[FIRST,LAST],
-            "original_numeric_pass_repeated":True,"route_ours":speed,"world_fixed_exchange_geometry":crossmeta,
+            "original_numeric_pass_repeated":True,"route_ours":{**speed,"road_turn_direction_ours":turn},"world_fixed_exchange_geometry":crossmeta,
             "gap_nonpenetration_without_contact":gap,"unknown_support_ticks":list(range(2920,2929)),
             "left_phase_only_ambiguous_hypothesis":True,"right_unanimous_marker_not_force":list(CLEAR_RIGHT),
             "same_original_source_clock_ROM_and_length":True,"upper_body_neutral":True,
