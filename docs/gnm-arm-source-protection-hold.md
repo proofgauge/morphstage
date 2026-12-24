@@ -178,3 +178,28 @@ Input legacy pack body.bin SHA-256 `4653de8455f695a63054072c2cb59fa110da983afae1
 The candidate source geometry, bone bind, local pose and skinning are intentionally separate. On B, distal source-ring center residual versus matched official endpoint shifted athletic 43.69→1.76 mm and tall 77.08→1.76 mm. Testing official matched arm descendants independently improved the posed athletic/tall reach arm intersections to zero, but also displaced some **non-target posed geometry** by up to 6.7/11.2 mm relative to root. Including clavicles moved it up to 17.7/29.3 mm. Therefore no matched bones were applied to C or its comparative fixture. A coherent arm-source/rig boundary needs its own proof.
 
 **HOLD remains:** neutral reach regression and belt/top worsening; no independent art or rendered seam verdict. For a bind-only matched-camera diagnostic with zero existing pose correctives, use the same author scene with all life flags false and a single zero-root/empty-joint standing pose key at time 0, neutral posture and no explicit character joint overrides. Keep hair/beard, outfit, camera, lighting and renderer identical; optionally hide hair equally in both close-ups to inspect arms.
+
+### Neutral reach regression isolation
+
+The extra crossing count is not just one new pair: at the 9 cm transition,
+**6 newly crossed / 5 removed pairs**, all right upper arm. Tested band
+widths 4/6 cm yield 5 total but still 4 newly crossed / 11 removed; 7.5 cm
+14 total, 10.5/12 cm 13 total. New pair source centroids near x=-184 mm,
+y=1291 mm, z=-40..-50 mm. Width alone is not a nonregression solution.
+
+At exactly the same solved old reach pose, with actual geometry:
+
+| sampled diagnostic corrective weighting | legacy arm pairs | C arm pairs |
+| --- | ---: | ---: |
+| no correctives | 0 | 0 |
+| all existing correctives | 12 | 13 |
+| right raise-arm field only | 10 | 4 |
+| right elbow-flex field only | 0 | 0 |
+| full except right raise-arm | 0 | 0 |
+| full except right elbow-flex | 10 | 4 |
+
+This isolates the preexisting procedural right deltoid/trapezius raise-arm
+corrective's interaction with the restored source. The temporary diagnostic
+subtractions are not a proposed runtime setting or acceptance shortcut.
+No corrective is changed by C. A separately validated localized corrective
+reconstruction is the next pose-side task, with all off-target bytes intact.
