@@ -1,0 +1,1900 @@
+{
+  "parent": "1d9715286ccc6c89738317504c4fd61198ae0312",
+  "fixture": {
+    "phase": "fixture",
+    "actual_135": true,
+    "source_revision": "prior C/B/D",
+    "static_only": true,
+    "legacy_lower": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "legacy_raised": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "longitudinal_paths_mm": {
+      "0": {
+        "rest": {
+          "polyline": 307.4127197265625,
+          "endpoint_chord": 296.13305692029525
+        },
+        "lower": {
+          "polyline": 307.41278076171875,
+          "endpoint_chord": 296.13308720355667
+        },
+        "raised": {
+          "polyline": 307.4126892089844,
+          "endpoint_chord": 296.13299337839527
+        }
+      },
+      "1": {
+        "rest": {
+          "polyline": 317.5960388183594,
+          "endpoint_chord": 306.01538856729474
+        },
+        "lower": {
+          "polyline": 317.5960998535156,
+          "endpoint_chord": 306.01544396622626
+        },
+        "raised": {
+          "polyline": 317.595947265625,
+          "endpoint_chord": 306.0153026586933
+        }
+      },
+      "2": {
+        "rest": {
+          "polyline": 334.7794189453125,
+          "endpoint_chord": 333.4532349945014
+        },
+        "lower": {
+          "polyline": 334.7794189453125,
+          "endpoint_chord": 333.4532499026299
+        },
+        "raised": {
+          "polyline": 334.7793884277344,
+          "endpoint_chord": 333.4532160495459
+        }
+      },
+      "3": {
+        "rest": {
+          "polyline": 319.8810729980469,
+          "endpoint_chord": 316.67628235086033
+        },
+        "lower": {
+          "polyline": 319.8811340332031,
+          "endpoint_chord": 316.676324155121
+        },
+        "raised": {
+          "polyline": 319.8809509277344,
+          "endpoint_chord": 316.6761534082426
+        }
+      },
+      "shortest": {
+        "rest": {
+          "polyline": 307.4127197265625,
+          "endpoint_chord": 296.13305692029525
+        },
+        "lower": {
+          "polyline": 307.41278076171875,
+          "endpoint_chord": 296.13308720355667
+        },
+        "raised": {
+          "polyline": 307.4126892089844,
+          "endpoint_chord": 296.13299337839527
+        }
+      }
+    },
+    "chain_bone_lengths_mm": {
+      "rest": [
+        279.12893714812094,
+        253.7528845788563
+      ],
+      "lower": [
+        279.12896821693283,
+        253.75287581093153
+      ],
+      "raised": [
+        279.1288850585137,
+        253.75287046483604
+      ]
+    }
+  },
+  "sections": [
+    {
+      "station": 0,
+      "segment": "upper_arm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 242,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 242,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.30165289256198347,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 1560.191532783524
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 246,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 246,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.3130081300813008,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 1698.2506461565995
+              }
+            ]
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "lower": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 306,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 306,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.26143790849673204,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 2060.363309896116
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 231,
+            "closed_loops": 0,
+            "open_components": 2,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "raised": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 358,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 358,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.2206703910614525,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 1082.1385180838424
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 125,
+            "closed_loops": 0,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        }
+      },
+      "necessary_planar_model": null,
+      "fixed_material_section_reason": "axis_component_is_not_pure_right_arm_source"
+    },
+    {
+      "station": 0.05,
+      "segment": "upper_arm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 241,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 241,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.2987551867219917,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 1612.2239648507211
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 247,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 247,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.29959514170040485,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 1749.0841435658838
+              }
+            ]
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "lower": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 315,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 315,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.23174603174603176,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 2128.555606245194
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 225,
+            "closed_loops": 0,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "raised": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 541,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 188,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.648936170212766,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 761.2344147435527
+              },
+              {
+                "nodes": 353,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 601.0643687021533
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 151,
+            "closed_loops": 0,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        }
+      },
+      "necessary_planar_model": null,
+      "fixed_material_section_reason": "axis_component_is_not_pure_right_arm_source"
+    },
+    {
+      "station": 0.1,
+      "segment": "upper_arm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 242,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 242,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.2809917355371901,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 1649.3897872984326
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 232,
+            "closed_loops": 0,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "lower": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 306,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 306,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.22875816993464052,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 2190.397675868873
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 203,
+            "closed_loops": 0,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "raised": {
+          "body": {
+            "reason": "axis_component_is_not_simple",
+            "strict_slice_faces": 487,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 180,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.8555555555555555,
+                "simple": false,
+                "axis_inside": true,
+                "perimeter_mm": 854.9736641620551
+              },
+              {
+                "nodes": 307,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 625.5439185594748
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 150,
+            "closed_loops": 0,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        }
+      },
+      "necessary_planar_model": null,
+      "fixed_material_section_reason": "no_unique_component_containing_axis"
+    },
+    {
+      "station": 0.15,
+      "segment": "upper_arm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "axis_component_is_not_pure_right_arm_source",
+            "strict_slice_faces": 282,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 282,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.3546099290780142,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 1846.5346102471226
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 271,
+            "closed_loops": 2,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 6,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 0.9339555600183981
+              },
+              {
+                "nodes": 10,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 52.000686378369295
+              }
+            ]
+          },
+          "body_bound": null,
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "lower": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 303,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 216,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 1853.9198123080735
+              },
+              {
+                "nodes": 87,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 402.4122500139403
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "no_unique_component_containing_axis",
+            "strict_slice_faces": 229,
+            "closed_loops": 0,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": []
+          },
+          "body_bound": {
+            "min_circumference_mm": 452.35480655431695,
+            "min_width_mm": [
+              162.23936785478648,
+              126.33252722955596
+            ],
+            "min_length_from_both_widths_mm": 411.24941297527573,
+            "skin_hull_perimeter_mm": 402.08932409688026,
+            "skin_width_mm": [
+              146.23936785478648,
+              110.33252722955595
+            ]
+          },
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        },
+        "raised": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 482,
+            "closed_loops": 3,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 80,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 399.2669672456255
+              },
+              {
+                "nodes": 321,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 669.0723947501442
+              },
+              {
+                "nodes": 81,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 181.26481308092175
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "axis_component_overlaps_other_closed_component",
+            "strict_slice_faces": 166,
+            "closed_loops": 4,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 87,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 532.1624344033879
+              },
+              {
+                "nodes": 7,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": false,
+                "axis_inside": false,
+                "perimeter_mm": 44.679949316974266
+              },
+              {
+                "nodes": 6,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 34.97154432918003
+              },
+              {
+                "nodes": 66,
+                "arm_only": false,
+                "arm_nodes_fraction": 0.803030303030303,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 379.75194477337624
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 449.5024127336474,
+            "min_width_mm": [
+              162.23928110522095,
+              120.1415548032451
+            ],
+            "min_length_from_both_widths_mm": 403.7602136123868,
+            "skin_hull_perimeter_mm": 399.2369302762108,
+            "skin_width_mm": [
+              146.23928110522095,
+              104.14155480324509
+            ]
+          },
+          "cloth_slice_width_mm": null,
+          "tracked_material_loop": null
+        }
+      },
+      "necessary_planar_model": null,
+      "fixed_material_section_reason": "no_unique_component_containing_axis"
+    },
+    {
+      "station": 0.2,
+      "segment": "upper_arm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 256,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 174,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 1402.9517974771052
+              },
+              {
+                "nodes": 82,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 388.8011540091042
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 223,
+            "closed_loops": 1,
+            "open_components": 2,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 83,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 518.161583677384
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 439.0481504102528,
+            "min_width_mm": [
+              152.6265806762494,
+              126.60333622176395
+            ],
+            "min_length_from_both_widths_mm": 396.60195597805455,
+            "skin_hull_perimeter_mm": 388.78266795281615,
+            "skin_width_mm": [
+              136.62658067624938,
+              110.60333622176394
+            ]
+          },
+          "cloth_slice_width_mm": [
+            178.0514475510304,
+            152.93906693625024
+          ],
+          "tracked_material_loop": {
+            "length_mm": 518.161583677384,
+            "projected_perimeter_mm": 518.161583677384,
+            "width_mm": [
+              178.0514475510304,
+              152.93906693625024
+            ],
+            "station_distance_max_mm": 1.6722895753738403e-13,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "lower": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 288,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 206,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 1780.05508977893
+              },
+              {
+                "nodes": 82,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 388.80114610072485
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 189,
+            "closed_loops": 1,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 83,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 518.161597022652
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 439.0481413156462,
+            "min_width_mm": [
+              152.62658603863505,
+              126.6033214178226
+            ],
+            "min_length_from_both_widths_mm": 396.60194532973924,
+            "skin_hull_perimeter_mm": 388.7826588582095,
+            "skin_width_mm": [
+              136.62658603863503,
+              110.60332141782258
+            ]
+          },
+          "cloth_slice_width_mm": [
+            178.05145612075805,
+            152.93912358087226
+          ],
+          "tracked_material_loop": {
+            "length_mm": 518.1616025236906,
+            "projected_perimeter_mm": 518.1616025220987,
+            "width_mm": [
+              178.05145730125338,
+              152.93912936544228
+            ],
+            "station_distance_max_mm": 0.00005289611527651263,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "raised": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 571,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 82,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 388.80109534792825
+              },
+              {
+                "nodes": 489,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": false,
+                "axis_inside": false,
+                "perimeter_mm": 874.8978377097387
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 83,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 83,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 518.1615191152105
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 439.04809129848013,
+            "min_width_mm": [
+              152.62658009228497,
+              126.6033280875708
+            ],
+            "min_length_from_both_widths_mm": 396.60194469273983,
+            "skin_hull_perimeter_mm": 388.7826088410435,
+            "skin_width_mm": [
+              136.62658009228497,
+              110.60332808757079
+            ]
+          },
+          "cloth_slice_width_mm": [
+            178.05140367718292,
+            152.9390372146348
+          ],
+          "tracked_material_loop": {
+            "length_mm": 518.1615182734128,
+            "projected_perimeter_mm": 518.1615182716666,
+            "width_mm": [
+              178.05140442637207,
+              152.93903226646577
+            ],
+            "station_distance_max_mm": 0.00007462659551983458,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        }
+      },
+      "necessary_planar_model": {
+        "rest_material_loop_length_mm": 518.161583677384,
+        "preserved_width_proxy_mm": [
+          178.05145730125338,
+          152.93912936544228
+        ],
+        "required_width_over_sampled_poses_mm": [
+          152.62658603863505,
+          126.6033280875708
+        ],
+        "floor_circumference_mm": 439.0481413156462,
+        "circumference_slack_mm": 79.11344236173778,
+        "width_slack_mm": [
+          25.424871262618325,
+          26.335801277871482
+        ],
+        "circumference_impossible_in_planar_nonstretch_model": false,
+        "width_impossible_in_planar_preserve_lower_model": false,
+        "simultaneous_model_proof_limited": true,
+        "not_a_full_cloth_feasibility_proof": true
+      },
+      "fixed_material_section_reason": "closed_simple_arm_component",
+      "constructive_existing_loop_witness": {
+        "lower": {
+          "segment_count": 83,
+          "contain_all_body_hull_vertices": true,
+          "projected_simple": true,
+          "strict_edge_body_hits": 0,
+          "body_deficit_pairs": 0,
+          "min_queried_body_gap_mm": 18.04444781959057,
+          "expanded_body_AABB_candidates": 46,
+          "station_nonplanarity_mm": 0.00005289611527651263,
+          "circumference_mm": 518.1616025236906,
+          "width_mm": [
+            178.05145730125338,
+            152.93912936544228
+          ]
+        },
+        "raised": {
+          "segment_count": 83,
+          "contain_all_body_hull_vertices": true,
+          "projected_simple": true,
+          "strict_edge_body_hits": 0,
+          "body_deficit_pairs": 0,
+          "min_queried_body_gap_mm": 18.81247143466844,
+          "expanded_body_AABB_candidates": 25,
+          "station_nonplanarity_mm": 0.00007462659551983458,
+          "circumference_mm": 518.1615182734128,
+          "width_mm": [
+            178.05140442637207,
+            152.93903226646577
+          ]
+        },
+        "material_period_change_lower_to_raised_mm": 0.00008425027783687256,
+        "max_width_change_lower_to_raised_mm": 0.00009709897651077881,
+        "local_loop_only_meets_measured_requirements": true,
+        "not_incident_faces_or_full_garment_clearance": true
+      }
+    },
+    {
+      "station": 0.35,
+      "segment": "upper_arm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 249,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 174,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 1458.5783219086115
+              },
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 331.6327021059139
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 165,
+            "closed_loops": 1,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 459.25833841972036
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 381.873921195853,
+            "min_width_mm": [
+              125.7468835956081,
+              117.49614475607639
+            ],
+            "min_length_from_both_widths_mm": 344.19542569039623,
+            "skin_hull_perimeter_mm": 331.6084387384163,
+            "skin_width_mm": [
+              109.74688359560811,
+              101.49614475607639
+            ]
+          },
+          "cloth_slice_width_mm": [
+            150.16584687167176,
+            141.84214604351197
+          ],
+          "tracked_material_loop": {
+            "length_mm": 459.25833841972036,
+            "projected_perimeter_mm": 459.2583384197204,
+            "width_mm": [
+              150.16584687167176,
+              141.84214604351197
+            ],
+            "station_distance_max_mm": 2.0252391053876622e-13,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "lower": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 297,
+            "closed_loops": 3,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 107,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 953.8854588319771
+              },
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 331.6327140016985
+              },
+              {
+                "nodes": 115,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 1114.4894255313507
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 141,
+            "closed_loops": 1,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 459.2583625265287
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 381.8739330922989,
+            "min_width_mm": [
+              125.74688695497635,
+              117.49611368783448
+            ],
+            "min_length_from_both_widths_mm": 344.1953881771929,
+            "skin_hull_perimeter_mm": 331.6084506348622,
+            "skin_width_mm": [
+              109.74688695497635,
+              101.49611368783448
+            ]
+          },
+          "cloth_slice_width_mm": [
+            150.16584645328558,
+            141.84220166914028
+          ],
+          "tracked_material_loop": {
+            "length_mm": 459.25835994372653,
+            "projected_perimeter_mm": 459.2583599425802,
+            "width_mm": [
+              150.16584796657753,
+              141.84220088402992
+            ],
+            "station_distance_max_mm": 0.00003849173173272364,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "raised": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 237,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 331.6326478497356
+              },
+              {
+                "nodes": 162,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 335.73102923224053
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 75,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 459.25828004473243
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 381.87386841107326,
+            "min_width_mm": [
+              125.74689034805964,
+              117.49612392780757
+            ],
+            "min_length_from_both_widths_mm": 344.19540711790825,
+            "skin_hull_perimeter_mm": 331.60838595363657,
+            "skin_width_mm": [
+              109.74689034805962,
+              101.49612392780757
+            ]
+          },
+          "cloth_slice_width_mm": [
+            150.16581564677097,
+            141.84214798882678
+          ],
+          "tracked_material_loop": {
+            "length_mm": 459.25828548833226,
+            "projected_perimeter_mm": 459.25828548692556,
+            "width_mm": [
+              150.16581880052294,
+              141.84214960550167
+            ],
+            "station_distance_max_mm": 0.00006597881443560465,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        }
+      },
+      "necessary_planar_model": {
+        "rest_material_loop_length_mm": 459.25833841972036,
+        "preserved_width_proxy_mm": [
+          150.16584796657753,
+          141.84220088402992
+        ],
+        "required_width_over_sampled_poses_mm": [
+          125.74689034805964,
+          117.49612392780757
+        ],
+        "floor_circumference_mm": 381.8739330922989,
+        "circumference_slack_mm": 77.38440532742146,
+        "width_slack_mm": [
+          24.418957618517894,
+          24.346076956222348
+        ],
+        "circumference_impossible_in_planar_nonstretch_model": false,
+        "width_impossible_in_planar_preserve_lower_model": false,
+        "simultaneous_model_proof_limited": true,
+        "not_a_full_cloth_feasibility_proof": true
+      },
+      "fixed_material_section_reason": "closed_simple_arm_component"
+    },
+    {
+      "station": 0.5,
+      "segment": "upper_arm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 251,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 176,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 1497.5211253426778
+              },
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 286.50801443477235
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 135,
+            "closed_loops": 1,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 414.3863592792497
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 336.74292293535007,
+            "min_width_mm": [
+              97.5124867163285,
+              116.63199753930857
+            ],
+            "min_length_from_both_widths_mm": 304.0507057423904,
+            "skin_hull_perimeter_mm": 286.4774404779134,
+            "skin_width_mm": [
+              81.5124867163285,
+              100.63199753930857
+            ]
+          },
+          "cloth_slice_width_mm": [
+            122.6343490120973,
+            140.53124787721111
+          ],
+          "tracked_material_loop": {
+            "length_mm": 414.3863592792497,
+            "projected_perimeter_mm": 414.38635927924975,
+            "width_mm": [
+              122.6343490120973,
+              140.53124787721111
+            ],
+            "station_distance_max_mm": 1.7703942492029164e-13,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "lower": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 311,
+            "closed_loops": 3,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 123,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 808.1415298777046
+              },
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 286.5079679048577
+              },
+              {
+                "nodes": 113,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 967.1373863012338
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 100,
+            "closed_loops": 1,
+            "open_components": 1,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 414.3863567847523
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 336.7428778916541,
+            "min_width_mm": [
+              97.51245549227659,
+              116.63197311865993
+            ],
+            "min_length_from_both_widths_mm": 304.0506282163222,
+            "skin_hull_perimeter_mm": 286.4773954342174,
+            "skin_width_mm": [
+              81.51245549227659,
+              100.63197311865993
+            ]
+          },
+          "cloth_slice_width_mm": [
+            122.63433450089067,
+            140.53120704693407
+          ],
+          "tracked_material_loop": {
+            "length_mm": 414.38636528693405,
+            "projected_perimeter_mm": 414.3863652831642,
+            "width_mm": [
+              122.63434892065392,
+              140.53120870992396
+            ],
+            "station_distance_max_mm": 0.00007765106181135877,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "raised": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 75,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 286.5079760633709
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 75,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 75,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 414.3862860418496
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 336.74288539414385,
+            "min_width_mm": [
+              97.51244895154797,
+              116.63199335366643
+            ],
+            "min_length_from_both_widths_mm": 304.0506508736854,
+            "skin_hull_perimeter_mm": 286.4774029367072,
+            "skin_width_mm": [
+              81.51244895154797,
+              100.63199335366643
+            ]
+          },
+          "cloth_slice_width_mm": [
+            122.63421966472302,
+            140.53120133869817
+          ],
+          "tracked_material_loop": {
+            "length_mm": 414.3862888412904,
+            "projected_perimeter_mm": 414.38628883221287,
+            "width_mm": [
+              122.63422165305028,
+              140.53121051878327
+            ],
+            "station_distance_max_mm": 0.00013573507960540313,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        }
+      },
+      "necessary_planar_model": {
+        "rest_material_loop_length_mm": 414.3863592792497,
+        "preserved_width_proxy_mm": [
+          122.63434892065392,
+          140.53120870992396
+        ],
+        "required_width_over_sampled_poses_mm": [
+          97.51245549227659,
+          116.63199335366643
+        ],
+        "floor_circumference_mm": 336.74288539414385,
+        "circumference_slack_mm": 77.64347388510583,
+        "width_slack_mm": [
+          25.121893428377334,
+          23.89921535625753
+        ],
+        "circumference_impossible_in_planar_nonstretch_model": false,
+        "width_impossible_in_planar_preserve_lower_model": false,
+        "simultaneous_model_proof_limited": true,
+        "not_a_full_cloth_feasibility_proof": true
+      },
+      "fixed_material_section_reason": "closed_simple_arm_component"
+    },
+    {
+      "station": 0.7,
+      "segment": "forearm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 245,
+            "closed_loops": 3,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 82,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 765.5571606699924
+              },
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 269.63801009687745
+              },
+              {
+                "nodes": 91,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 842.2147623931575
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 72,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 399.1153457067045
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 319.8997553827463,
+            "min_width_mm": [
+              96.57160063469252,
+              106.16226708141278
+            ],
+            "min_length_from_both_widths_mm": 287.0296221717317,
+            "skin_hull_perimeter_mm": 269.6342729253097,
+            "skin_width_mm": [
+              80.57160063469252,
+              90.16226708141278
+            ]
+          },
+          "cloth_slice_width_mm": [
+            121.64616526048988,
+            131.38646519164237
+          ],
+          "tracked_material_loop": {
+            "length_mm": 399.1153457067045,
+            "projected_perimeter_mm": 399.11534570670443,
+            "width_mm": [
+              121.64616526048988,
+              131.38646519164237
+            ],
+            "station_distance_max_mm": 1.3651999326729672e-13,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "lower": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 187,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 269.63802347620936
+              },
+              {
+                "nodes": 115,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 791.7775980222442
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 72,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 399.1153412765618
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 319.8997687983575,
+            "min_width_mm": [
+              96.5716171541637,
+              106.16219679333986
+            ],
+            "min_length_from_both_widths_mm": 287.0295404153251,
+            "skin_hull_perimeter_mm": 269.6342863409208,
+            "skin_width_mm": [
+              80.5716171541637,
+              90.16219679333986
+            ]
+          },
+          "cloth_slice_width_mm": [
+            121.64616982070683,
+            131.38645413236688
+          ],
+          "tracked_material_loop": {
+            "length_mm": 399.1153339693638,
+            "projected_perimeter_mm": 399.11533396789184,
+            "width_mm": [
+              121.64616628946,
+              131.3864540075635
+            ],
+            "station_distance_max_mm": 0.00005252994251371739,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "raised": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 72,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 269.6379704246011
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 72,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 399.11528721901857
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 319.8997155789494,
+            "min_width_mm": [
+              96.57162024030707,
+              106.16224097304124
+            ],
+            "min_length_from_both_widths_mm": 287.0296099307956,
+            "skin_hull_perimeter_mm": 269.6342331215127,
+            "skin_width_mm": [
+              80.57162024030706,
+              90.16224097304124
+            ]
+          },
+          "cloth_slice_width_mm": [
+            121.64618753109727,
+            131.38643690985577
+          ],
+          "tracked_material_loop": {
+            "length_mm": 399.11529803133016,
+            "projected_perimeter_mm": 399.11529802832166,
+            "width_mm": [
+              121.64618623290552,
+              131.3864407316308
+            ],
+            "station_distance_max_mm": 0.00007224409665378285,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        }
+      },
+      "necessary_planar_model": {
+        "rest_material_loop_length_mm": 399.1153457067045,
+        "preserved_width_proxy_mm": [
+          121.64616628946,
+          131.3864540075635
+        ],
+        "required_width_over_sampled_poses_mm": [
+          96.57162024030707,
+          106.16224097304124
+        ],
+        "floor_circumference_mm": 319.8997687983575,
+        "circumference_slack_mm": 79.21557690834697,
+        "width_slack_mm": [
+          25.07454604915293,
+          25.22421303452225
+        ],
+        "circumference_impossible_in_planar_nonstretch_model": false,
+        "width_impossible_in_planar_preserve_lower_model": false,
+        "simultaneous_model_proof_limited": true,
+        "not_a_full_cloth_feasibility_proof": true
+      },
+      "fixed_material_section_reason": "closed_simple_arm_component"
+    },
+    {
+      "station": 0.9,
+      "segment": "forearm",
+      "poses": {
+        "rest": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 267,
+            "closed_loops": 3,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 102,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 675.7328627479667
+              },
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 191.38412461878113
+              },
+              {
+                "nodes": 93,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 789.6558109277354
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 76,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 76,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 322.61499734392027
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 241.62393096932746,
+            "min_width_mm": [
+              78.37816528255307,
+              75.44299047570493
+            ],
+            "min_length_from_both_widths_mm": 217.57556485025162,
+            "skin_hull_perimeter_mm": 191.35844851189077,
+            "skin_width_mm": [
+              62.37816528255306,
+              59.44299047570493
+            ]
+          },
+          "cloth_slice_width_mm": [
+            104.12025354239796,
+            101.28022337860433
+          ],
+          "tracked_material_loop": {
+            "length_mm": 322.61499734392027,
+            "projected_perimeter_mm": 322.61499734392027,
+            "width_mm": [
+              104.12025354239796,
+              101.28022337860433
+            ],
+            "station_distance_max_mm": 1.4542627197870306e-13,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "lower": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 179,
+            "closed_loops": 2,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 191.3841133678935
+              },
+              {
+                "nodes": 107,
+                "arm_only": false,
+                "arm_nodes_fraction": 0,
+                "simple": true,
+                "axis_inside": false,
+                "perimeter_mm": 584.5391486662729
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 76,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 76,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 322.6150188463086
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 241.62391803766758,
+            "min_width_mm": [
+              78.37816819700244,
+              75.4429555585587
+            ],
+            "min_length_from_both_widths_mm": 217.57552062057226,
+            "skin_hull_perimeter_mm": 191.3584355802309,
+            "skin_width_mm": [
+              62.37816819700243,
+              59.442955558558694
+            ]
+          },
+          "cloth_slice_width_mm": [
+            104.12024871578002,
+            101.28021448924535
+          ],
+          "tracked_material_loop": {
+            "length_mm": 322.615005218724,
+            "projected_perimeter_mm": 322.615005216191,
+            "width_mm": [
+              104.1202474452758,
+              101.28020712238627
+            ],
+            "station_distance_max_mm": 0.0000615547361530695,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        },
+        "raised": {
+          "body": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 72,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 72,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 191.3840862818154
+              }
+            ]
+          },
+          "cloth_actual_slice": {
+            "reason": "closed_simple_arm_component",
+            "strict_slice_faces": 76,
+            "closed_loops": 1,
+            "open_components": 0,
+            "plane_degeneracy_faces": 0,
+            "components": [
+              {
+                "nodes": 76,
+                "arm_only": true,
+                "arm_nodes_fraction": 1,
+                "simple": true,
+                "axis_inside": true,
+                "perimeter_mm": 322.6149122951507
+              }
+            ]
+          },
+          "body_bound": {
+            "min_circumference_mm": 241.62389273550002,
+            "min_width_mm": [
+              78.37815636054938,
+              75.4429770127342
+            ],
+            "min_length_from_both_widths_mm": 217.57553332139778,
+            "skin_hull_perimeter_mm": 191.35841027806333,
+            "skin_width_mm": [
+              62.37815636054938,
+              59.4429770127342
+            ]
+          },
+          "cloth_slice_width_mm": [
+            104.12021770813313,
+            101.28019768221314
+          ],
+          "tracked_material_loop": {
+            "length_mm": 322.6149340368776,
+            "projected_perimeter_mm": 322.6149340309649,
+            "width_mm": [
+              104.12022044969146,
+              101.28020659729795
+            ],
+            "station_distance_max_mm": 0.00009574487562343847,
+            "projected_simple": true,
+            "axis_inside": true
+          }
+        }
+      },
+      "necessary_planar_model": {
+        "rest_material_loop_length_mm": 322.61499734392027,
+        "preserved_width_proxy_mm": [
+          104.1202474452758,
+          101.28020712238627
+        ],
+        "required_width_over_sampled_poses_mm": [
+          78.37816819700244,
+          75.4429770127342
+        ],
+        "floor_circumference_mm": 241.62391803766758,
+        "circumference_slack_mm": 80.99107930625269,
+        "width_slack_mm": [
+          25.742079248273356,
+          25.83723010965207
+        ],
+        "circumference_impossible_in_planar_nonstretch_model": false,
+        "width_impossible_in_planar_preserve_lower_model": false,
+        "simultaneous_model_proof_limited": true,
+        "not_a_full_cloth_feasibility_proof": true
+      },
+      "fixed_material_section_reason": "closed_simple_arm_component"
+    }
+  ],
+  "visual": {
+    "sha256": "9fc769be0f1a8f5a4e282a7b7d95782474db15b7b203a3fd63deeb51f845a1fc",
+    "width": 960,
+    "height": 1483
+  },
+  "actual_exit": 0,
+  "decision": "whole-garment HOLD; existing local .20 section witness only"
+}
