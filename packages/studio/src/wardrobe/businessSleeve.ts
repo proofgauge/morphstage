@@ -5,7 +5,7 @@ import type { GnmAsset } from '../gnm/load';
 const DOMINANCE = 0.5;
 type Vec = [number, number, number];
 
-function progressFor(chain: Vec[]): (x: number, y: number, z: number) => number {
+export function progressFor(chain: Vec[]): (x: number, y: number, z: number) => number {
   const spans = [0, 1].map((index) =>
     chain[index + 1].map((value, axis) => value - chain[index][axis]) as Vec);
   const lengths = spans.map(span => Math.hypot(...span));

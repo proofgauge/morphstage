@@ -2,6 +2,7 @@ import { PRESET_DEFAULTS, WARDROBE_DEFAULTS, METALS, HEM_TRIM_EXCLUDED_PRESETS }
 import type { GnmAsset } from '../gnm/load';
 import { linearBlendSkin } from '../gnm/lbs';
 import { businessTopFaces } from './businessSleeve';
+import { sportPatternFaces } from './sportPattern';
 import { buildChitonLower, CHITON_LOWER_SPEC } from './chitonLower';
 
 export type ModestyMode = 'classical' | 'youtube_safe';
@@ -533,7 +534,10 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
       add(ring(0, hipY, 0.01, 0.165 + wardrobe.drape * 0.03, 0.125, Math.max(hemY, 0.08), Math.max(hemY, 0.08) + 0.018, 28, 1, hips, wardrobe.drape * 0.4), 'hem_trim', 'trim', 'metal');
     }
   } else {
-    if (wardrobe.preset === 'business_suit') {
+    const sport = wardrobe.preset === 'sport_set' ? sportPatternFaces(asset, wardrobe.sleeve_length) : undefined;
+    if (sport) {
+      add(shell(() => false, asset.masks.skin, sport.top), 'top');
+    } else if (wardrobe.preset === 'business_suit') {
       add(shell(() => false, asset.masks.skin, businessTopFaces(asset, wardrobe.sleeve_length)), 'top');
     } else {
       const sleeveY = 1.05 + (1 - wardrobe.sleeve_length) * 0.28;
@@ -544,10 +548,12 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
         'top',
       );
     }
-    if (wardrobe.preset === 'skirt_blouse') {
+    if (sport) {
+      add(shell(() => false, asset.masks.skin, sport.bottom), 'bottom', 'secondary');
+    } else if (wardrobe.preset === 'skirt_blouse') {
       add(shell((_x, y) => y > hemY && y < 1.02), 'skirt', 'secondary');
     } else {
-      const pantHem = wardrobe.hem_length > 0.7 ? 0.1 : wardrobe.preset === 'sport_set' ? 0.58 : 0.48;
+      const pantHem = wardrobe.hem_length > 0.7 ? 0.1 : 0.48;
       const bottomSkin = wardrobe.preset === 'business_suit' ? businessBottomSkinMask(asset) : asset.masks.skin;
       add(shell((_x, y) => y > pantHem && y < 1.04, bottomSkin), 'bottom', 'secondary');
     }
