@@ -5,7 +5,7 @@ import fixture from '../../../tests/fixtures/route_preview_v1.json';
 import defaultScene from '../../../presets/studio_turntable.json';
 import { buildRoutePreview, defaultRoutePreview, MAX_TEXT_BYTES, normalizeRoutePreview,
   parseRoutePreviewText, RoutePreviewError } from '../src/motion/routePreview';
-import { RoutePlanningPreview } from '../src/scene/RoutePlanningPreview';
+import { RoutePlanningPreview, RoutePreviewMap } from '../src/scene/RoutePlanningPreview';
 
 function quantized(value: unknown): unknown {
   if (typeof value === 'number') return Math.floor(value*1e7+.5);
@@ -87,6 +87,22 @@ describe('bounded route preview contract, not actor locomotion', () => {
       waypoints:[{x:1000,z:0,hold_s:30},{x:1000,z:.02,hold_s:30}]};
     expect(normalizeRoutePreview(edge).waypoints[1].z).toBe(.02);
     expect(normalizeRoutePreview({...fixture.base,waypoints:[{x:0,z:0},{x:0,z:30}]}).waypoints[1].z).toBe(30);
+  });
+  it('planned map shows fixed anchors while rejected schedule shows route only',()=>{
+    const good=buildRoutePreview(fixture.base);
+    const init=renderToStaticMarkup(createElement(RoutePreviewMap,{result:good,time:0}));
+    const count=(text:string,label:string)=>text.split('data-layer="'+label+'"').length-1;
+    expect(count(init,'corridor')).toBe(1);
+    expect(count(init,'initial-anchor')).toBe(2);
+    expect(count(init,'touchdown-anchor')).toBe(12);
+    expect(count(init,'current-anchor')).toBe(2);
+    const event=good.plan!.events[0];
+    const during=renderToStaticMarkup(createElement(RoutePreviewMap,{result:good,time:(event.lift_time_s+event.land_time_s)/2}));
+    expect(count(during,'current-anchor')).toBe(1); expect(count(during,'swing-target')).toBe(1);
+    const rejected=buildRoutePreview({...fixture.base,width_m:.1});
+    const map=renderToStaticMarkup(createElement(RoutePreviewMap,{result:rejected,time:0}));
+    expect(count(map,'corridor')).toBe(1);
+    expect(count(map,'touchdown-anchor')).toBe(0);expect(count(map,'current-anchor')).toBe(0);
   });
   it('closed idle UI renders truthful labels and no precomputed plan',()=>{
     const markup=renderToStaticMarkup(createElement(RoutePlanningPreview));
