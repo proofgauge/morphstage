@@ -15,7 +15,7 @@ def test_business_bottom_distinguishes_same_height_hand_and_leg_sources():
     # differ. This is a selector contract probe, not a substitute GNM asset.
     names = [
         "hips", "spine_3", "left_arm", "right_arm", "left_hand", "right_hand",
-        "right_elbow", "left_hand_index_1", "left_leg", "left_elbow",
+        "right_elbow", "left_hand_index_1", "left_leg", "left_elbow", "left_shoulder", "right_shoulder",
     ]
     influences = [
         [(8, 1.)],                        # leg
@@ -44,6 +44,7 @@ def test_business_bottom_distinguishes_same_height_hand_and_leg_sources():
     bind[0, 1], bind[1, 1] = 1.0, 1.3
     bind[2], bind[9], bind[4] = [.18,1.45,0], [.43,1.31,0], [.68,1.17,0]
     bind[3], bind[6], bind[5] = [-.18,1.45,0], [-.43,1.31,0], [-.68,1.17,0]
+    bind[10], bind[11] = [.12,1.45,0], [-.12,1.45,0]
     asset = {
         "manifest": {"jointNames": names}, "joint_bind": bind, "positions": positions,
         "skin_index": skin_index, "skin_weight": skin_weight,
