@@ -25,9 +25,14 @@ def swept_box(start, end):
 
 def prepare(rows):
     """Validate ALL triangle records before returning any candidate list."""
+    if type(rows) not in (list,tuple):
+        raise ValueError("expected concrete list/tuple triangle batch")
     records={}
     degenerate=[]
-    for ident,start,end in rows:
+    for record in rows:
+        if type(record) not in (list,tuple) or len(record)!=3:
+            raise ValueError("expected concrete three-element triangle record")
+        ident,start,end=record
         if type(ident) is not int or ident in records:
             raise ValueError("IDs must be unique integers within a set")
         start,end=rational_tri(start),rational_tri(end)
@@ -92,6 +97,8 @@ def sweep_candidates(a,b,gap,self_mode=False):
 
 def broadphase(rows_a,rows_b,gap,self_mode=False):
     # A partially parsed shape cannot silently return an incomplete list.
+    if type(self_mode) is not bool:
+        return {"status":HOLD,"reason":"self_mode must be exact bool","pairs":None}
     if type(gap) is not int or gap not in (6,8):
         return {"status":HOLD,"reason":"clearance must be exact 6 or 8 mm","pairs":None}
     try:
