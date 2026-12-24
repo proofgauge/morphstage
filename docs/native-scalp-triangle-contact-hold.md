@@ -71,3 +71,41 @@ fixed-link correction of a plane crossing, and prefix/failed-route acceptance
 rejection. These do not replace a real full-strand multi-pose regression. No
 raw mesh, source weights, generated assets, workflow changes or extra
 dependencies are included in this branch.
+
+## Subsequent actual full-count trials (restored + face-calibrated pack)
+
+These results use the same experimental V2 source, with the same strict
+post-float32 contact recheck, same 8 mm limit and same old comb gates.
+All four short-hair timestamps were checked on all 120,000 actual strands,
+not just the successful prefix.
+
+| pose, nominal length | repaired / failed routes | remaining contacts | actual root/radius unchanged | verdict | triangle stage seconds |
+|---|---:|---|---|---|---:|
+| athletic walk t=0, .035m | 69 / 0 | 0 | root unchanged | individual frame PASS | 133.62 |
+| athletic walk t=.125, .035m | 68 / 0 | 0 | both exact | individual frame PASS | 113.75 |
+| athletic walk t=.25, .035m | 68 / 0 | 1 root ray after float32 recheck | both exact | HOLD | 139.17 |
+| athletic walk t=.375, .035m | 68 / 0 | 0 | both exact | individual frame PASS | 278.84 |
+| idle t=0, .10m | 543 / 4 | 4 root departure, 6 root ray, 3 radius samples | root unchanged | HOLD | 447.40 |
+
+The short comb's original all-point gate independently passed all four
+timestamps: 839,899 near child controls / zero child radius or inside
+failures, 51,691 near guide points / zero guide inside failures, guide
+arc ratios very close to 1. Actual barycentric root error was at most
+2.33e-10 m. The experimental repaired short paths preserved original
+arc lengths to within 4e-6 ratio and maximum displacement <=1.701 mm,
+zero new sharp kink and old proxy violations. The .25s final ray still
+failed, so the short motion sequence is not accepted.
+
+The full .10m experiment had 547 initial problem strands; 543 paths
+were repaired and four had no route within the gates. Arc ratios
+.9999986–1.0000013, maximum displacement 7.980 mm, no new sharp kink or
+changed-point legacy proxy breach. It remains HOLD; neither an all-clear
+prefix nor better head geometry is evidence of full long-hair safety.
+The full native triangle stage is expensive for CPU video. Different
+concurrent load means these timings are not a controlled benchmark.
+
+A planned follow-up evaluates candidate paths at the actual float32
+storage precision before accepting each segment, then repeats the whole
+gate. This source is unchanged so that the above rejection is preserved.
+No continuous finite-radius curve, material, long hair motion or style
+quality acceptance is claimed.
