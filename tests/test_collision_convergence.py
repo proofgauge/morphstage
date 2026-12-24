@@ -157,6 +157,7 @@ def test_vertex_projection_matches_old_order_and_pass_budget(case, iterations):
     expected = _legacy_project_outside(cloth, reference, collide.BODY_CLEARANCE, iterations)
     actual = collide.project_outside(cloth, candidate, collide.BODY_CLEARANCE, iterations)
     np.testing.assert_array_equal(actual, expected)
+    assert actual.tobytes() == expected.tobytes()
     np.testing.assert_array_equal(cloth, original)
     assert candidate.queries <= reference.queries
     if case == "clear" and iterations > 0:
@@ -176,6 +177,7 @@ def test_triangle_projection_preserves_old_averaged_and_sequential_updates(case,
     expected = _legacy_clear_triangle_interiors(cloth, TRIANGLES, reference, collide.BODY_CLEARANCE, passes)
     actual = collide.clear_triangle_interiors(cloth, TRIANGLES, candidate, collide.BODY_CLEARANCE, passes)
     np.testing.assert_array_equal(actual, expected)
+    assert actual.tobytes() == expected.tobytes()
     np.testing.assert_array_equal(cloth, original)
     assert candidate.queries <= reference.queries
     queries_per_pass = (len(TRIANGLES) // 3) * 7
