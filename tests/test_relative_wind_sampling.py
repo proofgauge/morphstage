@@ -60,6 +60,7 @@ def test_real_gnm_hem_relative_wind_same_time_after_seek(monkeypatch, capsys):
     scene["animation"].update({"clip":"walk","fps":24,"sequence":[],"pose_keys":[]})
     scene["animation"].pop("motion_source", None)
     scene["wind"] = {"strength":0,"gust":0,"turbulence":0,"direction_deg":0}
+    scene["weather"] = {"rain_intensity":0,"wetness":0,"wetness_rate":0}
     with monkeypatch.context() as patch:
         patch.setattr(character,"_WIND_STATE",{})
         patch.setattr(plant,"_STATE",{})
@@ -73,6 +74,16 @@ def test_real_gnm_hem_relative_wind_same_time_after_seek(monkeypatch, capsys):
         assert manifest["sourceWeightsSha256"] == "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
         assert {"chiton","chiton_fold","belt"}.issubset({layer["name"] for layer in sequential["layers"]})
         assert np.linalg.norm(sequential["wind_force"]) > 0
+        authored = dict(scene["animation"])
+        for field in ("posture", "gait", "pose"):
+            authored[field] = scene["character"].get(field)
+        root_now = evaluate_animation(authored,t,motion_root=ROOT).root.astype(np.float64)
+        root_prev = evaluate_animation(authored,t-1/120,motion_root=ROOT).root.astype(np.float64)
+        expected_velocity = (root_now-root_prev)*120
+        speed = float(np.linalg.norm(expected_velocity))
+        if speed > 3:
+            expected_velocity *= 3/speed
+        np.testing.assert_allclose(sequential["wind_force"], -0.35*expected_velocity, atol=1e-6)
         np.testing.assert_array_equal(sequential["wind_force"], rewound["wind_force"])
         difference = np.linalg.norm(sequential["wind_force"] - rewound["wind_force"])
         with capsys.disabled():

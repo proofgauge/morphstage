@@ -64,6 +64,9 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     animation["gait"] = character.get("gait")
     animation["pose"] = character.get("pose")
     pose = evaluate_animation(animation, time, motion_root=_repo_root())
+    # solve_pose may adjust the pose root for balance; keep both derivative
+    # operands in authored-motion coordinates, as in Studio.
+    authored_root = pose.root.copy()
     joints, rots, _local, correctives = solve_pose(asset, pose)
     rest = apply_morphs(asset, morphs, correctives)
     body = linear_blend_skin(rest, asset["joint_bind"], asset["skin_index"], asset["skin_weight"], joints, rots)
@@ -86,7 +89,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     # time; the separate planting state still needs its own continuity tests.
     velocity = sample_root_velocity(
         lambda t: evaluate_animation(animation, t, motion_root=_repo_root()).root,
-        time, pose.root,
+        time, authored_root,
     )
     force = wind_vector(wind, time, velocity)
     damp = wind_damp_factor(weather["wetness"], wardrobe["fabric"])
