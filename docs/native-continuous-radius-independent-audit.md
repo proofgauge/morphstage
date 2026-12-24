@@ -216,3 +216,51 @@ the opposite under this conservative geometry. Keep old failures
 explicitly, and address the stricter centerline/finite-input/numerical
 issues before any independently certified clear classification. No full
 scalp repeat or visual/production acceptance.
+
+## Independent follow-up on hardened research code 55feaab
+
+The producing researcher subsequently fixed the four demonstrated
+limitations in
+[55feaabad](https://github.com/proofgauge/morphstage/commit/55feaabad59c14e75e854be64f22007efc40aa4a).
+This is an independent candidate, not the code parent of this audit branch.
+I read its exact updated source and re-executed **the same independent
+audit script** above against that exact module in memory. No original
+test case or threshold was changed. The independent script now exits **0**.
+Its nine analytic cases, 32 scalar-oracle comparisons, degenerate
+and middle-candidate controls, and sliver tangent control remain
+consistent. Both nominal ±0.1 µm cases are now UNCERTAIN. NaN and negative
+radius inputs reject. The 5 µm source-coplanar example returns
+source_tangent_inward_or_near_parallel and centerline_uncertain=1;
+the 0.3 µm outbound source-crossing example returns
+source_inside_then_out, root_storage_crossings_um=[0.3] and
+centerline_uncertain=1. The new continuous_hold explicitly includes
+these root statuses/storage events, so the exact prior four
+demonstrated limitations no longer pass.
+
+The source-plane sign now uses exact rational determinants of the stored
+binary coordinates. An all-first-span finite distance check covers
+non-source candidate triangles; no old 10 µm skip grants safety.
+The hardened guards separately validate finite/magnitude-bounded inputs,
+expand the cull and uncertainty band by a conservative numeric margin
+(minimum 0.001 µm), and flag ill-conditioned triangles. This is suitable
+as **research-level fail-closed engineering**, not formal arbitrary-
+precision certification of all distance arithmetic or global exterior.
+
+One API-contract dependency remains explicit. The hardened source status
+permits a root positively outside the declared plane followed by
+outward motion, relying on the genuine entry-point canonical barycentric
+root tolerance (max error <=0.5 µm). In a separate synthetic call solely
+to the lower-level `inspect_continuous/continuous_hold`, a root 5 mm
+above the declared source triangle and moving farther out returned
+source status outward / hold=false. This is not a genuine-pack failure:
+the actual entry point would reject it by its unchanged canonical-root
+check. It demonstrates that the lower-level predicate alone must not be
+used as a new source-attachment certificate. Any reusable gate must
+carry that canonical identity/proximity test as a required invariant
+(and a finite bounded unit source normal/finite angular comparison).
+Keep the physical root/ID and all prior exceptions unchanged.
+
+No 71-row reconstruction was repeated against the hardened implementation.
+The original 34/71 envelope overlap witnesses and 20 old failures remain
+HOLD; no actual label is upgraded by the successful independent small
+regressions. No visualization or full-groom approval.
