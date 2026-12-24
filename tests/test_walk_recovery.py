@@ -121,7 +121,7 @@ def _trace(asset, morphs, monkeypatch, variant, *, cycles=2, samples_per_cycle=S
     if fps is None:
         times = np.arange(cycles * samples_per_cycle + 1, dtype=np.float64) * motion.WALK_PERIOD / samples_per_cycle
     else:
-        times = np.arange(int(cycles * motion.WALK_PERIOD * fps) + 1, dtype=np.float64) / fps
+        times = np.arange(int(np.ceil(cycles * motion.WALK_PERIOD * fps)) + 1, dtype=np.float64) / fps
     if skip is not None:
         times = times[(times <= skip[0]) | (times >= skip[1])]
     try:
