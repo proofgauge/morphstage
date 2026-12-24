@@ -12,7 +12,7 @@
   "contact_tangent_damping": 0.08,
   "stretch_compliance": 1e-7,
   "shear_compliance": 3e-7,
-  "bend_compliance": 0.00025,
+  "bend_compliance": 0.0001,
   "pusher_y_m": 0.35,
   "pusher_base_z_m": -0.14,
   "pusher_travel_m": 0.125,
