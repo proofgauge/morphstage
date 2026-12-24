@@ -183,3 +183,59 @@ actual high-resolution images/animation, all actor morphs, free gaze
 and body poses, tissue thickness and pressure, other expressions,
 groom collision, and Python/Studio parity. Do not use this diagnostic
 as a production blink or model of human physiology.
+
+## Independent exact-run and gaze pivot diagnosis
+
+The parent independently executed the exact earlier margin snapshot
+`1e1690061bc27a22e58720eacbdbca4546614a32` with the actual
+athletic fixture: margin peak and dense export gates both True,
+and all 14 requested float32 phase coordinates passed its checks.
+The actual new CPU visual sequence was then being prepared. This
+is a diagnostic fixture, not adoption.
+
+The fixed-gaze failure was further isolated on the **legacy fixed-bind
+face-calibration fixture**, not asserted for current main. The verified
+official neutral joint evaluator at zero identity equals the exported
+neutral eye joint bind exactly. The two raw neutral fitted cornea
+centres lie .2824/.2822mm from the official pivots. With the actor
+identity changes the old fixed pivot distance became 126.077/126.102mm
+(athletic) and 207.974/208.006mm (tall). Thus the official neutral eye
+pivot is not the error. Actual +5 yaw/+3 flex in the old fixture
+translated the cornea centres 5.050/5.035mm with zero joint position
+change, explaining the apparent globe emerging through the lids.
+Changing the arc target from rest to actual posed cornea alone did
+not resolve this: peak 768 cornea counts remained hundreds per side
+(e.g. 588/542 front); reject that as a standalone solution.
+
+Recomputing the official identity-specific joint endpoint deltas from
+the same calibrated exporter morph identities and mixed runtime weights
+reduced the centre-to-pivot discrepancies to about 6.58mm for both
+actors. The remaining difference came from the existing procedural
+`posture_slouch=.04` vertex endpoint: a neutral geometry pitch of
+.28 radians above Y=1.05m, followed by linear morph weight. The identity
+function has no slouch coefficient, so an identity-only joint basis
+omits this existing geometric endpoint.
+
+Applying the identical neutral pitch operation to the neutral joint
+endpoint, subtracting neutral positions, and using its existing
+linear slouch weight (not rotating by an angle times the weight)
+reduced the two eye bind distances to .28030/.28004mm athletic
+and .28030/.28005mm tall, consistent with official neutral.
+The two actual eye joints are leaves; each influences 771 official
+pack vertices and none outside the eye/cornea masks. Therefore a
+separate eye-only diagnostic can evaluate this issue without changing
+body or nonocular poses. The independent whole-skeleton identity
+joint candidate is unadopted and requires its own gait/cloth tests;
+do not double apply a future slouch joint chunk or mislabel it as
+accepted main.
+
+A preliminary eye-only actual +5/+3 gaze experiment using these
+endpoints, leaving all other joints and all nonocular LBS vertices
+exactly unchanged, measured centre movement .02681/.02678mm with
+zero pivot translation (versus old 5.050/5.035mm). The five-phase
+radial/edge/area shell path reached zero projected cornea at all
+three 768 sample views and no positive outer ocular penetration
+changes, maximum peak local adjustment .49751mm versus old
+2.898mm. This does NOT yet pass the strict skin self-cross/61-phase
+high-resolution gate of the margin wrapper; that is separate work.
+No branch or production adoption is claimed by this diagnosis.
