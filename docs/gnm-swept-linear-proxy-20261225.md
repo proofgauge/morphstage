@@ -1,0 +1,41 @@
+# Limited actual GNM swept AABB and linear-proxy clearance diagnostic
+
+2026-12-25 JST. Research-only read of an existing official morph-aware GNM pack and the previously diagnosed lower chiton state. **Actual physical continuous trajectory HOLD.** No rest pattern, force, anatomy, material, placement, solver, production, dependency or threshold change. No raw model, actual vertex coordinates, image or mesh uploaded. The strict input contract was first corrected at [aab1dc19](https://github.com/proofgauge/morphstage/blob/aab1dc19613a3d6ba58faafa553dfba090eaacaf/docs/clearance-input-contract-20261225.md), with 46 malformed test rejections, prior valid tests rerun unchanged, and independent quality reviewer passing separate invalid/geometry controls. This run passes only consciously converted exact endpoint coordinates into that corrected verifier.
+
+## Fixed source and samples
+
+Run from the research branch with an already authorized local compatible source copy:
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python3 tools/probe_gnm_swept_clearance.py --runtime-root <local-ea376-compatible-runtime>
+```
+
+Do not acquire any replacement asset or generate a synthetic body if the verified files are missing. The runtime guard matches **16 explicit relevant Git blob contents** against [ea376cb346b2c20949462996462a7499c18d5333](https://github.com/proofgauge/morphstage/commit/ea376cb346b2c20949462996462a7499c18d5333); these include character, collision, wardrobe/lower-chiton, GNM reader, skinning, motion, orient, wind, plant and preset/schema. This is a checked subset of a local source copy, not a claim of complete repository checkout identity. Verifies runtime body.bin and parts.bin checksums, official sourceWeightsSha256 262c7a3f… and Apache license revision 69a73d4e… and joint-aware manifest. Source and derived-pack checksums are recorded in [the result](qa/gnm-swept-linear-proxy-20261225.json). No upstream model files re-downloaded.
+
+Same already diagnosed ordered Athletic Greek chiton, .88 hem length, youtube_safe, walk_cycle at 24 fps, external wind strength/gust/turbulence zero; existing relative-air term unchanged. Evaluates frames 0, 1, 2 once in the original state sequence (not fresh seek), holds only adjacent frames 1 and 2 in memory, checks the lower cloth's 520 vertices/960 faces and bit-identical face topology across samples. Existing diagnostic cKDTree nearest shortcut follows ea376 tie/radius rules and was sampled against original grid nearest every 257 calls: 1,149,529 nearest queries, 4473 original matches checked, not proof of equivalence of every query. No change to original nearest implementation outside this temporary process. The prior full knee chart's actual frame-2 collision defect was already recorded; this is not a replacement for the complete old collision report.
+
+Fixed material faces: 6 known knee-contact face IDs 535,536,537,614,615,616 plus 4 predetermined last-row hem face IDs 880,900,920,940. Fixed neutral anatomical right-knee chart = 700 source skin triangles, as in ea376. Keeping IDs fixed avoids selecting different geometry between times. Includes hem faces in the same knee query, **not** complete shin/ankle/hem collision coverage or whole-garment coverage. Further narrowed reference selects first four distinct body chart faces with exact endpoint-zero witness against prior contact-face set (up to 256 checked), plus evenly dispersed original knee chart IDs until eight. This is a purposeful test of an existing failure and far examples, not a blinded or statistical sample. Source chart body indices/actual positions remain local; published cloth face IDs come from procedural authored topology.
+
+All selected finite float32 or float64 stored endpoint coordinates are converted losslessly as represented binary numbers with Fraction.from_float(float(x)) and exact ×1000 metres-to-mm scale, after shape, finiteness and dtype check; raw floats are not accepted by the verifier. This represents those stored meshes, not continuous body movement truth, capture precision or physical uncertainty. The only tested path between them is explicitly the **LINEAR interpolation surrogate** of matching vertex endpoints, u in [0,1]. Actual GNM and geometric cloth evaluation are not known linear interpolants of these stored frames. Thus the physical verdict is HOLD irrespective of linear-proxy clearance.
+
+## Results, measured CPU and interpretation
+
+Final read-only run exit 0, 48.7350 s within 120 s bound. Runtime frame evaluation times 9.9891,14.3252,12.8512 s; remaining query/guard time includes actual geometric comparisons. Two earlier harness/setup corrections (Python future-import placement and mismatched typed expected hash) stopped before any frame evaluation; source guard was not bypassed. Final code and output are fixed and the 3-frame evaluation was performed only once. No broader real-frame sampling run.
+
+**Full limited chart**: 10 fixed cloth faces ×700 knee faces=7000 possible face pairs. 1718 swept AABB candidates, 5282 excluded under the linear surrogate, exact sweep candidate set identical to naive all-AABB full enumeration, 2872 x-overlap examinations, zero endpoint-degenerate flags on the selected chart. This is a candidate reduction in this local real-data query (about 24.5% kept), not continuous clearance certification on 1718 untested narrow pairs. Public broad-phase call time .1150 s includes repeated input validation/preparation; naive enumeration .0633 s uses already-prepared boxes, so **not a like-for-like performance comparison**, no speedup claim. Synthetic sparse-grid candidate fraction and timing do not generalize to this denser chart.
+
+**Small exact narrow reference**: 10 fixed faces ×8 knee faces=80 pairs. Four distinct crossing-body faces found in 59 exact end-frame queries (limit 256), plus four dispersed faces. Swept AABB vs all-pair AABB candidate set identical, 26 retained/54 culled. For independent reference every one of the 80 pairs, including discarded pairs, went through existing rational triangle distance/continuous lower-bound verifier; max depth 5 and interval budget 63 per pair, no fallback to looser checks. 8.3701 s narrow all-pair time.
+
+| Linear proxy verdict | 26 candidates | 54 discarded |
+| --- | ---: | ---: |
+| CERTIFIED_CLEAR | 11 | 54 |
+| VIOLATION_WITNESS | 7 | 0 |
+| HOLD | 8 | 0 |
+
+No false negative in this **limited** exact narrow reference. The eight unresolved candidates are not safe; no subsequent solver or extra budget to make them pass. The original possible guarantees on all linear-path candidates follow only from mathematical proof, not this small selected result. No entire-body pair/solid sign/layer/material checks performed.
+
+Separate actual stored endpoint checks in the 80-pair subset: under8 mm counts frame1=0, frame2=7; under existing 7.99 mm diagnostic band also 0→7; exact unsigned triangle distance zero 0→6. These are finite geometry deficits in the selected actual stored endpoints (not a count of all right-knee crossings or measured real fabric force). The zero cases may include touch or crossing; distance-zero count is not strictly open-interior crossing classification. This supports the pre-existing collision concern even without assuming the interval trajectory. Linear-proxy violation witnesses with both endpoints clear: 0 in this small sample, not a proof elsewhere. No trajectory timing, actual in-between contact or knee-to-hem dynamics inferred.
+
+## Decision
+
+**Research candidate generator and limited comparison PASS as a diagnostic. Actual chiton HOLD / known endpoint contact defect persists; no physical continuous clearance acceptance.** Keep all 8/6 mm and shell, material length/area, hem/perimeter, self/side/layer and no-new-pair gates unchanged. Before any true continuous acceptance require evidence of the actual motion interpolation or conservative swept enclosure of the nonlinear paths, correct full-body and full-garment/layer geometry, signed side and all material validity (including faces omitted here), actual contact response and time history. This diagnostic neither generates nor fixes clothing. No main, production, paid service or physical parameter change.
