@@ -128,6 +128,9 @@ python tools/diagnose_eye_groom_source_identity.py \
 **HOLD.** Worst remaining limitations, most serious first: (1) true
 continuous strand/radius intersections and full style/motion visualization
 not proven; (2) combined CPU budget and actual density/removal lifecycle
-not passed; (3) fresh formal two-flag export and full combined CI not
-executed. The branch is source plus evidence only. No renderer production
+not passed; (3) full combined CI not executed; independent fresh two-flag export now reproduced (see below). The branch is source plus evidence only. No renderer production
 change, main integration, paid services, raw assets or workflow changes.
+
+
+### Independent fresh formal export (25 December 2026 JST)
+The root ran the actual exporter at the recorded research source with the pinned official Body 4.0 NPZ and exact upstream LICENSE, enabling both `--eye-pivots` and `--facial-groom-masks`. Structural pack verification and duplicate hashes passed. Compared with the earlier private append pack, all 93 chunk descriptors, offsets, and payload bytes are identical, as are the entire body.bin, parts.bin, rig.json, GLB and full LICENSE. The local combined body.bin SHA-256 is `562a49ffc63168213e45390561e5b7bbb3860f277ee603a49587bd36342ac8cf`. No model data was published. This establishes independent exporter reproducibility only; it does not approve the two-frame lifecycle, remaining density/absence steps, actual interpolated finite-radius curve contact, or full combined CI. HOLD unchanged.
