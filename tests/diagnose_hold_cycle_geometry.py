@@ -12,6 +12,7 @@ from lib.hold_cycle_geometry_diagnostic import diagnose_cycle_geometry
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--fit-ds-tail",action="store_true",help="run the recorded finite hypothetical tail-pitch diagnostic")
     p.add_argument("reference_file",type=Path)
     p.add_argument("verified_gnm_pack",type=Path)
     args=p.parse_args()
@@ -20,5 +21,5 @@ def main():
     with args.reference_file.open("rb") as f:raw=f.read(size+1)
     clip=parse_hold_reference(raw,"004")
     asset=load_gnm_asset(args.verified_gnm_pack)
-    print(json.dumps(diagnose_cycle_geometry(clip,asset),allow_nan=False,indent=2))
+    print(json.dumps(diagnose_cycle_geometry(clip,asset,fit_ds_tail=args.fit_ds_tail),allow_nan=False,indent=2))
 if __name__=="__main__":main()
