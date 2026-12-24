@@ -99,3 +99,17 @@ def test_no_contact_schedule_invented_for_other_source_window():
     with pytest.raises(RetargetError):fixed_support_interval({})
     with pytest.raises(RetargetError):fixed_support_interval({"best_window_contact_candidates":{
         "candidate_same_side_repeat":{"side":"right","candidate_onsets":[2200,2294,2349]}}})
+
+def test_bilateral_source_overlap_windows_are_prespecified():
+    report={"best_window_contact_candidates":{
+        "candidate_same_side_repeat":{"side":"left","candidate_onsets":[2859,2929,3003]},
+        "contact_thresholds":[{},{"height_limit_L":.02,"speed_limit_L_s":.06,
+            "sole_candidate_drift_L":{
+                "LeftSoleHeel_Estimated":[{"frames":[2859,2893]},{"frames":[3003,3144]}],
+                "LeftSoleToe_Estimated":[{"frames":[2862,2919]},{"frames":[3006,3157]}],
+                "RightSoleHeel_Estimated":[{"frames":[2929,2971]}],
+                "RightSoleToe_Estimated":[{"frames":[2799,2849]},{"frames":[2933,2991]}],
+            }}]
+    }}
+    assert fixed_support_interval(report,"left")==("left",(2862,2893),(2859,2929,3003))
+    assert fixed_support_interval(report,"right")==("right",(2933,2971),(2859,2929,3003))
