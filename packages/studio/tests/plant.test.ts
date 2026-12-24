@@ -96,3 +96,21 @@ describe('stance anchor lifetime', () => {
     close(plantLocomotion(moved, 'walk', 0.2, keyB, bind), [-0.4, -0.008, -0.3]);
   });
 });
+
+
+describe('rolling ordinary-walk experiment', () => {
+  it('uses each source reference and carries an adjacent support correction, not a seek', () => {
+    const bind = new Float32Array([0.1, 0.02, 0, 0.1, 0.05, 0.2, -0.1, 0.02, 0, -0.1, 0.05, 0.2]);
+    const key = 'rolling-walk-synthetic';
+    plantLocomotion(bind, 'walk', 0.50, key, bind, true);
+    const rolled = shiftXYZ(bind, [0, 0, 0.3]);
+    rolled[1] = 0.06;
+    rolled[4] = 0.012;
+    close(plantLocomotion(rolled, 'walk', 0.53, key, bind, true), [0, 0, -0.3]);
+    const handed = shiftXYZ(bind, [0, 0, 0.31]);
+    close(plantLocomotion(handed, 'walk', 0.54, key, bind, true), [0, -0.008, -0.3]);
+    close(plantLocomotion(shiftXYZ(bind, [0, 0, 0.9]), 'walk', 0.90, key, bind, true), [0, -0.008, 0]);
+    close(plantLocomotion(handed, 'walk', 0.91, key, bind), [0, -0.008, 0]);
+    plantLocomotion(bind, 'stand', 1, key);
+  });
+});
