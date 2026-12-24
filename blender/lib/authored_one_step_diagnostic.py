@@ -109,7 +109,14 @@ def _range(x):
     return [float(np.min(x)),float(np.max(x))]
 
 
-def diagnose_authored_one_step(asset):
+def diagnose_authored_one_step(asset, frame_callback=None, visual_ticks=()):
+    selected=tuple(visual_ticks)
+    if (len(selected)>25 or len(set(selected))!=len(selected) or
+            any(type(i) is not int or not 0<=i<=240 for i in selected) or
+            (frame_callback is not None)!=bool(selected) or
+            (frame_callback is not None and not callable(frame_callback))):
+        raise ValueError('invalid bounded local visual callback')
+    selected=set(selected)
     manifest=asset["manifest"]
     if (manifest.get("sourceWeightsSha256")!=SOURCE_WEIGHTS or
             (manifest.get("vertexCount"),manifest.get("triangleCount"),manifest.get("jointCount"))!=(37105,74000,64)):
@@ -203,6 +210,8 @@ def diagnose_authored_one_step(asset):
     root_patch_outside_count=0; root_patch_outside_max=0.
     for i in range(len(times)):
         wp,wr,cor=_partial_pose_frame(data,asset,seq,i,i)
+        if i in selected:
+            frame_callback(i,float(times[i]),wp.copy(),wr.copy(),dict(cor))
         for a,b in pairs:
             bone=max(bone,abs(float(np.linalg.norm(wp[a]-wp[b])-np.linalg.norm(bind[a]-bind[b]))))
         rest=apply_morphs(subset,{},cor)
