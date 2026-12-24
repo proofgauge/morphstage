@@ -21,3 +21,14 @@ the change equivalent.
 There is no proof for reuse of danger rows across different actual poses.
 A same-input exact sparse replay experiment is separate. Full continuity,
 long hair and artistic quality limitations from the parent branch remain.
+
+After reconnecting the cloud, the exact baseline was repeated with the same
+source and new sampling. All 120,000 passed. Input SHA-256 over contiguous
+actual body, indices, root-face mapping, barycentric, original points and
+radii (in that order):
+`ef0003e924371c2266a6785d7c404450a35d97c1ad5d79d665b19c36da2ec065`.
+Corrected points then radii SHA-256:
+`269dffb3c8cc224370b06466c23fe53e180267fc20c603118ac4f9e3cf2c82f9`.
+Repeated baseline profile 189.17 CPU seconds / 241.21 elapsed; initial scan
+114.09 CPU seconds, route 69.17, triangle setup .257, proxy setup .217,
+final check .863. The optimized same-process comparison is still pending.
