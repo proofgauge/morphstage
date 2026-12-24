@@ -7,6 +7,7 @@ import numpy as np
 from .character import cast_members, evaluate_character
 from .looks import LOOKS, canonical_look
 from .materials import hex_to_rgb, principled
+from .hair_groom import groom_surface, srgb_to_linear
 from .stage import STAGE_LOOK, resolve_stage
 from .wardrobe import FABRICS
 
@@ -102,6 +103,25 @@ def _update_garment_mesh(obj, positions: np.ndarray, indices: np.ndarray) -> Non
 def _fabric_material(name: str, color: str, fabric: str):
     spec = FABRICS.get(fabric, FABRICS["cotton"])
     return principled(name, color, float(spec["roughness"]), float(spec["metalness"]), 0.0)
+
+
+def _groom_material(name: str, color: str, wetness: float):
+    # Hair hex is an sRGB UI color (as in Studio), not already linear light.
+    surface = groom_surface(wetness)
+    material = principled(name, color, surface["roughness"], 0., 0., surface["coat"])
+    bsdf = next(node for node in material.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
+    rgb = hex_to_rgb(color)
+    linear = srgb_to_linear(rgb)
+    bsdf.inputs["Base Color"].default_value = (*linear, 1.)
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = surface["specular"]
+    elif "Specular" in bsdf.inputs:
+        bsdf.inputs["Specular"].default_value = surface["specular"]
+    if "Coat Roughness" in bsdf.inputs:
+        bsdf.inputs["Coat Roughness"].default_value = surface["coat_roughness"]
+    elif "Clearcoat Roughness" in bsdf.inputs:
+        bsdf.inputs["Clearcoat Roughness"].default_value = surface["coat_roughness"]
+    return material
 
 
 def _skin_material(color: str, look: str):
@@ -221,7 +241,7 @@ class GnmScene:
         self.objects[self._prefix(member_id, "tongue")] = _make_mesh(f"MS_Tongue_{tag}", body, _part_indices(asset, "tongue"), tongue_mat)
 
         if evaluated["hair"].shape[0] and not hide_clothes:
-            hair_mat = principled(f"MS_Hair_{tag}", colors["hair"], float(wet_hair.get("roughness", 0.48)), 0.04, 0.0, float(wet_hair.get("clearcoat", 0.0)))
+            hair_mat = _groom_material(f"MS_Hair_{tag}", colors["hair"], float((evaluated.get("weather") or {}).get("wetness", 0.)))
             self.objects[self._prefix(member_id, "hair")] = _make_mesh(f"MS_Hair_{tag}", evaluated["hair"], evaluated["hair_indices"], hair_mat)
         if evaluated["beard"].shape[0] and not hide_clothes:
             beard_mat = principled(f"MS_Beard_{tag}", colors["beard"], float(wet_hair.get("roughness", 0.55)), 0.03, 0.0, float(wet_hair.get("clearcoat", 0.0)))

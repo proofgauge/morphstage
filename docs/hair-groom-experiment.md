@@ -13,8 +13,9 @@ runtimes it uses the shared [neutral groom spec](../schema/hair-groom.json).
 The immutable GNM neutral skin/head masks and head-joint weights, relative
 eye/crown/head landmarks and ear-side exclusion define one scalp face subset.
 The thin lifted surface follows the morphed skin; stable source IDs from
-neutral spatial cells drive narrow curved, tapered three-sided clumps with a
-continuous directional field. A bounded hash order creates repeatable length,
+neutral spatial cells drive shallow elliptical tapered three-sided clumps with a
+continuous up/back to crown-downward flow. Hashed native sources inside each
+neutral cell break regular rows while preserving source stability. A bounded hash order creates repeatable length,
 radius and gentle sideways variation, with nested density sampling. No per-frame
 randomization, textures, external hair mesh, new dependency or model download
 is added. The older flat-card helpers remain available for compatibility; the
@@ -49,3 +50,27 @@ silhouette, material appearance and movement across several morphs and all
 three style IDs. An array gate or an attractive still alone is not proof of
 natural hair, all-angle face/neck clearance, physical hair dynamics, render
 speed or production quality. The groom has not yet passed those visual gates.
+
+
+## Second visual candidate
+
+The first real close-up comparison removed neck/shoulder scales and improved
+hairline coverage, but the shiny exposed cap, rows of thin spikes and broad
+posterior seam remained visually unacceptable. This second candidate preserves
+the same 15,663-vertex / 24,520-triangle default budget and source-mask gates.
+With a thinner scalp substrate, broader tapering low-profile clumps, stable
+hashed roots within the same cells and a continuous flow from crown to nape, it
+aims to reduce exposed cap and central convergence. These are intended geometric
+improvements, not a claim of real individual hair count.
+
+The same neutral color is used as before, now interpreted as sRGB and converted
+to linear light for Blender hair (Three already handles sRGB hex colors).
+Offline and Studio hair use a shared dielectric roughness/specular/coat
+profile. Beard, skin, cloth and legacy body-only GLB output remain unchanged.
+There is no fabricated shadow texture and no directional anisotropy claim:
+mesh tangent mapping would be needed before attributing a directional
+microfacet effect to the brush flow. The Smithsonian
+[public-domain short-hair portrait](https://nmaahc.si.edu/object/nmaahc_2014.37.28.39)
+is a visual design reference only; no image or likeness is incorporated.
+The existing source/shape/mesh-count gates must be kept; repeat matched real
+front/back/oblique images before judging the new appearance.

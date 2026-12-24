@@ -73,7 +73,8 @@ export function buildHairGroom(asset: GnmAsset, rest: Float32Array, style: strin
   const cells = new Map<string,number>();
   for (const id of cap) {
     const key=point(p,id).map((x,i)=>Math.floor((x-hb[i])/spec.root_spacing_m)).join(',');
-    if (!cells.has(key)) cells.set(key,id);
+    const previous=cells.get(key);
+    if (previous===undefined || hash(id,131)<hash(previous,131) || (hash(id,131)===hash(previous,131)&&id<previous)) cells.set(key,id);
   }
   const allRoots = [...cells.values()].sort((a,b)=>hash(a)-hash(b)||a-b);
   const d = Math.min(1,Math.max(spec.density_floor,density));
@@ -105,25 +106,25 @@ export function buildHairGroom(asset: GnmAsset, rest: Float32Array, style: strin
   for(const id of roots){
     const n=normals[map[id]], f=front[id];
     const r1=hash(id,17)/4294967296, r2=hash(id,83)/4294967296;
-    const side=p[3*id]-hb[0]<.015?-1:1;
-    const flow:Vec=[side*.32+(r1-.5)*.12, f-(1-f)*.6, -1];
+    const rear=smooth((hb[2]-p[3*id+2])/(spec.rear_span_fraction*span));
+    const flow:Vec=[.22+(r1-.5)*.08,.78*f-.98*rear-.15*(1-f-rear),-1+.87*rear];
     const tangent=unit(projected(flow,n),unit(projected([0,0,-1],n),unit(projected([1,0,0],n),[0,1,0])));
     const sideAxis=unit(cross(n,tangent),[1,0,0]);
-    const edge=.55+.45*smooth((p[3*id+1]-cut[id])/(.20*span));
+    const edge=.34+.66*smooth((p[3*id+1]-cut[id])/(.20*span));
     const length=(profile.length[0]+r1*(profile.length[1]-profile.length[0]))*edge*(1-(1-profile.front_length_scale)*f);
     const lift=profile.lift[0]+r2*(profile.lift[1]-profile.lift[0]);
     const radius=spec.root_radius_m[0]+r2*(spec.root_radius_m[1]-spec.root_radius_m[0]);
-    const root=point(rest,id).map((x,j)=>x+n[j]*(profile.cap_lift+.0007)) as Vec;
+    const root=point(rest,id).map((x,j)=>x+n[j]*(profile.cap_lift-spec.root_embed_m)) as Vec;
     const start= sources.length;
     for(let row=0;row<rings;row++){
       const u=row/(rings-1);
       const center=root.map((x,j)=>x+tangent[j]*length*u
         +n[j]*(lift*Math.sin(Math.PI*.65*u)-profile.bend*length*u*u)
         +sideAxis[j]*length*.06*(r2-.5)*Math.sin(Math.PI*u));
-      const taper=radius*(1-u*(1-spec.tip_radius_fraction));
+      const taper=radius*(1-smooth(u)*(1-spec.tip_radius_fraction));
       for(let j=0;j<sides;j++){
         const angle=2*Math.PI*j/sides;
-        positions.push(...center.map((x,i)=>x+(sideAxis[i]*Math.cos(angle)+n[i]*Math.sin(angle))*taper));
+        positions.push(...center.map((x,i)=>x+(sideAxis[i]*Math.cos(angle)+n[i]*Math.sin(angle)*spec.normal_radius_ratio)*taper));
         sources.push(id);tip.push(u*u*Math.min(1,length/.08));
       }
     }
@@ -149,4 +150,13 @@ export function applyGroomWind(positions: Float32Array, force: Vec, time:number,
     out[k+2]+=(force[2]*.018+ripple*.003)*w;
   }
   return out;
+}
+
+
+/** Dielectric groom surface; same wetness interpolation as Python. */
+export function groomSurface(wetness: number) {
+  if (!Number.isFinite(wetness)) throw new Error('Invalid groom wetness');
+  const w=Math.min(1,Math.max(0,wetness)), s=spec.surface;
+  const lerp=(v:number[])=>v[0]+w*(v[1]-v[0]);
+  return {roughness:lerp(s.roughness),specular:lerp(s.specular),coat:lerp(s.coat),coatRoughness:s.coat_roughness};
 }

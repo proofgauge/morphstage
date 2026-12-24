@@ -68,8 +68,11 @@ def _scalp(asset):
     # One deterministic source per neutral spatial cell, not every nth vertex
     # in the upstream file order. A fixed hash order gives nested densities.
     cells = np.floor((p[cap] - hb) / SPEC["root_spacing_m"]).astype(np.int64)
-    _, first = np.unique(cells, axis=0, return_index=True)
-    roots = cap[first]
+    # Choose a stable hashed native source within each cell to break up
+    # obvious grid rows, without drifting roots or adding more geometry.
+    order = np.lexsort((cap, _hash(cap, 131)))
+    _, first = np.unique(cells[order], axis=0, return_index=True)
+    roots = cap[order[first]]
     roots = roots[np.lexsort((roots, _hash(roots)))]
     return p, hb, eye, span, front, cut, cap, remap[faces], roots, remap
 
@@ -102,22 +105,26 @@ def build_hair_groom(asset, rest, style: str, density: float = 1.0):
     f = front[roots]
     r1 = _hash(roots, 17).astype(np.float64) / 4294967296.0
     r2 = _hash(roots, 83).astype(np.float64) / 4294967296.0
-    side = np.where(p[roots, 0] - hb[0] < .015, -1., 1.)
-    # Near the frontal hairline, brush up/back rather than over the eyes.
-    # Crown parts travel to their side, rear guides sweep down to the nape.
-    flow = np.stack((side * .32 + (r1 - .5) * .12, f - (1. - f) * .6, -np.ones(len(roots))), axis=1)
+    rear = _smooth((hb[2] - p[roots, 2]) / (SPEC["rear_span_fraction"] * span))
+    # A single continuous brush flow avoids the central posterior seam:
+    # front up/back, crown swept back, posterior down to the nape.
+    flow = np.stack((.22 + (r1 - .5) * .08,
+                     .78 * f - .98 * rear - .15 * (1. - f - rear),
+                     -1. + .87 * rear), axis=1)
     tangent = flow - n * (flow * n).sum(axis=1, keepdims=True)
     alt = np.array([0., 0., -1.]) - n * (-n[:, 2:3])
     alt2 = np.array([1., 0., 0.]) - n * n[:, 0:1]
     tangent = _unit(tangent, _unit(alt, _unit(alt2, np.array([0., 1., 0.]))))
     side_axis = _unit(np.cross(n, tangent), np.array([1., 0., 0.]))
-    edge = .55 + .45 * _smooth((p[roots, 1] - cut[roots]) / (.20 * span))
+    edge = .34 + .66 * _smooth((p[roots, 1] - cut[roots]) / (.20 * span))
     length = (profile["length"][0] + r1 * (profile["length"][1] - profile["length"][0])) * edge
     length *= 1. - (1. - profile["front_length_scale"]) * f
     lift = profile["lift"][0] + r2 * (profile["lift"][1] - profile["lift"][0])
     radius = SPEC["root_radius_m"][0] + r2 * (SPEC["root_radius_m"][1] - SPEC["root_radius_m"][0])
     rings, sides = SPEC["rings"], SPEC["sides"]
-    root = rest[roots] + n * (profile["cap_lift"] + .0007)
+    # Root rings penetrate the tiny substrate; taper hides blunt bases
+    # while broad shallow ellipses cover more scalp at the same guide budget.
+    root = rest[roots] + n * (profile["cap_lift"] - SPEC["root_embed_m"])
     clumps = np.empty((len(roots), rings, sides, 3), dtype=np.float64)
     weights = np.empty((len(roots), rings, sides), dtype=np.float32)
     for row in range(rings):
@@ -125,10 +132,10 @@ def build_hair_groom(asset, rest, style: str, density: float = 1.0):
         center = (root + tangent * (length * u)[:, None]
                   + n * (lift * math.sin(math.pi * .65 * u) - profile["bend"] * length * u * u)[:, None]
                   + side_axis * (length * .06 * (r2 - .5) * math.sin(math.pi * u))[:, None])
-        taper = radius * (1. - u * (1. - SPEC["tip_radius_fraction"]))
+        taper = radius * (1. - _smooth(u) * (1. - SPEC["tip_radius_fraction"]))
         for j in range(sides):
             angle = 2. * math.pi * j / sides
-            clumps[:, row, j] = center + (side_axis * math.cos(angle) + n * math.sin(angle)) * taper[:, None]
+            clumps[:, row, j] = center + (side_axis * math.cos(angle) + n * (math.sin(angle) * SPEC["normal_radius_ratio"])) * taper[:, None]
         # The substrate and root rings are pinned to their skin sources.
         weights[:, row, :] = (u * u * np.minimum(1., length / .08))[:, None]
     one_faces = []
@@ -161,3 +168,21 @@ def apply_groom_wind(positions, force, time, turbulence, tip):
     moving = tip > 0
     out[moving] = (p[moving] + shift[moving] * tip[moving, None]).astype(np.float32)
     return out
+
+
+def groom_surface(wetness: float) -> dict:
+    """Dielectric hair material parameters shared with Studio; beard unchanged."""
+    if not math.isfinite(wetness):
+        raise ValueError("Invalid groom wetness")
+    w = min(1., max(0., wetness))
+    surface = SPEC["surface"]
+    return {
+        **{key: value[0] + w * (value[1] - value[0])
+           for key, value in surface.items() if key != "coat_roughness"},
+        "coat_roughness": surface["coat_roughness"],
+    }
+
+
+def srgb_to_linear(rgb):
+    """Convert three display-color channels to linear-light shading values."""
+    return tuple(c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4 for c in rgb)

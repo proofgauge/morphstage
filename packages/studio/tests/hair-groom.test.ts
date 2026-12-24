@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fixture from '../../../tests/fixtures/hair_groom_pattern.json';
 import spec from '../../../schema/hair-groom.json';
-import { buildHairGroom, applyGroomWind } from '../src/wardrobe/hairGroom';
+import { buildHairGroom, applyGroomWind, groomSurface } from '../src/wardrobe/hairGroom';
 import type { GnmAsset } from '../src/gnm/load';
 
 function fixtureAsset(): GnmAsset {
@@ -51,6 +51,14 @@ describe('neutral surface-bound hair groom',()=>{
     expect(nonzero).toBe(true);
     expect(()=>applyGroomWind(h.positions,[.1,.05,-.2],.36,.25,new Float32Array(h.tip.length).fill(NaN))).toThrow();
     expect(()=>buildHairGroom(a,rest,'short_textured',NaN)).toThrow();
+  });
+  it('uses the same bounded dielectric surface as offline hair',()=>{
+    expect(groomSurface(0)).toEqual({roughness:.72,specular:.24,coat:0,coatRoughness:.32});
+    expect(groomSurface(1)).toEqual({roughness:.48,specular:.38,coat:.28,coatRoughness:.32});
+    expect(groomSurface(-1)).toEqual(groomSurface(0));
+    expect(groomSurface(2)).toEqual(groomSurface(1));
+    expect(groomSurface(.5).roughness).toBeCloseTo(.6,12);
+    expect(()=>groomSurface(Infinity)).toThrow();
   });
   it('density is bounded, monotonic and consistent for retained style IDs',()=>{
     const a=fixtureAsset(), before=a.masks.skin.slice();

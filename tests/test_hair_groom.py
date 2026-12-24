@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "blender"))
 
 from lib.gnm_io import apply_morphs, load_gnm_asset  # noqa: E402
-from lib.hair_groom import SPEC, apply_groom_wind, build_hair_groom  # noqa: E402
+from lib.hair_groom import SPEC, apply_groom_wind, build_hair_groom, groom_surface, srgb_to_linear  # noqa: E402
 
 FIXTURE = json.loads((ROOT / "tests" / "fixtures" / "hair_groom_pattern.json").read_text(encoding="utf-8"))
 
@@ -117,3 +117,17 @@ def test_actual_gnm_groom_stays_head_supported_and_stable_through_morphs(capsys)
     np.testing.assert_array_equal(a["masks"]["head"], head_mask)
     with capsys.disabled():
         print("MORPHSTAGE_HAIR_GROOM_ROOTS " + json.dumps({"profiles": profiles, "density_vertex_counts": counts}, separators=(",", ":")))
+
+
+def test_groom_material_is_dielectric_and_bounded_without_changing_beard_weather():
+    from lib.weather import wet_surface
+    assert groom_surface(0.) == {"roughness": .72, "specular": .24, "coat": 0., "coat_roughness": .32}
+    assert groom_surface(1.) == {"roughness": .48, "specular": .38, "coat": .28, "coat_roughness": .32}
+    assert groom_surface(-1.) == groom_surface(0.)
+    assert groom_surface(2.) == groom_surface(1.)
+    assert groom_surface(.5)["roughness"] == pytest.approx(.6)
+    assert srgb_to_linear((0., .5, 1.)) == pytest.approx((0., .21404114048223255, 1.))
+    with pytest.raises(ValueError, match="Invalid groom wetness"):
+        groom_surface(float("inf"))
+    # Beard still uses the old hair wetness provider; compatibility retained.
+    assert wet_surface("hair", 0.)["roughness"] == .48

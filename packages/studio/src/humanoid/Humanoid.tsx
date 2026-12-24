@@ -9,7 +9,7 @@ import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
 import { applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
 import { buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
-import { applyGroomWind, buildHairGroom } from '../wardrobe/hairGroom';
+import { applyGroomWind, buildHairGroom, groomSurface } from '../wardrobe/hairGroom';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
 
@@ -117,7 +117,7 @@ export function Humanoid(props: HumanoidProps) {
       cornea: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.cornea, asset.normals), new THREE.MeshPhysicalMaterial({ color: '#dfe7ef', roughness: 0.04, transmission: 0.7, transparent: true, opacity: 0.35 })),
       teeth: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.teeth, asset.normals), new THREE.MeshStandardMaterial({ color: '#f3efe4', roughness: 0.28 })),
       tongue: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.tongue, asset.normals), new THREE.MeshStandardMaterial({ color: '#b85b62', roughness: 0.4 })),
-      hair: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: props.hairColor, roughness: 0.48, side: THREE.DoubleSide })),
+      hair: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshPhysicalMaterial({ color: props.hairColor, roughness: groomSurface(0).roughness, metalness: 0, specularIntensity: groomSurface(0).specular, clearcoatRoughness: groomSurface(0).coatRoughness, side: THREE.DoubleSide })),
       rain: new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#d5e4f2', transparent: true, opacity: 0.55 })),
       garments: new THREE.Group(),
     };
@@ -271,8 +271,13 @@ export function Humanoid(props: HumanoidProps) {
       posed = shiftXYZ(shiftY(orient(posed), dy), plant);
       parts.hair.geometry.dispose();
       parts.hair.geometry = geometryFrom(posed, hair.indices);
-      (parts.hair.material as THREE.MeshStandardMaterial).color.set(darkenHex(props.hairColor, weather.wetness, 0.22));
-      (parts.hair.material as THREE.MeshStandardMaterial).roughness = 0.48 - weather.wetness * 0.28;
+      const hairMaterial = parts.hair.material as THREE.MeshPhysicalMaterial;
+      const hairSurface = groomSurface(weather.wetness);
+      hairMaterial.color.set(darkenHex(props.hairColor, weather.wetness, 0.22));
+      hairMaterial.roughness = hairSurface.roughness;
+      hairMaterial.specularIntensity = hairSurface.specular;
+      hairMaterial.clearcoat = hairSurface.coat;
+      hairMaterial.clearcoatRoughness = hairSurface.coatRoughness;
       parts.hair.visible = true;
     } else {
       parts.hair.visible = false;
