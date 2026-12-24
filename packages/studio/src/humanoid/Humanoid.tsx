@@ -11,9 +11,16 @@ import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
 import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
 import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
+import { buildHairGroom, applyGroomWind, groomSurface } from '../wardrobe/hairGroom';
+import type { HairDetail } from '../contract/hairControls';
+import { FACIAL_REGIONS, facialRegionActive, facialPreviewKey, resolveFacialControls, type FacialControls, type FacialRegion } from '../contract/facialControls';
+import { bindFacialPreview, buildFacialPreview, requestedFacialCount } from '../wardrobe/facialPreview';
 import { isTextile, textileMaterialParameters } from '../wardrobe/fabricReflectance';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
+
+export type HairPreviewCount = {kind:'legacy_cards'|'groom_clumps'|'off';count:number};
+export type FacialPreviewReport={key:string; state:'legacy'|'off'|'hidden'|'unsupported'|'ready'; counts:Record<FacialRegion,number>; requested:Record<FacialRegion,number>; reason?:string};
 
 export interface HumanoidProps {
   morphs: MorphState;
@@ -26,6 +33,13 @@ export interface HumanoidProps {
   look: LookId | string;
   hair: string;
   hairColor: string;
+  hairDensity?: number;
+  hairPresent?: boolean;
+  hairDetail?: HairDetail;
+  hairLengthM?: number;
+  onHairPreviewCount?: (count:HairPreviewCount)=>void;
+  facialControls?: FacialControls;
+  onFacialPreviewReport?: (report:FacialPreviewReport)=>void;
   beard: string;
   beardColor: string;
   eyeColor: string;
@@ -96,6 +110,22 @@ function anatomyColors(asset: GnmAsset): Float32Array {
 export function Humanoid(props: HumanoidProps) {
   const group = useRef<THREE.Group>(null);
   const [asset, setAsset] = useState<GnmAsset | null>(null);
+  const countRef=useRef<string>('');
+  const reportHair=(value:HairPreviewCount)=>{
+    const label=value.kind+':'+value.count;
+    if(countRef.current!==label){countRef.current=label;props.onHairPreviewCount?.(value);}
+  };
+  const faceReportRef=useRef('');
+  const reportFace=(value:FacialPreviewReport)=>{
+    const label=JSON.stringify(value);
+    if(faceReportRef.current!==label){faceReportRef.current=label;props.onFacialPreviewReport?.(value);}
+  };
+  const faceControls=props.facialControls??resolveFacialControls({});
+  const faceBinding=useMemo(()=>{
+    if(!asset||faceControls.detail!=='native_strands')return {binding:null,reason:undefined};
+    try{return {binding:bindFacialPreview(asset),reason:undefined};}
+    catch(e){return {binding:null,reason:e instanceof Error?e.message:'Facial preview unsupported'};}
+  },[asset,faceControls.detail]);
   const look = canonicalLook(props.look);
   const anatomy = useMemo(() => (asset ? anatomyColors(asset) : null), [asset]);
 
@@ -136,10 +166,13 @@ export function Humanoid(props: HumanoidProps) {
       teeth: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.teeth, asset.normals), new THREE.MeshStandardMaterial({ color: '#f3efe4', roughness: 0.28 })),
       tongue: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.tongue, asset.normals), new THREE.MeshStandardMaterial({ color: '#b85b62', roughness: 0.4 })),
       hair: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: props.hairColor, roughness: 0.48, side: THREE.DoubleSide })),
+      facialBrows:new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.58})),
+      facialJaw:new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.58})),
+      facialMustache:new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.58})),
       rain: new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#d5e4f2', transparent: true, opacity: 0.55 })),
       garments: new THREE.Group(),
     };
-  }, [asset, anatomy, look, props.skinHex, props.eyeColor, props.hairColor]);
+  }, [asset, anatomy, look, props.skinHex, props.eyeColor]);
 
   useEffect(() => {
     const root = group.current;
@@ -149,7 +182,9 @@ export function Humanoid(props: HumanoidProps) {
     parts.skin.castShadow = true;
     parts.skin.receiveShadow = true;
     parts.hair.castShadow = true;
+    for(const mesh of [parts.facialBrows,parts.facialJaw,parts.facialMustache]){mesh.castShadow=true;mesh.visible=false;}
     return () => {
+      for(const mesh of [parts.facialBrows,parts.facialJaw,parts.facialMustache]){mesh.geometry.dispose();mesh.material.dispose();}
       root.clear();
     };
   }, [parts]);
@@ -279,27 +314,94 @@ export function Humanoid(props: HumanoidProps) {
     }
     if (!parts.garments.parent) group.current?.add(parts.garments);
 
-    const hair = buildHairCards(rest, asset.normals, asset.masks.head, props.hair);
-    if (hair.positions.length && !hideClothes) {
-      const skinIndex = new Uint16Array(hair.sources.length * 4);
-      const skinWeight = new Float32Array(hair.sources.length * 4);
-      hair.sources.forEach((src, i) => {
-        for (let k = 0; k < 4; k += 1) {
-          skinIndex[i * 4 + k] = asset.skinIndex[src * 4 + k];
-          skinWeight[i * 4 + k] = asset.skinWeight[src * 4 + k];
+    const nativePreview=props.hairDetail==='native_strands';
+    const visibleHair=(props.hairPresent??true)&&!hideClothes;
+    if (visibleHair) {
+      const groom=nativePreview?buildHairGroom(asset,rest,props.hair,props.hairDensity??1,props.hairLengthM):null;
+      const hair=groom??buildHairCards(rest,asset.normals,asset.masks.head,props.hair,props.hairDensity??1);
+      reportHair({kind:groom?'groom_clumps':'legacy_cards',count:groom?groom.guideCount:hair.sources.length/4});
+      if (hair.positions.length) {
+        const skinIndex = new Uint16Array(hair.sources.length * 4);
+        const skinWeight = new Float32Array(hair.sources.length * 4);
+        hair.sources.forEach((src, i) => {
+          for (let k = 0; k < 4; k += 1) {
+            skinIndex[i * 4 + k] = asset.skinIndex[src * 4 + k];
+            skinWeight[i * 4 + k] = asset.skinWeight[src * 4 + k];
+          }
+        });
+        let posed=linearBlendSkin(hair.positions,asset.jointBind,skinIndex,skinWeight,fk.joints,fk.rotations);
+        posed=groom?applyGroomWind(posed,wetForce,t,wind.turbulence,groom.tip):applyWindCards(posed,wetForce,t,wind.turbulence);
+        posed=shiftXYZ(shiftY(orient(posed),dy),plant);
+        parts.hair.geometry.dispose();
+        parts.hair.geometry=geometryFrom(posed,hair.indices);
+        if(groom){
+          if(!(parts.hair.material instanceof THREE.MeshPhysicalMaterial)){
+            parts.hair.material.dispose();
+            parts.hair.material=new THREE.MeshPhysicalMaterial({side:THREE.DoubleSide,metalness:0});
+          }
+          const mat=parts.hair.material as THREE.MeshPhysicalMaterial;
+          const surface=groomSurface(weather.wetness);
+          mat.color.set(darkenHex(props.hairColor,weather.wetness,.22));
+          mat.roughness=surface.roughness;
+          mat.specularIntensity=surface.specular;
+          mat.clearcoat=surface.coat;
+          mat.clearcoatRoughness=surface.coatRoughness;
+        }else{
+          if(parts.hair.material instanceof THREE.MeshPhysicalMaterial){
+            parts.hair.material.dispose();
+            parts.hair.material=new THREE.MeshStandardMaterial({side:THREE.DoubleSide});
+          }
+          parts.hair.material.color.set(darkenHex(props.hairColor,weather.wetness,.22));
+          parts.hair.material.roughness=.48-weather.wetness*.28;
         }
-      });
-      let posed = linearBlendSkin(hair.positions, asset.jointBind, skinIndex, skinWeight, fk.joints, fk.rotations);
-      posed = applyWindCards(posed, wetForce, t, wind.turbulence);
-      posed = shiftXYZ(shiftY(orient(posed), dy), plant);
-      parts.hair.geometry.dispose();
-      parts.hair.geometry = geometryFrom(posed, hair.indices);
-      (parts.hair.material as THREE.MeshStandardMaterial).color.set(darkenHex(props.hairColor, weather.wetness, 0.22));
-      (parts.hair.material as THREE.MeshStandardMaterial).roughness = 0.48 - weather.wetness * 0.28;
-      parts.hair.visible = true;
+        parts.hair.visible=true;
+      }else{parts.hair.visible=false;}
     } else {
-      parts.hair.visible = false;
+      reportHair({kind:'off',count:0});
+      if(parts.hair.visible){
+        parts.hair.geometry.dispose();
+        parts.hair.geometry=new THREE.BufferGeometry();
+      }
+      parts.hair.visible=false;
     }
+
+    // Independent semantic guide ribbons on the *final* posed body. The
+    // preview is deliberately not a native-strand/contact simulation.
+    const faceMeshes={brows:parts.facialBrows,jaw:parts.facialJaw,mustache:parts.facialMustache};
+    const counts={brows:0,jaw:0,mustache:0},requested={brows:0,jaw:0,mustache:0};
+    const report:FacialPreviewReport={key:facialPreviewKey(faceControls),state:'legacy',counts,requested};
+    const clearFace=(region:FacialRegion)=>{
+      const mesh=faceMeshes[region];
+      if(mesh.visible){mesh.geometry.dispose();mesh.geometry=new THREE.BufferGeometry();}
+      mesh.visible=false;
+    };
+    if(faceControls.detail==='native_strands'){
+      if(hideClothes)report.state='hidden';
+      else if(!FACIAL_REGIONS.some(r=>facialRegionActive(faceControls,r)))report.state='off';
+      else if(!faceBinding.binding){report.state='unsupported';report.reason=faceBinding.reason??'Optional facial semantic pack missing';}
+      else {
+        try{
+          for(const region of FACIAL_REGIONS){
+            if(!facialRegionActive(faceControls,region)){clearFace(region);continue;}
+            const control=faceControls.regions[region],binding=faceBinding.binding[region];
+            const preview=buildFacialPreview(binding,body,normals,control);
+            const mesh=faceMeshes[region];
+            mesh.geometry.dispose();
+            mesh.geometry=geometryFrom(preview.positions,preview.indices);
+            mesh.material.color.set(control.color);
+            mesh.visible=preview.count>0;
+            counts[region]=preview.count;
+            requested[region]=requestedFacialCount(binding,control);
+          }
+          report.state='ready';
+        }catch(e){
+          report.state='unsupported';report.reason=e instanceof Error?e.message:'Facial guide build failed';
+          for(const r of FACIAL_REGIONS){counts[r]=0;requested[r]=0;}
+        }
+      }
+    }
+    if(report.state!=='ready')for(const region of FACIAL_REGIONS)clearFace(region);
+    reportFace(report);
 
     const skinMat = parts.skin.material as THREE.MeshPhysicalMaterial;
     if (look === 'ecorche') {

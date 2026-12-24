@@ -666,7 +666,7 @@ export function plantStaff(bind: Float32Array, posed: Float32Array, hand: [numbe
   return out;
 }
 
-export function buildHairCards(rest: Float32Array, normals: Float32Array, head: Uint8Array, style: string): { positions: Float32Array; indices: Uint32Array; sources: Int32Array } {
+export function buildHairCards(rest: Float32Array, normals: Float32Array, head: Uint8Array, style: string, density=1): { positions: Float32Array; indices: Uint32Array; sources: Int32Array } {
   const scalp: number[] = [];
   for (let i = 0; i < head.length; i += 1) {
     const y = rest[i * 3 + 1];
@@ -676,7 +676,10 @@ export function buildHairCards(rest: Float32Array, normals: Float32Array, head: 
     const temples = y > 1.555 && Math.abs(rest[i * 3]) > 0.052 && z < 0.048;
     if (head[i] && (crown || nape || temples)) scalp.push(i);
   }
-  const step = 2;
+  // Match the existing offline legacy card stride, including even ties.
+  const spacing=2/Math.max(.45,Math.min(1,density));
+  const rounded=Math.floor(spacing);
+  const step=Math.max(1,spacing-rounded===.5?(rounded%2===0?rounded:rounded+1):Math.round(spacing));
   const length = style === 'short_textured' ? 0.028 : style === 'ponytail_bob' ? 0.12 : 0.072;
   const positions: number[] = [];
   const indices: number[] = [];

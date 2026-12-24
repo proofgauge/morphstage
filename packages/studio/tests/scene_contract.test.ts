@@ -66,3 +66,29 @@ describe('scene import round-trip', () => {
     expect(() => parseScene(input)).toThrow('animation.morph_keys[0].t');
   });
 });
+
+
+describe('experimental scalp grooming controls',()=>{
+  it('preserves legacy defaults and round-trips explicit native lengths, density and cast overrides',()=>{
+    const d=fresh();
+    d.render.engine='cycles';d.render.format='png_seq';
+    d.character={...d.character,hair_detail:'native_strands',hair_present:true,hair_length_m:.10,hair_density:.5};
+    d.characters=[{...d.character,id:'native'},{...d.character,id:'legacy',hair_detail:'legacy',hair_length_m:undefined},{...d.character,id:'off',hair_present:false}];
+    const parsed=parseScene(JSON.parse(JSON.stringify(d)));
+    expect(parsed.character.hair_length_m).toBe(.10);
+    expect(parsed.characters?.[0].hair_density).toBe(.5);
+    expect(parsed.characters?.[1].hair_length_m).toBeUndefined();
+    expect(parsed.characters?.[2].hair_present).toBe(false);
+    expect(parseScene(fresh()).character.hair_detail).toBeUndefined();
+  });
+  it('does not silently accept length without native detail or unsupported native formats',()=>{
+    const d=fresh();d.character.hair_length_m=.1;
+    expect(()=>parseScene(d)).toThrow('requires native_strands');
+    d.character.hair_detail='native_strands';d.render.engine='eevee';
+    expect(()=>parseScene(d)).toThrow('offline Cycles');
+    d.render.engine='cycles';d.render.format='glb';
+    expect(()=>parseScene(d)).toThrow('offline Cycles');
+    d.character.hair_present=false;
+    expect(parseScene(d).character.hair_present).toBe(false);
+  });
+});
