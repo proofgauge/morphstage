@@ -7,6 +7,10 @@ import math
 import time
 import numpy as np
 from mathutils.bvhtree import BVHTree
+import sys
+from pathlib import Path
+if '__file__' in globals():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 import diagnose_measured_cloth_modes as base
 
 G0=9.81
