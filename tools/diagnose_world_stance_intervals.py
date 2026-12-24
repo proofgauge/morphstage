@@ -18,6 +18,7 @@ sys.path.insert(0,str(ROOT/"blender"))
 from lib.gnm_io import load_gnm_asset,apply_morphs
 from lib.scene import load_scene
 from lib.world_ik_bridge_preview import prepare_legs,LEG_END_MARGIN_M
+from lib.world_pelvis_roll_preview import support_roll_deg,rolled_attachment
 from diagnose_world_ik_bridge import profile_morphs,make_plan
 from diagnose_world_roll_reach import legacy_height_band,roll_geometry,LeadingStraightPlan,scheduled_roll
 
@@ -63,14 +64,17 @@ def sample_times(start,end,terminal):
     return [float(t) for t in np.linspace(start,last,count+1)]
 
 
-def diagnostic(asset,rest,bind,band,route):
+def diagnostic(asset,rest,bind,band,route,*,pelvis_roll=False):
     legs=prepare_legs(asset,rest,bind)
     offsets={side:roll_geometry(asset,g,bind) for side,g in legs.items()}
     plan=LeadingStraightPlan(route,legs,offsets)
     per_side={}
+    hips=bind[asset["manifest"]["jointNames"].index("hips")]
+    attachment_metrics={}
     for side,g in legs.items():
         reports=[]
         cached={}
+        y_delta=[];angles=[]
         for start,end,anchor,terminal in stance_intervals(plan,side):
             samples=[];negative_vertical=0;min_radius2=math.inf
             # Preserve actual allocated road lateral station from former
@@ -86,12 +90,15 @@ def diagnostic(asset,rest,bind,band,route):
                 # Hip above ankle branch: using the lowest allowed pelvis
                 # provides largest possible horizontal reach. If that
                 # vertical geometry cannot clear, another station cannot fix it.
-                vertical=float(root[1]+g["hip"][1]+band[0]-off[1])
+                angle=support_roll_deg(plan,t) if pelvis_roll else 0.
+                hip=rolled_attachment(hips,g["hip"],angle) if pelvis_roll else g["hip"]
+                y_delta.append(float(hip[1]-g["hip"][1]));angles.append(angle)
+                vertical=float(root[1]+hip[1]+band[0]-off[1])
                 if vertical<0:raise ValueError("Hip-above-ground branch invalid")
                 if vertical>max_d:negative_vertical+=1
-                dx=float(root[0]+g["hip"][0]-x-off[0])
+                dx=float(root[0]+hip[0]-x-off[0])
                 r2=max_d**2-vertical**2-dx**2
-                center=float(root[2]+g["hip"][2]-off[2])
+                center=float(root[2]+hip[2]-off[2])
                 samples.append((center,r2))
                 min_radius2=min(min_radius2,r2)
             result=intersect_station(samples,route.distance_m)
@@ -104,6 +111,8 @@ def diagnostic(asset,rest,bind,band,route):
                            "suggested_fixed_station_m":float(np.clip(original,result["lo_m"],result["hi_m"])) if result["feasible"] else None})
             reports.append(result)
         per_side[side]=reports
+        attachment_metrics[side]={"min_roll_deg":min(angles),"max_roll_deg":max(angles),
+                                  "min_attachment_y_delta_m":min(y_delta),"max_attachment_y_delta_m":max(y_delta)}
     total=sum(len(v) for v in per_side.values())
     feasible=sum(r["feasible"] for v in per_side.values() for r in v)
     individually_impossible=sum(r["negative_radius_samples"]>0 for v in per_side.values() for r in v)
@@ -116,6 +125,7 @@ def diagnostic(asset,rest,bind,band,route):
             "disjoint_station_only_intervals":disjoint_only,
             "original_leading_station_valid_count":sum(r["original_in_intersection"] for v in per_side.values() for r in v),
             "all_fixed_stance_intervals_exist":total==feasible,
+            "pelvis_roll_enabled":pelvis_roll,"actual_attachment_metrics":attachment_metrics,
             "stance_intervals":per_side,
             "limits":"sampled necessary max reach for one fixed station at constant lateral; no lower knee range/swing/dynamic contact/full gait acceptance"}
 
@@ -124,6 +134,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--local-only",action="store_true")
     p.add_argument("--bind",choices=["neutral","fitted"],default="neutral")
+    p.add_argument("--pelvis-roll",action="store_true",help="Only test actual leg attachment rotation under unchanged root band")
     args=p.parse_args()
     if not args.local_only:p.error("Explicit local-only access required")
     asset=load_gnm_asset()
@@ -139,7 +150,7 @@ def main():
     fixture=json.loads((ROOT/"tests/fixtures/world_footfalls_v1.json").read_text())
     route=make_plan(fixture,"straight").route
     band=legacy_height_band(asset,morphs,bind,scene)
-    result=diagnostic(asset,rest,bind,band,route)
+    result=diagnostic(asset,rest,bind,band,route,pelvis_roll=args.pelvis_roll)
     print("WORLD_STANCE_INTERVALS "+json.dumps({"bind":args.bind,**result},allow_nan=False,separators=(",",":")),flush=True)
     if not result["all_fixed_stance_intervals_exist"]:raise SystemExit(1)
 
