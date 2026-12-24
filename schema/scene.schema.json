@@ -391,6 +391,45 @@
       "$ref": "#/$defs/composition"
     }
   },
+  "allOf": [
+    {
+      "if": {
+        "required": ["lighting"],
+        "properties": {
+          "lighting": {
+            "required": ["sun"],
+            "properties": {
+              "sun": { "required": ["angular_diameter_deg"] }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lighting": {
+            "properties": { "preset": { "const": "soft_daylight" } }
+          },
+          "look": { "const": "photoreal" },
+          "character": {
+            "properties": { "look": { "const": "photoreal" } }
+          },
+          "characters": {
+            "items": { "properties": { "look": { "const": "photoreal" } } }
+          },
+          "render": {
+            "properties": {
+              "look": { "const": "photoreal" },
+              "engine": { "const": "cycles" },
+              "format": { "enum": ["png_seq", "mp4"] }
+            }
+          },
+          "stage": {
+            "properties": { "presentation": { "const": "normal" } }
+          }
+        }
+      }
+    }
+  ],
   "$defs": {
     "unitInterval": {
       "type": "number",
@@ -1005,6 +1044,12 @@
           "type": "number",
           "minimum": 1000,
           "maximum": 12000
+        },
+        "angular_diameter_deg": {
+          "description": "Optional Blender Cycles photoreal soft_daylight sun angular diameter in degrees; Studio preview unsupported.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 180
         }
       }
     },
