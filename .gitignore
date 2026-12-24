@@ -37,3 +37,16 @@ Thumbs.db
 *.log
 .env
 .env.*
+
+# Official GNM inputs and locally baked model payloads. Obtain the approved
+# pinned source through the local setup workflow; publish source/manifest
+# code, not the downloaded or generated geometry by accident.
+gnm_body.npz
+expression_decoder_model.npz
+identity_decoder_model.npz
+/assets/gnm/*.bin
+/assets/gnm/*.glb
+/assets/gnm/*.npz
+/packages/studio/public/gnm/*.bin
+/packages/studio/public/gnm/*.glb
+/packages/studio/public/gnm/*.npz
