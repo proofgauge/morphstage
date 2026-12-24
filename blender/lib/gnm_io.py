@@ -117,6 +117,13 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
             name: check(f"mask_{name}", "uint8", (vertices,)).astype(bool)
             for name in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head")
         }
+        if np.any(check("mask_iris", "uint8", (vertices,)) > 1) or np.any(masks["iris"] & ~masks["eye"]):
+            raise ValueError("GNM iris is outside the eye interior")
+        if "mask_pupil" in chunks:
+            pupil = check("mask_pupil", "uint8", (vertices,))
+            if np.any(pupil > 1) or not np.any(pupil) or np.any(pupil.astype(bool) & ~masks["iris"]):
+                raise ValueError("Invalid GNM pupil source mask")
+            masks["pupil"] = pupil.astype(bool)
         for name in ("skin", "eye", "cornea", "teeth", "tongue"):
             part = parts[name]
             if part.dtype != _DTYPES["uint32"] or part.ndim != 1 or part.size % 3 or np.any(part >= vertices):
