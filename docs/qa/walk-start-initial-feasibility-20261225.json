@@ -1,0 +1,555 @@
+{
+  "base": "d5b901f67fae3d61f3fe91140d1e44cb73fcc2ed",
+  "verdict": "HOLD: genuine walking band initially invalid; same-material rigid fit fails; global movement not ruled out",
+  "source_runtime": "bd97aae1537e3a8d0f2148bd6bfaa051378fae8f",
+  "asset_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "results": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "CHECK",
+      "name": "actual_skin",
+      "clearance_m": 0.008,
+      "seconds": 0.6714938059994893,
+      "checked_pairs": 3451,
+      "broadphase_s": 0.4850650410007802,
+      "narrowphase_s": 0.15119987599973683,
+      "scalar_fallback": 0,
+      "contact_counts": {
+        "separated": 3325,
+        "strict_interior_cross": 126
+      },
+      "clearance_counts": {
+        "diagnostic_separated": 2873,
+        "deficit": 576,
+        "threshold_band": 2
+      },
+      "topology_counts": {
+        "unrelated": 3451
+      },
+      "strict_primitive_witnesses": 252,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 578,
+      "first_5_cloth_contact_only": [
+        [
+          371,
+          "separated",
+          "deficit"
+        ],
+        [
+          371,
+          "separated",
+          "deficit"
+        ],
+        [
+          371,
+          "strict_interior_cross",
+          "deficit"
+        ],
+        [
+          371,
+          "separated",
+          "deficit"
+        ],
+        [
+          371,
+          "separated",
+          "deficit"
+        ]
+      ]
+    },
+    {
+      "phase": "CHECK",
+      "name": "chiton",
+      "clearance_m": 0.006,
+      "seconds": 0.0068898520003131125,
+      "checked_pairs": 0,
+      "broadphase_s": 0.006197089998750016,
+      "narrowphase_s": 0.000004457000613911077,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "chiton_fold",
+      "clearance_m": 0.006,
+      "seconds": 0.06999756799996248,
+      "checked_pairs": 0,
+      "broadphase_s": 0.06957313000020804,
+      "narrowphase_s": 0.0000026839989004656672,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "belt",
+      "clearance_m": 0.006,
+      "seconds": 0.007724517003225628,
+      "checked_pairs": 0,
+      "broadphase_s": 0.007534341002610745,
+      "narrowphase_s": 0.0000028340000426396728,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "sandals_l",
+      "clearance_m": 0.006,
+      "seconds": 0.01616479999938747,
+      "checked_pairs": 2,
+      "broadphase_s": 0.010230895000859164,
+      "narrowphase_s": 0.005568373999267351,
+      "scalar_fallback": 0,
+      "contact_counts": {
+        "separated": 2
+      },
+      "clearance_counts": {
+        "diagnostic_separated": 2
+      },
+      "topology_counts": {
+        "unrelated": 2
+      },
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "sandals_r",
+      "clearance_m": 0.006,
+      "seconds": 0.008221202999266097,
+      "checked_pairs": 0,
+      "broadphase_s": 0.008000972000445472,
+      "narrowphase_s": 0.000003454999387031421,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "PRECHECK",
+      "finite_clear": false,
+      "material_clear": true
+    },
+    {
+      "phase": "IDLE_SOURCE",
+      "edge_min": 0.9999982490186681,
+      "edge_max": 1.0000019584759832,
+      "area_min": 0.9999979538375371,
+      "area_max": 1.0000026835165252,
+      "total_area_ratio": 1.0000000044214739,
+      "body_v": [
+        0,
+        0.001
+      ],
+      "body_e": [
+        0,
+        0
+      ],
+      "body_f": [
+        0,
+        0
+      ],
+      "idle_walk_rest_exact": false,
+      "max_idle_walk_material_position_difference_m": 0.004059925209730864,
+      "max_idle_walk_edge_difference_m": 0.003949704968630625,
+      "walk_material_area_m2": 1.1405492159516082,
+      "idle_material_area_m2": 1.1406468683483395,
+      "idle_to_walk_material_area_ratio": 1.000085618748727
+    },
+    {
+      "phase": "CHECK",
+      "name": "idle_reference_skin",
+      "clearance_m": 0.008,
+      "seconds": 0.2877638099998876,
+      "checked_pairs": 0,
+      "broadphase_s": 0.24913428599757026,
+      "narrowphase_s": 0.0000036050005292054266,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "idle_reference_chiton",
+      "clearance_m": 0.006,
+      "seconds": 0.008602366000559414,
+      "checked_pairs": 0,
+      "broadphase_s": 0.007813740998244612,
+      "narrowphase_s": 0.000002974000381072983,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "idle_reference_chiton_fold",
+      "clearance_m": 0.006,
+      "seconds": 0.08194172000003164,
+      "checked_pairs": 0,
+      "broadphase_s": 0.07982013899891172,
+      "narrowphase_s": 0.000002453998604323715,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "idle_reference_belt",
+      "clearance_m": 0.006,
+      "seconds": 0.012624646002223017,
+      "checked_pairs": 0,
+      "broadphase_s": 0.012447839999367716,
+      "narrowphase_s": 0.0000025339977582916617,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "idle_reference_sandals_l",
+      "clearance_m": 0.006,
+      "seconds": 0.01479153599939309,
+      "checked_pairs": 0,
+      "broadphase_s": 0.014461209000728559,
+      "narrowphase_s": 0.000002472999767633155,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "idle_reference_sandals_r",
+      "clearance_m": 0.006,
+      "seconds": 0.01256178100084071,
+      "checked_pairs": 0,
+      "broadphase_s": 0.012343532998784212,
+      "narrowphase_s": 0.000025748999178176746,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "RIGID",
+      "anchors": 40,
+      "anchor_span_singular_values_m2": [
+        1.8823401896782277,
+        1.3219237740656207,
+        2.5338333404024793e-9
+      ],
+      "proper_transform_det": 1.0000000000000004,
+      "max_pin_residual_m": 7.150911583885749e-8,
+      "rms_pin_residual_m": 3.230273271202034e-8,
+      "max_pairwise_anchor_length_delta_m": 4.978743478600833e-8,
+      "pair_source_ids": [
+        128,
+        155
+      ],
+      "edge_min": 0.9999990041732372,
+      "edge_max": 1.0000008125409614,
+      "face_area_min": 0.9999988323760369,
+      "face_area_max": 1.0000010619716524,
+      "total_area_ratio": 0.9999999942807247,
+      "max_rest_to_rigid_edge_length_difference_m": 5.603981603763408e-8,
+      "max_rigid_to_original_walk_position_difference_m": 1.230051083211947e-7,
+      "body_v": [
+        3,
+        -0.018048364670423034
+      ],
+      "body_e": [
+        11,
+        -0.04518201928520149
+      ],
+      "body_f": [
+        9,
+        -0.052199984789199405
+      ]
+    },
+    {
+      "phase": "CHECK",
+      "name": "rigid_rest_walk_skin",
+      "clearance_m": 0.008,
+      "seconds": 0.5037736510021205,
+      "checked_pairs": 3451,
+      "broadphase_s": 0.44003488499947707,
+      "narrowphase_s": 0.05171568399964599,
+      "scalar_fallback": 0,
+      "contact_counts": {
+        "separated": 3325,
+        "strict_interior_cross": 126
+      },
+      "clearance_counts": {
+        "diagnostic_separated": 2873,
+        "deficit": 576,
+        "threshold_band": 2
+      },
+      "topology_counts": {
+        "unrelated": 3451
+      },
+      "strict_primitive_witnesses": 252,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 578,
+      "first_5_cloth_contact_only": [
+        [
+          371,
+          "separated",
+          "deficit"
+        ],
+        [
+          371,
+          "separated",
+          "deficit"
+        ],
+        [
+          371,
+          "strict_interior_cross",
+          "deficit"
+        ],
+        [
+          371,
+          "separated",
+          "deficit"
+        ],
+        [
+          371,
+          "separated",
+          "deficit"
+        ]
+      ]
+    },
+    {
+      "phase": "CHECK",
+      "name": "rigid_rest_chiton",
+      "clearance_m": 0.006,
+      "seconds": 0.007366057001490844,
+      "checked_pairs": 0,
+      "broadphase_s": 0.006650040999375051,
+      "narrowphase_s": 0.00000409600033890456,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "rigid_rest_chiton_fold",
+      "clearance_m": 0.006,
+      "seconds": 0.08396760699906736,
+      "checked_pairs": 0,
+      "broadphase_s": 0.08193263700013631,
+      "narrowphase_s": 0.00000236300184042193,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "rigid_rest_belt",
+      "clearance_m": 0.006,
+      "seconds": 0.007254088999616215,
+      "checked_pairs": 0,
+      "broadphase_s": 0.00699116399846389,
+      "narrowphase_s": 0.0000034850017982535064,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "rigid_rest_sandals_l",
+      "clearance_m": 0.006,
+      "seconds": 0.03679360300156986,
+      "checked_pairs": 2,
+      "broadphase_s": 0.016829177999170497,
+      "narrowphase_s": 0.015886240998952417,
+      "scalar_fallback": 0,
+      "contact_counts": {
+        "separated": 2
+      },
+      "clearance_counts": {
+        "diagnostic_separated": 2
+      },
+      "topology_counts": {
+        "unrelated": 2
+      },
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "CHECK",
+      "name": "rigid_rest_sandals_r",
+      "clearance_m": 0.006,
+      "seconds": 0.019662020000396296,
+      "checked_pairs": 0,
+      "broadphase_s": 0.019358603000000585,
+      "narrowphase_s": 0.000002253000275231898,
+      "scalar_fallback": 0,
+      "contact_counts": {},
+      "clearance_counts": {},
+      "topology_counts": {},
+      "strict_primitive_witnesses": 0,
+      "boundary_primitive_witnesses": 0,
+      "physical_pass": false,
+      "bad_pairs": 0,
+      "first_5_cloth_contact_only": []
+    },
+    {
+      "phase": "GRAPH",
+      "v": 400,
+      "edges": 1120,
+      "fixed_anchors": 40,
+      "strict_hit_cloth_faces": 19,
+      "cancelled_plane_normal": 0,
+      "conditional_plane_vertex_tests": 57,
+      "max_fixed_anchor_graph_deficit_m": 0,
+      "positive_witnesses": 0,
+      "max_conditional_support_deficit_m": -0.04898908651787112,
+      "worst_witness": null
+    },
+    {
+      "phase": "SCALAR_WITNESS",
+      "cloth_face": 371,
+      "classification": {
+        "contact": "strict_interior_cross",
+        "distance_m": 0,
+        "clearance": "deficit",
+        "strict_witnesses": 2,
+        "boundary_witnesses": 0,
+        "shared": 0,
+        "topology": "unrelated"
+      }
+    },
+    {
+      "phase": "VERDICT",
+      "adopt": false,
+      "rigid_initial_dynamic_eligible": false,
+      "wind_arms_executed": 0,
+      "rigid_contact_clear": false,
+      "rigid_material_clear": true,
+      "rigid_signed_clear": false,
+      "rigid_pin_1um": true,
+      "reason": "actual initial placement feasibility only; further dynamic comparison not authorized by a failed start"
+    }
+  ],
+  "initial_guard": "idle vs walk material reference not byte identical; attempt stopped, final geometry uses walk t0 fixed rest",
+  "wind_arms_executed": 0
+}
