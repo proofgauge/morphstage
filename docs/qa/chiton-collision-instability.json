@@ -1144,5 +1144,6 @@
       "counter_introduced_deficits": 2,
       "not_production": true
     }
-  ]
+  ],
+  "final_clean_diagnostic_source_replay_exact": true
 }

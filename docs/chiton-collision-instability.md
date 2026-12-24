@@ -22,9 +22,9 @@ Worst material vertex 348:
 |---|---:|---:|
 | Count W of positive correction contributions | 19 | 11 |
 | Norm of accumulated correction P (mm) | 174.065480626 | 174.065461279 |
-| Incoming row difference (mm) | 0.00004214685 | |
-| Difference of accumulated vectors (mm) | 0.00002235174 | |
-| Resulting row difference after first average (mm) | 6.662812787 | |
+| Incoming row difference (mm) | 0 (reference) | 0.00004214685 |
+| Difference of accumulated vectors (mm) | 0 (reference) | 0.00002235174 |
+| Resulting row difference after first average (mm) | 0 (reference) | 6.662812787 |
 
 All eight changed active samples contributing to row 348 keep the same nearest index. Two actual corner query locations, differing by only 0.00004214685 / 0.00005161914 mm, have signed clearances 7.999997586→8.000004105 and 7.999994792→8.000012487 mm. They occur repeatedly among actual triangle samples, so the positive near-zero correction is counted 8 times on one path and omitted 8 times on the other. This causes a finite denominator jump even though the accumulated correction is almost identical. For a nonzero remaining correction sum S and k positive terms, an additional term tending to zero changes S/k to S/(k+1). The jump S/[k(k+1)] does **not** vanish with the new correction. This is a fixed input-size numerical instability, not evidence of real cloth inertia. The subsequent nearest switches and ordered seating amplify this already-established difference.
 
@@ -45,3 +45,5 @@ python tools/diagnose_chiton_collision_instability.py --mode weights --accelerat
 ```
 
 Run using the project's existing verified pack; acceleration is the previously verified diagnostic exact-nearest KD implementation (optional; omit flag for the original grid). The read-only VM observations used an in-memory exact source overlay and existing CPU packages, no new packages, raw asset upload, rendered image, paid service, or new scene. Actual code and numeric aggregate witnesses only. Source asset and geometry stay local. `docs/qa/chiton-collision-instability.json` is the observed numeric record; `--mode stages` can complete the remaining redundant stage pairs if independently rerun. Source line numbers refer to the fixed parent. This is one condition, one frame, discrete checks only. Other shape/wind/pose, complete material/layer/self-safety and continuous motion remain unproven.
+
+Final diagnostic source after removing unused intervention hooks was executed again with identical aggregate results for the exact first-average reconstruction and the denominator-only counterfactual. Verified clean-source replay, no new production edits.
