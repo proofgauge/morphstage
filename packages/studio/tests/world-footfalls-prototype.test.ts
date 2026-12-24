@@ -138,4 +138,11 @@ describe('isolated world sole-reference footfall events',()=>{
       expect(()=>new WorldFootfallPlan(route,config as FootfallSettings)).toThrow(FootfallPlanError);
     }
   });
+  it('reject extreme finite controls that cannot represent an event count or swing',()=>{
+    const [straight]=build((fixture.cases as Case[])[0]);
+    expect(()=>new WorldFootfallPlan(straight,{foot_corridor_m:.4,min_step_m:Number.MIN_VALUE})).toThrow('Non-finite bounded step count');
+    expect(()=>new WorldFootfallPlan(straight,{foot_corridor_m:.4,min_swing_s:Number.MIN_VALUE,swing_fraction:Number.MIN_VALUE})).toThrow('Insufficient time');
+    const [turn]=build((fixture.cases as Case[]).find(c=>c.id==='sharp_turn')!);
+    expect(()=>new WorldFootfallPlan(turn,{foot_corridor_m:.4,pivot_yaw_rad:Number.MIN_VALUE})).toThrow('Pivot budget');
+  });
 });
