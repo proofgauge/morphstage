@@ -246,7 +246,7 @@ def _subtick(data,asset,local,targets,spec_old,spec_new,ticks,j,alpha,q,vectors,
             "both_nonpenetration":rmin/L>=-FLOOR_TOL_L and lmin/data["lengths"]["left"]>=-FLOOR_TOL_L}
 
 
-def diagnose_support_roll(clip,asset,frame_callback=None,visual_frames=()):
+def diagnose_support_roll(clip,asset,frame_callback=None,visual_frames=(),support_trace_callback=None):
     selected=tuple(visual_frames)
     if (len(selected)>8 or len(set(selected))!=len(selected) or
             any(type(i) is not int or not FIRST<=i<=LAST for i in selected) or
@@ -321,6 +321,7 @@ def diagnose_support_roll(clip,asset,frame_callback=None,visual_frames=()):
         and sub.get("actual_weighted") and sub.get("both_legs_existing_ROM_valid") and
         sub.get("both_points_floor_and_anchor") and sub.get("stance_floor") and sub.get("both_nonpenetration"))
     report["local_corrected_visual_frames_emitted"]=0
+    report["local_support_trace_frames_emitted"]=0
     if frame_callback is not None and report["conditional_discrete_and_one_subtick_numeric_pass"]:
         seq={s:choose_continuous(candidates[s],dt) for s in SIDES}
         for i in selected:
@@ -332,4 +333,37 @@ def diagnose_support_roll(clip,asset,frame_callback=None,visual_frames=()):
             p.flags.writeable=False;r.flags.writeable=False
             frame_callback(i,(i-FIRST)*dt,p,r,dict(cor))
             report["local_corrected_visual_frames_emitted"]+=1
+    if support_trace_callback is not None and report["conditional_discrete_and_one_subtick_numeric_pass"]:
+        # Exact gated pose; only local foot surfaces and material-reference
+        # metadata are handed to the explicitly supplied diagnostic callback.
+        seq={s:choose_continuous(candidates[s],dt) for s in SIDES}
+        both=np.flatnonzero(masks["left"]|masks["right"])
+        region={s:masks[s][both] for s in SIDES}
+        subset={"positions":asset["positions"][both],
+                "morphs":{k:v[both] for k,v in asset["morphs"].items()},
+                "correctives":{k:v[both] for k,v in asset["correctives"].items()}}
+        for k,i in enumerate(ticks):
+            i=int(i)
+            wp,wr,cor=_partial_pose_frame(data,asset,seq,k,i)
+            for s in SIDES:
+                foot,toe=[tn[s+"_"+key] for key in ("foot","toe_base")]
+                wr[toe]=wr[foot]@local[s][i]
+            sk=linear_blend_skin(apply_morphs(subset,{},cor),asset["joint_bind"],asset["skin_index"][both],
+                                asset["skin_weight"][both],wp.astype(np.float32),wr.astype(np.float32))
+            feet={s:sk[region[s]].astype(np.float64) for s in SIDES}
+            ankles={s:wp[tn[s+"_foot"]].copy() for s in SIDES}
+            root=wp[tn["hips"]].copy()
+            for ary in [root,*feet.values(),*ankles.values()]:
+                if not np.isfinite(ary).all():raise RetargetError("nonfinite local support trace")
+                ary.flags.writeable=False
+            state=None
+            if FIRST<=i<=LEFT_LAST:
+                state=("left_conditional","left",oo["left"][1],oo["left"][2].copy())
+            elif RIGHT_FIRST<=i<int(ticks[j]):
+                state=("right_old_conditional","right",oo["right"][1],oo["right"][2].copy())
+            elif int(ticks[j])<=i<=LAST:
+                state=("right_new_conditional","right",nn["right"][1],nn["right"][2].copy())
+            if state is not None:state[3].flags.writeable=False
+            support_trace_callback(i,k*dt,root,feet,ankles,state)
+            report["local_support_trace_frames_emitted"]+=1
     return report
