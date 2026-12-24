@@ -34,6 +34,10 @@ def plant_locomotion(body: np.ndarray, bind: np.ndarray, support: str, time: flo
     left, right = foot_masks(bind)
     side = stance_side(support, time)
     mask = left if side == "left" else right
+    if not np.any(mask):
+        # A missing bind-side candidate must not invent a contact or crash.
+        _STATE.pop(key, None)
+        return 0.0, 0.0, 0.0
     contact, ymin = _contact(body, mask)
     state = _STATE.get(key)
     if state is None or time + 1e-6 < float(state["time"]) or state.get("support") != support:
