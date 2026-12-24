@@ -1,5 +1,6 @@
 /** Photoreal textile controls, mirrored by Blender's fabric_reflectance.py. */
 import * as THREE from 'three';
+import { assertWardrobeHex } from './colorContract';
 const ABSORB = { linen: .85, wool: .7, silk: .55, cotton: .9, denim: .95 } as const;
 export type Textile = keyof typeof ABSORB;
 export function isTextile(fabric: string): fabric is Textile { return Object.hasOwn(ABSORB, fabric); }
@@ -17,7 +18,8 @@ export function textileMaterialParameters(fabric: Textile, spec: {roughness:numb
   const p=fabricSurfaceParameters(fabric,spec,wetness);
   // Decode sRGB after matching continuous attenuation, not an encoded RGB
   // passed directly to the linear-space material.
-  const raw=authoredColor.replace(/^#/,'');
+  assertWardrobeHex(authoredColor, 'authoredColor');
+  const raw=authoredColor.slice(1);
   const s=raw.length===3?raw.split('').map(c=>c+c).join(''):raw;
   const f=darken?1-p.darken:1;
   const color=new THREE.Color().setRGB(...([0,2,4].map(i=>parseInt(s.slice(i,i+2),16)/255*f) as [number,number,number]),THREE.SRGBColorSpace);
