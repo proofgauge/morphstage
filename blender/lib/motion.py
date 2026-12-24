@@ -13,6 +13,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .shoulder_proxy import bounded, finite, shoulder_drive
+
 CLIP_ALIASES = {
     "walk_cycle": "walk",
     "turntable": "idle",
@@ -775,13 +777,36 @@ def apply_spine_coupling(pose: BodyPose) -> BodyPose:
     return pose
 
 
-def apply_scapulohumeral(pose: BodyPose, onset: float = 30.0, ratio: float = 0.33) -> BodyPose:
+def apply_scapulohumeral(
+    pose: BodyPose, onset: float = 30.0, ratio: float = 0.33, *,
+    joint_names: list[str] | None = None,
+    bind: np.ndarray | None = None,
+    rom: dict | None = None,
+    overrides: dict | None = None,
+) -> BodyPose:
+    ratio = bounded(ratio, 0.0, 1.0, 0.33)
     for side in ("left", "right"):
-        arm = pose.joint(f"{side}_arm")
-        elevation = max(0.0, arm.flex - onset)
-        clav = pose.joint(f"{side}_shoulder")
-        clav.roll += ratio * elevation * 0.35
-        clav.flex += ratio * elevation * 0.25
+        arm_name, shoulder_name = f"{side}_arm", f"{side}_shoulder"
+        arm = pose.joint(arm_name)
+        limits = (rom or {}).get(arm_name, {})
+        angles = []
+        for axis in ("flex", "yaw", "roll"):
+            limit = limits.get(axis)
+            value = finite(getattr(arm, axis))
+            if limit and len(limit) == 2 and all(math.isfinite(v) for v in limit) and limit[0] <= limit[1]:
+                value = bounded(value, limit[0], limit[1])
+            angles.append(value)
+        direction = None
+        if bind is not None and joint_names and arm_name in joint_names and f"{side}_elbow" in joint_names:
+            direction = bind[joint_names.index(f"{side}_elbow")] - bind[joint_names.index(arm_name)]
+        elevation = shoulder_drive(angles, SIGN[arm_name], direction, onset)
+        clav = pose.joint(shoulder_name)
+        authored = (overrides or {}).get(shoulder_name, {})
+        # An explicit shoulder axis is authored control, not an additive pose.
+        if "roll" not in authored:
+            clav.roll = finite(clav.roll) + ratio * elevation * 0.35
+        if "flex" not in authored:
+            clav.flex = finite(clav.flex) + ratio * elevation * 0.25
     return pose
 
 
@@ -909,12 +934,15 @@ def balance_root(pose: BodyPose, posed_joints: np.ndarray, joint_names: list[str
     return shift
 
 
-def solve_pose(asset: dict, pose: BodyPose) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, float]]:
+def solve_pose(asset: dict, pose: BodyPose, *, overrides: dict | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict[str, float]]:
     rig = asset["rig"]
-    pose = apply_spine_coupling(pose)
-    pose = apply_scapulohumeral(pose, rig["scapulohumeral"]["onset_deg"], rig["scapulohumeral"]["ratio"])
-    pose = apply_rom(pose, rig["rom"])
     names = asset["manifest"]["jointNames"]
+    pose = apply_spine_coupling(pose)
+    pose = apply_scapulohumeral(
+        pose, rig["scapulohumeral"]["onset_deg"], rig["scapulohumeral"]["ratio"],
+        joint_names=names, bind=asset["joint_bind"], rom=rig["rom"], overrides=overrides,
+    )
+    pose = apply_rom(pose, rig["rom"])
     local = pose_to_local_eulers(pose, names)
     from .lbs import forward_kinematics
 
