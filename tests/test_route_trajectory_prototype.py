@@ -98,6 +98,11 @@ def test_rounded_corner_distance_tangent_and_caps():
             speed = r.at((event["t0"] + event["t1"]) / 2)["speed_mps"]
             assert speed / arc["radius_m"] <= r.settings["yaw_rate_rad_s"] + TOL
             assert speed ** 2 / arc["radius_m"] <= r.settings["lateral_accel_mps2"] + TOL
+    adjacent = route("adjacent_rounds")
+    assert [q["kind"] for q in adjacent.primitives] == ["line", "arc", "line", "arc", "line"]
+    close(adjacent.primitives[2]["length_m"], .025)
+    for corner in adjacent.corners:
+        close(corner["radius_m"], CASES["adjacent_rounds"]["expected"]["radius_m"])
 
 
 @pytest.mark.parametrize("name", ["walk_run_stop", "duplicate_hold"])
