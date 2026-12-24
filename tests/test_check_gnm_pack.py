@@ -1,0 +1,120 @@
+"""Synthetic fixtures test the checker only; no model is generated or vendored."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import struct
+from pathlib import Path
+
+from tools import check_gnm_pack as checker
+
+
+def _write_manifest_pack(directory: Path) -> None:
+    directory.mkdir(parents=True)
+    # Tiny synthetic format-only fixture. These bytes do NOT model a human.
+    dims = {
+        "positions": ("float32", [3, 3]), "normals": ("float32", [3, 3]),
+        "uvs": ("float32", [3, 2]), "indices": ("uint32", [3]),
+        "skinIndex": ("uint16", [3, 4]), "skinWeight": ("float32", [3, 4]),
+        "jointBind": ("float32", [1, 3]), "jointParent": ("int16", [1]),
+        "boneOrient": ("float32", [1, 3, 3]),
+        "morph_fixture": ("float32", [3, 3]), "corr_fixture": ("float32", [3, 3]),
+        "anat_fixture": ("float32", [3]),
+    }
+    for name in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head"):
+        dims["mask_" + name] = ("uint8", [3])
+
+    def pack(filename, specs):
+        blob = bytearray()
+        table = {}
+        for name, (dtype, shape) in specs.items():
+            nbytes = checker.DTYPE_BYTES[dtype]
+            for dimension in shape:
+                nbytes *= dimension
+            blob.extend(bytes((-len(blob)) % 4))
+            table[name] = {
+                "offset": len(blob), "bytes": nbytes, "dtype": dtype, "shape": shape,
+            }
+            blob.extend(bytes(nbytes))
+        (directory / filename).write_bytes(blob)
+        return table
+
+    body = {
+        "schema": "morphstage.gnm.v1", "source": "google/GNM Body v4", "license": "Apache-2.0",
+        "vertexCount": 3, "triangleCount": 1, "jointCount": 1, "jointNames": ["fixture"],
+        "morphs": ["fixture"], "correctives": ["fixture"], "anatomy": ["fixture"],
+        "chunks": pack("body.bin", dims),
+        "parts": pack("parts.bin", {
+            "idx_" + name: ("uint32", [3])
+            for name in ("skin", "eye", "cornea", "teeth", "tongue")
+        }),
+    }
+    (directory / "body.json").write_text(json.dumps(body), encoding="utf-8")
+    (directory / "rig.json").write_text(
+        json.dumps({"jointNames": ["fixture"], "parents": [-1]}), encoding="utf-8",
+    )
+    (directory / "LICENSE.GNM.txt").write_text("Synthetic checker test only", encoding="utf-8")
+    # Only a GLB-shaped header and dummy JSON chunk; not a real renderable mesh.
+    (directory / "gnm_body.glb").write_bytes(
+        struct.pack("<4sII", b"glTF", 2, 24) + struct.pack("<I4s", 4, b"JSON") + b"{}  "
+    )
+
+
+def test_missing_checkout_reports_all_required_files_without_writes(tmp_path, capsys):
+    assert checker.main(["--root", str(tmp_path)]) == 1
+    output = capsys.readouterr().out
+    for name in checker.REQUIRED_FILES:
+        assert f"assets/gnm/{name}" in output.replace("\\", "/")
+        assert f"public/gnm/{name}" in output.replace("\\", "/")
+    assert not list(tmp_path.iterdir())
+
+
+def test_synthetic_checker_validates_format_but_rejects_wrong_official_counts(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    hashes, errors = checker.check_pack(directory, (3, 1, 1))
+    assert errors == []
+    assert set(hashes) == set(checker.REQUIRED_FILES)
+    assert all(len(digest) == 64 for digest in hashes.values())
+    _, official_errors = checker.check_pack(directory)
+    assert any("mesh counts" in error for error in official_errors)
+
+
+def test_checker_reports_truncation_and_manifest_overlap(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    manifest = directory / "body.json"
+    body = json.loads(manifest.read_text(encoding="utf-8"))
+    body["chunks"]["normals"]["offset"] = body["chunks"]["positions"]["offset"]
+    manifest.write_text(json.dumps(body), encoding="utf-8")
+    data = directory / "parts.bin"
+    data.write_bytes(data.read_bytes()[:-1])
+    _, errors = checker.check_pack(directory, (3, 1, 1))
+    assert any("overlapping" in error for error in errors)
+    assert any("byte count/range" in error for error in errors)
+
+
+def test_checker_reports_malformed_glb_header(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    glb = directory / "gnm_body.glb"
+    glb.write_bytes(b"not a valid glb")
+    _, errors = checker.check_pack(directory, (3, 1, 1))
+    assert any("invalid GLB 2.0 header" in error for error in errors)
+
+
+def test_checker_detects_mismatched_duplicate_runtime_files(tmp_path, capsys):
+    source = tmp_path / "assets" / "gnm"
+    studio = tmp_path / "packages" / "studio" / "public" / "gnm"
+    _write_manifest_pack(source)
+    studio.parent.mkdir(parents=True)
+    shutil.copytree(source, studio)
+    data = studio / "body.bin"
+    original = data.read_bytes()
+    data.write_bytes(b"\x01" + original[1:])
+    assert checker.main(["--root", str(tmp_path)]) == 1
+    output = capsys.readouterr().out
+    assert "GNM runtime copies differ: body.bin" in output
+    assert source.joinpath("body.bin").read_bytes() == original
+    assert data.read_bytes() != original
