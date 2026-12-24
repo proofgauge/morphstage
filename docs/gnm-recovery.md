@@ -112,9 +112,17 @@ ordinary tests or Studio startup.
 5. Verify every generated file's digest, binary chunk offsets, sizes, shapes,
    exact mesh counts, joint names and the root/studio copy equality with
    `python tools/check_gnm_pack.py`. A nonzero result means incomplete or
-   structurally inconsistent data. The checker is read-only and will not
-   try to fix or fetch anything. Its expected production counts are fixed;
-   tiny synthetic checker tests are only format-validation tests and are
+   structurally inconsistent data. Its independent contract is the original
+   3cafbfe manifest: 20 named/ordered morphs, ten correctives, 24 anatomy
+   channels and all 70 declared body chunks. The five expected part index
+   counts are 190,488 (skin), 4,464 (eye), 4,608 (cornea), 16,968 (teeth) and
+   5,472 (tongue), totaling 222,000 indices. Removing a control or changing
+   part index lengths in both the manifest and binary does not satisfy
+   this fixed check. An optional declared sourceWeightsSha256 must match the
+   published Body 4.0 digest if present; an absent field is not evidence
+   of verified provenance, and a matching label alone does not authenticate
+   the actual model bytes. The checker is read-only and will not try to fix
+   or fetch anything. Tiny synthetic checker fixtures are only format tests,
    not human models. A structural pass is **not** a claim of the mesh's
    upstream provenance, valid indices, topology, complete skinning,
    artistic quality, or legal compliance.
