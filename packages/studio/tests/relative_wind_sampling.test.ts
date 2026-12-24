@@ -20,6 +20,9 @@ describe('authored relative wind', () => {
     expect(()=>sampleRootVelocity(root,-.1,root(0))).toThrow();
     expect(()=>sampleRootVelocity(()=>[0,0,NaN],.4,root(.4))).toThrow();
     expect(()=>sampleRootVelocity(()=>[0,0,0],.4,[1e308,0,0])).toThrow();
+    const extreme=sampleRootVelocity(()=>[0,0,0],.4,[1e306,0,0]);
+    expect(extreme.every(Number.isFinite)).toBe(true);
+    expect(extreme[0]).toBeCloseTo(3,7);
   });
   it('same time regardless of 24/30/60 sampling or backwards seek',()=>{
     const walk = (t:number)=>evaluateAnimation('walk',t).root;
