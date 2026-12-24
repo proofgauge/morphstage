@@ -1,0 +1,886 @@
+{
+  "parent": "e06ce5094e642a3bf4ab4381a80b48c02250e35d",
+  "actual_run_exit": 0,
+  "math_controls_exit": 0,
+  "trace_scope": {
+    "phase": "trace_scope",
+    "scope": "athletic actual same 135°, no geometry modification",
+    "top_rows": 7468,
+    "right_source_edge_count": 7682,
+    "exact_instrumentation_parity": true,
+    "parent_body_gate": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "stages": [
+      "source",
+      "nearest",
+      "source",
+      "layer",
+      "source"
+    ],
+    "maximum_final_ratio": 43.69544810770861,
+    "maximum_collision_delta_ratio": 16.814577037744698
+  },
+  "source": {
+    "phase": "source",
+    "D_sha256": "3cf75840ac7c0e52a9cd3843dab18d85bf152b7c4d7f8b45f4eca5d371757f8a"
+  },
+  "witnesses": [
+    {
+      "selection": "max_final_ratio",
+      "selected_value": 43.69544810770861,
+      "material_edge": [
+        5191,
+        5849
+      ],
+      "source_ids": [
+        11118,
+        11776
+      ],
+      "rest_mm": 0.9744045592071291,
+      "lower_mm": 3.39754074845732,
+      "pre_collision_mm": 26.192843326031856,
+      "final_mm": 42.57704385274979,
+      "final_ratio": 43.69544810770861,
+      "source_body_edge_mm": 21.93664545355893,
+      "source_normals_dot": 0.9429116249084473,
+      "stages": [
+        {
+          "stage": 0,
+          "name": "source",
+          "pre_mm": 26.192843326031856,
+          "post_mm": 26.192843326031856,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            14.155978202819824,
+            15.27487564086914
+          ],
+          "source_gap_after_mm": [
+            14.155978202819824,
+            15.27487564086914
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 51,
+            "strict_hits": 0,
+            "deficits": 12,
+            "min_mm": 3.807904749927983
+          }
+        },
+        {
+          "stage": 1,
+          "name": "nearest",
+          "pre_mm": 26.192843326031856,
+          "post_mm": 42.57704385274979,
+          "change_mm": 16.384200526717933,
+          "point_move_mm": [
+            4.9094400244035254,
+            24.299152354749936
+          ],
+          "source_gap_before_mm": [
+            14.155978202819824,
+            15.27487564086914
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            29.550458908081055
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 44,
+            "strict_hits": 1,
+            "deficits": 15,
+            "min_mm": 0
+          },
+          "actual_nearest_endpoint_steps": [
+            [
+              {
+                "skin_index": 11866,
+                "body_id": 11866,
+                "distance_mm": 6.919322228362368,
+                "signed_mm": 3.090561907892253,
+                "push_mm": 4.909438092107747,
+                "nearest_vs_source_normal_dot": 0.9926078978963186,
+                "pass": 0
+              },
+              {
+                "skin_index": 11866,
+                "body_id": 11866,
+                "distance_mm": 10.115591662676861,
+                "signed_mm": 8.000002084393332,
+                "push_mm": 0,
+                "nearest_vs_source_normal_dot": 0.9926078978963186,
+                "pass": 1
+              }
+            ],
+            [
+              {
+                "skin_index": 11112,
+                "body_id": 11112,
+                "distance_mm": 12.694944714151742,
+                "signed_mm": 2.5170108439187544,
+                "push_mm": 5.482989156081246,
+                "nearest_vs_source_normal_dot": 0.7737533073990583,
+                "pass": 0
+              },
+              {
+                "skin_index": 11106,
+                "body_id": 11106,
+                "distance_mm": 12.567564808261022,
+                "signed_mm": -11.201358188969056,
+                "push_mm": 19.201358188969056,
+                "nearest_vs_source_normal_dot": 0.5225206340818205,
+                "pass": 1
+              },
+              {
+                "skin_index": 11106,
+                "body_id": 11106,
+                "distance_mm": 9.822069903505584,
+                "signed_mm": 7.99999364951165,
+                "push_mm": 0.000006350488350459482,
+                "nearest_vs_source_normal_dot": 0.5225206340818205,
+                "pass": 2
+              },
+              {
+                "skin_index": 11106,
+                "body_id": 11106,
+                "distance_mm": 9.822070308705978,
+                "signed_mm": 7.999995371336666,
+                "push_mm": 0.000004628663334560468,
+                "nearest_vs_source_normal_dot": 0.5225206340818205,
+                "pass": 3
+              },
+              {
+                "skin_index": 11106,
+                "body_id": 11106,
+                "distance_mm": 9.822070713907769,
+                "signed_mm": 7.9999970931616815,
+                "push_mm": 0.0000029068383186614533,
+                "nearest_vs_source_normal_dot": 0.5225206340818205,
+                "pass": 4
+              }
+            ]
+          ],
+          "nearest_switch_witness": {
+            "lambda_bracket": [
+              0.0225830078125,
+              0.022613525390625
+            ],
+            "distance_between_queries_mm": 0.0008036358697894597,
+            "left": {
+              "skin_index": 11866,
+              "body_id": 11866,
+              "distance_mm": 7.315966238087424,
+              "signed_mm": 2.8928961639220763,
+              "push_mm": 5.107103836077924
+            },
+            "right": {
+              "skin_index": 11865,
+              "body_id": 11865,
+              "distance_mm": 7.316153320727578,
+              "signed_mm": 4.682868786277883,
+              "push_mm": 3.317131213722117
+            },
+            "normal_dot": 0.984302492579193,
+            "one_sided_correction_jump_mm": 1.9328388358215791,
+            "simultaneous_frozen_planes_min_push_mm": 5.107237324308417,
+            "frozen_planes_feasible": true,
+            "not_global_necessity": true
+          }
+        },
+        {
+          "stage": 2,
+          "name": "source",
+          "pre_mm": 42.57704385274979,
+          "post_mm": 42.57704385274979,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            19.029129028320312,
+            29.550458908081055
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            29.550458908081055
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 44,
+            "strict_hits": 1,
+            "deficits": 15,
+            "min_mm": 0
+          }
+        },
+        {
+          "stage": 3,
+          "name": "layer",
+          "pre_mm": 42.57704385274979,
+          "post_mm": 42.57704385274979,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            19.029129028320312,
+            29.550458908081055
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            29.550458908081055
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 44,
+            "strict_hits": 1,
+            "deficits": 15,
+            "min_mm": 0
+          },
+          "shared_source_with_inner": [
+            false,
+            false
+          ]
+        },
+        {
+          "stage": 4,
+          "name": "source",
+          "pre_mm": 42.57704385274979,
+          "post_mm": 42.57704385274979,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            19.029129028320312,
+            29.550458908081055
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            29.550458908081055
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 44,
+            "strict_hits": 1,
+            "deficits": 15,
+            "min_mm": 0
+          }
+        }
+      ],
+      "pre_finite_edge_body": {
+        "near_faces": 51,
+        "strict_hits": 0,
+        "deficits": 12,
+        "min_mm": 3.807904749927983
+      },
+      "final_nearest": [
+        {
+          "skin_index": 11866,
+          "body_id": 11866,
+          "distance_mm": 10.115591662676861,
+          "signed_mm": 8.000002084393332,
+          "push_mm": 0,
+          "nearest_vs_source_normal_dot": 0.9926078978963186
+        },
+        {
+          "skin_index": 11106,
+          "body_id": 11106,
+          "distance_mm": 9.822070713907769,
+          "signed_mm": 7.9999970931616815,
+          "push_mm": 0.0000029068383186614533,
+          "nearest_vs_source_normal_dot": 0.5225206340818205
+        }
+      ],
+      "fixed_neighbour_necessary": [
+        {
+          "source_plane_lower_bound_mm": 0,
+          "nearest_plane_lower_bound_mm": 0,
+          "necessary_min_edge_mm": 0,
+          "exact_rest_length_incompatible": false,
+          "lower_reference_edge_length_incompatible": false
+        },
+        {
+          "source_plane_lower_bound_mm": 0,
+          "nearest_plane_lower_bound_mm": 35.2199451846399,
+          "necessary_min_edge_mm": 35.2199451846399,
+          "exact_rest_length_incompatible": true,
+          "lower_reference_edge_length_incompatible": true
+        }
+      ]
+    },
+    {
+      "selection": "max_new_ratio_contribution",
+      "selected_value": 8.354360321844224,
+      "material_edge": [
+        5191,
+        5192
+      ],
+      "source_ids": [
+        11118,
+        11119
+      ],
+      "rest_mm": 2.6062187985196372,
+      "lower_mm": 3.3455327600770635,
+      "pre_collision_mm": 23.63675842420984,
+      "final_mm": 45.410049344606826,
+      "final_ratio": 17.423728725462446,
+      "source_body_edge_mm": 19.13254630366325,
+      "source_normals_dot": 0.9226090908050537,
+      "stages": [
+        {
+          "stage": 0,
+          "name": "source",
+          "pre_mm": 23.63675842420984,
+          "post_mm": 23.63675842420984,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            14.155978202819824,
+            14.529414176940918
+          ],
+          "source_gap_after_mm": [
+            14.155978202819824,
+            14.529414176940918
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 73,
+            "strict_hits": 3,
+            "deficits": 27,
+            "min_mm": 0
+          }
+        },
+        {
+          "stage": 1,
+          "name": "nearest",
+          "pre_mm": 23.63675842420984,
+          "post_mm": 45.410049344606826,
+          "change_mm": 21.773290920396985,
+          "point_move_mm": [
+            4.9094400244035254,
+            25.572809853689577
+          ],
+          "source_gap_before_mm": [
+            14.155978202819824,
+            14.529414176940918
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            26.771764755249023
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 135,
+            "strict_hits": 3,
+            "deficits": 43,
+            "min_mm": 0
+          },
+          "actual_nearest_endpoint_steps": [
+            [
+              {
+                "skin_index": 11866,
+                "body_id": 11866,
+                "distance_mm": 6.919322228362368,
+                "signed_mm": 3.090561907892253,
+                "push_mm": 4.909438092107747,
+                "nearest_vs_source_normal_dot": 0.9926078978963186,
+                "pass": 0
+              },
+              {
+                "skin_index": 11866,
+                "body_id": 11866,
+                "distance_mm": 10.115591662676861,
+                "signed_mm": 8.000002084393332,
+                "push_mm": 0,
+                "nearest_vs_source_normal_dot": 0.9926078978963186,
+                "pass": 1
+              }
+            ],
+            [
+              {
+                "skin_index": 11393,
+                "body_id": 11393,
+                "distance_mm": 7.205185762040441,
+                "signed_mm": -4.214947261448998,
+                "push_mm": 12.214947261448998,
+                "nearest_vs_source_normal_dot": 0.6919006810869499,
+                "pass": 0
+              },
+              {
+                "skin_index": 13498,
+                "body_id": 13498,
+                "distance_mm": 5.460374990665189,
+                "signed_mm": 3.517546092474788,
+                "push_mm": 4.482453907525212,
+                "nearest_vs_source_normal_dot": 0.9737472883389913,
+                "pass": 1
+              },
+              {
+                "skin_index": 11389,
+                "body_id": 11389,
+                "distance_mm": 6.169375058153197,
+                "signed_mm": -5.729336411133046,
+                "push_mm": 13.729336411133046,
+                "nearest_vs_source_normal_dot": -0.04180068151977567,
+                "pass": 2
+              },
+              {
+                "skin_index": 11389,
+                "body_id": 11389,
+                "distance_mm": 8.320802457463056,
+                "signed_mm": 8.000001851399263,
+                "push_mm": 0,
+                "nearest_vs_source_normal_dot": -0.04180068151977567,
+                "pass": 3
+              }
+            ]
+          ],
+          "nearest_switch_witness": {
+            "lambda_bracket": [
+              0.5140380859375,
+              0.514068603515625
+            ],
+            "distance_between_queries_mm": 0.0006963802245585872,
+            "left": {
+              "skin_index": 11866,
+              "body_id": 11866,
+              "distance_mm": 9.165516641321483,
+              "signed_mm": 6.550756330269802,
+              "push_mm": 1.4492436697301978
+            },
+            "right": {
+              "skin_index": 11120,
+              "body_id": 11120,
+              "distance_mm": 9.165861527387468,
+              "signed_mm": 6.712157628317783,
+              "push_mm": 1.2878423716822172
+            },
+            "normal_dot": 0.912189300706892,
+            "one_sided_correction_jump_mm": 0.594836213256342,
+            "simultaneous_frozen_planes_min_push_mm": 1.4491421453925761,
+            "frozen_planes_feasible": true,
+            "not_global_necessity": true
+          }
+        },
+        {
+          "stage": 2,
+          "name": "source",
+          "pre_mm": 45.410049344606826,
+          "post_mm": 45.410049344606826,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            19.029129028320312,
+            26.771764755249023
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            26.771764755249023
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 135,
+            "strict_hits": 3,
+            "deficits": 43,
+            "min_mm": 0
+          }
+        },
+        {
+          "stage": 3,
+          "name": "layer",
+          "pre_mm": 45.410049344606826,
+          "post_mm": 45.410049344606826,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            19.029129028320312,
+            26.771764755249023
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            26.771764755249023
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 135,
+            "strict_hits": 3,
+            "deficits": 43,
+            "min_mm": 0
+          },
+          "shared_source_with_inner": [
+            false,
+            false
+          ]
+        },
+        {
+          "stage": 4,
+          "name": "source",
+          "pre_mm": 45.410049344606826,
+          "post_mm": 45.410049344606826,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            19.029129028320312,
+            26.771764755249023
+          ],
+          "source_gap_after_mm": [
+            19.029129028320312,
+            26.771764755249023
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 135,
+            "strict_hits": 3,
+            "deficits": 43,
+            "min_mm": 0
+          }
+        }
+      ],
+      "pre_finite_edge_body": {
+        "near_faces": 73,
+        "strict_hits": 3,
+        "deficits": 27,
+        "min_mm": 0
+      },
+      "final_nearest": [
+        {
+          "skin_index": 11866,
+          "body_id": 11866,
+          "distance_mm": 10.115591662676861,
+          "signed_mm": 8.000002084393332,
+          "push_mm": 0,
+          "nearest_vs_source_normal_dot": 0.9926078978963186
+        },
+        {
+          "skin_index": 11389,
+          "body_id": 11389,
+          "distance_mm": 8.320802457463056,
+          "signed_mm": 8.000001851399263,
+          "push_mm": 0,
+          "nearest_vs_source_normal_dot": -0.04180068151977567
+        }
+      ],
+      "fixed_neighbour_necessary": [
+        {
+          "source_plane_lower_bound_mm": 0,
+          "nearest_plane_lower_bound_mm": 0,
+          "necessary_min_edge_mm": 0,
+          "exact_rest_length_incompatible": false,
+          "lower_reference_edge_length_incompatible": false
+        },
+        {
+          "source_plane_lower_bound_mm": 4.041327472241845,
+          "nearest_plane_lower_bound_mm": 34.58766663398848,
+          "necessary_min_edge_mm": 34.58766663398848,
+          "exact_rest_length_incompatible": true,
+          "lower_reference_edge_length_incompatible": true
+        }
+      ]
+    },
+    {
+      "selection": "max_new_absolute_extension",
+      "selected_value": 0.03639936305222351,
+      "material_edge": [
+        6770,
+        6772
+      ],
+      "source_ids": [
+        12768,
+        12770
+      ],
+      "rest_mm": 18.466529460588355,
+      "lower_mm": 16.496767466515287,
+      "pre_collision_mm": 2.4321345792429327,
+      "final_mm": 38.83149763146644,
+      "final_ratio": 2.10280430409739,
+      "source_body_edge_mm": 3.0839023943093746,
+      "source_normals_dot": 0.998290479183197,
+      "stages": [
+        {
+          "stage": 0,
+          "name": "source",
+          "pre_mm": 2.4321345792429327,
+          "post_mm": 2.4321345792429327,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            14.585726737976074,
+            15.296658515930176
+          ],
+          "source_gap_after_mm": [
+            14.585726737976074,
+            15.296658515930176
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 8,
+            "strict_hits": 0,
+            "deficits": 0,
+            "min_mm": 10.443686723437828
+          }
+        },
+        {
+          "stage": 1,
+          "name": "nearest",
+          "pre_mm": 2.4321345792429327,
+          "post_mm": 38.83149763146644,
+          "change_mm": 36.39936305222351,
+          "point_move_mm": [
+            0,
+            36.96550484956194
+          ],
+          "source_gap_before_mm": [
+            14.585726737976074,
+            15.296658515930176
+          ],
+          "source_gap_after_mm": [
+            14.585726737976074,
+            44.264896392822266
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 52,
+            "strict_hits": 1,
+            "deficits": 13,
+            "min_mm": 0
+          },
+          "actual_nearest_endpoint_steps": [
+            [
+              {
+                "skin_index": 11847,
+                "body_id": 11847,
+                "distance_mm": 11.428671858576651,
+                "signed_mm": 8.16157328106687,
+                "push_mm": 0,
+                "nearest_vs_source_normal_dot": 0.9740141190765562,
+                "pass": 0
+              }
+            ],
+            [
+              {
+                "skin_index": 11844,
+                "body_id": 11844,
+                "distance_mm": 11.479500135562164,
+                "signed_mm": 2.25980389629854,
+                "push_mm": 5.74019610370146,
+                "nearest_vs_source_normal_dot": 0.8994496723043254,
+                "pass": 0
+              },
+              {
+                "skin_index": 11805,
+                "body_id": 11805,
+                "distance_mm": 13.665841131800086,
+                "signed_mm": 0.5358005342512295,
+                "push_mm": 7.464199465748771,
+                "nearest_vs_source_normal_dot": 0.8622666485500123,
+                "pass": 1
+              },
+              {
+                "skin_index": 11760,
+                "body_id": 11760,
+                "distance_mm": 14.029983612463864,
+                "signed_mm": -8.24000741043729,
+                "push_mm": 16.24000741043729,
+                "nearest_vs_source_normal_dot": 0.7355768521451153,
+                "pass": 2
+              },
+              {
+                "skin_index": 11088,
+                "body_id": 11088,
+                "distance_mm": 2.699280842584351,
+                "signed_mm": 0.09981869740993687,
+                "push_mm": 7.900181302590063,
+                "nearest_vs_source_normal_dot": 0.6864727394246986,
+                "pass": 3
+              },
+              {
+                "skin_index": 11088,
+                "body_id": 11088,
+                "distance_mm": 8.442511251693134,
+                "signed_mm": 7.999986473565812,
+                "push_mm": 0.00001352643418800481,
+                "nearest_vs_source_normal_dot": 0.6864727394246986,
+                "pass": 4
+              }
+            ]
+          ],
+          "nearest_switch_witness": {
+            "lambda_bracket": [
+              0.48388671875,
+              0.484130859375
+            ],
+            "distance_between_queries_mm": 0.0005924763575517683,
+            "left": {
+              "skin_index": 11847,
+              "body_id": 11847,
+              "distance_mm": 11.992393367090635,
+              "signed_mm": 8.714745534328161,
+              "push_mm": 0
+            },
+            "right": {
+              "skin_index": 11844,
+              "body_id": 11844,
+              "distance_mm": 11.992634357457531,
+              "signed_mm": 1.5060178224017284,
+              "push_mm": 6.493982177598272
+            },
+            "normal_dot": 0.9857698982877379,
+            "one_sided_correction_jump_mm": 6.493982155564453,
+            "simultaneous_frozen_planes_min_push_mm": 6.494158149763994,
+            "frozen_planes_feasible": true,
+            "not_global_necessity": true
+          }
+        },
+        {
+          "stage": 2,
+          "name": "source",
+          "pre_mm": 38.83149763146644,
+          "post_mm": 38.83149763146644,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            14.585726737976074,
+            44.264896392822266
+          ],
+          "source_gap_after_mm": [
+            14.585726737976074,
+            44.264896392822266
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 52,
+            "strict_hits": 1,
+            "deficits": 13,
+            "min_mm": 0
+          }
+        },
+        {
+          "stage": 3,
+          "name": "layer",
+          "pre_mm": 38.83149763146644,
+          "post_mm": 38.83149763146644,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            14.585726737976074,
+            44.264896392822266
+          ],
+          "source_gap_after_mm": [
+            14.585726737976074,
+            44.264896392822266
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 52,
+            "strict_hits": 1,
+            "deficits": 13,
+            "min_mm": 0
+          },
+          "shared_source_with_inner": [
+            false,
+            false
+          ]
+        },
+        {
+          "stage": 4,
+          "name": "source",
+          "pre_mm": 38.83149763146644,
+          "post_mm": 38.83149763146644,
+          "change_mm": 0,
+          "point_move_mm": [
+            0,
+            0
+          ],
+          "source_gap_before_mm": [
+            14.585726737976074,
+            44.264896392822266
+          ],
+          "source_gap_after_mm": [
+            14.585726737976074,
+            44.264896392822266
+          ],
+          "finite_edge_body_after": {
+            "near_faces": 52,
+            "strict_hits": 1,
+            "deficits": 13,
+            "min_mm": 0
+          }
+        }
+      ],
+      "pre_finite_edge_body": {
+        "near_faces": 8,
+        "strict_hits": 0,
+        "deficits": 0,
+        "min_mm": 10.443686723437828
+      },
+      "final_nearest": [
+        {
+          "skin_index": 11847,
+          "body_id": 11847,
+          "distance_mm": 11.428671858576651,
+          "signed_mm": 8.16157328106687,
+          "push_mm": 0,
+          "nearest_vs_source_normal_dot": 0.9740141190765562
+        },
+        {
+          "skin_index": 11088,
+          "body_id": 11088,
+          "distance_mm": 8.442520899862155,
+          "signed_mm": 7.999994324535686,
+          "push_mm": 0.0000056754643137924,
+          "nearest_vs_source_normal_dot": 0.6864727394246986
+        }
+      ],
+      "fixed_neighbour_necessary": [
+        {
+          "source_plane_lower_bound_mm": 0,
+          "nearest_plane_lower_bound_mm": 0,
+          "necessary_min_edge_mm": 0,
+          "exact_rest_length_incompatible": false,
+          "lower_reference_edge_length_incompatible": false
+        },
+        {
+          "source_plane_lower_bound_mm": 0,
+          "nearest_plane_lower_bound_mm": 38.600669286401896,
+          "necessary_min_edge_mm": 38.600669286401896,
+          "exact_rest_length_incompatible": true,
+          "lower_reference_edge_length_incompatible": true
+        }
+      ]
+    }
+  ],
+  "controls": {
+    "finite": {
+      "phase": "controls",
+      "separated_positive": true,
+      "interior_cross_negative": true
+    },
+    "orthogonal_minimum": true,
+    "contradictory_planes": true,
+    "fixed_neighbor_20mm_lower_bound": true
+  },
+  "limit": {
+    "phase": "limit",
+    "no_candidate_solver": true,
+    "no_geometry_change": true,
+    "old_gate_unchanged": true,
+    "three_witnesses": 3,
+    "finite_distance_limited_to_edges": true
+  }
+}
