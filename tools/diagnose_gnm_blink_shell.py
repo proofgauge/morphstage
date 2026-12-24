@@ -16,6 +16,8 @@ parser.add_argument("--candidate", type=int, default=138, help="Symmetric offici
 parser.add_argument("--scale", type=float, default=1.0, help="Explicit diagnostic amplitude; rejects a coefficient outside ±3")
 parser.add_argument("--actor", choices=("athletic", "neutral", "tall", "highmuscle", "heavy", "aged", "face65"), default="athletic")
 parser.add_argument("--phase", type=float, nargs="+", default=[0., .25, .5, .75, 1.])
+parser.add_argument("--dense-rays", action="store_true", help="Use unaccelerated diagnostic reference")
+parser.add_argument("--verify-rays", action="store_true", help="Compare indexed rays with dense reference (adds CPU cost)")
 args = parser.parse_args()
 if not 96 <= args.candidate < 192 or not np.isfinite(args.scale) or args.scale <= 0.0:
     raise SystemExit("Use a symmetric semantic prior and positive finite amplitude")
@@ -159,18 +161,28 @@ def exposed_cornea(g,ref,angle):
   counts.append(dict(area=int(visible.sum()),fraction=float(visible.sum()/np.isfinite(d).sum()), y_range=[] if len(yy)==0 else [int(yy.min()+low[1]),int(yy.max()+low[1])],x_range=[] if len(xx)==0 else [int(xx.min()+low[0]),int(xx.max()+low[0])]))
  return counts
 
+from lib.cornea_ray import CorneaRayIndex
+
+RAY_INDEX_STATS = {"calls": 0, "rays": 0, "candidate_pairs": 0,
+                   "fallback_rays": 0, "max_dense_error": 0.0}
 def cornea_center_shell(g,side):
  fs=cf[(p[cf,0]*side>0).all(axis=1)]
  v=g[np.unique(fs)].astype(np.float64);bar=v.mean(0);q=v-bar
  ctr=bar+np.linalg.lstsq(2*q,np.sum(q*q,axis=1)-np.mean(np.sum(q*q,axis=1)),rcond=None)[0]
- v0=g[fs[:,0]].astype(np.float64); e1=g[fs[:,1]]-v0;e2=g[fs[:,2]]-v0
+ index=CorneaRayIndex(ctr,g[fs])
  def shell(direction):
-  # All rays originate inside the actual closed cornea shell.
-  hx=np.cross(direction[:,None,:],e2[None,:,:]);det=np.einsum('fj,nfj->nf',e1,hx);inv=np.divide(1,det,out=np.zeros_like(det),where=np.abs(det)>1e-12)
-  tv=ctr-v0;u=np.einsum('fj,nfj->nf',tv,hx)*inv;qv=np.cross(tv,e1);vv=np.einsum('nj,fj->nf',direction,qv)*inv;tt=(np.sum(e2*qv,axis=1)[None,:])*inv
-  ok=(np.abs(det)>1e-12)&(u>=-1e-8)&(vv>=-1e-8)&(u+vv<=1+1e-8)&(tt>0)
-  t=np.min(np.where(ok,tt,np.inf),axis=1); assert np.all(np.isfinite(t))
-  return t
+  out=index.radii(direction,dense=args.dense_rays)
+  RAY_INDEX_STATS["calls"]+=1
+  RAY_INDEX_STATS["rays"]+=len(direction)
+  RAY_INDEX_STATS["candidate_pairs"]+=index.last_candidate_pairs
+  RAY_INDEX_STATS["fallback_rays"]+=index.last_fallback_rays
+  if args.verify_rays:
+   dense=index.radii(direction,dense=True)
+   error=float(np.max(np.abs(out-dense))) if len(out) else 0.0
+   assert error < 1e-9, error
+   RAY_INDEX_STATS["max_dense_error"]=max(RAY_INDEX_STATS["max_dense_error"],error)
+  assert np.all(np.isfinite(out))
+  return out
  return ctr,shell
 def sm(x):
  v=np.clip(x,0,1);return v*v*(3-2*v)
@@ -275,3 +287,5 @@ for w in args.phase:
  preview_deltas[float(w)] = gg - preview_base
  print("phase solver seconds", w, time.perf_counter()-start_time, flush=True)
  print('PBD projection',projected_aperture(a,gg,15.,reference=base),'cornea 15',exposed_cornea(gg,base,15.),'cornea front',exposed_cornea(gg,base,0.),'cornea -15',exposed_cornea(gg,base,-15.),'outer',front_surface_contact(gg,base,1),front_surface_contact(gg,base,-1),flush=True)
+
+print("RAY_INDEX_STATS",RAY_INDEX_STATS,flush=True)
