@@ -20,8 +20,10 @@ import numpy as np
 
 if __package__:
     from .gnm_license import LICENSE_NAME, license_metadata, select_export_license
+    from .gnm_face_controls import FACE_CONTROL_NAMES, face_control_coefficients
 else:
     from gnm_license import LICENSE_NAME, license_metadata, select_export_license
+    from gnm_face_controls import FACE_CONTROL_NAMES, face_control_coefficients
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "gnm"
@@ -425,29 +427,11 @@ def morph_identity(model, morph: str, amount: float) -> tuple[np.ndarray, np.nda
         ident[idx["body_015"]] = (t - 0.5) * 1.1
     elif morph == "posture_slouch":
         pass
-    elif morph == "face_depth":
-        # GNM face identity: overall midface projection. Amount 1 is the deep end of the exported delta.
-        ident[idx["face_000"]] = 11.0
-        ident[idx["face_003"]] = 7.0
-        ident[idx["face_004"]] = 6.0
-        ident[idx["face_009"]] = 5.0
-    elif morph == "brow_depth":
-        ident[idx["face_004"]] = 10.0
-        ident[idx["face_009"]] = 8.0
-        ident[idx["face_001"]] = -6.0
-        ident[idx["face_005"]] = 4.0
-    elif morph == "nose_projection":
-        ident[idx["face_000"]] = 12.0
-        ident[idx["face_003"]] = 8.0
-        ident[idx["face_007"]] = -7.0
-    elif morph == "cheek_prominence":
-        ident[idx["face_010"]] = 11.0
-        ident[idx["face_015"]] = 7.0
-        ident[idx["face_004"]] = 5.0
-    elif morph == "jaw_sharpness":
-        ident[idx["face_002"]] = 9.0
-        ident[idx["face_006"]] = -7.0
-        ident[idx["face_017"]] = -6.0
+    elif morph in FACE_CONTROL_NAMES:
+        # Official residual identity modes calibrated together so simultaneous
+        # signed face controls remain in the reserved PCA coefficient budget.
+        for i, coefficient in enumerate(face_control_coefficients(morph, t)):
+            ident[idx[f"face_{i:03d}"]] = coefficient
     return ident, expr
 
 
