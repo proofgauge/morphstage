@@ -27,7 +27,7 @@ FLOOR_TOL_L=2e-5
 SLIP_L_S=.30
 SOURCE_WEIGHTS="262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
 
-def fixed_support_interval(report):
+def fixed_support_interval(report,support_side="left"):
     """Prespecified source004 moderate heel AND toe estimate intersection.
 
     Not contact truth: heuristic estimates and a proposed flat sole pose.
@@ -38,9 +38,10 @@ def fixed_support_interval(report):
     repeat=best.get("candidate_same_side_repeat")
     if repeat is None:raise RetargetError("no source repeated candidate")
     first,mid,last=repeat["candidate_onsets"]
-    side=repeat["side"]
-    if side!="left" or (first,mid,last)!=(2859,2929,3003):
+    if repeat["side"]!="left" or support_side not in SIDES or (first,mid,last)!=(2859,2929,3003):
         raise RetargetError("unexpected source004 window identity")
+    side=support_side
+    interval_begin,interval_end=(first,mid) if side=="left" else (mid,last)
     moderate=best["contact_thresholds"][1]
     if (moderate["height_limit_L"],moderate["speed_limit_L_s"]) != (.02,.06):
         raise RetargetError("source contact method changed")
@@ -49,17 +50,17 @@ def fixed_support_interval(report):
     intervals=[]
     for h in runs[names[0]]:
         for t in runs[names[1]]:
-            a=max(first,h["frames"][0],t["frames"][0])
-            b=min(mid-1,h["frames"][1],t["frames"][1])
+            a=max(interval_begin,h["frames"][0],t["frames"][0])
+            b=min(interval_end-1,h["frames"][1],t["frames"][1])
             if a<=b:intervals.append((a,b))
-    if intervals!=[(2862,2893)]:
+    if intervals!=([(2862,2893)] if side=="left" else [(2933,2971)]):
         raise RetargetError("unexpected prespecified overlap")
     return side,intervals[0],(first,mid,last)
 
-def _source_frames(clip,asset):
+def _source_frames(clip,asset,support_side="left"):
     cal,report=source_report(clip)
     if cal is None:raise RetargetError("no source calibration")
-    side,(lo,hi),(first,mid,last)=fixed_support_interval(report)
+    side,(lo,hi),(first,mid,last)=fixed_support_interval(report,support_side)
     source_names={j.name:i for i,j in enumerate(clip.joints)}
     target_names={n:i for i,n in enumerate(asset["rig"]["jointNames"])}
     raw=np.zeros((1,clip.channel_count))
@@ -181,6 +182,30 @@ def _fit_sequences(data,rom,anchor,foot_r,lifts,dt):
                 maximum_ankle_reconstruction_error_m=max(c.ankle_error_m for c in seq))
     return sequences,diagnostics
 
+def _partial_pose_frame(data,asset,sequences,n,i):
+    """Exact same matrix-aware lower pose used by weighted diagnostic.
+    
+    Neutral toes/upper body. Does not call production balance or plant.
+    Returns local in-process data, never serialized by this module.
+    """
+    bind=data["bind"];tn=data["tn"];pelvis=data["pelvis"];roots=data["root"]
+    parent=asset["joint_parent"]
+    all_rot=np.repeat(np.eye(3)[None],len(bind),axis=0)
+    local=all_rot.copy();local[tn["hips"]]=pelvis[i]
+    pose=motion.empty_pose()
+    for s in SIDES:
+        c=sequences[s][n]
+        for j,R in zip(("leg","knee","foot"),(c.hip_rotation,c.knee_rotation,c.foot_rotation),strict=True):
+            local[tn[s+"_"+j]]=R
+        pose.joint(s+"_knee").flex=c.knee_flex_deg
+        pose.joint(s+"_leg").flex=c.semantic_hip[0]
+    wr=np.empty_like(local);wp=np.empty_like(bind)
+    for j,par in enumerate(parent):
+        if par<0:wr[j]=local[j];wp[j]=roots[i]
+        else:
+            wr[j]=wr[par]@local[j];wp[j]=wp[par]+wr[par]@(bind[j]-bind[par])
+    return wp,wr,motion.pose_corrective_weights(pose)
+
 def _measure_weighted(data,asset,sequences,masks,patch,anchor_points,dt):
     lo,hi=data["lo"],data["hi"];side=data["side"];bind=data["bind"];tn=data["tn"]
     roots=data["root"];pelvis=data["pelvis"]
@@ -189,31 +214,16 @@ def _measure_weighted(data,asset,sequences,masks,patch,anchor_points,dt):
             "morphs":{k:v[src_ids] for k,v in asset["morphs"].items()},
             "correctives":{k:v[src_ids] for k,v in asset["correctives"].items()}}
     local_masks={s:masks[s][src_ids] for s in SIDES}
-    parent=asset["joint_parent"]
-    all_rot=np.repeat(np.eye(3)[None],len(bind),axis=0)
     traces=[];floors={s:[] for s in SIDES};material=[];ankle_paths={s:[] for s in SIDES}
     max_bone_error=0.
     for n,i in enumerate(range(lo,hi+1)):
-        local=all_rot.copy();local[tn["hips"]]=pelvis[i]
-        pose=motion.empty_pose()
-        for s in SIDES:
-            c=sequences[s][n]
-            for j,R in zip(("leg","knee","foot"),(c.hip_rotation,c.knee_rotation,c.foot_rotation),strict=True):
-                local[tn[s+"_"+j]]=R
-            pose.joint(s+"_knee").flex=c.knee_flex_deg
-            pose.joint(s+"_leg").flex=c.semantic_hip[0]
-        wr=np.empty_like(local);wp=np.empty_like(bind)
-        for j,par in enumerate(parent):
-            if par<0:wr[j]=local[j];wp[j]=roots[i]
-            else:
-                wr[j]=wr[par]@local[j];wp[j]=wp[par]+wr[par]@(bind[j]-bind[par])
+        wp,wr,cor=_partial_pose_frame(data,asset,sequences,n,i)
         for s in SIDES:
             h,k,a=[tn[s+"_"+j] for j in ("leg","knee","foot")]
             ankle_paths[s].append(wp[a].copy())
             for j,q in ((h,k),(k,a)):
                 max_bone_error=max(max_bone_error,abs(float(np.linalg.norm(wp[j]-wp[q])
                                                           -np.linalg.norm(bind[j]-bind[q]))))
-        cor=motion.pose_corrective_weights(pose)
         rest=apply_morphs(subset,{},cor)
         sk=linear_blend_skin(rest,asset["joint_bind"],asset["skin_index"][src_ids],
                             asset["skin_weight"][src_ids],wp.astype(np.float32),wr.astype(np.float32))
@@ -273,7 +283,15 @@ def update_vertical_goals(lifts,floor_residual,stance):
         result[s]=new if s==stance else np.maximum(0.,new)
     return result
 
-def diagnose_constrained_hold(clip,asset):
+def diagnose_constrained_hold(clip,asset,support_side="left",frame_callback=None):
+    """Scalar report. Optional local callback only after partial numeric pass.
+
+    Callback gets (source frame index, relative seconds, exact posed joints,
+    exact posed matrices, pose-corrective weights) in memory. No source
+    data files or output rendering. It must not label this a complete gait.
+    """
+    if frame_callback is not None and not callable(frame_callback):
+        raise RetargetError("invalid local frame callback")
     if reference_id_for_clip(clip)!="004":raise RetargetError("only declared source004 interval supported")
     manifest=asset["manifest"]
     if (manifest.get("sourceWeightsSha256")!=SOURCE_WEIGHTS
@@ -282,7 +300,7 @@ def diagnose_constrained_hold(clip,asset):
     layout=validate_target_layout(asset["rig"])
     if set(layout.missing_rom)!={"left_toe_base","right_toe_base"}:
         raise RetargetError("expected explicit missing toe-ROM condition changed")
-    data=_source_frames(clip,asset);lo,hi=data["lo"],data["hi"]; first,last=data["first"],data["last"]
+    data=_source_frames(clip,asset,support_side);lo,hi=data["lo"],data["hi"]; first,last=data["first"],data["last"]
     bind=data["bind"];tn=data["tn"];side=data["side"]; rom=asset["rig"]["rom"]
     roots=data["root"];pelvis=data["pelvis"];dt=clip.frame_time_s
     positions=asset["positions"].astype(np.float64)
@@ -360,5 +378,18 @@ def diagnose_constrained_hold(clip,asset):
             "partial_numeric_gate_pass":bool(sm[-1].get("actual_weighted_contact") and
                 all(sm[-1]["actual_weighted_contact"]["partial_gates"].values())),
             "source_relative_jerk_guard_1_15":bool(sm[-1].get("swing_ankle_jerk_relative_to_source",math.inf)<=1.15)}
+    # Rendering is separately caller-controlled and only available for the
+    # exact smoothed limited pass. Never hand failed/pointwise poses to it.
+    result["local_partial_frame_callback_emitted"]=False
+    sm_gate=result.get("smooth_comparison",{})
+    if (frame_callback is not None and sm_gate.get("partial_numeric_gate_pass")
+            and sm_gate.get("source_relative_jerk_guard_1_15")):
+        for n,i in enumerate(range(lo,hi+1)):
+            wp,wr,cor=_partial_pose_frame(data,asset,seq,n,i)
+            # Read-only copies match the float32 LBS measurement inputs.
+            p=wp.astype(np.float32);r=wr.astype(np.float32)
+            p.flags.writeable=False;r.flags.writeable=False
+            frame_callback(i,n*dt,p,r,dict(cor))
+        result["local_partial_frame_callback_emitted"]=True
     result["reason"]="bounded short simulated-support diagnostic; toe ROM, true swing/mid-swing, upper body, all-gait continuity, stride, dynamics, body collision and appearance remain HOLD"
     return result
