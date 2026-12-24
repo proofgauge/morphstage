@@ -153,7 +153,7 @@ export function Humanoid(props: HumanoidProps) {
     for (let i = 1; i < body.length; i += 3) minY = Math.min(minY, body[i]);
     const dy = shouldPlant(pose.support, minY) ? plantOffset(body) : 0;
     body = shiftY(body, dy);
-    const plant = plantLocomotion(body, pose.support, t, 'hero', asset.positions);
+    const plant = plantLocomotion(body, pose.support, t, 'hero', asset.positions, pose.continuousContact ?? false);
     body = shiftXYZ(body, plant);
     const normals = recomputeNormals(body, asset.indices);
     const weather = resolveWeather(props.weather, t);

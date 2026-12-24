@@ -115,3 +115,28 @@ def test_blender_nonwalking_frame_clears_only_its_own_stance_anchor():
     resumed = frame(moved, "walk", 0.2, "synthetic-reset-A")
     np.testing.assert_allclose(resumed, shift_xyz(moved, (0, -0.008, 0)), atol=1e-6)
     np.testing.assert_allclose(frame(moved, "walk", 0.2, "synthetic-reset-B"), first, atol=1e-6)
+
+
+def test_rolling_walk_uses_same_source_contact_at_heel_to_forefoot_handoff():
+    bind = np.array([
+        [0.1, 0.02, 0.0], [0.1, 0.05, 0.2],
+        [-0.1, 0.02, 0.0], [-0.1, 0.05, 0.2],
+    ], dtype=np.float32)
+    key = "rolling-walk-synthetic"
+    plant_locomotion(bind, bind, "walk", 0.50, key, continuous=True)
+    rolled = shift_xyz(bind, (0.0, 0.0, 0.3))
+    rolled[0, 1] = 0.06
+    rolled[1, 1] = 0.012
+    # Forefoot's own reference z is 0.2, not the old heel's z=0.
+    delta = plant_locomotion(rolled, bind, "walk", 0.53, key, continuous=True)
+    np.testing.assert_allclose(delta, (0, 0, -0.3), atol=1e-6)
+    handed = shift_xyz(bind, (0.0, 0.0, 0.31))
+    carry = plant_locomotion(handed, bind, "walk", 0.54, key, continuous=True)
+    np.testing.assert_allclose(carry, (0, -0.008, -0.3), atol=1e-6)
+    # A long seek, even within this support interval, starts a new reference.
+    seek = plant_locomotion(shift_xyz(bind, (0, 0, 0.9)), bind, "walk", 0.90, key, continuous=True)
+    np.testing.assert_allclose(seek, (0, -0.008, 0), atol=1e-6)
+    # The existing fixed-anchor mode is still the default and a separate state.
+    fixed = plant_locomotion(handed, bind, "walk", 0.91, key)
+    np.testing.assert_allclose(fixed, (0, -0.008, 0), atol=1e-6)
+    plant_locomotion(bind, bind, "stand", 1.0, key)
