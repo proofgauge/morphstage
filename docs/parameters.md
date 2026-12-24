@@ -61,7 +61,11 @@ Fine-grained joint posture layered on top of any clip:
 
 `none` and `anatomical_figure` build a clean unclad sculptural body with no garments, for both masculine and feminine figures.
 
-Classical drapes cover the Venus hip wrap, Greek chiton, one-shoulder deity drape, himation, Roman toga, Egyptian shendyt, and a flowing Renaissance silk cloak. `hem_length` sets garment length. `drape` and `fold_depth` set fold depth. Wind moves the free hems. Colors and fabrics include linen, silk, wool, marble, and gold trim.
+Classical drapes cover the Venus hip wrap, Greek chiton, one-shoulder deity drape, himation, Roman toga, Egyptian shendyt, and a flowing Renaissance silk cloak. `hem_length` sets garment length. `drape` and `fold_depth` set fold depth. Wind moves the free hems. Colors and fabrics include linen, silk, wool, marble, and gold trim. The
+experimental `greek_chiton` is still a body-derived shell, not a joined
+hanging skirt. Its separate, unattached rigid hem ring is omitted in both
+Studio and Blender; belt, sandals and the optional safety fold are retained.
+Other classical preset trims are unchanged.
 
 `wardrobe.modesty_mode` and the alias `wardrobe.safe_mode` accept `classical` or `youtube_safe`. `classical` keeps museum drapery, including a bare torso on Venus, shendyt, and one-shoulder deity wraps. `youtube_safe` keeps the same ancient silhouette and adds a linen or silk chest wrap, chiton fold, or sash over the torso.
 

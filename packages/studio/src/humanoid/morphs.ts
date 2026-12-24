@@ -91,6 +91,7 @@ export const BEARD_STYLES = wardrobeSpec.beard_styles as unknown as readonly str
 export const FABRICS = Object.keys(wardrobeSpec.fabrics);
 export const FABRIC_SPECS = wardrobeSpec.fabrics as Record<string, { roughness: number; metalness: number; sheen: number }>;
 export const CLASSICAL_DRAPES = wardrobeSpec.classical_drapes as unknown as readonly string[];
+export const HEM_TRIM_EXCLUDED_PRESETS = wardrobeSpec.hem_trim_excluded_presets as unknown as readonly string[];
 export const UNCLAD_PRESETS = wardrobeSpec.unclad_presets as unknown as readonly string[];
 export const METALS = wardrobeSpec.metals as Record<string, string>;
 export const ACCESSORIES = wardrobeSpec.accessories as unknown as readonly string[];

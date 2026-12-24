@@ -43,6 +43,7 @@
     "classical_cloak",
     "renaissance_drape"
   ],
+  "hem_trim_excluded_presets": ["greek_chiton"],
   "modesty_modes": ["classical", "youtube_safe"],
   "fabrics": {
     "linen": { "roughness": 0.78, "metalness": 0.0, "sheen": 0.12 },
@@ -101,7 +102,7 @@
     "casual_tee_jeans": { "fabric": "cotton", "hem_length": 0.42, "sleeve_length": 0.32, "drape": 0.25, "accessories": ["belt"] },
     "hoodie_joggers": { "fabric": "cotton", "hem_length": 0.48, "sleeve_length": 1.0, "drape": 0.4, "accessories": [] },
     "sport_set": { "fabric": "cotton", "hem_length": 0.28, "sleeve_length": 0.22, "drape": 0.15, "accessories": [] },
-    "business_suit": { "fabric": "wool", "hem_length": 0.52, "sleeve_length": 1.0, "drape": 0.2, "accessories": ["belt"] },
+    "business_suit": { "fabric": "wool", "hem_length": 0.85, "sleeve_length": 1.0, "drape": 0.2, "accessories": ["belt"] },
     "trench_coat": { "fabric": "wool", "hem_length": 0.82, "sleeve_length": 1.0, "drape": 0.35, "accessories": ["belt"] },
     "overcoat": { "fabric": "wool", "hem_length": 0.88, "sleeve_length": 1.0, "drape": 0.4, "accessories": [] },
     "skirt_blouse": { "fabric": "silk", "hem_length": 0.62, "sleeve_length": 0.28, "drape": 0.55, "accessories": ["belt"] },
