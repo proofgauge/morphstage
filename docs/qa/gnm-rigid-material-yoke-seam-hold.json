@@ -1,0 +1,400 @@
+{
+  "parent": "8f92afdc127d21e0157d224df36937bdd4b05964",
+  "source_fixture": "1d9715286ccc6c89738317504c4fd61198ae0312",
+  "controls": [
+    {
+      "phase": "controls",
+      "closed_prism_loop_mm": 400,
+      "offset_min_circumference_mm": 450.2654824574367,
+      "width_bound_mm": [
+        116,
+        116
+      ],
+      "open_strip_rejected": true,
+      "selfcross_rejected": true,
+      "restricted_impossibility_positive": true
+    },
+    {
+      "phase": "seam_controls",
+      "split_area_conserved": true,
+      "two_material_components": true,
+      "closed_geodesic_contour": true,
+      "same_dimension_uniform_strip_positive": true,
+      "far_endpoint_necessary_rejection": true
+    },
+    {
+      "phase": "yoke_controls",
+      "rigid_segment_invariant": true,
+      "finite_edge_cross_detected": true
+    }
+  ],
+  "result": {
+    "phase": "result",
+    "source_neutral_bodice_mm": 709.3684271475364,
+    "distal_source_neutral_mm": 518.161583677384,
+    "body_side_anchor": "whole independent rigid thorax panel, spine_3 frame, existing garment contour as neutral material seam only",
+    "contour_summary": {
+      "plane_numeric_hits": 0,
+      "duplicate_segments": 0,
+      "nonmanifold_components": 0,
+      "crossed_material_faces": 109,
+      "closed": 1,
+      "open": 0
+    },
+    "body_and_clothes_unchanged": true,
+    "poses": {
+      "lower": {
+        "old_bodice_metric": {
+          "length_mm": 741.0505382842874,
+          "max_material_segment_error_mm": 4.958344407533944,
+          "segment_delta_outside_band": 102,
+          "min_edge_ratio": 0.7464542665153611,
+          "max_edge_ratio": 1.4974398957246473,
+          "seam_nodes": 109
+        },
+        "rigid_yoke_metric": {
+          "length_mm": 709.3684271475364,
+          "max_material_segment_error_mm": 2.398255205537936e-13,
+          "segment_delta_outside_band": 0,
+          "min_edge_ratio": 0.9999999999268429,
+          "max_edge_ratio": 1.000000000100443,
+          "seam_nodes": 109
+        },
+        "distal_metric": {
+          "length_mm": 518.1616025236906,
+          "max_material_segment_error_mm": 0.00006920376714736332,
+          "segment_delta_outside_band": 0,
+          "min_edge_ratio": 0.9999943870976902,
+          "max_edge_ratio": 1.0000080307212578,
+          "seam_nodes": 83
+        },
+        "actual_rigid_rotation_polar_roundoff_max": 4.132150621671826e-8,
+        "unchanged_legacy_body_layer": {
+          "body": "PASS",
+          "layer": "PASS"
+        },
+        "old_bodice_body_finite": {
+          "segments": 109,
+          "broadphase_pairs": 88,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": 15.425789556505572,
+          "static_unsigned": true
+        },
+        "rigid_yoke_body_finite": {
+          "segments": 109,
+          "broadphase_pairs": 715,
+          "strict_pairs": 2,
+          "deficit_pairs": 362,
+          "segments_with_crossings": 2,
+          "segments_with_deficits": 36,
+          "minimum_subset_gap_mm": 0,
+          "static_unsigned": true
+        },
+        "rigid_yoke_bottom_finite": {
+          "segments": 109,
+          "broadphase_pairs": 0,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": null,
+          "static_unsigned": true
+        },
+        "old_source_seam_diagnostic": {
+          "minimum_mm": 18.145514674287078,
+          "below_8mm_numeric_band": 0,
+          "backside_count": 0,
+          "mean_mm": 20.33633820607374,
+          "not_a_signed_solid_test": true
+        },
+        "rigid_yoke_source_seam_diagnostic": {
+          "minimum_mm": -5.632694931081939,
+          "below_8mm_numeric_band": 32,
+          "backside_count": 16,
+          "mean_mm": 10.79635688403226,
+          "not_a_signed_solid_test": true
+        },
+        "max_anchor_displacement_from_legacy_mm": 45.281459391134256,
+        "old_uniform_strip_reach_reference_mm": 106.57636434539548,
+        "any_correspondence_vertex_reach_lower_bound_mm": 91.60609196640132
+      },
+      "raised": {
+        "old_bodice_metric": {
+          "length_mm": 771.1722987786487,
+          "max_material_segment_error_mm": 16.578416620134977,
+          "segment_delta_outside_band": 103,
+          "min_edge_ratio": 0.4909682592751111,
+          "max_edge_ratio": 3.8663615314581246,
+          "seam_nodes": 109
+        },
+        "rigid_yoke_metric": {
+          "length_mm": 709.3684271475364,
+          "max_material_segment_error_mm": 2.398255205537936e-13,
+          "segment_delta_outside_band": 0,
+          "min_edge_ratio": 0.9999999999268429,
+          "max_edge_ratio": 1.000000000100443,
+          "seam_nodes": 109
+        },
+        "distal_metric": {
+          "length_mm": 518.1615182734128,
+          "max_material_segment_error_mm": 0.00004797905935136765,
+          "segment_delta_outside_band": 0,
+          "min_edge_ratio": 0.9999925462537007,
+          "max_edge_ratio": 1.0000048266006005,
+          "seam_nodes": 83
+        },
+        "actual_rigid_rotation_polar_roundoff_max": 4.132150621671826e-8,
+        "unchanged_legacy_body_layer": {
+          "body": "PASS",
+          "layer": "PASS"
+        },
+        "old_bodice_body_finite": {
+          "segments": 109,
+          "broadphase_pairs": 571,
+          "strict_pairs": 2,
+          "deficit_pairs": 33,
+          "segments_with_crossings": 2,
+          "segments_with_deficits": 4,
+          "minimum_subset_gap_mm": 0,
+          "static_unsigned": true
+        },
+        "rigid_yoke_body_finite": {
+          "segments": 109,
+          "broadphase_pairs": 303,
+          "strict_pairs": 2,
+          "deficit_pairs": 122,
+          "segments_with_crossings": 2,
+          "segments_with_deficits": 12,
+          "minimum_subset_gap_mm": 0,
+          "static_unsigned": true
+        },
+        "rigid_yoke_bottom_finite": {
+          "segments": 109,
+          "broadphase_pairs": 0,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": null,
+          "static_unsigned": true
+        },
+        "old_source_seam_diagnostic": {
+          "minimum_mm": 13.799428100718696,
+          "below_8mm_numeric_band": 0,
+          "backside_count": 0,
+          "mean_mm": 18.904297941040173,
+          "not_a_signed_solid_test": true
+        },
+        "rigid_yoke_source_seam_diagnostic": {
+          "minimum_mm": -69.51976952514092,
+          "below_8mm_numeric_band": 60,
+          "backside_count": 42,
+          "mean_mm": -2.898884444803261,
+          "not_a_signed_solid_test": true
+        },
+        "max_anchor_displacement_from_legacy_mm": 160.2766809244022,
+        "old_uniform_strip_reach_reference_mm": 106.57636434539548,
+        "any_correspondence_vertex_reach_lower_bound_mm": 226.67857227157944
+      }
+    },
+    "directional_material_meridians": [
+      {
+        "direction": "anterior_axis",
+        "distal_node": 77,
+        "bodice_seam_node": 69,
+        "neutral_material_path": 107.0408904195609,
+        "fixed_graph_inside_collar": true,
+        "actual_source_path_indices": [
+          7545,
+          4449,
+          5627,
+          5553,
+          5551,
+          5473,
+          5471,
+          5156,
+          5158,
+          5858,
+          5881,
+          5898,
+          5940,
+          7404,
+          7164,
+          7161
+        ],
+        "poses": {
+          "rest": {
+            "rigid_anchor_chord_mm": 67.33082731002065,
+            "old_anchor_chord_mm": 67.33082731002065,
+            "native_neutral_path_budget_mm": 107.0408904195609,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "lower": {
+            "rigid_anchor_chord_mm": 85.50150101619839,
+            "old_anchor_chord_mm": 75.27879729682402,
+            "native_neutral_path_budget_mm": 107.0408904195609,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "raised": {
+            "rigid_anchor_chord_mm": 243.23768480402282,
+            "old_anchor_chord_mm": 173.9226188201509,
+            "native_neutral_path_budget_mm": 107.0408904195609,
+            "minimum_shortage_mm": 136.19679438446192,
+            "insufficient_in_this_path_length_model": true
+          }
+        }
+      },
+      {
+        "direction": "superior_plane_axis",
+        "distal_node": 10,
+        "bodice_seam_node": 97,
+        "neutral_material_path": 119.57895090588215,
+        "fixed_graph_inside_collar": true,
+        "actual_source_path_indices": [
+          7478,
+          5364,
+          5589,
+          5469,
+          5467,
+          5166,
+          5165,
+          5836,
+          5876,
+          5916,
+          6842,
+          6788
+        ],
+        "poses": {
+          "rest": {
+            "rigid_anchor_chord_mm": 104.52847859201316,
+            "old_anchor_chord_mm": 104.52847859201316,
+            "native_neutral_path_budget_mm": 119.57895090588215,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "lower": {
+            "rigid_anchor_chord_mm": 76.80600926758896,
+            "old_anchor_chord_mm": 101.42902904561365,
+            "native_neutral_path_budget_mm": 119.57895090588215,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "raised": {
+            "rigid_anchor_chord_mm": 65.03061445628836,
+            "old_anchor_chord_mm": 86.74470603567006,
+            "native_neutral_path_budget_mm": 119.57895090588215,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          }
+        }
+      },
+      {
+        "direction": "posterior_axis",
+        "distal_node": 25,
+        "bodice_seam_node": 13,
+        "neutral_material_path": 113.15442414540736,
+        "fixed_graph_inside_collar": true,
+        "actual_source_path_indices": [
+          7493,
+          5654,
+          5653,
+          5652,
+          5453,
+          5456,
+          5178,
+          5177,
+          5842,
+          5872,
+          5913
+        ],
+        "poses": {
+          "rest": {
+            "rigid_anchor_chord_mm": 94.74295335907776,
+            "old_anchor_chord_mm": 94.74295335907776,
+            "native_neutral_path_budget_mm": 113.15442414540736,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "lower": {
+            "rigid_anchor_chord_mm": 83.88410379681258,
+            "old_anchor_chord_mm": 97.29372258685571,
+            "native_neutral_path_budget_mm": 113.15442414540736,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "raised": {
+            "rigid_anchor_chord_mm": 202.11476506415568,
+            "old_anchor_chord_mm": 172.49724774858325,
+            "native_neutral_path_budget_mm": 113.15442414540736,
+            "minimum_shortage_mm": 88.96034091874832,
+            "insufficient_in_this_path_length_model": true
+          }
+        }
+      },
+      {
+        "direction": "inferior_plane_axis",
+        "distal_node": 51,
+        "bodice_seam_node": 40,
+        "neutral_material_path": 110.56707191909707,
+        "fixed_graph_inside_collar": true,
+        "actual_source_path_indices": [
+          7519,
+          4393,
+          4395,
+          5244,
+          5245,
+          5250,
+          5251,
+          5254,
+          5193,
+          5194,
+          5850,
+          5888,
+          5930,
+          7412,
+          7191
+        ],
+        "poses": {
+          "rest": {
+            "rigid_anchor_chord_mm": 8.231574095408414,
+            "old_anchor_chord_mm": 8.231574095408414,
+            "native_neutral_path_budget_mm": 110.56707191909707,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "lower": {
+            "rigid_anchor_chord_mm": 61.35258166016056,
+            "old_anchor_chord_mm": 55.9891924169064,
+            "native_neutral_path_budget_mm": 110.56707191909707,
+            "minimum_shortage_mm": 0,
+            "insufficient_in_this_path_length_model": false
+          },
+          "raised": {
+            "rigid_anchor_chord_mm": 243.55767731069943,
+            "old_anchor_chord_mm": 237.5845372350731,
+            "native_neutral_path_budget_mm": 110.56707191909707,
+            "minimum_shortage_mm": 132.99060539160234,
+            "insufficient_in_this_path_length_model": true
+          }
+        }
+      }
+    ],
+    "cross_axis_positive_vertical_component": 0.7004147681756797,
+    "no_added_material": true,
+    "no_new_panel_assembled": true,
+    "decision": "HOLD_BOUNDARY_NECESSARY_TEST_ONLY"
+  },
+  "visual": {
+    "sha256": "3054984530826586e2d730c99f91a264d28c53cf25930c17b2c4a6c4426796e5",
+    "width": 960,
+    "height": 758
+  },
+  "actual_exit": 0,
+  "no_panel_geometry": true,
+  "decision": "HOLD independent rigid seam contact + native directional path necessary conditions fail"
+}
