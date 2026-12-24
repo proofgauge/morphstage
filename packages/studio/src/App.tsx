@@ -2,7 +2,9 @@ import { Canvas } from '@react-three/fiber';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_SCENE, parseScene, sampleMorphs, sceneSkinHex, type SceneDocument } from './contract/scene';
 import { resolveHairControls, nativeStrandCount, nativeRenderAllowed, presetHairLength, HAIR_LENGTH_MIN_M, HAIR_LENGTH_MAX_M, type HairDetail } from './contract/hairControls';
-import type { HairPreviewCount } from './humanoid/Humanoid';
+import type { HairPreviewCount, FacialPreviewReport } from './humanoid/Humanoid';
+import { FACIAL_REGIONS, FACIAL_PROFILES, facialControlPatch, facialPreviewKey, inheritFacialFields, resolveFacialControls, type FacialControlFields, type FacialRegion, type FacialRegionControl } from './contract/facialControls';
+import { hasFacialPreviewPack } from './wardrobe/facialPreview';
 import { resetPlayback, tickPlayback } from './contract/playback';
 import { samplePlate, type PlateSample } from './lighting/plate';
 import { LIGHTING_LABELS, lightingForPreset } from './lighting/rig';
@@ -127,6 +129,8 @@ function cloneScene(scene: SceneDocument): SceneDocument {
 export default function App() {
   const [scene, setScene] = useState<SceneDocument>(() => cloneScene(PRESETS[0].scene));
   const [hairPreviewCount,setHairPreviewCount]=useState<HairPreviewCount|null>(null);
+  const [facialPack,setFacialPack]=useState<'loading'|'ready'|'missing'>('loading');
+  const [facialPreview,setFacialPreview]=useState<FacialPreviewReport|null>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [orbitEnabled, setOrbitEnabled] = useState(true);
@@ -145,7 +149,11 @@ export default function App() {
 
   useEffect(() => {
     let live = true;
-    void checkGnmReadiness(loadGnmAsset).then((state) => {
+    void checkGnmReadiness(async()=>{
+      const loaded=await loadGnmAsset();
+      if(live)setFacialPack(hasFacialPreviewPack(loaded)?'ready':'missing');
+      return loaded;
+    }).then((state) => {
       if (live) setAssetState(state);
     });
     return () => { live = false; };
@@ -154,6 +162,8 @@ export default function App() {
   const retryGnm = () => {
     if (assetState.phase !== 'error') return;
     setAssetState({ phase: 'loading' });
+    setFacialPack('loading');
+    setFacialPreview(null);
     setAssetAttempt((value) => value + 1);
   };
 
@@ -259,6 +269,16 @@ export default function App() {
   const updateScalp=(patch:Partial<SceneDocument['character']>)=>{
     setScene(prev=>({...prev,character:{...prev.character,...patch},
       characters:prev.characters?.map((member,i)=>i===0?{...member,...patch}:member)}));
+  };
+  const facialControls=resolveFacialControls(scene.character);
+  const shownFacialControls=resolveFacialControls(inheritFacialFields(scene.character,scene.characters?.[0]??{}));
+  const shownFaceReport=facialPreview?.key===facialPreviewKey(shownFacialControls)?facialPreview:null;
+  const faceEditable=assetReady&&facialPack==='ready'&&shownFacialControls.detail==='native_strands';
+  const updateFacial=(patch:FacialControlFields)=>{
+    setScene(prev=>({...prev,character:{...prev.character,...patch},characters:prev.characters?.map((member,i)=>i===0?{...member,...patch}:member)}));
+  };
+  const updateFacialRegion=(region:FacialRegion,patch:Partial<FacialRegionControl>)=>{
+    updateFacial(facialControlPatch(region,{...shownFacialControls.regions[region],...patch}));
   };
   const exportJson = () => {
     try { parseScene(scene); }
@@ -686,8 +706,9 @@ export default function App() {
             </select>
           </label>
           <label className="field">
-            Beard
+            Legacy beard preset (not semantic facial preview)
             <select
+              disabled={shownFacialControls.detail==='native_strands'}
               value={scene.character.beard ?? 'none'}
               onChange={(event) => setScene((prev) => ({ ...prev, character: { ...prev.character, beard: event.target.value } }))}
             >
@@ -712,6 +733,7 @@ export default function App() {
               <input
                 type="color"
                 value={scene.character.beard_color ?? '#1b1410'}
+                disabled={shownFacialControls.detail==='native_strands'}
                 onChange={(event) => setScene((prev) => ({ ...prev, character: { ...prev.character, beard_color: event.target.value } }))}
               />
             </label>
@@ -724,6 +746,44 @@ export default function App() {
               />
             </label>
           </div>
+          <h3>Semantic facial groom / 眉・顎ひげ・口ひげ</h3>
+          <label className="field">
+            Facial groom mode
+            <select value={shownFacialControls.detail} onChange={event=>updateFacial({facial_groom_detail:event.target.value==='native_strands'?'native_strands':'legacy'})}>
+              <option value="legacy">Legacy (unchanged)</option>
+              <option value="native_strands" disabled={!assetReady||facialPack!=='ready'||!nativeRenderAllowed(scene.render)}>Semantic facial preview (experimental)</option>
+            </select>
+          </label>
+          <p className="hint" role="status">
+            {!assetReady?'Body asset not ready; facial preview unavailable.':facialPack!=='ready'
+              ?'Unsupported: optional verified facial semantic pack missing. Re-export with --facial-groom-masks; no guessed or legacy stand-in geometry.'
+              :'Optional facial semantic pack loaded.'}
+            {' '}First shown character. Studio renders reduced source-bound guide ribbons, not native strands or collision-validated hair.
+            {' '}This isolated candidate does not wire offline facial rendering. Requested native counts are estimates from verified neutral area; GLB is body-only.
+          </p>
+          {shownFaceReport?.state==='unsupported'&&<p role="alert" className="asset-error">Facial preview unavailable: {shownFaceReport.reason}</p>}
+          {shownFaceReport?.state==='hidden'&&<p className="hint">Facial guide ribbons hidden in the selected anatomical/sculpture look.</p>}
+          {FACIAL_REGIONS.map(region=>{
+            const profile=FACIAL_PROFILES[region],control=shownFacialControls.regions[region];
+            return <fieldset key={region} disabled={!faceEditable}>
+              <legend>{profile.label}</legend>
+              <label className="field">
+                <span>Visible</span><input type="checkbox" checked={control.present} onChange={e=>updateFacialRegion(region,{present:e.target.checked})} />
+              </label>
+              <label className="field">
+                <span>Density: {Math.round(control.density*100)}%</span>
+                <input type="range" min={0} max={1} step={.01} value={control.density} disabled={!control.present} onChange={e=>updateFacialRegion(region,{density:Number(e.target.value)})}/>
+              </label>
+              <label className="field">
+                <span>Nominal length: {(control.length_m*1000).toFixed(1)} mm</span>
+                <input type="range" min={profile.minimum} max={profile.maximum} step={.0005} value={control.length_m} disabled={!control.present} onChange={e=>updateFacialRegion(region,{length_m:Number(e.target.value)})}/>
+              </label>
+              <label className="field">Color<input type="color" value={control.color} disabled={!control.present} onChange={e=>updateFacialRegion(region,{color:e.target.value})}/></label>
+              <p className="hint">{shownFaceReport?.state==='ready'||shownFaceReport?.state==='off'
+                ?`${shownFaceReport.counts[region]} rendered preview guides / ${shownFaceReport.requested[region]} estimated requested native strands`
+                :'Preview not measured or unsupported.'} Density zero removes the region.</p>
+            </fieldset>;
+          })}
           <div className="skin-row">
             {SKIN_PRESETS.map((skin) => (
               <button
@@ -772,6 +832,8 @@ export default function App() {
               hairDetail={scalpControls.detail}
               hairLengthM={scalpControls.lengthM}
               onHairPreviewCount={setHairPreviewCount}
+              facialControls={facialControls}
+              onFacialPreviewReport={setFacialPreview}
               beard={scene.character.beard ?? 'none'}
               beardColor={scene.character.beard_color ?? '#1b1410'}
               eyeColor={scene.character.eye_color ?? '#3d5c4a'}
