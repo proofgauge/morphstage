@@ -13,7 +13,7 @@ from .hold_gnm_transfer_diagnostic import _frames, split_stage_heading, _yaw_mat
 from .retarget_math_prototype import (RetargetError, validate_target_layout,
     decode_semantic_angles, support_contact_residual)
 from .constrained_retarget_prototype import (fit_leg_candidates, choose_continuous,
-    rotation_distance, TWIST_STEP_DEG, smooth_nonnegative_envelope)
+    rotation_distance, TWIST_STEP_DEG, smooth_nonnegative_envelope, axis_rotation, fit_observed_pitch)
 from .gnm_io import apply_morphs
 from .lbs import linear_blend_skin
 from .plant import foot_masks
@@ -141,6 +141,49 @@ def _support_goal(data,positions,side,mask):
     anchors=rigid[patch]+goal
     return goal,R,indices,tuple(map(int,patch)),anchors
 
+def _source_pitch_toe_pivot(data,asset,positions,side,mask,dt,fit_pitch=False):
+    """Use observed right sagittal pitch and one fixed actual toe pivot.
+
+    Source estimated toe horizontal median gives simulated contact station.
+    Target rigid neutral toes, no toe ROM/articulation. Fixed support point
+    chosen at first declared orientation by actual lowest vertex; must
+    already belong to toe-base semantic region. No later reassignment.
+    Source roll/yaw are not copied here; orientation deviations reported.
+    """
+    if side!="right":raise RetargetError("only observed right heel-off supported")
+    _,flat,indices,_,_=_support_goal(data,positions,side,mask)
+    lo,hi=data["lo"],data["hi"];source=data["world"][side+"_foot"][lo:hi+1]
+    rel=flat.T@source
+    pitch=np.arctan2(rel[:,2,1],rel[:,2,2])
+    if not np.isfinite(pitch).all() or np.min(pitch)<=0:
+        raise RetargetError("source interval lacks declared positive heel-off")
+    chosen=fit_observed_pitch(pitch,dt) if fit_pitch else pitch
+    foot_rot=np.array([flat@axis_rotation([1.,0.,0.],float(a)) for a in chosen])
+    foot=positions[indices]
+    ankle=data["bind"][data["tn"][side+"_foot"]]
+    rigid=(foot-ankle)@foot_rot[0].T
+    pivot=int(np.argmin(rigid[:,1]))
+    global_id=int(indices[pivot])
+    joint=data["tn"][side+"_toe_base"]
+    weight=float(asset["skin_weight"][global_id][asset["skin_index"][global_id]==joint].sum())
+    if weight<.8:raise RetargetError("first lowest target material point is not toe-base semantic")
+    toe=data["source_world"][lo:hi+1,data["names"]["RightSoleToe_Estimated"]]
+    anchor=np.median(toe,axis=0);anchor[1]=FLOOR
+    goal=anchor-np.einsum("nij,j->ni",foot_rot,foot[pivot]-ankle)
+    # Check true rigid sole envelope relative to fixed pivot, later actual
+    # weighted test remains decisive. No source-dependent pivot reselection.
+    rigid_min=[]
+    for r,g in zip(foot_rot,goal,strict=True):
+        rigid_min.append(float(np.min(((foot-ankle)@r.T+g)[:,1]-FLOOR)))
+    info={"measured_source_pitch_deg_range":np.rad2deg([pitch.min(),pitch.max()]).tolist(),
+          "pitch_fit_enabled":fit_pitch,"pitch_fit_max_source_deviation_deg":float(np.rad2deg(np.max(np.abs(chosen-pitch)))),
+          "pitch_fit_endpoints_unchanged":bool(np.array_equal(chosen[[0,-1]],pitch[[0,-1]])),
+          "fixed_pivot_toe_base_weight":weight,
+          "actual_rigid_sole_minimum_m_range":[min(rigid_min),max(rigid_min)],
+          "source_world_foot_orientation_deviation_max_deg":max(math.degrees(rotation_distance(a,b)) for a,b in zip(foot_rot,source,strict=True)),
+          "simulated_fixed_toe_pivot":True,"no_toe_articulation":True}
+    return goal,foot_rot,indices,(pivot,),anchor[None],info
+
 def _fit_sequences(data,rom,anchor,foot_r,lifts,dt):
     lo,hi=data["lo"],data["hi"]
     tn=data["tn"];bind=data["bind"];roots=data["root"];pelvis=data["pelvis"];side=data["side"]
@@ -152,7 +195,7 @@ def _fit_sequences(data,rom,anchor,foot_r,lifts,dt):
         for n,i in enumerate(range(lo,hi+1)):
             worldh=roots[i]+pelvis[i]@(h-bind[tn["hips"]])
             if s==side:
-                worlda,worldr=anchor.copy(),foot_r
+                worlda,worldr=(anchor[n].copy(),foot_r[n]) if anchor.ndim==2 else (anchor.copy(),foot_r)
             else:
                 worlda=data["source_world"][i,data["names"][s.capitalize()+"Foot"]].copy()
                 worldr=data["world"][s+"_foot"][i]
@@ -215,6 +258,17 @@ def _measure_weighted(data,asset,sequences,masks,patch,anchor_points,dt):
             "correctives":{k:v[src_ids] for k,v in asset["correctives"].items()}}
     local_masks={s:masks[s][src_ids] for s in SIDES}
     traces=[];floors={s:[] for s in SIDES};material=[];ankle_paths={s:[] for s in SIDES}
+    # A fixed pivot is only a point; independently report actual near-floor
+    # triangle area, not physical force/contact area or a moving anchor.
+    tri=np.asarray(asset["indices"]).reshape(-1,3)
+    foot_tri=tri[np.all(masks[side][tri],axis=1)]
+    remap=np.full(len(asset["positions"]),-1,dtype=np.int64)
+    remap[src_ids]=np.arange(len(src_ids))
+    near_tri=remap[foot_tri]
+    toe_idx=tn[side+"_toe_base"]
+    toe_w=np.sum(asset["skin_weight"][src_ids]*(asset["skin_index"][src_ids]==toe_idx),axis=1)
+    sem_toe=np.all(toe_w[near_tri]>=.8,axis=1)
+    near_area=[];near_toe_area=[];near_triangle_count=[]
     max_bone_error=0.
     for n,i in enumerate(range(lo,hi+1)):
         wp,wr,cor=_partial_pose_frame(data,asset,sequences,n,i)
@@ -228,6 +282,11 @@ def _measure_weighted(data,asset,sequences,masks,patch,anchor_points,dt):
         sk=linear_blend_skin(rest,asset["joint_bind"],asset["skin_index"][src_ids],
                             asset["skin_weight"][src_ids],wp.astype(np.float32),wr.astype(np.float32))
         if not np.isfinite(sk).all():raise RetargetError("nonfinite actual weighted foot")
+        fm=sk[near_tri].astype(np.float64)
+        near=np.all(np.abs(fm[:,:,1]-FLOOR)<=.004,axis=1)
+        areas=.5*np.linalg.norm(np.cross(fm[:,1]-fm[:,0],fm[:,2]-fm[:,0]),axis=1)
+        near_area.append(float(areas[near].sum()));near_toe_area.append(float(areas[near&sem_toe].sum()))
+        near_triangle_count.append(int(np.sum(near)))
         measured=sk[local_masks[side]]
         residual=support_contact_residual(measured,patch,anchor_points,FLOOR)
         traces.append(residual)
@@ -249,12 +308,23 @@ def _measure_weighted(data,asset,sequences,masks,patch,anchor_points,dt):
     swing="right" if side=="left" else "left"
     source_ankle=data["source_world"][lo:hi+1,data["names"][swing.capitalize()+"Foot"]]
     ankle=np.array(ankle_paths[swing])
+    source_stance=data["source_world"][lo:hi+1,data["names"][side.capitalize()+"Foot"]]
+    stance_path=np.array(ankle_paths[side])
     def derivative_max(x,order):return float(np.linalg.norm(np.diff(x,n=order,axis=0),axis=1).max()/dt**order)
     metrics={"material_anchor_max_euclidean_m":max_eucl,
              "material_anchor_max_horizontal_m":patch_dx,"material_anchor_max_vertical_m":patch_dy,
              "material_patch_slip_max_m_s":slip,"lowest_fixed_point_gap_abs_m":lowest_gap,
              "actual_floor_range_m":{s:[min(floors[s]),max(floors[s])] for s in SIDES},
              "bone_length_max_error_m":max_bone_error,
+             "actual_near_floor_surface_band_m":.004,
+             "actual_near_floor_surface_area_m2_range":[min(near_area),max(near_area)],
+             "actual_near_floor_toe_semantic_area_m2_range":[min(near_toe_area),max(near_toe_area)],
+             "actual_near_floor_triangle_count_range":[min(near_triangle_count),max(near_triangle_count)],
+             "source_stance_ankle_deviation_max_m":float(np.linalg.norm(stance_path-source_stance,axis=1).max()),
+             "source_stance_ankle_speed_max_m_s":derivative_max(source_stance,1),
+             "target_stance_ankle_speed_max_m_s":derivative_max(stance_path,1),
+             "source_stance_ankle_third_difference_max_m_s3":derivative_max(source_stance,3),
+             "target_stance_ankle_third_difference_max_m_s3":derivative_max(stance_path,3),
              "source_swing_ankle_deviation_max_m":float(np.linalg.norm(ankle-source_ankle,axis=1).max()),
              "source_swing_ankle_speed_max_m_s":derivative_max(source_ankle,1),
              "target_swing_ankle_speed_max_m_s":derivative_max(ankle,1),
@@ -283,7 +353,7 @@ def update_vertical_goals(lifts,floor_residual,stance):
         result[s]=new if s==stance else np.maximum(0.,new)
     return result
 
-def diagnose_constrained_hold(clip,asset,support_side="left",frame_callback=None):
+def diagnose_constrained_hold(clip,asset,support_side="left",frame_callback=None,support_mode="flat"):
     """Scalar report. Optional local callback only after partial numeric pass.
 
     Callback gets (source frame index, relative seconds, exact posed joints,
@@ -305,11 +375,16 @@ def diagnose_constrained_hold(clip,asset,support_side="left",frame_callback=None
     roots=data["root"];pelvis=data["pelvis"];dt=clip.frame_time_s
     positions=asset["positions"].astype(np.float64)
     masks=dict(zip(SIDES,foot_masks(positions),strict=True))
-    anchor,foot_r,_,patch,anchor_points=_support_goal(data,positions,side,masks[side])
+    support_info={}
+    if support_mode=="flat":
+        anchor,foot_r,_,patch,anchor_points=_support_goal(data,positions,side,masks[side])
+    elif support_mode in ("observed_right_pitch","fitted_right_pitch"):
+        anchor,foot_r,_,patch,anchor_points,support_info=_source_pitch_toe_pivot(data,asset,positions,side,masks[side],dt,support_mode=="fitted_right_pitch")
+    else:raise RetargetError("unknown diagnostic support hypothesis")
     count=hi-lo+1
     result={"source_sha256":clip.sha256,"source_interval":[lo,hi],"frames":count,"span_s":(count-1)*dt,
         "source_cycle":[first,last],"cycle_span_s":(last-first)*dt,
-        "source_reference_samples_unchanged":True,"source_reference_flat_support_is_simulated":True,
+        "source_reference_samples_unchanged":True,"source_reference_flat_support_is_simulated":support_mode=="flat","source_reference_support_is_simulated":True,"support_hypothesis":support_mode,"support_details":support_info,
         "support_side":side,"fixed_toe_neutral_no_toe_ROM":True,
         "target_pos_scale_m_per_native":data["scale"],"pelvis_path_fixed":True,
         "source_cycle_displacement_m":float(np.linalg.norm(roots[last,[0,2]]-roots[first,[0,2]])),
@@ -369,6 +444,7 @@ def diagnose_constrained_hold(clip,asset,support_side="left",frame_callback=None
             # Additional continuity comparison only, not a gait acceptance
             # gate. Retains previous existing numerical contact limits.
             record["swing_ankle_jerk_relative_to_source"]=met["target_swing_ankle_third_difference_max_m_s3"]/met["source_swing_ankle_third_difference_max_m_s3"]
+            record["stance_ankle_jerk_relative_to_source"]=met["target_stance_ankle_third_difference_max_m_s3"]/met["source_stance_ankle_third_difference_max_m_s3"]
             if all(met["partial_gates"].values()):
                 break
             if n<2:
@@ -377,13 +453,15 @@ def diagnose_constrained_hold(clip,asset,support_side="left",frame_callback=None
         result["smooth_comparison"]={"time_scale_s":.05,"rounds":sm,
             "partial_numeric_gate_pass":bool(sm[-1].get("actual_weighted_contact") and
                 all(sm[-1]["actual_weighted_contact"]["partial_gates"].values())),
-            "source_relative_jerk_guard_1_15":bool(sm[-1].get("swing_ankle_jerk_relative_to_source",math.inf)<=1.15)}
+            "source_relative_jerk_guard_1_15":bool(sm[-1].get("swing_ankle_jerk_relative_to_source",math.inf)<=1.15),
+            "stance_source_relative_jerk_guard_1_15":bool(sm[-1].get("stance_ankle_jerk_relative_to_source",math.inf)<=1.15)}
     # Rendering is separately caller-controlled and only available for the
     # exact smoothed limited pass. Never hand failed/pointwise poses to it.
     result["local_partial_frame_callback_emitted"]=False
     sm_gate=result.get("smooth_comparison",{})
     if (frame_callback is not None and sm_gate.get("partial_numeric_gate_pass")
-            and sm_gate.get("source_relative_jerk_guard_1_15")):
+            and sm_gate.get("source_relative_jerk_guard_1_15")
+            and sm_gate.get("stance_source_relative_jerk_guard_1_15")):
         for n,i in enumerate(range(lo,hi+1)):
             wp,wr,cor=_partial_pose_frame(data,asset,seq,n,i)
             # Read-only copies match the float32 LBS measurement inputs.
