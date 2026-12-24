@@ -16,9 +16,13 @@ parser.add_argument("--candidate", type=int, default=138, help="Symmetric offici
 parser.add_argument("--scale", type=float, default=1.0, help="Explicit diagnostic amplitude; rejects a coefficient outside ±3")
 parser.add_argument("--actor", choices=("athletic", "neutral", "tall", "highmuscle", "heavy", "aged", "face65"), default="athletic")
 parser.add_argument("--phase", type=float, nargs="+", default=[0., .25, .5, .75, 1.])
+parser.add_argument("--gaze-yaw", type=float, default=None, help="Fixed diagnostic eye yaw in degrees; recompute actor/pose")
+parser.add_argument("--gaze-flex", type=float, default=None, help="Fixed diagnostic eye flex in degrees; recompute actor/pose")
 parser.add_argument("--dense-rays", action="store_true", help="Use unaccelerated diagnostic reference")
 parser.add_argument("--verify-rays", action="store_true", help="Compare indexed rays with dense reference (adds CPU cost)")
 args = parser.parse_args()
+if any(v is not None and (not np.isfinite(v) or abs(v) > 8) for v in (args.gaze_yaw, args.gaze_flex)):
+    raise SystemExit("Fixed diagnostic eye angles must be finite and within ±8 degrees")
 if not 96 <= args.candidate < 192 or not np.isfinite(args.scale) or args.scale <= 0.0:
     raise SystemExit("Use a symmetric semantic prior and positive finite amplitude")
 if not all(np.isfinite(w) and 0.0 <= w <= 1.0 for w in args.phase):
@@ -71,7 +75,15 @@ states = {"athletic": {}, "neutral": {}, "tall": {"height": 1., "limb_length": 1
           "aged": {"age": .7}, "face65": {"face_depth": .65, "brow_depth": .65, "nose_projection": .65}}
 ch["morphs"] = {} if args.actor == "neutral" else {**ch["morphs"], **states[args.actor]}
 anim={**scene['animation'],'clip':'idle','posture':ch.get('posture'),'gait':ch.get('gait'),'pose':ch.get('pose')}
-pose=evaluate_animation(anim,0.);j,r,_,corr=solve_pose(a,pose);assert corr['blink']==0; rest=apply_morphs(a,ch['morphs'],corr)
+pose=evaluate_animation(anim,0.)
+for name in ("left_eye", "right_eye"):
+ if args.gaze_yaw is not None:pose.joint(name).yaw=args.gaze_yaw
+ if args.gaze_flex is not None:pose.joint(name).flex=args.gaze_flex
+j,r,local,corr=solve_pose(a,pose)
+if args.gaze_yaw is not None or args.gaze_flex is not None:
+ print("FIXED_GAZE",args.gaze_yaw,args.gaze_flex, [(name,local[a["manifest"]["jointNames"].index(name)].tolist()) for name in ("left_eye","right_eye")],flush=True)
+assert corr['blink']==0
+rest=apply_morphs(a,ch['morphs'],corr)
 def body(g):return linear_blend_skin(g,a['joint_bind'],a['skin_index'],a['skin_weight'],j,r)
 base=body(rest)
 prior=semantic_sampler.ExpressionSampler.from_custom_file(args.decoder)
