@@ -58,7 +58,7 @@ right-knee triangle crossings observed in earlier studies.
 
 Independent numeric ring oracle (not an asset): two differing actor
 rotations squeeze a synthetic mixed ring's old edge lengths by up to
-10.257305 mm; the rigid-row test leaves only 0.00001335 mm area-free
+10.257305 mm; the rigid-row test leaves only 0.00001335 mm circumferential
 ring-edge error at float32 precision. Equal rotations retain exact
 old coordinates. This verifies geometry math, not cloth contact.
 
@@ -82,10 +82,36 @@ pair and a changed belt position remain. This is not a collision
 gain; no original thresholds were adjusted. Even this small upper
 geometry difference cannot be accepted on the current solver.
 
+All four full contact snapshots are now complete:
+
+| Frame | Body <8-mm original-fixed→trial | New pairs | Strict crossings original-fixed→trial | New pairs | Model result |
+|---|---:|---:|---:|---:|---|
+| 0 | 304→304 | 0 | 90→90 | 0 | exact no-op, no gain |
+| 2 | 212→210 | 30 | 80→80 | 20 | new self crossing and belt change |
+| 13 | 279→279 | 0 | 92→92 | 0 | no contact gain, belt changed |
+| 20 | 337→337 | 0 | 85→85 | 0 | no contact gain, belt and strain regressed |
+
+All four evaluated body arrays, bind/joints, corrected rest, wind
+force/hair/beard and the neutral chiton reference remain exactly
+unchanged. Three non-no-op samples nevertheless change the existing
+belt’s final resolved position. At frame20 the global log-edge p95
+increases by 0.000065106. A belt overwrite or a different allowed
+strain would hide the result, and neither was performed.
+
+**HOLD, no eligible physical collision gain in any sampled pose.**
+Even the small upper-ring geometry improvement does not address the
+actual hip-only leg/knee material transport; later contacts can be
+sensitive even to a sub-millimetre upper difference. The previous
+fixed identity lower reference remains an independent requirement,
+not an accepted full garment. The more substantial next physical
+problem is simultaneous finite-body/layer/self contact with fixed
+material graph and stable waist attachment; no dynamics is implied
+by substituting one skinning rotation.
+
 The ordered transport evidence is separate from full collision:
 all 25 prepose body/skin inputs and material row comparisons were
 actually evaluated; this does not assert full finite contacts for
-25 poses. The selected contact snapshots usе unchanged full
+25 poses. The selected contact snapshots use unchanged full
 garment resolution. Endpoint pair queries do not certify CCD
 or all solid-containment cases.
 
@@ -94,6 +120,16 @@ python tools/probe_chiton_rigid_row_bind.py --mode oracle
 python tools/probe_chiton_rigid_row_bind.py --mode transport --accelerated-nearest
 python tools/probe_chiton_rigid_row_bind.py --mode contact --accelerated-nearest
 ```
+
+The final saved numerical oracle was rerun independently and produced
+identical statistics.
+
+Kavan et al., [Geometric Skinning with Approximate Dual Quaternion
+Blending](https://dcgi.fel.cvut.cz/home/zara/papers/KavanEtAll-TOG08.pdf#page=1)
+(ACM TOG 2008; read 2026-12-25 JST), motivates distinguishing
+rotation blending artifacts from physical deformation. This experiment
+uses a per-ring polar rotation, not their dual-quaternion method or
+cloth-contact certification. No third-party code was copied.
 
 Existing authorized local GNM, CPU, existing optional diagnostic
 nearest accelerator. No new package, asset export, TS/runtime
