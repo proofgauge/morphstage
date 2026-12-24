@@ -161,7 +161,7 @@ def solve_world_feet(plan, time_s, legs, bind, *, desired_root_y=-.015, floor=FL
              for side in SIDES}
     for iteration in range(MAX_ITERATIONS+1):
         root,joints,rotations,flex,interval=_solve(legs,bind,route_sample,commands,ankles,desired_root_y)
-        correction,metrics={},{}
+        correction,metrics,patch_positions={},{},{}
         for side in SIDES:
             g,c=legs[side],commands[side]
             # Exactly existing LBS (only the unchanged actual foot source
@@ -183,6 +183,7 @@ def solve_world_feet(plan, time_s, legs, bind, *, desired_root_y=-.015, floor=FL
             correction[side]=delta
             patch=g["sole_patch"]
             residual=points[patch]-ideal[patch]
+            patch_positions[side]=points[patch].copy()
             metrics[side]={"state":c["state"],"active_source":int(g["ids"][index]),
                            "min_floor_gap_m":float(actual[1]-floor),
                            "active_target_residual_m":float(np.linalg.norm(delta)),
@@ -199,7 +200,8 @@ def solve_world_feet(plan, time_s, legs, bind, *, desired_root_y=-.015, floor=FL
                 raise RuntimeError("World root left authored route")
             return {"root":root,"joints":joints,"rotations":rotations,"state":state,"commands":commands,
                     "metrics":metrics,"iterations":iteration,"residual_m":error,
-                    "root_y_interval_m":interval,"root_y_hint_m":desired_root_y}
+                    "root_y_interval_m":interval,"root_y_hint_m":desired_root_y,
+                    "source_patch_positions":patch_positions}
         if iteration<MAX_ITERATIONS:
             for side in SIDES:
                 ankles[side]+=correction[side]
