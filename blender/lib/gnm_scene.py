@@ -6,8 +6,8 @@ import numpy as np
 
 from .character import cast_members, evaluate_character
 from .looks import LOOKS, canonical_look
-from .materials import hex_to_rgb, principled
-from .eye_materials import eye_material_indices, srgb_linear
+from .materials import hex_to_rgb, photoreal_skin_material, principled, srgb_linear
+from .eye_materials import eye_material_indices
 from .stage import STAGE_LOOK, resolve_stage
 from .wardrobe import FABRICS
 
@@ -188,21 +188,28 @@ class GnmScene:
         wet_skin = evaluated.get("wet_skin") or {}
         wet_hair = evaluated.get("wet_hair") or {}
         wet_fabric = evaluated.get("wet_fabric") or {}
-        skin_mat = _skin_material(colors["skin"], self.look)
         tag = member_id
-        if self.look == "sculpture_marble":
-            skin_mat = principled(f"MS_Marble_{tag}", "#e6e1d6", 0.38, 0.02, 0.08)
-        elif self.look == "sculpture_bronze":
-            skin_mat = principled(f"MS_Bronze_{tag}", "#6e7a62", 0.42, 0.78, 0.0)
-        elif self.look != "ecorche" and wet_skin:
-            skin_mat = principled(
-                f"MS_Skin_{tag}",
-                colors["skin"],
+        if self.look == "photoreal":
+            skin_mat = photoreal_skin_material(
+                f"MS_Skin_{tag}", colors["skin"],
                 float(wet_skin.get("roughness", 0.42)),
-                0.0,
-                0.18,
                 float(wet_skin.get("clearcoat", 0.0)),
             )
+        else:
+            skin_mat = _skin_material(colors["skin"], self.look)
+            if self.look == "sculpture_marble":
+                skin_mat = principled(f"MS_Marble_{tag}", "#e6e1d6", 0.38, 0.02, 0.08)
+            elif self.look == "sculpture_bronze":
+                skin_mat = principled(f"MS_Bronze_{tag}", "#6e7a62", 0.42, 0.78, 0.0)
+            elif self.look != "ecorche" and wet_skin:
+                skin_mat = principled(
+                    f"MS_Skin_{tag}",
+                    colors["skin"],
+                    float(wet_skin.get("roughness", 0.42)),
+                    0.0,
+                    0.18,
+                    float(wet_skin.get("clearcoat", 0.0)),
+                )
         eye_mat = principled(f"MS_Eye_{tag}", "#f4f1ea", 0.18, 0.0, 0.05)
         iris_mat = principled(f"MS_Iris_{tag}", colors["iris"], 0.22, 0.0, 0.0)
         cornea_mat = principled(f"MS_Cornea_{tag}", "#dfe7ef", 0.04, 0.0, 0.0)
