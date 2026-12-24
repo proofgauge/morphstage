@@ -1,0 +1,496 @@
+{
+  "parent": "b33712c8facedd6fec6c865a086f899a95612d4a",
+  "fixture_parent": "1d9715286ccc6c89738317504c4fd61198ae0312",
+  "actual_exit": 0,
+  "controls_exit": 0,
+  "controls": {
+    "phase": "controls",
+    "strict_interior_positive": true,
+    "point_distance_only_false_clear": true,
+    "boundary": true,
+    "coplanar": true,
+    "near_coplanar_unresolved": true,
+    "coordinate_precision_unresolved": true,
+    "duplicate": true,
+    "shared_edge_separate": true,
+    "degenerate": true,
+    "gap_deficit_band_separate": true,
+    "brute_cross_pairs": 340,
+    "brute_self_pairs": 360,
+    "permutation": true
+  },
+  "actual": {
+    "fixture": "fixed 1d97152 actual athletic overhead, three source edge incident faces",
+    "skin_faces": 63496,
+    "top_faces": 14674,
+    "selected_face_ids": [
+      4508,
+      5706,
+      7091,
+      11840,
+      13039,
+      14429
+    ],
+    "source_edge_ids": [
+      [
+        11118,
+        11776
+      ],
+      [
+        11118,
+        11119
+      ],
+      [
+        12768,
+        12770
+      ]
+    ],
+    "legacy_body_layer": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "no_mutation": true,
+    "source_corrective_sha256": "3cf75840ac7c0e52a9cd3843dab18d85bf152b7c4d7f8b45f4eca5d371757f8a",
+    "pre_projection": {
+      "body": {
+        "checked_pairs": 323,
+        "broadphase_s": 0.051510110999515746,
+        "narrowphase_s": 1.9833899779987405,
+        "oracle": {
+          "brute_pairs": 323,
+          "missing": 0,
+          "extra": 0,
+          "seconds": 0.11707338499763864
+        },
+        "contact_counts": {
+          "separated": 311,
+          "strict_interior_cross": 12
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 211,
+          "deficit": 112
+        },
+        "topology_counts": {
+          "unrelated": 323
+        },
+        "strict_primitive_witnesses": 24,
+        "boundary_primitive_witnesses": 0,
+        "scope_faces": 6,
+        "other_faces": 63496,
+        "clearance_m": 0.008,
+        "band_m": 0.00001,
+        "signed_inside_outside": false,
+        "continuous_time": false,
+        "physical_pass": false
+      },
+      "previous_body_comparison": {
+        "previous_strict": 12,
+        "current_strict": 12,
+        "previous_only": 0,
+        "current_only": 0,
+        "previous_deficit": 112,
+        "current_deficit": 112,
+        "previous_probe_seconds": 1.7539690129997325
+      },
+      "self": {
+        "checked_pairs": 163,
+        "broadphase_s": 0.13914062599724275,
+        "narrowphase_s": 1.4141951220008195,
+        "oracle": {
+          "brute_pairs": 163,
+          "missing": 0,
+          "extra": 0,
+          "seconds": 0.012819752999348566
+        },
+        "contact_counts": {
+          "separated": 93,
+          "boundary_contact_or_near": 63,
+          "strict_interior_cross": 7
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 93,
+          "unresolved_contact": 70
+        },
+        "topology_counts": {
+          "unrelated": 100,
+          "shared_vertex_unresolved": 48,
+          "shared_edge_expected_contact": 15
+        },
+        "strict_primitive_witnesses": 14,
+        "boundary_primitive_witnesses": 312,
+        "scope_faces": 6,
+        "other_faces": 14674,
+        "clearance_m": 0,
+        "band_m": 0.00001,
+        "signed_inside_outside": false,
+        "continuous_time": false,
+        "physical_pass": false
+      },
+      "bottom": {
+        "checked_pairs": 0,
+        "broadphase_s": 0.00738943900068989,
+        "narrowphase_s": 5.710026016458869e-7,
+        "oracle": {
+          "brute_pairs": 0,
+          "missing": 0,
+          "extra": 0,
+          "seconds": 0.006530061997182202
+        },
+        "contact_counts": {},
+        "clearance_counts": {},
+        "topology_counts": {},
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "scope_faces": 6,
+        "other_faces": 3400,
+        "clearance_m": 0.006,
+        "band_m": 0.00001,
+        "signed_inside_outside": false,
+        "continuous_time": false,
+        "physical_pass": false
+      },
+      "body_strict_witness_pairs": [
+        [
+          4508,
+          13069
+        ],
+        [
+          4508,
+          13071
+        ],
+        [
+          4508,
+          44813
+        ],
+        [
+          4508,
+          44815
+        ],
+        [
+          4508,
+          44817
+        ],
+        [
+          4508,
+          44819
+        ],
+        [
+          11840,
+          13065
+        ],
+        [
+          11840,
+          13069
+        ],
+        [
+          11840,
+          44813
+        ],
+        [
+          11840,
+          44815
+        ],
+        [
+          11840,
+          44817
+        ],
+        [
+          11840,
+          44819
+        ]
+      ]
+    },
+    "legacy_final": {
+      "body": {
+        "checked_pairs": 517,
+        "broadphase_s": 0.17178775199863594,
+        "narrowphase_s": 5.0504184489982435,
+        "oracle": {
+          "brute_pairs": 517,
+          "missing": 0,
+          "extra": 0,
+          "seconds": 0.14529709899943555
+        },
+        "contact_counts": {
+          "separated": 489,
+          "strict_interior_cross": 28
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 343,
+          "deficit": 174
+        },
+        "topology_counts": {
+          "unrelated": 517
+        },
+        "strict_primitive_witnesses": 56,
+        "boundary_primitive_witnesses": 0,
+        "scope_faces": 6,
+        "other_faces": 63496,
+        "clearance_m": 0.008,
+        "band_m": 0.00001,
+        "signed_inside_outside": false,
+        "continuous_time": false,
+        "physical_pass": false
+      },
+      "previous_body_comparison": {
+        "previous_strict": 28,
+        "current_strict": 28,
+        "previous_only": 0,
+        "current_only": 0,
+        "previous_deficit": 174,
+        "current_deficit": 174,
+        "previous_probe_seconds": 2.110517417000665
+      },
+      "self": {
+        "checked_pairs": 239,
+        "broadphase_s": 0.019629618000180926,
+        "narrowphase_s": 2.6224241169984452,
+        "oracle": {
+          "brute_pairs": 239,
+          "missing": 0,
+          "extra": 0,
+          "seconds": 0.04800172400064184
+        },
+        "contact_counts": {
+          "separated": 172,
+          "boundary_contact_or_near": 63,
+          "strict_interior_cross": 4
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 172,
+          "unresolved_contact": 67
+        },
+        "topology_counts": {
+          "unrelated": 176,
+          "shared_vertex_unresolved": 48,
+          "shared_edge_expected_contact": 15
+        },
+        "strict_primitive_witnesses": 8,
+        "boundary_primitive_witnesses": 312,
+        "scope_faces": 6,
+        "other_faces": 14674,
+        "clearance_m": 0,
+        "band_m": 0.00001,
+        "signed_inside_outside": false,
+        "continuous_time": false,
+        "physical_pass": false
+      },
+      "bottom": {
+        "checked_pairs": 0,
+        "broadphase_s": 0.001771623999957228,
+        "narrowphase_s": 4.90999809699133e-7,
+        "oracle": {
+          "brute_pairs": 0,
+          "missing": 0,
+          "extra": 0,
+          "seconds": 0.0023573110011056997
+        },
+        "contact_counts": {},
+        "clearance_counts": {},
+        "topology_counts": {},
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "scope_faces": 6,
+        "other_faces": 3400,
+        "clearance_m": 0.006,
+        "band_m": 0.00001,
+        "signed_inside_outside": false,
+        "continuous_time": false,
+        "physical_pass": false
+      },
+      "body_strict_witness_pairs": [
+        [
+          4508,
+          10739
+        ],
+        [
+          4508,
+          13067
+        ],
+        [
+          4508,
+          13069
+        ],
+        [
+          4508,
+          13071
+        ],
+        [
+          4508,
+          42487
+        ],
+        [
+          4508,
+          44810
+        ],
+        [
+          4508,
+          44815
+        ],
+        [
+          4508,
+          44817
+        ],
+        [
+          4508,
+          44819
+        ],
+        [
+          5706,
+          10422
+        ],
+        [
+          5706,
+          42170
+        ],
+        [
+          7091,
+          10414
+        ],
+        [
+          7091,
+          11475
+        ],
+        [
+          7091,
+          43223
+        ],
+        [
+          7091,
+          43358
+        ],
+        [
+          11840,
+          10806
+        ],
+        [
+          11840,
+          13061
+        ],
+        [
+          11840,
+          13063
+        ],
+        [
+          11840,
+          13065
+        ],
+        [
+          11840,
+          42487
+        ],
+        [
+          11840,
+          42494
+        ],
+        [
+          11840,
+          44809
+        ],
+        [
+          11840,
+          44810
+        ],
+        [
+          11840,
+          44811
+        ],
+        [
+          11840,
+          44813
+        ],
+        [
+          11840,
+          44817
+        ],
+        [
+          13039,
+          42170
+        ],
+        [
+          14429,
+          10414
+        ]
+      ]
+    },
+    "body_delta": {
+      "strict": {
+        "old": 12,
+        "new": 28,
+        "introduced": 20,
+        "removed": 4
+      },
+      "deficit": {
+        "old": 112,
+        "new": 174,
+        "introduced": 110,
+        "removed": 48
+      },
+      "unresolved": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0,
+        "removed": 0
+      },
+      "unrelated_strict": {
+        "old": 12,
+        "new": 28,
+        "introduced": 20,
+        "removed": 4
+      }
+    },
+    "self_delta": {
+      "strict": {
+        "old": 7,
+        "new": 4,
+        "introduced": 1,
+        "removed": 4
+      },
+      "deficit": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0,
+        "removed": 0
+      },
+      "unresolved": {
+        "old": 7,
+        "new": 4,
+        "introduced": 1,
+        "removed": 4
+      },
+      "unrelated_strict": {
+        "old": 7,
+        "new": 4,
+        "introduced": 1,
+        "removed": 4
+      }
+    },
+    "bottom_delta": {
+      "strict": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0,
+        "removed": 0
+      },
+      "deficit": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0,
+        "removed": 0
+      },
+      "unresolved": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0,
+        "removed": 0
+      },
+      "unrelated_strict": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0,
+        "removed": 0
+      }
+    },
+    "decision": "HOLD_DIAGNOSTIC_ONLY_NOT_PHYSICAL_PASS"
+  }
+}
