@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .gnm_io import apply_morphs, load_gnm_asset
+from .gnm_io import apply_joint_morphs, apply_morphs, load_gnm_asset
 from .lbs import linear_blend_skin, recompute_normals, skin_normals
 from .motion import evaluate_animation, solve_pose
 from .orient import apply_orient_and_plant, orient_points
@@ -62,9 +62,10 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     animation["gait"] = character.get("gait")
     animation["pose"] = character.get("pose")
     pose = evaluate_animation(animation, time, motion_root=_repo_root())
-    joints, rots, _local, correctives = solve_pose(asset, pose)
+    bind = apply_joint_morphs(asset, morphs)
+    joints, rots, _local, correctives = solve_pose(asset, pose, bind)
     rest = apply_morphs(asset, morphs, correctives)
-    body = linear_blend_skin(rest, asset["joint_bind"], asset["skin_index"], asset["skin_weight"], joints, rots)
+    body = linear_blend_skin(rest, bind, asset["skin_index"], asset["skin_weight"], joints, rots)
     normals = recompute_normals(body, asset["indices"])
 
     wardrobe = resolve_wardrobe(character)
@@ -94,8 +95,8 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     force = force * damp
 
     layers = []
-    for layer in build_wardrobe(asset, rest, wardrobe):
-        posed = skin_layer(layer, asset["joint_bind"], joints, rots)
+    for layer in build_wardrobe(asset, rest, wardrobe, bind_joints=bind):
+        posed = skin_layer(layer, bind, joints, rots)
         skinned = posed
         if layer["name"] in {"staff", "cane", "cane_crook"}:
             hand_name = "left_hand" if wardrobe.get("cane_hand") == "left" else "right_hand"
@@ -118,7 +119,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
             return verts
         skin_i = asset["skin_index"][sources]
         skin_w = asset["skin_weight"][sources]
-        return linear_blend_skin(verts, asset["joint_bind"], skin_i, skin_w, joints, rots)
+        return linear_blend_skin(verts, bind, skin_i, skin_w, joints, rots)
 
     placement = character.get("placement")
     hair = apply_wind_to_cards(skin_cards(hv, hs), force, time, wind["turbulence"], 1.0) if hv.shape[0] else hv
@@ -161,6 +162,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
         "body": body,
         "normals": normals,
         "rest": rest,
+        "bind_joints": bind,
         "joints": joints,
         "rotations": rots,
         "pose": pose,

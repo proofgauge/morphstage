@@ -23,7 +23,11 @@ indices and named POSITION deltas. However, its single mesh node has no
 `skin` reference, no `skins` array, no joint hierarchy, and no inverse bind
 matrix accessor. The joint indices and weights are copied data, not a usable
 skin in this file. The separate `body.bin` / `body.json` and `rig.json` runtime
-pack drives Morphstage's own deformation. The
+pack drives Morphstage's own deformation. An optional complete `jointMorphs`
+endpoint table carries official identity-specific bind deltas in that pack,
+not a connected GLB skin. Re-export the verified source pack to enable it;
+legacy packs retain the fixed neutral bind. This does not change the neutral
+GLB or the Studio static body export. The
 [Khronos glTF specification, skins](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#skins)
 defines the references needed to connect a skin; the
 [reference validator's warning](https://github.com/KhronosGroup/glTF-Validator/blob/main/ISSUES.md)

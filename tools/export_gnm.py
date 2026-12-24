@@ -662,8 +662,18 @@ def export(
     anatomy = classify_anatomy(model, basis, normals)
 
     morph_deltas = {}
+    joint_morph_deltas = {}
+    # The official identity basis moves skeleton pivots as well as the skin.
+    # Derive both endpoints with the same identity vector, not a guessed scale.
+    joint_basis = np.asarray(model.joint_positions_bind_pose(np.zeros(model.identity_dim, np.float32)), dtype=np.float32)
+    if not np.array_equal(joint_basis, np.asarray(model.template_joint_positions, dtype=np.float32)):
+        raise ValueError("GNM neutral joint identity basis does not match the template")
     for name in MORPH_NAMES:
         ident, expr = morph_identity(model, name, 1.0)
+        end_joints = np.asarray(model.joint_positions_bind_pose(ident), dtype=np.float32)
+        if end_joints.shape != joint_basis.shape or not np.isfinite(end_joints).all():
+            raise ValueError(f"Invalid official bind joint endpoint for {name}")
+        joint_morph_deltas[name] = (end_joints - joint_basis).astype(np.float32)
         posed = _eval(model, identity=ident, expression=expr)
         state = dict(zero)
         state[name] = 1.0
@@ -720,6 +730,10 @@ def export(
     arrays["mask_tongue"] = _group(model, "tongue").astype(np.uint8)
     arrays["mask_iris"] = _group(model, "irises").astype(np.uint8)
     arrays["mask_head"] = _group(model, "head").astype(np.uint8)
+    # Append the optional extension after all existing chunks. Old offsets,
+    # geometry deltas, mask meanings and the neutral GLB remain unchanged.
+    for name, delta in joint_morph_deltas.items():
+        arrays[f"joint_morph_{name}"] = delta
 
     chunks = write_bin(out_dir / "body.bin", arrays)
     triangles_by_part = {}
@@ -751,6 +765,7 @@ def export(
         "jointCount": int(model.num_joints),
         "jointNames": [str(n) for n in model.joint_names],
         "morphs": MORPH_NAMES,
+        "jointMorphs": MORPH_NAMES,
         "correctives": POSE_CORRECTIVES,
         "anatomy": ANATOMY_CHANNELS,
         "chunks": chunks,

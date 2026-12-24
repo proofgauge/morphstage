@@ -20,7 +20,7 @@ def _smooth01(value: float) -> float:
     return u * u * (3.0 - 2.0 * u)
 
 
-def build_chiton_lower(asset: dict, positions: np.ndarray, hem_y: float, drape: float, offset: float):
+def build_chiton_lower(asset: dict, positions: np.ndarray, hem_y: float, drape: float, offset: float, *, bind_joints: np.ndarray | None = None):
     """An open-top, open-hem single cloth surface with hips/spine support.
 
     No per-leg shell, no copied body triangles, no body replacement. The
@@ -29,7 +29,8 @@ def build_chiton_lower(asset: dict, positions: np.ndarray, hem_y: float, drape: 
     """
     names = asset["manifest"]["jointNames"]
     hips, spine = names.index("hips"), names.index("spine_1")
-    hip = np.asarray(asset["joint_bind"][hips], dtype=np.float64)
+    neutral_hip = np.asarray(asset["joint_bind"][hips], dtype=np.float64)
+    hip = neutral_hip if bind_joints is None else np.asarray(bind_joints[hips], dtype=np.float64)
     bind = np.asarray(asset["positions"], dtype=np.float64)
     morphed = np.asarray(positions, dtype=np.float64)
     if morphed.shape != bind.shape:
@@ -64,7 +65,7 @@ def build_chiton_lower(asset: dict, positions: np.ndarray, hem_y: float, drape: 
             selected = delta <= float(delta.min()) + band
         return projections[selected].max(axis=0)
 
-    hip_mask = np.abs(bind_y - hip[1]) <= SPEC["hip_bind_halfspan_m"]
+    hip_mask = np.abs(bind_y - neutral_hip[1]) <= SPEC["hip_bind_halfspan_m"]
     knee_y = [float(asset["joint_bind"][names.index(name), 1]) for name in ("left_knee", "right_knee")]
     knee_mask = np.minimum(np.abs(bind_y - knee_y[0]), np.abs(bind_y - knee_y[1])) <= SPEC["knee_bind_halfspan_m"]
     if not np.any(hip_mask) or not np.any(knee_mask):

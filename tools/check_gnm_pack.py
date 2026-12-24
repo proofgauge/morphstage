@@ -197,6 +197,10 @@ def check_pack(
             required.update({prefix + name: ("float32", shape) for name in expected_groups[group]})
         for mask in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head"):
             required["mask_" + mask] = ("uint8", [vertices])
+        if "jointMorphs" in manifest:
+            if manifest["jointMorphs"] != list(expected_groups["morphs"]):
+                errors.append(f"{directory}: jointMorphs must match the fixed morph names/order")
+            required.update({f"joint_morph_{name}": ("float32", [joints, 3]) for name in expected_groups["morphs"]})
         for name, expected in required.items():
             if chunks.get(name) != expected:
                 errors.append(f"{directory}: missing or wrong dtype/shape for {name}")

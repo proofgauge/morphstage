@@ -12,6 +12,7 @@ export interface GnmManifest {
   jointCount: number;
   jointNames: string[];
   morphs: string[];
+  jointMorphs?: string[];
   correctives: string[];
   anatomy: string[];
   chunks: Record<string, ChunkSpec>;
@@ -27,6 +28,7 @@ export interface GnmAsset {
   skinIndex: Uint16Array;
   skinWeight: Float32Array;
   jointBind: Float32Array;
+  jointMorphs?: Record<string, Float32Array>;
   jointParent: Int16Array;
   morphs: Record<string, Float32Array>;
   correctives: Record<string, Float32Array>;
@@ -150,6 +152,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
 
   const morphs: Record<string, Float32Array> = {};
   for (const name of manifest.morphs) morphs[name] = f32(body, manifest.chunks[`morph_${name}`], [v, 3]);
+  const jointMorphs = readJointMorphs(manifest, body, j);
   const correctives: Record<string, Float32Array> = {};
   for (const name of manifest.correctives) correctives[name] = f32(body, manifest.chunks[`corr_${name}`], [v, 3]);
   const anatomy: Record<string, Float32Array> = {};
@@ -172,6 +175,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
     skinIndex,
     skinWeight,
     jointBind,
+    jointMorphs,
     jointParent,
     morphs,
     correctives,
@@ -189,27 +193,57 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
   };
 }
 
+// Optional extension is all-or-none, not a silent partial rig.
+export function readJointMorphs(manifest: GnmManifest, body: ArrayBuffer, joints: number): Record<string, Float32Array> {
+  const present = Object.keys(manifest.chunks).filter(name => name.startsWith('joint_morph_'));
+  if (!Object.prototype.hasOwnProperty.call(manifest, 'jointMorphs')) {
+    if (present.length) throw new Error('Undeclared joint morph chunks.');
+    return {};
+  }
+  const names = manifest.jointMorphs;
+  if (!Array.isArray(names) || names.length !== manifest.morphs.length
+    || names.some((name, i) => name !== manifest.morphs[i])
+    || present.length !== names.length
+    || names.some(name => !Object.prototype.hasOwnProperty.call(manifest.chunks, `joint_morph_${name}`))) {
+    throw new Error('Incomplete or incompatible joint morph endpoint table.');
+  }
+  const result: Record<string, Float32Array> = {};
+  for (const name of names) result[name] = f32(body, manifest.chunks[`joint_morph_${name}`], [joints, 3]);
+  return result;
+}
+
+const BIPOLAR_MORPHS = new Set([
+  'face_depth', 'brow_depth', 'nose_projection', 'cheek_prominence', 'jaw_sharpness',
+  'chest_volume', 'bust_size', 'pectoral_definition', 'ribcage_width', 'waist_hip_ratio',
+]);
+
+function morphWeight(name: string, morphs: Record<string, number>): number {
+  const bipolar = BIPOLAR_MORPHS.has(name);
+  const raw = morphs[name] ?? (bipolar ? 0.5 : 0);
+  return bipolar ? (raw - 0.5) * 2 : raw;
+}
+
+/** Same identity-weight convention as skin morphs, never pose correctives. */
+export function applyJointMorphs(asset: GnmAsset, morphs: Record<string, number>): Float32Array {
+  const bind = asset.jointBind.slice();
+  for (const [name, delta] of Object.entries(asset.jointMorphs ?? {})) {
+    const weight = morphWeight(name, morphs);
+    if (!weight) continue;
+    // Match NumPy float32 multiply then add, rather than double/fused arithmetic.
+    const w = Math.fround(weight);
+    for (let i = 0; i < bind.length; i += 1) bind[i] += Math.fround(delta[i] * w);
+  }
+  return bind;
+}
+
 export function applyMorphs(
   asset: GnmAsset,
   morphs: Record<string, number>,
   extras: Record<string, number>,
 ): Float32Array {
   const out = asset.positions.slice();
-  const bipolar = new Set([
-    'face_depth',
-    'brow_depth',
-    'nose_projection',
-    'cheek_prominence',
-    'jaw_sharpness',
-    'chest_volume',
-    'bust_size',
-    'pectoral_definition',
-    'ribcage_width',
-    'waist_hip_ratio',
-  ]);
   for (const [name, delta] of Object.entries(asset.morphs)) {
-    const raw = morphs[name] ?? (bipolar.has(name) ? 0.5 : 0);
-    const w = bipolar.has(name) ? (raw - 0.5) * 2 : raw;
+    const w = morphWeight(name, morphs);
     if (!w) continue;
     for (let i = 0; i < out.length; i += 1) out[i] += delta[i] * w;
   }
