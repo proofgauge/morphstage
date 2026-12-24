@@ -111,7 +111,7 @@ def _range(x):
 
 def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=False,
                                zero_twist_branch=False, selection_observer=None,
-                               visual_observer=None, visual_ticks=()):
+                               visual_observer=None, visual_ticks=(), rest_arm_pose=None):
     if (type(reachable_height) is not bool or type(zero_twist_branch) is not bool or
             (zero_twist_branch and not reachable_height)):
         raise ValueError('declare the original height or one fixed analytic twist branch')
@@ -132,6 +132,11 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
     layout=validate_target_layout(asset["rig"])
     if set(layout.missing_rom)!={"left_toe_base","right_toe_base"}:
         raise RetargetError("unexpected toe ROM metadata")
+    if rest_arm_pose is not None:
+        from .authored_rest_arm_probe import validate_rest_arm_pose
+        rest_arm_scope=validate_rest_arm_pose(asset,rest_arm_pose)[-1]
+        if not (reachable_height and zero_twist_branch):
+            raise ValueError("rest-arm research requires unchanged reachable-height zero-twist baseline")
     route,plan,times=one_step_plan()
     bind=asset["joint_bind"].astype(np.float64); positions=apply_morphs(asset,{})
     tn={s:i for i,s in enumerate(asset["rig"]["jointNames"])}
@@ -174,7 +179,7 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
         "root_y_jerk_peak_m_s3":_derivative(roots[:,[1]],3),
         "root_peak_speed_m_s":_derivative(roots,1),"root_third_difference_m_s3":_derivative(roots,3),
         "root_acceleration_discontinuity":True,
-        "swing_lift_m":LIFT,"upper_body_neutral":True,
+        "swing_lift_m":LIFT,"upper_body_neutral":rest_arm_pose is None,
         "toe_ROM_unknown_neutral_only":True,"sides":{}}
     for s in SIDES:
         h,k,f=[bind[tn[s+"_"+j]] for j in ("leg","knee","foot")]
@@ -235,6 +240,10 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
                 unexpected_neutral_rom.append(name)
     report["other_neutral_rated_ROM_rejections"]=unexpected_neutral_rom
     report["other_neutral_rated_ROM_method"]="identity with explicit SIGN and zero in each stored range"
+    if rest_arm_pose is not None:
+        report["other_neutral_rated_ROM_method"]="neutral other rated joints; explicit arm/elbow semantic-ROM roundtrip separately validated"
+        report["rest_arm_static_reference_research"]=True
+        report["rest_arm_scope"]=rest_arm_scope
     global_low={s:int(np.flatnonzero(masks[s])[refs[s][0]]) for s in SIDES}
     correction_range={s:[] for s in SIDES}
     correction_formula_error={s:[] for s in SIDES}
@@ -249,6 +258,9 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
     root_patch_outside_count=0; root_patch_outside_max=0.
     for i in range(len(times)):
         wp,wr,cor=_partial_pose_frame(data,asset,seq,i,i)
+        if rest_arm_pose is not None:
+            from .authored_rest_arm_probe import apply_rest_arm_pose
+            wp,wr,cor=apply_rest_arm_pose(asset,rest_arm_pose,wp,wr,cor)
         if i in selected:
             visual_observer(i,float(times[i]),wp.copy(),wr.copy(),dict(cor))
         for a,b in pairs:
