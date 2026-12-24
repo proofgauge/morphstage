@@ -77,7 +77,14 @@ describe('continuous lower chiton independent section oracle', () => {
     expect(old.positions[0]).toBeCloseTo(.18 + .02 + spec.overlap_ease_m, 6);
     const hemStart = (old.positions.length / 3 - spec.segments) * 3;
     expect(old.positions[hemStart]).toBeCloseTo(.20 + .02 + spec.overlap_ease_m + spec.hem_extra_ease_m, 6);
-    expect([...old.indices.slice(0, 6)]).toEqual([0, spec.segments, 1, 1, spec.segments, spec.segments + 1]);
+    expect([...old.indices.slice(0, 6)]).toEqual([0, 1, spec.segments, 1, spec.segments + 1, spec.segments]);
+    // The convex unpleated numeric fixture has outward-facing winding.
+    for (let i = 0; i < old.indices.length; i += 3) {
+      const [a, b, c] = [old.indices[i], old.indices[i + 1], old.indices[i + 2]].map(vi => old.positions.slice(3 * vi, 3 * vi + 3));
+      const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const nx = ab[1] * ac[2] - ab[2] * ac[1], nz = ab[0] * ac[1] - ab[1] * ac[0];
+      expect(nx * (a[0] + b[0] + c[0]) + nz * (a[2] + b[2] + c[2])).toBeGreaterThan(0);
+    }
 
     const wide = asset.morphedPositions.slice();
     for (let i = 0; i < wide.length; i += 3) wide[i] *= 1.2;
