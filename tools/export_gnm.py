@@ -700,7 +700,7 @@ def eye_bind_endpoints(model) -> np.ndarray:
 
 def export(
     out_dir: Path, weights: Path = DEFAULT_WEIGHTS, *, license_file: Path | None = None,
-    eye_pivots: bool = False,
+    eye_pivots: bool = False, eye_optical_boundary: bool = False,
 ) -> None:
     # Verify an explicitly supplied license before model evaluation or writes.
     license_bytes = select_export_license(license_file)
@@ -780,7 +780,6 @@ def export(
 
     if eye_pivots:
         arrays["eyeBindDeltas"] = eye_bind_endpoints(model)
-    chunks = write_bin(out_dir / "body.bin", arrays)
     triangles_by_part = {}
     tris = triangles.reshape(-1, 3)
     masks = {
@@ -795,6 +794,15 @@ def export(
         triangles_by_part[part] = tris[sel].reshape(-1).astype(np.uint32)
         print(f"part {part}: {int(sel.sum())} tris")
 
+    if eye_optical_boundary:
+        sys.path.insert(0, str(ROOT))
+        from blender.lib.eye_optics import DIRS, ANGLES, SPEC, calibrate_eye_optics
+        optical = calibrate_eye_optics(arrays["positions"],
+            {key:arrays["mask_"+key] for key in SPEC["maskOrder"]},
+            triangles_by_part, BODY_V4_SHA256)
+        arrays[DIRS] = optical["directions"]
+        arrays[ANGLES] = optical["angles"]
+    chunks = write_bin(out_dir / "body.bin", arrays)
     part_arrays = {f"idx_{k}": v for k, v in triangles_by_part.items()}
     part_chunks = write_bin(out_dir / "parts.bin", part_arrays)
 
@@ -878,9 +886,12 @@ def main() -> None:
                         help="Exact LICENSE from the pinned official GNM source checkout")
     parser.add_argument("--eye-pivots", action="store_true",
                         help="Append only the two leaf eye bind endpoints per morph (candidate)")
+    parser.add_argument("--eye-optical-boundary", action="store_true",
+                        help="Append verified continuous pupil/iris boundary coordinates (research)")
     args = parser.parse_args()
     out = Path(args.out)
-    export(out, args.weights, license_file=args.license_file, eye_pivots=args.eye_pivots)
+    export(out, args.weights, license_file=args.license_file, eye_pivots=args.eye_pivots,
+           eye_optical_boundary=args.eye_optical_boundary)
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", LICENSE_NAME):
         shutil.copy2(out / name, STUDIO_DIR / name)

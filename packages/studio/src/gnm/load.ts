@@ -1,3 +1,5 @@
+import { EYE_OPTICS_SPEC, EYE_OPTICS_DIRS, EYE_OPTICS_ANGLES, validateEyeOptics, type EyeOptics } from './eyeOptics.ts';
+
 export interface ChunkSpec {
   offset: number;
   bytes: number;
@@ -7,6 +9,7 @@ export interface ChunkSpec {
 
 export interface GnmManifest {
   schema: string;
+  sourceWeightsSha256?: string;
   vertexCount: number;
   triangleCount: number;
   jointCount: number;
@@ -27,6 +30,7 @@ export interface GnmAsset {
   skinIndex: Uint16Array;
   skinWeight: Float32Array;
   jointBind: Float32Array;
+  eyeOptics?: EyeOptics;
   eyeBind?: { ids: [number, number]; deltas: Float32Array; neutral: Float32Array };
   jointParent: Int16Array;
   morphs: Record<string, Float32Array>;
@@ -207,8 +211,15 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
     }
     eyeBind = { ids, neutral: jointBind, deltas: f32(body, manifest.chunks.eyeBindDeltas, [manifest.morphs.length, 2, 3]) };
   }
+  let eyeOptics: EyeOptics | undefined;
+  if ([EYE_OPTICS_DIRS,EYE_OPTICS_ANGLES].some(k=>Object.prototype.hasOwnProperty.call(manifest.chunks,k))) {
+    eyeOptics=await validateEyeOptics(
+      f32(body,manifest.chunks[EYE_OPTICS_DIRS],[EYE_OPTICS_SPEC.eyeCount,3]),
+      f32(body,manifest.chunks[EYE_OPTICS_ANGLES],[2]),masks,partMeshes,manifest.sourceWeightsSha256);
+  }
   return {
     manifest,
+    ...(eyeOptics ? {eyeOptics} : {}),
     eyeBind,
     positions,
     normals,

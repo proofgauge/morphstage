@@ -9,6 +9,7 @@ from .looks import LOOKS, canonical_look
 from .materials import hex_to_rgb, photoreal_skin_material, principled, srgb_linear, update_photoreal_skin_material
 from .skin_reflectance import bind_skin_attributes
 from .eye_materials import eye_material_indices
+from .eye_optical_material import install_continuous_eye_material
 from .stage import STAGE_LOOK, resolve_stage
 from .wardrobe import FABRICS
 from .fabric_reflectance import TEXTILES, configure_textile_bsdf
@@ -264,6 +265,8 @@ class GnmScene:
             labels = eye_material_indices(_part_indices(asset, "eye"), asset["masks"]["iris"], asset["masks"].get("pupil"))
             for poly, label in zip(eye_object.data.polygons, labels, strict=True):
                 poly.material_index = int(label)
+            if asset.get("eye_optics") is not None:
+                install_continuous_eye_material(eye_object, asset)
         self.objects[self._prefix(member_id, "eye")] = eye_object
         self.objects[self._prefix(member_id, "cornea")] = _make_mesh(f"MS_Cornea_{tag}", body, _part_indices(asset, "cornea"), cornea_mat)
         self.objects[self._prefix(member_id, "teeth")] = _make_mesh(f"MS_Teeth_{tag}", body, _part_indices(asset, "teeth"), teeth_mat)

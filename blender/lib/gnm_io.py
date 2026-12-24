@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .eye_optics import DIRS, ANGLES, SPEC as EYE_OPTICS_SPEC, validate_eye_optics
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GNM_DIR = REPO_ROOT / "assets" / "gnm"
 
@@ -147,6 +149,13 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
                 if not used.any() or np.any(used & ~ocular):
                     raise ValueError("Eye pivot weights must only affect ocular geometry")
             eye_bind = (eye_ids, check("eyeBindDeltas", "float32", (len(morphs), 2, 3)), joint_bind)
+        eye_optics = None
+        if DIRS in chunks or ANGLES in chunks:
+            count = EYE_OPTICS_SPEC["eyeCount"]
+            eye_optics = validate_eye_optics(
+                check(DIRS, "float32", (count,3)), check(ANGLES, "float32", (2,)),
+                {key:check("mask_"+key,"uint8",(vertices,)) for key in EYE_OPTICS_SPEC["maskOrder"]},
+                parts, manifest.get("sourceWeightsSha256"))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         raise ValueError(
             "Invalid or incomplete GNM runtime pack. "
@@ -163,6 +172,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
         "skin_weight": skin_weight,
         "joint_bind": joint_bind,
         "eye_bind": eye_bind,
+        **({"eye_optics":eye_optics} if eye_optics is not None else {}),
         "joint_parent": joint_parent,
         "bone_orient": bone_orient,
         "morphs": morphs,

@@ -3,6 +3,8 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { actorEyeAsset, applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
 import { eyeMaterialGroups } from '../gnm/eyeMaterials';
+import { expandedEyeDirections } from '../gnm/eyeOptics';
+import { makeEyeOpticalMaterial } from '../gnm/eyeOpticalMaterial';
 import { skinSurface } from '../gnm/skinReflectance';
 import { forwardKinematics, linearBlendSkin, recomputeNormals, skinNormals } from '../gnm/lbs';
 import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLocal, type GaitState, type JointOverrides, type PostureState } from '../motion/engine';
@@ -113,7 +115,8 @@ export function Humanoid(props: HumanoidProps) {
     if (!asset) return null;
     const skinGeo = geometryFrom(asset.positions, asset.parts.skin, asset.normals, look === 'ecorche' ? anatomy ?? undefined : undefined);
     const eyeOptical = look === 'photoreal';
-    const groups = eyeOptical ? eyeMaterialGroups(asset.parts.eye, asset.masks.iris, asset.masks.pupil) : null;
+    const optical = eyeOptical ? asset.eyeOptics : undefined;
+    const groups = eyeOptical && !optical ? eyeMaterialGroups(asset.parts.eye, asset.masks.iris, asset.masks.pupil) : null;
     const eyeGeo = geometryFrom(asset.positions, groups?.indices ?? asset.parts.eye, asset.normals);
     if (groups) {
       let offset = 0;
@@ -122,11 +125,15 @@ export function Humanoid(props: HumanoidProps) {
         offset += count;
       });
     }
-    const irisMat = new THREE.MeshStandardMaterial({ color: props.eyeColor, roughness: eyeOptical ? 0.22 : 0.2 });
-    const eyeMat = groups ? [
-      new THREE.MeshStandardMaterial({ color: '#f4f1ea', roughness: 0.18 }), irisMat,
-      new THREE.MeshStandardMaterial({ color: '#050505', roughness: 0.28 }),
-    ] : irisMat;
+    if (optical) eyeGeo.setAttribute('msEyeOptical', new THREE.BufferAttribute(
+      expandedEyeDirections(optical,asset.masks.eye),3));
+    const eyeMat = optical ? makeEyeOpticalMaterial(optical,props.eyeColor) : (() => {
+      const irisMat = new THREE.MeshStandardMaterial({ color: props.eyeColor, roughness: eyeOptical ? 0.22 : 0.2 });
+      return groups ? [
+        new THREE.MeshStandardMaterial({ color: '#f4f1ea', roughness: 0.18 }), irisMat,
+        new THREE.MeshStandardMaterial({ color: '#050505', roughness: 0.28 }),
+      ] : irisMat;
+    })();
     return {
       skin: new THREE.Mesh(skinGeo, new THREE.MeshPhysicalMaterial({ color: props.skinHex, ...(look === 'photoreal' ? skinSurface(0) : { roughness: 0.42, clearcoat: 0.08 }) })),
       eye: new THREE.Mesh(eyeGeo, eyeMat),

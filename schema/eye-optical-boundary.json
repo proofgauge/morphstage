@@ -1,0 +1,15 @@
+{
+  "sourceWeightsSha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "vertexCount": 37105,
+  "eyeCount": 770,
+  "maskOrder": [
+    "eye",
+    "cornea",
+    "iris",
+    "pupil"
+  ],
+  "maskSha256": "c33846d28269f76f2c1fcc5a0e55a0808a9431e2761efc4b659e23603891bd9a",
+  "transitionDegrees": 0.08,
+  "unitTolerance": 2e-07,
+  "midpointToleranceDegrees": 0.0001
+}

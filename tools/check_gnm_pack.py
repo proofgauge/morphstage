@@ -13,6 +13,7 @@ import hashlib
 import json
 import math
 import struct
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -216,6 +217,32 @@ def check_pack(
         has_pupil = isinstance(manifest.get("chunks"), dict) and "mask_pupil" in manifest["chunks"]
         if has_pupil:
             required["mask_pupil"] = ("uint8", [vertices])
+        optical_names = ("eyeOpticalDirs", "eyeOpticalAngles")
+        raw_chunks = manifest.get("chunks")
+        has_optics = isinstance(raw_chunks,dict) and any(name in raw_chunks for name in optical_names)
+        if has_optics:
+            required.update({"eyeOpticalDirs":("float32",[770,3]), "eyeOpticalAngles":("float32",[2])})
+            try:
+                sys.path.insert(0,str(ROOT))
+                import numpy as np
+                from blender.lib.eye_optics import SPEC, validate_eye_optics
+                def read(name, filename, table, layout, dtype):
+                    if table.get(name)!=layout:
+                        raise ValueError(f"Invalid optical chunk {name}")
+                    spec=manifest["chunks" if filename=="body.bin" else "parts"][name]
+                    with (directory/filename).open("rb") as stream:
+                        stream.seek(spec["offset"]);data=stream.read(spec["bytes"])
+                    return np.frombuffer(data,dtype=dtype).reshape(layout[1])
+                masks={key:read("mask_"+key,"body.bin",chunks,("uint8",[vertices]),"u1")
+                       for key in SPEC["maskOrder"]}
+                subparts={key[4:]:read(key,"parts.bin",parts,("uint32",[count]),"<u4")
+                          for key,count in expected_part_indices.items()}
+                validate_eye_optics(
+                    read("eyeOpticalDirs","body.bin",chunks,required["eyeOpticalDirs"],"<f4"),
+                    read("eyeOpticalAngles","body.bin",chunks,required["eyeOpticalAngles"],"<f4"),
+                    masks,subparts,claimed_digest)
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                errors.append(f"{directory}: invalid optional optical boundary: {exc}")
         for name, expected in required.items():
             if chunks.get(name) != expected:
                 errors.append(f"{directory}: missing or wrong dtype/shape for {name}")
