@@ -56,3 +56,30 @@ used by animation, combine fixed wind and relative velocity in consistent
 coordinates, and feed fabric-specific mass/bend/damping to persistent
 time-stepped cloth/contacts. This local static contact experiment neither
 implements a route nor claims physical simulated flutter.
+
+## First local simultaneous-repair outcome (not accepted)
+
+The read-only analytical row oracle met the independent intersection
+(.006,.0045,0), with approximately 6.14e-9 m linear residual. Contradictory
+rows retained .012 m infeasibility; they were not classified as success.
+
+The later-shape lab bd97aae with the exact aa121-derived force repeated
+eleven initial pokes, zero body errors. The existing solver took 466.08 s;
+the isolated local repair took 55.60 s. It selected a 12-vertex patch. One
+half-step of at most 4 mm reduced the positive old-gate residual merit
+.0025220 -> .0023854 m and worst positive layer error .00108076 ->
+.00105002 m, but left eleven pokes. The bounded solver then found no
+improving admissible step and returned the original array byte-identically.
+No final raster/coverage pass was attempted, and there is no acceptance.
+This was a local diagnostic using the later geometry with the fixed
+AA121 force, not execution of the complete branch CI or a production
+runtime change.
+
+Retain the exact failed candidate rather than increasing a movement or
+strain allowance. A next hypothesis is to project signed edge-length
+constraints together with the contact rows rather than only rejecting
+strain afterward. Preserve actual already-valid local clearance when
+linearizing neighbouring nonoffending rows, while targeting nominal
+clearance for offending contacts and rechecking all unchanged full-panel
+oracles. The current result does not establish that this correction is
+feasible, nor that the deterministic wind can be adopted.
