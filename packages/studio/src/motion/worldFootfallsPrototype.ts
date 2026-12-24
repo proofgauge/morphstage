@@ -16,7 +16,7 @@ const EPS = 1e-8, TAU = 2 * Math.PI, MAX_PRIMITIVES = 512, MAX_EVENTS = 4096, MA
 const DEFAULTS = { min_step_m: .25, max_step_m: .65, preferred_step_m: .5,
   lateral_m: .10, min_swing_s: .14, max_swing_s: .8, double_support_s: .04,
   swing_fraction: .75, max_swing_reach_m: 1.45, max_stance_span_m: .9,
-  max_root_reach_m: .95, max_foot_yaw_rad: 1.2, pivot_yaw_rad: .9, foot_margin_m: .05 };
+  max_root_reach_m: .95, max_foot_yaw_rad: 1.2, pivot_yaw_rad: .9, foot_margin_m: .05, max_walk_speed_mps: 2 };
 type Config = typeof DEFAULTS & { foot_corridor_m: number };
 export type FootfallSettings = Partial<typeof DEFAULTS> & { foot_corridor_m: number; mode?: string; lead_foot?: Side };
 type Feet = Record<Side, SoleReference>;
@@ -30,14 +30,14 @@ const other = (side: Side): Side => side === 'left' ? 'right' : 'left';
 const xzDistance = (a: Vec, b: Vec) => Math.hypot(a[0]-b[0],a[2]-b[2]);
 function config(settings: FootfallSettings): [Config,Side] {
   if (!settings || typeof settings!=='object' || !('foot_corridor_m' in settings)) throw new FootfallPlanError('An explicit world foot corridor is required');
-  if ((settings.mode??'walk')!=='walk') throw new FootfallPlanError('Run flight is a separate unsupported contact contract');
+  if ((('mode' in settings)?settings.mode:'walk')!=='walk') throw new FootfallPlanError('Run flight is a separate unsupported contact contract');
   const out: Config={...DEFAULTS,foot_corridor_m:settings.foot_corridor_m};
   for (const key of Object.keys(DEFAULTS) as (keyof typeof DEFAULTS)[]) if(key in settings) out[key]=settings[key]!;
   for(const [key,v] of Object.entries(out)) if(typeof v!=='number'||!Number.isFinite(v)||v<=0) throw new FootfallPlanError('Invalid '+key);
   if(!(out.min_step_m<=out.preferred_step_m&&out.preferred_step_m<=out.max_step_m))throw new FootfallPlanError('Invalid step interval');
   if(out.min_swing_s>out.max_swing_s||out.swing_fraction>1)throw new FootfallPlanError('Invalid swing interval');
   if(out.foot_corridor_m<=out.foot_margin_m)throw new FootfallPlanError('No room for foot margin');
-  const lead=settings.lead_foot??'left';
+  const lead=('lead_foot' in settings)?settings.lead_foot:'left';
   if(lead!=='left'&&lead!=='right')throw new FootfallPlanError('Invalid lead foot');
   return [out,lead];
 }
@@ -92,6 +92,8 @@ export class WorldFootfallPlan {
     if(!(route instanceof RouteTrajectory)||route.primitives.length>MAX_PRIMITIVES)throw new FootfallPlanError('Expected bounded ordered route prototype');
     this.route=route;
     const [c,lead]=config(settings);this.settings=c;
+    const peak=Math.max(...route.timeline.filter(e=>e.state==='move').map(e=>Math.max(e.v0,e.v0+e.a*(e.t1-e.t0))));
+    if(peak>c.max_walk_speed_mps+EPS)throw new FootfallPlanError('Route exceeds configured walk speed; explicit flight contract required');
     const deviation=Math.max(0,...route.corners.map(q=>q.deviation_m));
     if(deviation+c.lateral_m+c.foot_margin_m>c.foot_corridor_m+EPS)throw new FootfallPlanError('Insufficient explicit corridor for the lateral sole references');
     if(2*c.lateral_m>c.max_stance_span_m+EPS)throw new FootfallPlanError('Initial stance is too wide');
