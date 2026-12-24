@@ -15,7 +15,7 @@ English: [README.md](README.md)
 同じ JSON（`morphstage.scene.v1`）が次の両方を駆動します。
 
 1. **Web 3D Studio**（`packages/studio`）— GNM Body のモーフ、腰・胸椎・骨盤・左右の膝、跛行と杖歩行、無衣装の解剖人体と古典ドレープを含む衣装、教会美術を含む画風、カメラ、照明、風、雨、タイムライン、JSON 入出力、静的人体 GLB 書き出し
-2. **Blender ヘッドレスレンダラ**（`blender/morphstage_render.py`）— 同じ GNM キャラクターによる Cycles CPU の連番 PNG / MP4、GLB / FBX
+2. **Blender ヘッドレスレンダラ**（`blender/morphstage_render.py`）— 同じ GNM キャラクターによる Cycles CPU の連番 PNG / MP4、シーンの初期姿勢の GLB / FBX
 
 人体メッシュは Google GNM Body（Apache-2.0）を使う設計です。pickle を使わずに書き出します。衣装・髪・杖・ステッキはモーフ後のバインドメッシュ上で生成し、解剖学リグでスキニングします。配布リポジトリに実体のあるバイナリメッシュは含まれないため、ローカルで生成するまでは人物を描画できません。
 
@@ -36,7 +36,7 @@ blender -b -P blender/morphstage_render.py -- presets/church_fresco.json --out o
 必要なら Studio を再起動・再ビルドし、画面の **Retry GNM load** で再試行できます。
 
 メッシュ読込に失敗してもレシピのパラメータ編集、JSON 入出力はできます。人物プレビューや再生と GLB 出力は必要な素材が揃うまで無効です。ブラウザの **Export body GLB** は現時点では静的なモーフ後の人体メッシュのみをダウンロード要求する機能で、衣装・リグ・アニメーション・舞台全体を含みません。
-実際の書き出し先はブラウザ側で確認してください。作品品質や各制作工程の実素材検証は別途必要です。
+実際の書き出し先はブラウザ側で確認してください。ランタイムの `gnm_body.glb` はモーフターゲット付きの中立人体メッシュで、glTF のスケルトンは未接続です。ベイクはこの GLB とライセンスのコピーで、姿勢・リグ・衣装・動作を焼き込む処理ではありません。Blender の GLB / FBX は初期姿勢のシーンを書き出します。詳細と残る相互運用検証は [GLB 書き出しの仕様](docs/glb-export.md) を参照してください。
 
 [実物資料の観察と受入条件](docs/studio-quality.md)を参照してください。
 
