@@ -1,0 +1,441 @@
+{
+  "version": 1,
+  "description": "Synthetic civilian street-like local XZ metre fixtures; not actual map or human animation",
+  "cases": [
+    {
+      "id": "straight_sidewalk",
+      "spec": {
+        "version": "morphstage.civil_world_route.v1",
+        "coordinate_space": "local_xz_m",
+        "mode": "walk",
+        "waypoints": [
+          {
+            "x": 125,
+            "z": -48,
+            "speed_mps": 1.2
+          },
+          {
+            "x": 125,
+            "z": -44
+          }
+        ],
+        "foot_corridor_m": 0.4,
+        "route_settings": {
+          "accel_mps2": 1,
+          "decel_mps2": 1,
+          "yaw_rate_rad_s": 1.5,
+          "lateral_accel_mps2": 1.5
+        },
+        "sample_times_s": [
+          0,
+          0.35,
+          1,
+          2,
+          1,
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "pivot_count": 0,
+        "total_steps": 8
+      }
+    },
+    {
+      "id": "right_angle_pivot",
+      "spec": {
+        "version": "morphstage.civil_world_route.v1",
+        "coordinate_space": "local_xz_m",
+        "mode": "walk",
+        "waypoints": [
+          {
+            "x": 32,
+            "z": 71,
+            "speed_mps": 1.2
+          },
+          {
+            "x": 32,
+            "z": 73,
+            "speed_mps": 1.2
+          },
+          {
+            "x": 34,
+            "z": 73
+          }
+        ],
+        "foot_corridor_m": 0.4,
+        "route_settings": {
+          "accel_mps2": 1,
+          "decel_mps2": 1,
+          "yaw_rate_rad_s": 1.5,
+          "lateral_accel_mps2": 1.5
+        },
+        "sample_times_s": [
+          0,
+          0.35,
+          1,
+          2,
+          1,
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "pivot_count": 4,
+        "total_steps": 8,
+        "turn": true
+      }
+    },
+    {
+      "id": "stop_and_restart",
+      "spec": {
+        "version": "morphstage.civil_world_route.v1",
+        "coordinate_space": "local_xz_m",
+        "mode": "walk",
+        "waypoints": [
+          {
+            "x": -18,
+            "z": 5,
+            "speed_mps": 1.2
+          },
+          {
+            "x": -18,
+            "z": 7,
+            "speed_mps": 1.2,
+            "stop": true,
+            "hold_s": 1.25
+          },
+          {
+            "x": -18,
+            "z": 9
+          }
+        ],
+        "foot_corridor_m": 0.4,
+        "route_settings": {
+          "accel_mps2": 1,
+          "decel_mps2": 1,
+          "yaw_rate_rad_s": 1.5,
+          "lateral_accel_mps2": 1.5
+        },
+        "sample_times_s": [
+          0,
+          0.35,
+          1,
+          2,
+          1,
+          3,
+          0
+        ]
+      },
+      "expected": {
+        "pivot_count": 0,
+        "total_steps": 8,
+        "hold_s": 1.25
+      }
+    },
+    {
+      "id": "rounded_corner",
+      "spec": {
+        "version": "morphstage.civil_world_route.v1",
+        "coordinate_space": "local_xz_m",
+        "mode": "walk",
+        "waypoints": [
+          {
+            "x": 20,
+            "z": 40,
+            "speed_mps": 0.8
+          },
+          {
+            "x": 20,
+            "z": 43,
+            "speed_mps": 0.8,
+            "round_radius_m": 0.8
+          },
+          {
+            "x": 23,
+            "z": 43
+          }
+        ],
+        "foot_corridor_m": 0.65,
+        "route_settings": {
+          "accel_mps2": 1,
+          "decel_mps2": 1,
+          "yaw_rate_rad_s": 1.5,
+          "lateral_accel_mps2": 1.5,
+          "corridor_m": 0.3
+        },
+        "sample_times_s": [
+          0,
+          0.35,
+          1,
+          2,
+          1,
+          3,
+          0
+        ],
+        "lead_foot": "right"
+      },
+      "expected": {
+        "pivot_count": 0,
+        "rounded": true,
+        "total_steps": 11
+      }
+    }
+  ],
+  "reject": [
+    {
+      "id": "run",
+      "patch": {
+        "mode": "run"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "unknown_field",
+      "patch": {
+        "actor": "gnm"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "wrong_units",
+      "patch": {
+        "coordinate_space": "degrees_lat_lon"
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "excess_speed",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0,
+            "speed_mps": 2.1
+          },
+          {
+            "x": 0,
+            "z": 4
+          }
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "large_coordinate",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 100000000000000000000,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 4
+          }
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "boolean_coordinate",
+      "patch": {
+        "waypoints": [
+          {
+            "x": true,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 4
+          }
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "missing_or_invalid_corridor",
+      "patch": {
+        "foot_corridor_m": 0.14
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "out_of_time",
+      "patch": {
+        "sample_times_s": [
+          99
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "negative_time",
+      "patch": {
+        "sample_times_s": [
+          -1
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "unknown_nested",
+      "patch": {
+        "route_settings": {
+          "walk_speed": 1
+        }
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "same_waypoint",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 0
+          }
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "contradictory_round_stop",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "stop": true,
+            "round_radius_m": 0.5
+          },
+          {
+            "x": 2,
+            "z": 2
+          }
+        ],
+        "route_settings": {
+          "corridor_m": 0.3
+        }
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "missing_round_corridor",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "round_radius_m": 0.5
+          },
+          {
+            "x": 2,
+            "z": 2
+          }
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "round_straight_rejected",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "round_radius_m": 0.5
+          },
+          {
+            "x": 0,
+            "z": 4
+          }
+        ],
+        "route_settings": {
+          "corridor_m": 0.3
+        }
+      },
+      "code": "INFEASIBLE"
+    },
+    {
+      "id": "too_short",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 0.1
+          }
+        ],
+        "sample_times_s": [
+          0
+        ]
+      },
+      "code": "INFEASIBLE"
+    },
+    {
+      "id": "distance_budget",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 101
+          }
+        ]
+      },
+      "code": "INVALID_INPUT"
+    },
+    {
+      "id": "duration_budget",
+      "patch": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0,
+            "speed_mps": 0.1
+          },
+          {
+            "x": 0,
+            "z": 30
+          }
+        ],
+        "sample_times_s": [
+          0
+        ]
+      },
+      "code": "INFEASIBLE"
+    },
+    {
+      "id": "prototype_key",
+      "patch": {
+        "__proto__": {
+          "polluted": true
+        }
+      },
+      "code": "INVALID_INPUT"
+    }
+  ]
+}
