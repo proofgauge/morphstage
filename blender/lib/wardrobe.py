@@ -18,6 +18,7 @@ FABRICS = WARDROBE_SPEC["fabrics"]
 METALS = WARDROBE_SPEC["metals"]
 UNCLAD_PRESETS = tuple(WARDROBE_SPEC.get("unclad_presets", ("none", "anatomical_figure")))
 CLASSICAL_DRAPES = tuple(WARDROBE_SPEC.get("classical_drapes", ()))
+HEM_TRIM_EXCLUDED_PRESETS = frozenset(WARDROBE_SPEC["hem_trim_excluded_presets"])
 MODESTY_MODES = tuple(WARDROBE_SPEC.get("modesty_modes", ("classical", "youtube_safe")))
 
 
@@ -593,9 +594,12 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
                     lambda p: (p[:, 1] > 1.10) & (p[:, 1] < 1.43) & (np.abs(p[:, 0]) < 0.22),
                     "secondary",
                 )
-        trim_y0 = max(hem_y, 0.08)
-        hem, hidx, hsi, hsw = _ring_mesh(hips, 0.165 + drape * 0.03, 0.125 + drape * 0.02, trim_y0, trim_y0 + 0.018, 28, 1, drape * 0.4, hip_skin[0], hip_skin[1])
-        layers.append(_layer("hem_trim", hem, hidx, hsi, hsw, "metal", "trim", "metal"))
+        # A body-derived chiton shell has no single joined skirt hem. A
+        # separate rigid ring would span the gap between its leg surfaces.
+        if preset not in HEM_TRIM_EXCLUDED_PRESETS:
+            trim_y0 = max(hem_y, 0.08)
+            hem, hidx, hsi, hsw = _ring_mesh(hips, 0.165 + drape * 0.03, 0.125 + drape * 0.02, trim_y0, trim_y0 + 0.018, 28, 1, drape * 0.4, hip_skin[0], hip_skin[1])
+            layers.append(_layer("hem_trim", hem, hidx, hsi, hsw, "metal", "trim", "metal"))
 
     # Accessories, bone-anchored
     accessory_builders = {
