@@ -7,6 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .business_sleeve import business_top_faces
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WARDROBE_SPEC = json.loads((REPO_ROOT / "schema" / "wardrobe.json").read_text(encoding="utf-8"))
 
@@ -196,10 +198,12 @@ def _layer(name, positions, indices, skin_index, skin_weight, material, color_ke
     }
 
 
-def _extract_shell(positions, indices, skin_mask, pred, offset, skin_index, skin_weight, normals=None, min_normal_y=None):
+def _extract_shell(positions, indices, skin_mask, pred, offset, skin_index, skin_weight, normals=None, min_normal_y=None, face_mask=None):
     tris = indices.reshape(-1, 3)
-    centroids = positions[tris].mean(axis=1)
-    sel = skin_mask[tris].all(axis=1) & pred(centroids)
+    if face_mask is None:
+        centroids = positions[tris].mean(axis=1)
+        face_mask = pred(centroids)
+    sel = skin_mask[tris].all(axis=1) & face_mask
     if min_normal_y is not None and normals is not None:
         face_normals = normals[tris].mean(axis=1)
         lengths = np.maximum(np.linalg.norm(face_normals, axis=1), 1e-6)
@@ -441,8 +445,8 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
     l_wrist = bind[names.index("left_hand")]
     r_wrist = bind[names.index("right_hand")]
 
-    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True):
-        extracted = _extract_shell(positions, indices, skin, pred, offset, skin_index, skin_weight, normals)
+    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True, face_mask=None):
+        extracted = _extract_shell(positions, indices, skin, pred, offset, skin_index, skin_weight, normals, face_mask=face_mask)
         if extracted is None:
             return
         cloth, idx, si, sw, sources = extracted
@@ -462,7 +466,9 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
     elif preset in {"casual_tee_jeans", "hoodie_joggers", "sport_set", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y
         neck_top = 1.505 if preset in {"hoodie_joggers", "overcoat", "trench_coat"} else 1.488
-        if preset != "trousers":
+        if preset == "business_suit":
+            add_shell("top", None, face_mask=business_top_faces(asset, sleeve))
+        elif preset != "trousers":
             add_shell(
                 "top",
                 lambda p, tb=top_bottom, nt=neck_top: (p[:, 1] > tb)
