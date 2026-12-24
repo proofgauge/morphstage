@@ -12,7 +12,7 @@ CONTACT_ITERATIONS = 10
 
 
 def solve_weighted_contacts(legs, time, flat_reference, evaluate_feet, *,
-                            period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE):
+                            period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE, toe_roll_deg=20.):
     """Solve lowest actual source per foot against its fixed morphed footprint.
 
     evaluate_feet(root, solved) returns per-side actual posed vertex arrays in
@@ -25,7 +25,7 @@ def solve_weighted_contacts(legs, time, flat_reference, evaluate_feet, *,
         if points.ndim != 2 or points.shape[1] != 3 or not len(points) or not np.isfinite(points).all():
             raise ValueError(f"Invalid calibrated footprint: {side}")
     plans = {side: plan_foot(legs[side], time, side, period=period, step=step,
-                             floor=floor, clearance=clearance) for side in SIDES}
+                             floor=floor, clearance=clearance, toe_roll_deg=toe_roll_deg) for side in SIDES}
     ankles = {side: plans[side]["ankle"].copy() for side in SIDES}
     for iteration in range(CONTACT_ITERATIONS + 1):
         root, solved = solve_walk_targets(legs, time, plans, ankles, period=period, step=step)
