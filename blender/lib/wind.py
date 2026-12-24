@@ -143,8 +143,13 @@ def sample_root_velocity(root_at, time: float, current_root: np.ndarray) -> np.n
         delta = other - current
     if current.shape != (3,) or other.shape != (3,) or not np.isfinite(delta).all():
         raise ValueError("Invalid root velocity sample")
-    velocity = delta / ROOT_VELOCITY_STEP
-    speed = float(np.linalg.norm(velocity))
+    with np.errstate(over="ignore", invalid="ignore"):
+        velocity = delta / ROOT_VELOCITY_STEP
+    if not np.isfinite(velocity).all():
+        raise ValueError("Nonfinite root velocity")
+    speed = math.hypot(*(float(value) for value in velocity))
+    if not math.isfinite(speed):
+        raise ValueError("Nonfinite root speed")
     if speed > MAX_ROOT_SPEED:
         velocity *= MAX_ROOT_SPEED / speed
     return velocity.astype(np.float32)

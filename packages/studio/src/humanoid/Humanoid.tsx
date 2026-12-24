@@ -137,10 +137,9 @@ export function Humanoid(props: HumanoidProps) {
   useFrame(() => {
     if (!asset || !parts) return;
     const t = props.playing || props.clip !== 'none' ? props.time : 0;
-    const authoredPoseAt = (time: number) => evaluateAnimation(props.clip, time, props.sequence, props.posture, props.gait, props.pose);
+    const authoredPoseAt = (time: number) => applyLife(evaluateAnimation(props.clip, time, props.sequence, props.posture, props.gait, props.pose), time, props.life, props.jawOpen);
     let pose = authoredPoseAt(t);
     const rootVelocity = sampleRootVelocity(time => authoredPoseAt(time).root, t, pose.root);
-    pose = applyLife(pose, t, props.life, props.jawOpen);
     pose = applyAnatomy(pose);
     pose = applyRom(pose, asset.rig.rom);
     const extras = correctiveWeights(pose);

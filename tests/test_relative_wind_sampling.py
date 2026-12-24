@@ -24,6 +24,8 @@ def test_speed_clamp_and_invalid_root():
         sample_root_velocity(root, -.1, root(0))
     with pytest.raises(ValueError):
         sample_root_velocity(lambda t: np.array([0,0,np.nan]), .4, root(.4))
+    with pytest.raises(ValueError):
+        sample_root_velocity(lambda t: np.zeros(3), .4, np.array([1e308,0,0]))
 
 def test_same_time_relative_wind_walk_seek_and_frame_sampling():
     animation = {"clip": "walk"}

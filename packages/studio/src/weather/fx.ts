@@ -134,5 +134,6 @@ export function sampleRootVelocity(rootAt: (time: number) => RootVector, time: n
   const velocity = current.map((v, i) => (backward ? v - other[i] : other[i] - v) / ROOT_VELOCITY_STEP) as RootVector;
   if (current.length !== 3 || other.length !== 3 || !velocity.every(Number.isFinite)) throw new Error('Invalid root velocity sample');
   const speed = Math.hypot(...velocity);
+  if (!Number.isFinite(speed)) throw new Error('Nonfinite root speed');
   return speed > MAX_ROOT_SPEED ? velocity.map(v => v * MAX_ROOT_SPEED / speed) as RootVector : velocity;
 }
