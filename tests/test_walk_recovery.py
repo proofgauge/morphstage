@@ -136,6 +136,12 @@ def _trace(asset, morphs, monkeypatch, legacy):
                         float((feet[forefoot, 1].min() - FLOOR) / length),
                         pose.joints[f"{side}_knee"].flex,
                         float(stance_side("walk", t) == side),
+                        float(feet[heel, 0].mean() / length),
+                        float(feet[heel, 2].mean() / length),
+                        float(feet[forefoot, 0].mean() / length),
+                        float(feet[forefoot, 2].mean() / length),
+                        float(joints[ankle, 0] / length),
+                        float(joints[ankle, 2] / length),
                     ])
     finally:
         reset_locomotion(key)
@@ -154,18 +160,43 @@ def _trace(asset, morphs, monkeypatch, legacy):
 
 
 def _metrics(samples):
-    phase, ankle_y, ankle_z, toe_y, sole, heel, forefoot, knee, stance = samples.T
+    (phase, ankle_y, ankle_z, toe_y, sole, heel, forefoot, knee, stance,
+     heel_x, heel_z, front_x, front_z, ankle_x, ankle_world_z) = samples.T
     trailing = (phase >= 0.50) & (phase <= 0.82) & (ankle_z < 0)
     swing = (phase >= 0.64) & (phase <= 0.96)
     mid_swing = (phase >= 0.70) & (phase <= 0.84)
     contact = (phase >= 0.35) & (phase <= 0.66) & (np.abs(forefoot) <= 0.02)
+    primary_stance = stance > 0.5
+    dt = motion.WALK_PERIOD / SAMPLES_PER_CYCLE
+
+    def near_contact_speed(x, z, gap):
+        active = primary_stance & (np.abs(gap) <= 0.02)
+        paired = active[1:] & active[:-1]
+        values = np.linalg.norm(np.diff(np.column_stack((x, z)), axis=0), axis=1) / dt
+        return int(paired.sum()), float(values[paired].max()) if paired.any() else None
+
+    heel_pairs, heel_speed = near_contact_speed(heel_x, heel_z, heel)
+    front_pairs, front_speed = near_contact_speed(front_x, front_z, forefoot)
+    ankle_world = np.column_stack((ankle_x, ankle_y, ankle_world_z))
+    ankle_speed = np.linalg.norm(np.diff(ankle_world, axis=0), axis=1) / dt
+    # Includes the existing root/plant handoff impulse; not a clinical jerk measure.
+    ankle_jerk = np.linalg.norm(np.diff(ankle_world, n=3, axis=0), axis=1) / dt**3
     # A natural heel rise is meaningful only while the front of that same
     # foot remains near the floor; it is not the peak height of a swing.
     return {
-        "rear_ankle_peak": float(ankle_y[trailing].max()) if trailing.any() else 0.0,
-        "rear_ankle_distance": float((-ankle_z[trailing]).max()) if trailing.any() else 0.0,
-        "heel_rise_on_forefoot": float((heel[contact] - forefoot[contact]).max()) if contact.any() else 0.0,
-        "last_forefoot_contact_phase": float(phase[contact].max()) if contact.any() else 0.0,
+        "rear_sample_count": int(trailing.sum()),
+        "rear_ankle_peak": float(ankle_y[trailing].max()) if trailing.any() else None,
+        "rear_ankle_distance": float((-ankle_z[trailing]).max()) if trailing.any() else None,
+        "forefoot_contact_count": int(contact.sum()),
+        "heel_rise_on_forefoot": float((heel[contact] - forefoot[contact]).max()) if contact.any() else None,
+        "last_forefoot_contact_phase": float(phase[contact].max()) if contact.any() else None,
+        "sole_min_non_primary": float(sole[~primary_stance].min()),
+        "heel_contact_pairs": heel_pairs,
+        "forefoot_contact_pairs": front_pairs,
+        "heel_contact_speed_max": heel_speed,
+        "forefoot_contact_speed_max": front_speed,
+        "ankle_world_speed_max": float(ankle_speed.max()),
+        "ankle_world_jerk_max": float(ankle_jerk.max()),
         "sole_min_swing": float(sole[swing].min()),
         "sole_min_mid_swing": float(sole[mid_swing].min()),
         "toe_joint_min_mid_swing": float(toe_y[mid_swing].min()),
@@ -188,7 +219,8 @@ def test_real_walk_recovery_keeps_roll_and_reduces_rear_lift(monkeypatch, capsys
         print("MORPHSTAGE_WALK_RECOVERY " + json.dumps({
             "old": old, "new": new, "old_global": old_global, "new_global": new_global,
             "columns": ["phase", "ankle_y", "ankle_z_from_hips", "toe_y", "sole_gap",
-                        "heel_gap", "forefoot_gap", "knee_deg", "primary_stance"],
+                        "heel_gap", "forefoot_gap", "knee_deg", "primary_stance",
+                        "heel_x", "heel_z", "forefoot_x", "forefoot_z", "ankle_x", "ankle_world_z"],
             "old_samples": {side: np.round(values, 5).tolist() for side, values in old_trace.items()},
             "new_samples": {side: np.round(values, 5).tolist() for side, values in new_trace.items()},
         }, allow_nan=False, separators=(",", ":")))
@@ -196,14 +228,24 @@ def test_real_walk_recovery_keeps_roll_and_reduces_rear_lift(monkeypatch, capsys
         a, b = old[side], new[side]
         # A smaller backward ankle lift is an improvement only if the
         # roll through the forefoot and a clean swing are still present.
+        assert min(a["rear_sample_count"], b["rear_sample_count"]) >= 4, (side, a, b)
         assert b["rear_ankle_peak"] <= a["rear_ankle_peak"] - 0.015, (side, a, b)
-        assert b["rear_ankle_distance"] <= a["rear_ankle_distance"] + 0.02, (side, a, b)
+        assert max(0.02, 0.70 * a["rear_ankle_distance"]) <= b["rear_ankle_distance"] <= a["rear_ankle_distance"] + 0.02, (side, a, b)
+        assert min(a["forefoot_contact_count"], b["forefoot_contact_count"]) >= 4, (side, a, b)
         assert b["heel_rise_on_forefoot"] >= max(0.015, a["heel_rise_on_forefoot"] - 0.02), (side, a, b)
         assert b["last_forefoot_contact_phase"] >= max(0.50, a["last_forefoot_contact_phase"] - 0.04), (side, a, b)
+        assert b["sole_min_non_primary"] >= max(-0.02, a["sole_min_non_primary"] - 0.01), (side, a, b)
         assert b["sole_min_swing"] >= max(-0.02, a["sole_min_swing"] - 0.01), (side, a, b)
         assert b["sole_min_mid_swing"] > 0.004, (side, a, b)
         assert b["toe_joint_min_mid_swing"] >= a["toe_joint_min_mid_swing"] - 0.02, (side, a, b)
         assert b["stance_gap_max"] < 2e-5, (side, a, b)
+        for region in ("heel", "forefoot"):
+            pairs = f"{region}_contact_pairs"
+            speed = f"{region}_contact_speed_max"
+            assert min(a[pairs], b[pairs]) >= 2, (side, region, a, b)
+            assert b[speed] <= a[speed] + 0.30, (side, region, a, b)
+        assert b["ankle_world_speed_max"] <= 1.15 * a["ankle_world_speed_max"], (side, a, b)
+        assert b["ankle_world_jerk_max"] <= 1.15 * a["ankle_world_jerk_max"], (side, a, b)
         assert b["peak_knee"] < a["peak_knee"], (side, a, b)
     assert new_global["stride_min"] > 0
     assert new_global["stride_min"] >= 0.90 * old_global["stride_min"]
