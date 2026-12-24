@@ -424,6 +424,27 @@ function skirt(
   };
 }
 
+// Keep exactly the same provisional dominant/tied upper-limb criterion as
+// Python. A fixed Y cut cannot distinguish lowered hands from the thighs.
+function businessBottomSkinMask(asset: GnmAsset): Uint8Array {
+  const upperJoint = asset.manifest.jointNames.map(name =>
+    ['left', 'right'].some(side =>
+      [`${side}_shoulder`, `${side}_arm`, `${side}_elbow`, `${side}_hand`].includes(name) ||
+      name.startsWith(`${side}_hand_`),
+    ),
+  );
+  const mask = asset.masks.skin.slice();
+  for (let vertex = 0; vertex < mask.length; vertex += 1) {
+    let upperWeight = 0;
+    for (let influence = 0; influence < 4; influence += 1) {
+      const index = vertex * 4 + influence;
+      if (upperJoint[asset.skinIndex[index]]) upperWeight += asset.skinWeight[index];
+    }
+    if (upperWeight >= 0.5) mask[vertex] = 0;
+  }
+  return mask;
+}
+
 export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: WardrobeState & { cane_hand?: 'left' | 'right' }): GarmentLayer[] {
   const layers: GarmentLayer[] = [];
   const names = asset.manifest.jointNames;
@@ -436,8 +457,8 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     if (!layer) return;
     layers.push({ ...layer, name, colorKey, material, positions: applyFolds(layer.positions, wardrobe.drape) });
   };
-  const shell = (pred: (x: number, y: number, z: number) => boolean) =>
-    extractShell(rest, asset.indices, asset.masks.skin, pred, offset, asset.skinIndex, asset.skinWeight, asset.normals);
+  const shell = (pred: (x: number, y: number, z: number) => boolean, sourceMask = asset.masks.skin) =>
+    extractShell(rest, asset.indices, sourceMask, pred, offset, asset.skinIndex, asset.skinWeight, asset.normals);
 
   if ((UNCLAD_PRESETS as readonly string[]).includes(wardrobe.preset)) {
     return layers;
@@ -509,7 +530,8 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
       add(shell((_x, y) => y > hemY && y < 1.02), 'skirt', 'secondary');
     } else {
       const pantHem = wardrobe.hem_length > 0.7 ? 0.1 : wardrobe.preset === 'sport_set' ? 0.58 : 0.48;
-      add(shell((_x, y) => y > pantHem && y < 1.04), 'bottom', 'secondary');
+      const bottomSkin = wardrobe.preset === 'business_suit' ? businessBottomSkinMask(asset) : asset.masks.skin;
+      add(shell((_x, y) => y > pantHem && y < 1.04, bottomSkin), 'bottom', 'secondary');
     }
     if (wardrobe.preset === 'business_suit' || wardrobe.preset === 'trench_coat' || wardrobe.preset === 'overcoat') {
       add(shell((x, y, z) => y > 1.18 && y < 1.42 && Math.abs(x) < 0.08 && z > 0.04), 'lapel', 'trim');
