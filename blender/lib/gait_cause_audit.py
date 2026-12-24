@@ -233,7 +233,33 @@ def _fixed_foot_markers(positions,mask,ankle):
     return low,toe,patch
 
 
-def _authored_body(asset):
+def _local_rotation_dynamics(rotations,dt):
+    """Diagnostic angular log increments in parent-local coordinates.
+
+    Not a torque/force measurement or new threshold. The time grid is
+    unchanged and increments are computed from proper local matrices.
+    """
+    R=np.asarray(rotations,dtype=np.float64)
+    if (R.ndim!=3 or R.shape[1:]!=(3,3) or len(R)<4 or not np.isfinite(R).all()
+            or not np.isfinite(dt) or dt<=0):
+        raise ValueError("invalid local rotation series")
+    if np.max(np.abs(np.swapaxes(R,1,2)@R-np.eye(3)))>2e-6 or np.max(np.abs(np.linalg.det(R)-1.))>2e-6:
+        raise ValueError("local rotation series must be proper")
+    rel=R[1:]@np.swapaxes(R[:-1],1,2)
+    skew=.5*np.column_stack((rel[:,2,1]-rel[:,1,2],rel[:,0,2]-rel[:,2,0],rel[:,1,0]-rel[:,0,1]))
+    sin=np.linalg.norm(skew,axis=1);cos=(np.trace(rel,axis1=1,axis2=2)-1.)/2.
+    angle=np.arctan2(sin,cos)
+    if np.any((sin<1e-10)&(cos<0.)):
+        raise RetargetError("ambiguous near-pi angular increment")
+    factor=np.divide(angle,sin,out=np.ones_like(angle),where=sin>1e-10)
+    w=np.rad2deg(skew*factor[:,None])/dt
+    return {"angular_velocity_deg_s":float(np.linalg.norm(w,axis=1).max()),
+            "angular_acceleration_deg_s2":float(np.linalg.norm(np.diff(w,axis=0),axis=1).max()/dt),
+            "angular_jerk_deg_s3":float(np.linalg.norm(np.diff(w,n=2,axis=0),axis=1).max()/dt**2),
+            "not_joint_torque_or_acceptance_gate":True}
+
+
+def _authored_body(asset, *, reachable_height=False):
     route,plan,t=one_step_plan()
     tn={v:i for i,v in enumerate(asset["rig"]["jointNames"])}
     rest=apply_morphs(asset,{})
@@ -245,9 +271,13 @@ def _authored_body(asset):
         for x in ("hip","knee","ankle","heel","toe","shoulder","elbow","wrist"):
             body[s+"_"+x]=[]
     Rs=[];points=[];labels=[]
+    local_rots={s+"_"+j:[] for s in SIDES for j in ("leg","knee","foot")}
+    parents=asset["joint_parent"]
     def observe(i,t0,wp,wr,feet):
         for k in ("hips","neck","head"):body[k].append(wp[tn[k]])
         Rs.append(wr[tn["hips"]]@tf["hips"])
+        for name in local_rots:
+            j=tn[name];local_rots[name].append(wr[parents[j]].T@wr[j])
         sam=plan.at(t0);labels.append(sam["support"]);patch=[]
         for s in SIDES:
             for dst,src in (("hip","leg"),("knee","knee"),("ankle","foot"),
@@ -257,9 +287,15 @@ def _authored_body(asset):
             body[s+"_heel"].append(feet[s][h]);body[s+"_toe"].append(feet[s][toe])
             if sam["feet"][s]["state"]=="stance":patch.extend(feet[s][ids][:,[0,2]])
         points.append(np.asarray(patch,dtype=np.float64).reshape(-1,2))
-    diag=diagnose_authored_one_step(asset,sample_observer=observe)
-    if len(Rs)!=241 or not diag["partial_kinematic_gate"]:
+    diag=diagnose_authored_one_step(asset,sample_observer=observe,reachable_height=reachable_height)
+    if len(Rs)!=241:
+        if reachable_height:
+            return None,None,None,None,diag
         raise RetargetError("expected unchanged scoped candidate numeric gate")
+    if not reachable_height and not diag["partial_kinematic_gate"]:
+        raise RetargetError("expected unchanged scoped candidate numeric gate")
+    diag["local_angular_increment_dynamics"]={k:_local_rotation_dynamics(v,1./120.)
+                                                for k,v in local_rots.items()}
     return {k:np.array(v) for k,v in body.items()},np.array(Rs),points,labels,diag
 
 

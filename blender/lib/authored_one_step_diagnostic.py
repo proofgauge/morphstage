@@ -109,7 +109,9 @@ def _range(x):
     return [float(np.min(x)),float(np.max(x))]
 
 
-def diagnose_authored_one_step(asset, *, sample_observer=None):
+def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=False):
+    if type(reachable_height) is not bool:
+        raise ValueError('declare a boolean research height method')
     if sample_observer is not None and not callable(sample_observer):
         raise ValueError('invalid optional in-process sample observer')
     manifest=asset["manifest"]
@@ -133,9 +135,16 @@ def diagnose_authored_one_step(asset, *, sample_observer=None):
     goals,contacts,supports=_targets(plan,times,refs)
     roots=np.array([route.at(float(t))["position"] for t in times])
     floor_bind=float(np.mean([positions[masks[s],1].min() for s in SIDES]))
-    roots[:,1]=bind[tn["hips"],1]+FLOOR-floor_bind-ROOT_LOWERING
+    rom=asset["rig"]["rom"]
+    height_evidence=None
+    if reachable_height:
+        from .authored_root_height import derive_reachable_height
+        roots[:,1],height_evidence=derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,
+                                                        floor=FLOOR,lift=LIFT)
+    else:
+        roots[:,1]=bind[tn["hips"],1]+FLOOR-floor_bind-ROOT_LOWERING
     I=np.eye(3); pelvis=np.repeat(I[None],len(times),axis=0)
-    rom=asset["rig"]["rom"];decode_semantic_angles("hips",I,rom)
+    decode_semantic_angles("hips",I,rom)
     # The lower solver is unchanged. Neutral is an authored preference,
     # not a measured source. No branch changes, angle clipping or root repair.
     data=dict(tn=tn,bind=bind,root=roots,pelvis=pelvis,lengths=lengths)
@@ -146,7 +155,11 @@ def diagnose_authored_one_step(asset, *, sample_observer=None):
         "actual_event":plan.record()["events"][0],
         "support_samples":{s:supports.count(s) for s in ("double","left","right")},
         "planner_unchanged":True,"route_root_xz_exact":True,
-        "root_y_m":float(roots[0,1]),"authored_root_lowering_m":ROOT_LOWERING,
+        "root_y_m":float(roots[0,1]),"authored_root_lowering_m":None if reachable_height else ROOT_LOWERING,
+        "reachable_height_research":reachable_height,"reachable_height_evidence":height_evidence,
+        "root_height_range_m":_range(roots[:,1]),
+        "root_y_speed_peak_m_s":_derivative(roots[:,[1]],1),
+        "root_y_jerk_peak_m_s3":_derivative(roots[:,[1]],3),
         "root_peak_speed_m_s":_derivative(roots,1),"root_third_difference_m_s3":_derivative(roots,3),
         "root_acceleration_discontinuity":True,
         "swing_lift_m":LIFT,"upper_body_neutral":True,
