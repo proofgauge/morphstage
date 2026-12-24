@@ -463,7 +463,9 @@ def pose_pray_gassho(t: float) -> BodyPose:
 def pose_pray_gassho_sit(t: float) -> BodyPose:
     pose = pose_sit(t)
     gassho = pose_pray_gassho(t)
-    for name in ("left_arm", "right_arm", "left_elbow", "right_elbow", "head", "neck"):
+    # Match Studio's composition: standing prayer supplies five authored
+    # joints, not the neck. Keep all other seated support/posture joints.
+    for name in ("left_arm", "right_arm", "left_elbow", "right_elbow", "head"):
         pose.joints[name] = gassho.joints[name]
     pose.expression["blink"] = 0.45
     return pose

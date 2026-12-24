@@ -132,6 +132,12 @@ Natural night and low-key scenes use:
 
 - `clip`: `idle`, `stand`, `turntable`, `walk_cycle`, `walk`, `run`, `crouch`, `kneel`, `sit`, `talk`, `reach`, `turn`, `walk_cane`, `limp`, `sleep_supine`, `sleep_side`, `sleep_curl`, `wake_up`, `pray`, `pray_gassho`, `pray_gassho_sit`, `pray_orans`, `pray_prostrate`, `none`
 - aliases: `sleep` / `lie_down`, `get_up`, `gassho`, `orans`, `prostrate`
+- `pray_gassho_sit` composes the seated clip with the standing prayer's left/right upper arm,
+  left/right elbow and head. It keeps the seated torso, neck, leg pose, root and support
+  rather than copying a nonexistent standing-prayer neck. This is a chair-height
+  seated gesture, not formal Japanese seiza (kneeling on the heels).
+  The composition contract is the same in Studio and Blender; their existing
+  sit and standing-prayer pose parameters are not resynchronized by this fix.
 - optional `character.pose`: per-joint `{ flex, yaw, roll }` in degrees, clamped to the anatomical ROM
 - `fps`, `duration`. Animatic preview uses 4, 8, or 12 fps; full playback is 24, 30, or 60. CLI: `--fps 8 --final-fps 24`
   Studio playback advances from elapsed wall-clock time and samples the selected FPS;
