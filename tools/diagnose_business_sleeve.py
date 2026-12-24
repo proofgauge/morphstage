@@ -20,6 +20,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "blender"))
 import lib.character as character  # noqa: E402
+from lib import plant  # noqa: E402
 from lib.collide import source_gaps  # noqa: E402
 from lib.scene import load_scene  # noqa: E402
 
@@ -108,10 +109,13 @@ def evaluate_case(clip, time):
 
     # The solver uses these imported names. Both wrappers call the original
     # once; no second expensive evaluate_character and no replacement asset.
-    with patch.object(character, "skin_layer", capture_skin), patch.object(
-        character, "resolve_garment_collisions", capture_collision
-    ):
+    with patch.object(character, "_WIND_STATE", {}), patch.object(plant, "_STATE", {}), patch.object(
+        character, "skin_layer", capture_skin
+    ), patch.object(character, "resolve_garment_collisions", capture_collision):
         evaluated = character.evaluate_character(scene, time)
+    manifest = evaluated["asset"]["manifest"]
+    if (manifest["vertexCount"], manifest["triangleCount"], manifest["jointCount"]) != (37105, 74000, 64) or manifest.get("sourceWeightsSha256") != "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353":
+        raise ValueError("The verified official GNM Body 4.0 runtime pack is required")
     final = top_layer(evaluated["layers"])
     ids = observed["sources"]
     if len(set(ids.tolist())) != len(ids) or not np.array_equal(final["sources"], ids):
