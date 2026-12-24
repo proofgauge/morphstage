@@ -8,6 +8,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GNM_DIR = REPO_ROOT / "assets" / "gnm"
+FACIAL_GROUP_SPEC = json.loads((REPO_ROOT / "schema" / "facial-groom-groups.json").read_text(encoding="utf-8"))
 
 
 # The exporter writes these numeric types in little-endian form. Do not accept
@@ -39,6 +40,29 @@ def _read_chunk(blob: bytes, spec: dict) -> np.ndarray:
     ):
         raise ValueError("GNM chunk is misaligned, truncated, or inconsistent with its shape")
     return np.frombuffer(blob, dtype=dtype, count=math.prod(shape), offset=start).reshape(shape).copy()
+
+
+def _optional_facial_groups(manifest: dict, chunks: dict, vertices: int):
+    """No partial or inferred facial groups: absence is a valid legacy pack."""
+    prefix = FACIAL_GROUP_SPEC["prefix"]
+    names = FACIAL_GROUP_SPEC["groups"]
+    supplied = {name for name in chunks if name.startswith(prefix)}
+    if "facialGroomGroups" not in manifest:
+        if supplied:
+            raise ValueError("Unexpected undeclared facial groom group chunks")
+        return None
+    if (manifest["facialGroomGroups"] != names
+            or manifest.get("sourceWeightsSha256") != FACIAL_GROUP_SPEC["sourceWeightsSha256"]
+            or supplied != {prefix + name for name in names}):
+        raise ValueError("Incomplete or incompatible facial groom group declaration")
+    result = {}
+    for name in names:
+        mask = chunks[prefix + name]
+        if (mask.dtype != _DTYPES["uint8"] or mask.shape != (vertices,)
+                or np.any(mask > 1) or not np.any(mask)):
+            raise ValueError(f"Invalid facial groom group selection: {name}")
+        result[name] = mask.astype(bool)
+    return result
 
 
 def load_gnm_asset(directory: Path | None = None) -> dict:
@@ -117,6 +141,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
             name: check(f"mask_{name}", "uint8", (vertices,)).astype(bool)
             for name in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head")
         }
+        facial_groom_groups = _optional_facial_groups(manifest, chunks, vertices)
         for name in ("skin", "eye", "cornea", "teeth", "tongue"):
             part = parts[name]
             if part.dtype != _DTYPES["uint32"] or part.ndim != 1 or part.size % 3 or np.any(part >= vertices):
@@ -142,6 +167,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
         "correctives": correctives,
         "anatomy": anatomy,
         "masks": masks,
+        **({"facial_groom_groups": facial_groom_groups} if facial_groom_groups is not None else {}),
         "parts": parts,
         "root": root,
     }

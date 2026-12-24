@@ -172,3 +172,35 @@ def test_checker_rejects_incompatible_claimed_official_digest(tmp_path):
     manifest.write_text(json.dumps(body), encoding="utf-8")
     _, errors = _check_fixture(directory)
     assert any("sourceWeightsSha256 differs" in error for error in errors)
+
+
+def test_optional_facial_group_chunks_complete_and_declared(tmp_path):
+    directory=tmp_path/"synthetic"
+    _write_manifest_pack(directory)
+    path=directory/"body.json"
+    body=json.loads(path.read_text(encoding="utf-8"))
+    spec=checker.FACIAL_GROUP_SPEC
+    groups=spec["groups"]
+    prefix=spec["prefix"]
+    blob=bytearray((directory/"body.bin").read_bytes())
+    for name in groups:
+        blob.extend(bytes((-len(blob))%4))
+        body["chunks"][prefix+name]={"offset":len(blob),"bytes":3,"dtype":"uint8","shape":[3]}
+        blob.extend(b"\x01\x00\x01")
+    body["facialGroomGroups"]=list(groups)
+    body["sourceWeightsSha256"]=spec["sourceWeightsSha256"]
+    (directory/"body.bin").write_bytes(blob)
+    path.write_text(json.dumps(body),encoding="utf-8")
+    _,errors=_check_fixture(directory)
+    assert errors==[]
+    # Structural mask bytes must be binary and nonempty.
+    bad=bytearray(blob)
+    bad[body["chunks"][prefix+groups[0]]["offset"]]=2
+    (directory/"body.bin").write_bytes(bad)
+    _,errors=_check_fixture(directory)
+    assert any("invalid optional facial group selection" in error for error in errors)
+    (directory/"body.bin").write_bytes(blob)
+    del body["facialGroomGroups"]
+    path.write_text(json.dumps(body),encoding="utf-8")
+    _,errors=_check_fixture(directory)
+    assert any("unexpected body chunks" in error for error in errors)

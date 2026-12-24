@@ -1,3 +1,5 @@
+import facialGroupSpec from '../../../../schema/facial-groom-groups.json';
+
 export interface ChunkSpec {
   offset: number;
   bytes: number;
@@ -14,6 +16,8 @@ export interface GnmManifest {
   morphs: string[];
   correctives: string[];
   anatomy: string[];
+  sourceWeightsSha256?: string;
+  facialGroomGroups?: string[];
   chunks: Record<string, ChunkSpec>;
   parts: Record<string, ChunkSpec>;
 }
@@ -32,6 +36,7 @@ export interface GnmAsset {
   correctives: Record<string, Float32Array>;
   anatomy: Record<string, Float32Array>;
   masks: Record<string, Uint8Array>;
+  facialGroomGroups?: Record<string, Uint8Array>;
   parts: Record<string, Uint32Array>;
   rig: {
     rom: Record<string, { flex: [number, number]; yaw: [number, number]; roll: [number, number] }>;
@@ -77,6 +82,31 @@ function i16(buffer: ArrayBuffer, spec: ChunkSpec, shape: number[]): Int16Array 
 }
 function u8(buffer: ArrayBuffer, spec: ChunkSpec, shape: number[]): Uint8Array {
   return new Uint8Array(readChunk(buffer, spec, 'uint8', shape));
+}
+
+/** Explicit opt-in data; legacy packs have no inferred or partial group masks. */
+export function readFacialGroomGroups(manifest: GnmManifest, body: ArrayBuffer): Record<string, Uint8Array> | undefined {
+  const prefix = facialGroupSpec.prefix;
+  const names = facialGroupSpec.groups;
+  const supplied = Object.keys(manifest.chunks).filter(name => name.startsWith(prefix));
+  if (!Object.prototype.hasOwnProperty.call(manifest,'facialGroomGroups')) {
+    if (supplied.length) throw new Error('Undeclared facial groom group chunks.');
+    return undefined;
+  }
+  const declared = manifest.facialGroomGroups;
+  if (!Array.isArray(declared) || declared.length !== names.length
+      || names.some((name,i)=>declared[i]!==name)
+      || manifest.sourceWeightsSha256 !== facialGroupSpec.sourceWeightsSha256
+      || supplied.length !== names.length || names.some(name=>!supplied.includes(prefix+name))) {
+    throw new Error('Incomplete or incompatible facial groom group declaration.');
+  }
+  const result: Record<string,Uint8Array> = {};
+  for (const name of names) {
+    const mask = u8(body,manifest.chunks[prefix+name],[manifest.vertexCount]);
+    if (mask.some(v=>v>1) || !mask.some(v=>v===1)) throw new Error('Invalid facial groom selection mask.');
+    result[name]=mask;
+  }
+  return result;
 }
 
 function validNames(names: unknown): names is string[] {
@@ -154,6 +184,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
   for (const name of manifest.correctives) correctives[name] = f32(body, manifest.chunks[`corr_${name}`], [v, 3]);
   const anatomy: Record<string, Float32Array> = {};
   for (const name of manifest.anatomy) anatomy[name] = f32(body, manifest.chunks[`anat_${name}`], [v]);
+  const facialGroomGroups=readFacialGroomGroups(manifest,body);
   const partMeshes: Record<string, Uint32Array> = {};
   for (const name of ['skin', 'eye', 'cornea', 'teeth', 'tongue']) {
     const spec = manifest.parts[`idx_${name}`];
@@ -184,6 +215,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
       tongue: u8(body, manifest.chunks.mask_tongue, [v]),
       head: u8(body, manifest.chunks.mask_head, [v]),
     },
+    ...(facialGroomGroups ? { facialGroomGroups } : {}),
     parts: partMeshes,
     rig,
   };
