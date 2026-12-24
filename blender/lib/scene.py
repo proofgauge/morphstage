@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .lighting import sun_angular_diameter_deg
 from .meshgen import MORPH_DEFAULTS, MORPH_NAMES, OUTFITS, SPEC, normalize_morphs
 from .paths import SCHEMA_PATH
 from .wardrobe_colors import check_wardrobe_colors
@@ -34,6 +35,26 @@ def resolve_skin_hex(skin: str, custom: str | None = None) -> str:
     if isinstance(skin, str) and skin.startswith("#"):
         return skin
     return SKIN_HEX["medium"]
+
+
+def validate_daylight_angular_diameter(data: dict, *, skip_render: bool = False) -> None:
+    """Reject unsupported scene combinations only when the new option is present."""
+    try:
+        diameter = sun_angular_diameter_deg(data.get("lighting"))
+    except ValueError as exc:
+        raise SceneError(str(exc)) from exc
+    if diameter is None:
+        return
+    # Reject ambiguous mixed looks rather than silently selecting a different light rig.
+    scopes = [data, data.get("character") or {}, data.get("render") or {}]
+    scopes.extend(data.get("characters") or [])
+    if any("look" in scope and scope["look"] != "photoreal" for scope in scopes):
+        raise SceneError("lighting.sun.angular_diameter_deg requires photoreal soft_daylight in all declared looks")
+    render = data.get("render") or {}
+    if skip_render or render.get("engine") != "cycles" or render.get("format") not in {"png_seq", "mp4"}:
+        raise SceneError("lighting.sun.angular_diameter_deg requires Blender Cycles png_seq/mp4 rendering")
+    if (data.get("stage") or {}).get("presentation", "normal") != "normal":
+        raise SceneError("lighting.sun.angular_diameter_deg requires normal presentation")
 
 
 def validate_scene_dict(data: dict) -> dict:
@@ -95,6 +116,7 @@ def validate_scene_dict(data: dict) -> dict:
         raise SceneError("Unknown render engine")
     if render.get("format") not in FORMATS:
         raise SceneError("Unknown render format")
+    validate_daylight_angular_diameter(data)
     if not camera.get("move"):
         raise SceneError("camera.move must contain at least one keyframe")
 
