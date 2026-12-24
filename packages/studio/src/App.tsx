@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_SCENE, parseScene, sampleMorphs, sceneSkinHex, type SceneDocument } from './contract/scene';
+import { resetPlayback, tickPlayback } from './contract/playback';
 import { samplePlate, type PlateSample } from './lighting/plate';
 import { LIGHTING_LABELS, lightingForPreset } from './lighting/rig';
 import { decodeLipEnvelope, sampleEnvelope } from './motion/life';
@@ -126,8 +127,7 @@ export default function App() {
   const [status, setStatus] = useState('Ready');
   const fileRef = useRef<HTMLInputElement>(null);
   const audioRef = useRef<HTMLInputElement>(null);
-  const raf = useRef<number>(0);
-  const last = useRef<number>(0);
+  const playback = useRef(resetPlayback(0, DEFAULT_SCENE.animation.duration));
   const [lip, setLip] = useState<Float32Array | null>(null);
   const [plateUrl, setPlateUrl] = useState<string | null>(null);
   const [plate, setPlate] = useState<PlateSample | null>(null);
@@ -148,25 +148,31 @@ export default function App() {
   const posture = { ...DEFAULT_POSTURE, ...(scene.character.posture ?? {}) };
   const gait = { ...DEFAULT_GAIT, ...(scene.character.gait ?? {}) };
 
+  // Every explicit timeline seek also resets fractional elapsed time and the
+  // timestamp anchor, so a paused or replaced scene never inherits old ticks.
+  const seekTime = useCallback((seconds: number, duration: number) => {
+    playback.current = resetPlayback(seconds, duration);
+    setTime(playback.current.elapsed);
+    setPlaying(false);
+  }, []);
+
   useEffect(() => {
+    const { duration, fps } = scene.animation;
+    playback.current = resetPlayback(playback.current.elapsed, duration);
     if (!playing) {
-      last.current = 0;
+      // Keep the displayed frame on pause; clamp it only if duration changed.
+      setTime((prev) => resetPlayback(prev, duration).elapsed);
       return;
     }
+    let raf = 0;
     const tick = (now: number) => {
-      if (!last.current) last.current = now;
-      const dt = (now - last.current) / 1000;
-      last.current = now;
-      setTime((prev) => {
-        const next = prev + dt;
-        const fps = Math.max(1, scene.animation.fps);
-        const snapped = Math.floor(next * fps) / fps;
-        return snapped > scene.animation.duration ? 0 : snapped;
-      });
-      raf.current = requestAnimationFrame(tick);
+      const next = tickPlayback(playback.current, now, fps, duration);
+      playback.current = next.clock;
+      setTime(next.time);
+      raf = requestAnimationFrame(tick);
     };
-    raf.current = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf.current);
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
   }, [playing, scene.animation.duration, scene.animation.fps]);
 
   const updateMorph = (name: MorphName, value: number) => {
@@ -219,8 +225,7 @@ export default function App() {
     const found = PRESETS.find((item) => item.id === id);
     if (!found) return;
     setScene(cloneScene(found.scene));
-    setTime(0);
-    setPlaying(false);
+    seekTime(0, found.scene.animation.duration);
     setStatus(`Loaded ${found.label}`);
   };
 
@@ -247,13 +252,12 @@ export default function App() {
       const text = await file.text();
       const parsed = parseScene(JSON.parse(text));
       setScene(parsed);
-      setTime(0);
-      setPlaying(false);
+      seekTime(0, parsed.animation.duration);
       setStatus(`Imported ${file.name}`);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : 'Import failed');
     }
-  }, []);
+  }, [seekTime]);
 
   const addCameraKey = () => {
     setScene((prev) => {
@@ -1263,8 +1267,7 @@ export default function App() {
           step={0.01}
           value={time}
           onChange={(event) => {
-            setPlaying(false);
-            setTime(Number(event.target.value));
+            seekTime(Number(event.target.value), scene.animation.duration);
           }}
         />
         <span>
@@ -1280,8 +1283,7 @@ export default function App() {
           type="button"
           onClick={() => {
             setScene(cloneScene(DEFAULT_SCENE));
-            setTime(0);
-            setPlaying(false);
+            seekTime(0, DEFAULT_SCENE.animation.duration);
           }}
         >
           Reset
