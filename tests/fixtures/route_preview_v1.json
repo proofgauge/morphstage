@@ -1,0 +1,528 @@
+{
+  "base": {
+    "schema": "morphstage.route-preview.v1",
+    "mode": "walk",
+    "width_m": 0.8,
+    "speed_mps": 1.2,
+    "waypoints": [
+      {
+        "x": 0,
+        "z": 0
+      },
+      {
+        "x": 0,
+        "z": 2,
+        "stop": true,
+        "hold_s": 1
+      },
+      {
+        "x": 2,
+        "z": 2
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "stopped_corner",
+      "override": {},
+      "expected": {
+        "status": "planned",
+        "distance_m": 4,
+        "duration_s": 8.30412966012823,
+        "event_count": 12,
+        "pivots": 4,
+        "holds": 1,
+        "arcs": 0
+      }
+    },
+    {
+      "id": "straight",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 4
+          }
+        ]
+      },
+      "expected": {
+        "status": "planned",
+        "distance_m": 4,
+        "duration_s": 4.533333333333334,
+        "event_count": 8,
+        "pivots": 0,
+        "holds": 0,
+        "arcs": 0
+      }
+    },
+    {
+      "id": "round",
+      "override": {
+        "width_m": 1.1,
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0,
+            "speed_mps": 0.8
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "speed_mps": 0.8,
+            "round_radius_m": 0.5
+          },
+          {
+            "x": 2,
+            "z": 2
+          }
+        ]
+      },
+      "expected": {
+        "status": "planned",
+        "distance_m": 3.7853981633974483,
+        "duration_s": 5.600322551196597,
+        "event_count": 11,
+        "pivots": 0,
+        "holds": 0,
+        "arcs": 1
+      }
+    },
+    {
+      "id": "uturn",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2
+          },
+          {
+            "x": 0,
+            "z": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "planned",
+        "distance_m": 4,
+        "duration_s": 8.874925986923127,
+        "event_count": 16,
+        "pivots": 8,
+        "holds": 0,
+        "arcs": 0
+      }
+    },
+    {
+      "id": "self_cross",
+      "override": {
+        "speed_mps": 1,
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 2,
+            "z": 2
+          },
+          {
+            "x": 0,
+            "z": 2
+          },
+          {
+            "x": 2,
+            "z": 0
+          }
+        ]
+      },
+      "expected": {
+        "status": "planned",
+        "distance_m": 7.65685424949238,
+        "duration_s": 15.36924322987707,
+        "event_count": 28,
+        "pivots": 12,
+        "holds": 0,
+        "arcs": 0
+      }
+    },
+    {
+      "id": "narrow",
+      "override": {
+        "width_m": 0.1
+      },
+      "expected": {
+        "status": "no_plan",
+        "distance_m": 4,
+        "duration_s": 8.30412966012823,
+        "event_count": 0,
+        "pivots": 0,
+        "holds": 1,
+        "arcs": 0
+      }
+    },
+    {
+      "id": "short_stop",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 0.1
+          }
+        ]
+      },
+      "expected": {
+        "status": "no_plan",
+        "distance_m": 0.1,
+        "duration_s": 0.6324555320336759,
+        "event_count": 0,
+        "pivots": 0,
+        "holds": 0,
+        "arcs": 0
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "scene_not_preview",
+      "override": {
+        "schema": "morphstage.scene.v1"
+      }
+    },
+    {
+      "id": "run",
+      "override": {
+        "mode": "run"
+      }
+    },
+    {
+      "id": "unknown",
+      "override": {
+        "actor": "hero"
+      }
+    },
+    {
+      "id": "invalid_width",
+      "override": {
+        "width_m": 0
+      }
+    },
+    {
+      "id": "wide",
+      "override": {
+        "width_m": 10.1
+      }
+    },
+    {
+      "id": "speed_string",
+      "override": {
+        "speed_mps": "1.0"
+      }
+    },
+    {
+      "id": "speed_over_walk",
+      "override": {
+        "speed_mps": 2.01
+      }
+    },
+    {
+      "id": "point_count",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "too_many",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 1
+          },
+          {
+            "x": 0,
+            "z": 2
+          },
+          {
+            "x": 0,
+            "z": 3
+          },
+          {
+            "x": 0,
+            "z": 4
+          },
+          {
+            "x": 0,
+            "z": 5
+          },
+          {
+            "x": 0,
+            "z": 6
+          },
+          {
+            "x": 0,
+            "z": 7
+          },
+          {
+            "x": 0,
+            "z": 8
+          },
+          {
+            "x": 0,
+            "z": 9
+          },
+          {
+            "x": 0,
+            "z": 10
+          },
+          {
+            "x": 0,
+            "z": 11
+          },
+          {
+            "x": 0,
+            "z": 12
+          },
+          {
+            "x": 0,
+            "z": 13
+          },
+          {
+            "x": 0,
+            "z": 14
+          },
+          {
+            "x": 0,
+            "z": 15
+          },
+          {
+            "x": 0,
+            "z": 16
+          }
+        ]
+      }
+    },
+    {
+      "id": "duplicate",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "tiny",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0.019,
+            "z": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "out_of_map",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 1001,
+            "z": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "null_stop",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0,
+            "stop": null
+          },
+          {
+            "x": 0,
+            "z": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "bool_coordinate",
+      "override": {
+        "waypoints": [
+          {
+            "x": true,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "extra_waypoint",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0,
+            "teleport": 5
+          },
+          {
+            "x": 0,
+            "z": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "radius_stop",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "stop": true,
+            "round_radius_m": 0.5
+          },
+          {
+            "x": 2,
+            "z": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "radius_end",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "round_radius_m": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "radius_hold",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "hold_s": 1,
+            "round_radius_m": 0.5
+          },
+          {
+            "x": 2,
+            "z": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "path_budget",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0,
+            "z": 30.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hold_budget",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0,
+            "hold_s": 30
+          },
+          {
+            "x": 0,
+            "z": 2,
+            "hold_s": 30
+          },
+          {
+            "x": 2,
+            "z": 2,
+            "hold_s": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "outgoing_cap",
+      "override": {
+        "waypoints": [
+          {
+            "x": 0,
+            "z": 0,
+            "speed_mps": 0.19
+          },
+          {
+            "x": 0,
+            "z": 2
+          }
+        ]
+      }
+    }
+  ]
+}
