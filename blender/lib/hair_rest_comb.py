@@ -164,7 +164,74 @@ def _long_style_amount(style,length_m):
     return float(_smooth((nominal-.055)/.045))
 
 
-def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
+def _natural_flow_vectors(roots,n,base,front,edge,center,xaxis,back,up,side_weight,amount,side):
+    """A continuous, geometry-relative soft part and crown whorl.
+
+    An authored style choice, not demographic inference. Root locations and
+    arc lengths are not changed. Direction is transported by the rest-comb
+    solver and every contact gate remains separate.
+    """
+    local=roots-center
+    x=local@xaxis;z=local@back;h=local@up
+    width=max(float(np.quantile(np.abs(x),.95)),1e-6)
+    hspan=max(float(h.max()-h.min()),1e-6)
+    zspan=max(float(z.max()-z.min()),1e-6)
+    height=(h-h.min())/hspan
+    depth=(z-z.min())/zspan
+    # Small off-centre crown whorl, tied to the actual scalp landmarks.
+    crown=_smooth((height-.63)/.31)
+    w=crown*np.exp(-((x/width-side*.14)/.32)**2-((depth-.63)/.24)**2)
+    if not np.isfinite(w).all() or float(w.sum())<=1e-10:
+        raise ValueError("Natural crown flow needs valid scalp landmarks")
+    whorl_center=(roots*w[:,None]).sum(axis=0)/w.sum()
+    offset=roots-whorl_center
+    horizontal=offset-up*(offset@up)[:,None]
+    radial=horizontal-n*(horizontal*n).sum(axis=1,keepdims=True)
+    tangent=_unit(base-n*(base*n).sum(axis=1,keepdims=True),base)
+    radial=_unit(radial,tangent)
+    spiral=_unit(radial+side*.42*np.cross(n,radial),tangent)
+    distance=np.linalg.norm(horizontal,axis=1)
+    whorl=.40*amount*crown*np.exp(-(distance/(.55*width))**2)*_smooth(distance/(.09*width))
+    # Continuous side part, with no line-wise split into disconnected tufts.
+    part_sign=np.tanh((x-side*.14*width)/(.16*width))
+    part_vector=back[None,:]+.52*part_sign[:,None]*xaxis
+    part_vector=_unit(part_vector-n*(part_vector*n).sum(axis=1,keepdims=True),tangent)
+    part=.46*amount*front*_smooth((height-.32)/.39)
+    direction=_unit(tangent*(1.-part[:,None])+part_vector*part[:,None],tangent)
+    direction=_unit(direction*(1.-whorl[:,None])+spiral*whorl[:,None],direction)
+    vertical=np.clip(n@up,0.,1.)
+    outward=.06+.11*vertical*(.5+.5*edge)
+    direction=_unit(direction+n*outward[:,None],base)
+    # Slight geometry-driven root envelope variation, not an opaque cap.
+    scale=.87+.18*(1.-vertical)+.10*whorl
+    scale=1.+amount*(scale-1.)
+    # Broad gradual merge around the ears, not isolated outward wires.
+    broad=_smooth((np.abs(x)/width-.35)/.55)*(1.-.45*_smooth((height-.60)/.35))
+    lateral=amount*(.55*side_weight+.45*broad)
+    down=np.array([0.,-1.,0.])
+    rear=.77*back+.23*down
+    free=_unit(.90*down[None,:]+.45*back[None,:]+.08*part_sign[:,None]*xaxis,down)
+    return direction,scale,lateral,rear,free
+
+
+def _natural_root_flow(asset,binding,posed,roots,base,field,amount,flow):
+    center,xaxis,back,sides=_head_orientation(asset,binding,posed)
+    neutral=np.asarray(asset["positions"])[binding.cap]
+    cap_top=neutral[:,1]>=np.quantile(neutral[:,1],.9)
+    top=roots[cap_top].mean(axis=0)-center
+    up=top-xaxis*np.dot(top,xaxis)-back*np.dot(top,back)
+    if np.linalg.norm(up)<1e-6:
+        raise ValueError("Invalid natural groom head frame")
+    up=up/np.linalg.norm(up)
+    hit=field.query(roots)
+    if not np.all(hit.near) or not np.isfinite(hit.normal).all():
+        raise ValueError("Natural groom requires actual root surface normals")
+    side=1. if flow=="natural_part_left" else -1.
+    return _natural_flow_vectors(roots,hit.normal,base,binding.front,binding.edge,
+                                 center,xaxis,back,up,sides,amount,side)
+
+
+def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field, flow):
     old, _sides=_guide_paths(binding,rest,posed,style,length_m,(0.,0.,0.))
     # The previous genuine guide arc supplies style and nominal length. A small
     # increase leaves room for individual tip-length variation by sampling
@@ -180,11 +247,19 @@ def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
     target=(.0018+.0022*long)*(.8+.4*rand)
     down=np.array([0.,-1.,0.])
     style_long=_long_style_amount(style,length_m)
+    if flow not in ("legacy","natural_part_left","natural_part_right"):
+        raise ValueError("Unknown native groom flow")
+    if flow!="legacy" and style_long<=0.:
+        raise ValueError("Natural soft-part flow experiment requires longer hair")
     if style_long>0.:
         _,_,back,side_weight=_head_orientation(asset,binding,posed)
         lateral_bias=side_weight*style_long
         rear_sweep=.85*back+.15*down
         free_side=_unit(.90*down+.50*back,down)
+        if flow!="legacy":
+            direction,scale,lateral_bias,rear_sweep,free_side=_natural_root_flow(
+                asset,binding,posed,roots,direction,field,style_long,flow)
+            target*=scale
     w=_bounded_wind(wind)
     path=np.empty((len(roots),steps+1,3),np.float32)
     path[:,0]=roots
@@ -435,7 +510,7 @@ def _adaptive_native_samples(curve,tip,style,length_m):
 
 
 def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=None,
-                          density=None,wind=(0.,0.,0.),binding=None):
+                          density=None,wind=(0.,0.,0.),binding=None,flow="legacy"):
     """Opt-in static rest comb, output still genuine 120k native strand curves."""
     b=prepare_scalp_binding(asset,1. if density is None else density) if binding is None else binding
     if b.source_positions_id!=id(asset["positions"]):
@@ -448,7 +523,7 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
             or not np.isfinite(posed).all() or np.max(np.abs(posed))>1e5):
         raise ValueError("Invalid rest-comb body")
     field=HeadSurface(asset,posed,b.cap)
-    guides,lengths=_rest_guides(asset,b,rest,posed,style,length_m,wind,field)
+    guides,lengths=_rest_guides(asset,b,rest,posed,style,length_m,wind,field,flow)
     guides,guide_repaired_points=_repair_guide_paths(field,guides,lengths,b)
     n=len(b.strand_ids)
     steps=guides.shape[1]-1
