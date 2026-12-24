@@ -7,6 +7,7 @@ import numpy as np
 from .character import cast_members, evaluate_character
 from .looks import LOOKS, canonical_look
 from .materials import hex_to_rgb, principled
+from .eye_materials import eye_material_indices, srgb_linear
 from .stage import STAGE_LOOK, resolve_stage
 from .wardrobe import FABRICS
 
@@ -205,7 +206,24 @@ class GnmScene:
         eye_mat = principled(f"MS_Eye_{tag}", "#f4f1ea", 0.18, 0.0, 0.05)
         iris_mat = principled(f"MS_Iris_{tag}", colors["iris"], 0.22, 0.0, 0.0)
         cornea_mat = principled(f"MS_Cornea_{tag}", "#dfe7ef", 0.04, 0.0, 0.0)
-        if hasattr(cornea_mat, "blend_method"):
+        if self.look == "photoreal":
+            # The official exterior eye is an enclosing surface, not an
+            # opaque blue eyeball. This is a simple clear dielectric
+            # approximation; physical eye optics still need close-up QA.
+            cornea_bsdf = next(n for n in cornea_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            cornea_bsdf.inputs["Base Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+            cornea_bsdf.inputs["IOR"].default_value = 1.376
+            transmission = cornea_bsdf.inputs.get("Transmission Weight")
+            if transmission is None:
+                transmission = cornea_bsdf.inputs.get("Transmission")
+            if transmission is None:
+                raise RuntimeError("Blender does not expose a transmissive Principled eye shader")
+            transmission.default_value = 1.0
+            pupil_mat = principled(f"MS_Pupil_{tag}", "#050505", 0.28, 0.0, 0.0)
+            for material, color in ((eye_mat, "#f4f1ea"), (iris_mat, colors["iris"]), (pupil_mat, "#050505")):
+                bsdf = next(n for n in material.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+                bsdf.inputs["Base Color"].default_value = (*srgb_linear(hex_to_rgb(color)), 1.0)
+        elif hasattr(cornea_mat, "blend_method"):
             cornea_mat.blend_method = "BLEND"
         teeth_mat = principled(f"MS_Teeth_{tag}", "#f3efe4", 0.28, 0.0, 0.04)
         tongue_mat = principled(f"MS_Tongue_{tag}", "#b85b62", 0.4, 0.0, 0.12)
@@ -213,9 +231,17 @@ class GnmScene:
         body = evaluated["body"]
         anatomy = _anatomy_colors(asset, self.look)
         self.objects[self._prefix(member_id, "skin")] = _make_mesh(f"MS_Skin_{tag}", body, _part_indices(asset, "skin"), skin_mat, anatomy)
-        self.objects[self._prefix(member_id, "eye")] = _make_mesh(
-            f"MS_Eye_{tag}", body, _part_indices(asset, "eye"), iris_mat if self.look != "ecorche" else eye_mat
+        eye_object = _make_mesh(
+            f"MS_Eye_{tag}", body, _part_indices(asset, "eye"),
+            eye_mat if self.look in {"photoreal", "ecorche"} else iris_mat,
         )
+        if self.look == "photoreal":
+            eye_object.data.materials.append(iris_mat)
+            eye_object.data.materials.append(pupil_mat)
+            labels = eye_material_indices(_part_indices(asset, "eye"), asset["masks"]["iris"], asset["masks"].get("pupil"))
+            for poly, label in zip(eye_object.data.polygons, labels, strict=True):
+                poly.material_index = int(label)
+        self.objects[self._prefix(member_id, "eye")] = eye_object
         self.objects[self._prefix(member_id, "cornea")] = _make_mesh(f"MS_Cornea_{tag}", body, _part_indices(asset, "cornea"), cornea_mat)
         self.objects[self._prefix(member_id, "teeth")] = _make_mesh(f"MS_Teeth_{tag}", body, _part_indices(asset, "teeth"), teeth_mat)
         self.objects[self._prefix(member_id, "tongue")] = _make_mesh(f"MS_Tongue_{tag}", body, _part_indices(asset, "tongue"), tongue_mat)
