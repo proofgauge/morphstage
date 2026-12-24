@@ -210,3 +210,28 @@ def smooth_nonnegative_envelope(lower,dt,time_scale=.05):
         i=int(choices[np.argmin(grad[choices])])
         active[i]=False
     raise RetargetError("smooth lift finite iteration limit")
+
+def fit_observed_pitch(samples,dt,time_scale=.05):
+    """Constrained source-angle preference fit with exact endpoint/extent.
+
+    Keep source sample times and both endpoint angles. Minimize squared
+    angle departure + scaled second/third differences in radians. Reject
+    if the unconstrained interior solution leaves the observed angle range.
+    No fabricated phase, clipping, new ROM or per-frame arbitrary angles.
+    """
+    y=np.asarray(samples,dtype=np.float64)
+    if (y.ndim!=1 or not 4<=len(y)<=512 or not np.isfinite(y).all()
+        or not math.isfinite(dt) or dt<=0 or not math.isfinite(time_scale)
+        or time_scale<=0 or time_scale/dt>100.):
+        raise RetargetError("invalid pitch fit problem")
+    I=np.eye(len(y));d2=np.diff(I,n=2,axis=0);d3=np.diff(I,n=3,axis=0);a=time_scale/dt
+    H=I+a**4*d2.T@d2+a**6*d3.T@d3
+    interior=np.arange(1,len(y)-1);edges=np.array([0,len(y)-1])
+    x=y.copy()
+    x[interior]=np.linalg.solve(H[np.ix_(interior,interior)],y[interior]-H[np.ix_(interior,edges)]@y[edges])
+    if not np.isfinite(x).all() or x.min()<y.min()-EPS or x.max()>y.max()+EPS:
+        raise RetargetError("pitch fit left observed extent")
+    grad=H@x-y
+    if np.max(np.abs(grad[interior]))>1e-7:
+        raise RetargetError("pitch fit linear-system residual")
+    return x
