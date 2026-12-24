@@ -173,11 +173,14 @@ def decode_semantic_angles(name: str, local_rotation, rom: Mapping) -> SemanticA
     xyz = (math.atan2(float(r[2, 1]), float(r[2, 2])),
            math.atan2(float(-r[2, 0]), cos_y),
            math.atan2(float(r[1, 0]), float(r[0, 0])))
+    # Check representability first. An unrepresentable rotation may also
+    # have an incidental out-of-range component in its Euler decomposition.
+    for field, angle, sign in zip(_FIELDS, xyz, signs, strict=True):
+        if sign == 0 and abs(angle) > _DISABLED_AXIS_TOL:
+            raise RetargetError(f"{name}: {field} not representable by target SIGN")
     semantic = []
     for field, angle, sign, (lo, hi) in zip(_FIELDS, xyz, signs, limits, strict=True):
         if sign == 0:
-            if abs(angle) > _DISABLED_AXIS_TOL:
-                raise RetargetError(f"{name}: {field} not representable by target SIGN")
             value = 0.0
         else:
             value = math.degrees(angle / sign)
@@ -205,7 +208,12 @@ def minimum_floor_clearance(foot_points, floor_m: float) -> float:
     if (points.ndim != 2 or points.shape[1] != 3 or not len(points)
             or not np.isfinite(points).all() or not math.isfinite(floor_m)):
         raise RetargetError("invalid foot sample/floor")
-    return float(np.min(points[:, 1] - floor_m))
+    # Safe finite residual even if a caller supplied huge finite coordinates.
+    with np.errstate(over="ignore", invalid="ignore"):
+        clearances = points[:, 1] - floor_m
+    if not np.isfinite(clearances).all():
+        raise RetargetError("nonfinite floor clearance")
+    return float(np.min(clearances))
 
 
 def support_contact_residual(foot_points, material_ids: tuple[int, ...],
@@ -228,11 +236,14 @@ def support_contact_residual(foot_points, material_ids: tuple[int, ...],
     if anchor.shape != (len(material_ids), 3) or not np.isfinite(anchor).all():
         raise RetargetError("invalid fixed world anchor")
     patch = points[list(material_ids)]
-    delta = patch - anchor
-    xz = delta[:, (0, 2)]
-    drift = np.linalg.norm(xz, axis=1)
-    if not np.isfinite(delta).all() or not np.isfinite(drift).all():
+    with np.errstate(over="ignore", invalid="ignore"):
+        delta = patch - anchor
+        xz = delta[:, (0, 2)]
+        drift = np.linalg.norm(xz, axis=1)
+        centroid = float(np.linalg.norm(xz.mean(axis=0)))
+        vertical = float(np.abs(delta[:, 1]).max())
+        floor_distance = float(np.abs(patch[:, 1] - floor_m).max())
+    if (not np.isfinite(delta).all() or not np.isfinite(drift).all()
+            or not all(math.isfinite(v) for v in (centroid, vertical, floor_distance))):
         raise RetargetError("nonfinite contact residual")
-    return ContactResidual(float(drift.max()), float(np.abs(delta[:, 1]).max()),
-                           float(np.linalg.norm(xz.mean(axis=0))),
-                           float(np.abs(patch[:, 1] - floor_m).max()), clearance)
+    return ContactResidual(float(drift.max()), vertical, centroid, floor_distance, clearance)
