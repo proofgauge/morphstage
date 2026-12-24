@@ -4,6 +4,7 @@ import numpy as np
 
 from .gnm_io import apply_morphs, load_gnm_asset
 from .groom_controls import resolve_hair_controls, validate_hair_render
+from .facial_controls import REGIONS, facial_active, resolve_facial_controls, validate_facial_render
 from .lbs import linear_blend_skin, recompute_normals, skin_normals
 from .motion import evaluate_animation, solve_pose
 from .orient import apply_orient_and_plant, orient_points
@@ -61,6 +62,10 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     character = character or scene["character"]
     hair_controls = resolve_hair_controls(character)
     validate_hair_render(hair_controls, scene.get("render") or {})
+    face_controls = resolve_facial_controls(character)
+    validate_facial_render(face_controls, scene.get("render") or {})
+    if any(facial_active(face_controls, r) for r in REGIONS) and "facial_groom_groups" not in asset:
+        raise ValueError("Native facial groom requires a compatible semantic pack extension from the verified local exporter; no fallback")
     morphs = character["morphs"]
     animation = dict(scene.get("animation") or {})
     animation["posture"] = character.get("posture")
@@ -120,9 +125,12 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
         hv = np.empty((0,3), dtype=np.float32)
         hi = np.empty(0, dtype=np.uint32)
         hs = np.empty(0, dtype=np.int32)
-    beard_style = character.get("beard", "none")
-    beard_density = float(character.get("beard_density", 0.7))
-    bv, bi, bs = build_beard(rest, asset["normals"], asset["masks"], beard_style, beard_density)
+    if face_controls["detail"] == "legacy":
+        beard_style = character.get("beard", "none")
+        beard_density = float(character.get("beard_density", 0.7))
+        bv, bi, bs = build_beard(rest, asset["normals"], asset["masks"], beard_style, beard_density)
+    else:
+        bv, bi, bs = np.empty((0,3),dtype=np.float32), np.empty(0,dtype=np.uint32), np.empty(0,dtype=np.int32)
 
     def skin_cards(verts, sources):
         if verts.shape[0] == 0:
@@ -184,6 +192,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
         "hair_authored_color": character.get("hair_color", "#1b1410"),
         "beard": beard,
         "beard_indices": bi,
+        "facial_controls": face_controls,
         "id": key,
         "colors": resolve_colors(character, wardrobe, weather),
         "wind": wind,

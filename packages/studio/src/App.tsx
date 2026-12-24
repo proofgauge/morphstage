@@ -757,9 +757,9 @@ export default function App() {
           <p className="hint" role="status">
             {!assetReady?'Body asset not ready; facial preview unavailable.':facialPack!=='ready'
               ?'Unsupported: compatible facial semantic extension missing. Re-export verified local GNM with --facial-groom-masks; no guessed or legacy stand-in geometry.'
-              :'Compatible facial semantic extension decoded. This checks structure/compatibility, not the pack's independent provenance; use the verified local exporter.'}
+              :"Compatible facial semantic extension decoded. This checks structure/compatibility, not the pack's independent provenance; use the verified local exporter."}
             {' '}Edits apply to the primary and first shown actor; other actors inheriting these fields also update. Counts refer to the first shown actor only. Studio renders reduced source-bound guide ribbons, not native strands or collision-validated hair.
-            {' '}This isolated Studio candidate does not wire offline facial rendering or the shared scene schema. Requested native counts are estimates from loaded neutral semantic area; GLB is body-only.
+            {' '}Offline native facial rendering is experimental and requires the compatible pack and region contact checks. Studio counts estimate native requests from the loaded neutral semantic area; GLB is body-only.
           </p>
           {shownFaceReport?.state==='unsupported'&&<p role="alert" className="asset-error">Facial preview unavailable: {shownFaceReport.reason}</p>}
           {shownFaceReport?.state==='hidden'&&<p className="hint">Facial guide ribbons hidden in the selected anatomical/sculpture look.</p>}

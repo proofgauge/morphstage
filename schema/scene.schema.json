@@ -32,6 +32,10 @@
         "skin"
       ],
       "properties": {
+        "facial_groom_detail": {"type": "string", "enum": ["legacy", "native_strands"], "description": "Opt-in offline facial strands; existing scenes remain legacy."},
+        "facial_brows": {"type": "object", "additionalProperties": false, "properties": {"present": {"type": "boolean"}, "density": {"type": "number", "minimum": 0, "maximum": 1}, "length_m": {"type": "number", "minimum": 0.003, "maximum": 0.012}, "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}},
+        "facial_jaw": {"type": "object", "additionalProperties": false, "properties": {"present": {"type": "boolean"}, "density": {"type": "number", "minimum": 0, "maximum": 1}, "length_m": {"type": "number", "minimum": 0.0005, "maximum": 0.1}, "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}},
+        "facial_mustache": {"type": "object", "additionalProperties": false, "properties": {"present": {"type": "boolean"}, "density": {"type": "number", "minimum": 0, "maximum": 1}, "length_m": {"type": "number", "minimum": 0.0005, "maximum": 0.04}, "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}},
         "morphs": {
           "$ref": "#/$defs/morphs"
         },
@@ -902,6 +906,10 @@
         "skin"
       ],
       "properties": {
+        "facial_groom_detail": {"type": "string", "enum": ["legacy", "native_strands"], "description": "Opt-in offline facial strands; existing scenes remain legacy."},
+        "facial_brows": {"type": "object", "additionalProperties": false, "properties": {"present": {"type": "boolean"}, "density": {"type": "number", "minimum": 0, "maximum": 1}, "length_m": {"type": "number", "minimum": 0.003, "maximum": 0.012}, "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}},
+        "facial_jaw": {"type": "object", "additionalProperties": false, "properties": {"present": {"type": "boolean"}, "density": {"type": "number", "minimum": 0, "maximum": 1}, "length_m": {"type": "number", "minimum": 0.0005, "maximum": 0.1}, "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}},
+        "facial_mustache": {"type": "object", "additionalProperties": false, "properties": {"present": {"type": "boolean"}, "density": {"type": "number", "minimum": 0, "maximum": 1}, "length_m": {"type": "number", "minimum": 0.0005, "maximum": 0.04}, "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}}},
         "morphs": {
           "$ref": "#/$defs/morphs"
         },

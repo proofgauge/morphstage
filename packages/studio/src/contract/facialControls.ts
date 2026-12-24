@@ -1,11 +1,12 @@
+import spec from '../../../../schema/facial-groom-profiles.json';
 /** Explicit experimental face-groom controls; legacy scenes remain unchanged. */
 export const FACIAL_REGIONS=['brows','jaw','mustache'] as const;
 export type FacialRegion=typeof FACIAL_REGIONS[number];
 export type FacialDetail='legacy'|'native_strands';
 export const FACIAL_PROFILES={
-  brows:{label:'Eyebrows / 眉',minimum:.003,maximum:.012,length:.006,densityCm2:100,previewMax:240,previewHalfWidth:.00011},
-  jaw:{label:'Beard (jaw) / 顎ひげ',minimum:.0005,maximum:.1,length:.016,densityCm2:65.6,previewMax:900,previewHalfWidth:.00017},
-  mustache:{label:'Moustache / 口ひげ',minimum:.0005,maximum:.04,length:.012,densityCm2:85,previewMax:180,previewHalfWidth:.00017},
+  brows:{...spec.regions.brows,label:'Eyebrows / 眉',previewMax:240,previewHalfWidth:.00011},
+  jaw:{...spec.regions.jaw,label:'Beard (jaw) / 顎ひげ',previewMax:900,previewHalfWidth:.00017},
+  mustache:{...spec.regions.mustache,label:'Moustache / 口ひげ',previewMax:180,previewHalfWidth:.00017},
 } as const;
 export interface FacialRegionFields {present?:boolean; density?:number; length_m?:number; color?:string;}
 export interface FacialControlFields {
@@ -21,10 +22,10 @@ const field=(region:FacialRegion):'facial_brows'|'facial_jaw'|'facial_mustache'=
 function regionControl(value:FacialRegionFields|undefined,region:FacialRegion):FacialRegionControl{
   if(value!==undefined&&(value===null||typeof value!=='object'||Array.isArray(value))) throw new Error(field(region)+' must be an object');
   if(value&&Object.keys(value).some(key=>!['present','density','length_m','color'].includes(key))) throw new Error(field(region)+' has unsupported fields');
-  const present=value?.present===undefined?false:value.present;
-  const density=value?.density===undefined?1:value.density;
+  const present=value?.present===undefined?spec.default_present:value.present;
+  const density=value?.density===undefined?spec.default_density:value.density;
   const length_m=value?.length_m===undefined?FACIAL_PROFILES[region].length:value.length_m;
-  const color=value?.color===undefined?'#1b1410':value.color;
+  const color=value?.color===undefined?spec.default_color:value.color;
   if(typeof present!=='boolean') throw new Error(field(region)+'.present must be a boolean');
   if(typeof density!=='number'||!Number.isFinite(density)||density<0||density>1) throw new Error(field(region)+'.density must be a finite number in [0,1]');
   if(typeof length_m!=='number'||!Number.isFinite(length_m)||length_m<FACIAL_PROFILES[region].minimum||length_m>FACIAL_PROFILES[region].maximum) throw new Error(field(region)+'.length_m outside facial region length range');
