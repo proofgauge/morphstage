@@ -75,8 +75,10 @@ check, not proof of natural walking or flight. Existing clip local ROM/
 rotation tables remain exact in the sampled body and locomotion observations.
 The selected legacy body/layer clothing gates passed in both variants on
 the completed sport and overcoat cases; the stricter skin crossing evidence
-overrules them. Full old test suite and continuous whole-body anatomy are
-unverified.
+overrules them. The optional Roman toga kneel observation was interrupted after the other
+seven completed cases because the independent skin crossing gate had already
+rejected the candidate; there is no toga result. Full old test suite and
+continuous whole-body anatomy are unverified.
 
 ## Reproduction
 
