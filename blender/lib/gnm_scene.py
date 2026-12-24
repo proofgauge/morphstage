@@ -6,7 +6,8 @@ import numpy as np
 
 from .character import cast_members, evaluate_character
 from .looks import LOOKS, canonical_look
-from .materials import hex_to_rgb, photoreal_skin_material, principled, srgb_linear
+from .materials import hex_to_rgb, photoreal_skin_material, principled, srgb_linear, update_photoreal_skin_material
+from .skin_reflectance import bind_skin_attributes
 from .eye_materials import eye_material_indices
 from .stage import STAGE_LOOK, resolve_stage
 from .wardrobe import FABRICS
@@ -192,8 +193,7 @@ class GnmScene:
         if self.look == "photoreal":
             skin_mat = photoreal_skin_material(
                 f"MS_Skin_{tag}", colors["skin"],
-                float(wet_skin.get("roughness", 0.42)),
-                float(wet_skin.get("clearcoat", 0.0)),
+                float((evaluated.get("weather") or {}).get("wetness", 0.0)),
             )
         else:
             skin_mat = _skin_material(colors["skin"], self.look)
@@ -237,7 +237,10 @@ class GnmScene:
 
         body = evaluated["body"]
         anatomy = _anatomy_colors(asset, self.look)
-        self.objects[self._prefix(member_id, "skin")] = _make_mesh(f"MS_Skin_{tag}", body, _part_indices(asset, "skin"), skin_mat, anatomy)
+        skin_object = _make_mesh(f"MS_Skin_{tag}", body, _part_indices(asset, "skin"), skin_mat, anatomy)
+        if self.look == "photoreal":
+            bind_skin_attributes(skin_object.data, asset)
+        self.objects[self._prefix(member_id, "skin")] = skin_object
         eye_object = _make_mesh(
             f"MS_Eye_{tag}", body, _part_indices(asset, "eye"),
             eye_mat if self.look in {"photoreal", "ecorche"} else iris_mat,
@@ -324,6 +327,11 @@ class GnmScene:
                 obj = self.objects.get(self._prefix(member_id, key))
                 if obj is not None:
                     _update_mesh(obj, body)
+                    if key == "skin" and self.look == "photoreal":
+                        update_photoreal_skin_material(
+                            obj.data.materials[0], evaluated["colors"]["skin"],
+                            float((evaluated.get("weather") or {}).get("wetness", 0.0)),
+                        )
             hair = self.objects.get(self._prefix(member_id, "hair"))
             if hair is not None:
                 _update_evaluated_surface(hair, evaluated["hair"], evaluated["hair_indices"])

@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
 import { eyeMaterialGroups } from '../gnm/eyeMaterials';
+import { skinSurface } from '../gnm/skinReflectance';
 import { forwardKinematics, linearBlendSkin, recomputeNormals, skinNormals } from '../gnm/lbs';
 import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLocal, type GaitState, type JointOverrides, type PostureState } from '../motion/engine';
 import { applyLife, type LifeState } from '../motion/life';
@@ -126,7 +127,7 @@ export function Humanoid(props: HumanoidProps) {
       new THREE.MeshStandardMaterial({ color: '#050505', roughness: 0.28 }),
     ] : irisMat;
     return {
-      skin: new THREE.Mesh(skinGeo, new THREE.MeshPhysicalMaterial({ color: props.skinHex, roughness: 0.42, clearcoat: 0.08 })),
+      skin: new THREE.Mesh(skinGeo, new THREE.MeshPhysicalMaterial({ color: props.skinHex, ...(look === 'photoreal' ? skinSurface(0) : { roughness: 0.42, clearcoat: 0.08 }) })),
       eye: new THREE.Mesh(eyeGeo, eyeMat),
       cornea: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.cornea, asset.normals), new THREE.MeshPhysicalMaterial(eyeOptical
         ? { color: '#ffffff', roughness: 0.04, transmission: 1, ior: 1.376, thickness: 0.003, opacity: 1 }
@@ -312,8 +313,12 @@ export function Humanoid(props: HumanoidProps) {
     } else {
       skinMat.vertexColors = false;
       skinMat.color.set(darkenHex(props.skinHex, weather.wetness, 0.12));
-      skinMat.roughness = 0.42 - weather.wetness * 0.26;
-      skinMat.clearcoat = 0.08 + weather.wetness * 0.7;
+      if (look === 'photoreal') {
+        Object.assign(skinMat, skinSurface(weather.wetness));
+      } else {
+        skinMat.roughness = 0.42 - weather.wetness * 0.26;
+        skinMat.clearcoat = 0.08 + weather.wetness * 0.7;
+      }
       skinMat.metalness = 0;
     }
     skinMat.needsUpdate = true;

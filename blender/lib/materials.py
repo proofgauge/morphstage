@@ -78,11 +78,23 @@ def principled(name: str, color: str, roughness: float, metalness: float = 0.0, 
     return mat
 
 
-def photoreal_skin_material(name: str, color: str, roughness: float, clearcoat: float):
-    mat = principled(name, color, roughness, 0.0, 0.18, clearcoat)
+def photoreal_skin_material(name: str, color: str, wetness: float):
+    from .skin_reflectance import configure_skin_surface, surface_parameters
+
+    parameters = surface_parameters(wetness)
+    mat = principled(name, color, parameters["roughness"], 0.0, 0.18)
     bsdf = next(node for node in mat.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
     configure_photoreal_skin_bsdf(bsdf, color)
+    configure_skin_surface(mat, bsdf, wetness)
     return mat
+
+
+def update_photoreal_skin_material(mat, color: str, wetness: float) -> None:
+    from .skin_reflectance import update_skin_wetness
+
+    bsdf = next(node for node in mat.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Base Color"].default_value = (*srgb_linear(hex_to_rgb(color)), 1.0)
+    update_skin_wetness(mat, wetness)
 
 
 def material_for(kind: str, outfit_color: str, skin_hex: str):
