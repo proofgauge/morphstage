@@ -4,7 +4,7 @@ import spec from '../../../../schema/cloth-inertia-prototype.json';
 export const CLOTH_PROTOTYPE = spec;
 type Vec = [number, number, number];
 type Triangle = [number, number, number];
-type Constraint = { i: number; j: number; rest: number; compliance: number };
+type Constraint = { i: number; j: number; rest: number; compliance: number; middle?: number };
 
 const add = (a: Vec, b: Vec): Vec => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const sub = (a: Vec, b: Vec): Vec => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -93,6 +93,10 @@ export class ClothStrip {
       this.constraints.push(constraint);
       if (stretch) this.stretchEdges.push(constraint);
     };
+    const curvature = (i: number, middle: number, j: number) => {
+      const rest=norm(sub(add(this.rest[i],this.rest[j]),mul(this.rest[middle],2)));
+      this.constraints.push({i,j,middle,rest,compliance:spec.bend_compliance});
+    };
     for (let row = 0; row < rows; row++) {
       for (let col = 0; col < cols; col++) {
         const i = row * cols + col;
@@ -102,8 +106,8 @@ export class ClothStrip {
           edge(i, i + cols + 1, spec.shear_compliance, true);
           edge(i + 1, i + cols, spec.shear_compliance, true);
         }
-        if (col + 2 < cols) edge(i, i + 2, spec.bend_compliance, false);
-        if (row + 2 < rows) edge(i, i + 2 * cols, spec.bend_compliance, false);
+        if (col + 2 < cols) curvature(i,i+1,i+2);
+        if (row + 2 < rows) curvature(i,i+cols,i+2*cols);
       }
     }
     this.reset();
@@ -124,7 +128,20 @@ export class ClothStrip {
 
   private distances(lambdas: Float64Array): void {
     for (let k = 0; k < this.constraints.length; k++) {
-      const { i, j, rest, compliance } = this.constraints[k];
+      const { i, j, rest, compliance, middle } = this.constraints[k];
+      if (middle !== undefined) {
+        const wi=this.invMass[i],wj=this.invMass[j],wm=this.invMass[middle];
+        const diff=sub(add(this.positions[i],this.positions[j]),mul(this.positions[middle],2));
+        const length=norm(diff),alpha=compliance/(this.dt*this.dt);
+        if(length<=1e-12||wi+wj+4*wm===0)continue;
+        const change=(-(length-rest)-alpha*lambdas[k])/(wi+wj+4*wm+alpha);
+        lambdas[k]+=change;
+        const delta=mul(diff,change/length);
+        this.positions[i]=add(this.positions[i],mul(delta,wi));
+        this.positions[j]=add(this.positions[j],mul(delta,wj));
+        this.positions[middle]=sub(this.positions[middle],mul(delta,2*wm));
+        continue;
+      }
       const wi = this.invMass[i], wj = this.invMass[j];
       if (wi + wj === 0) continue;
       const diff = sub(this.positions[i], this.positions[j]), length = norm(diff);
