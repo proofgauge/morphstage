@@ -83,3 +83,56 @@ linearizing neighbouring nonoffending rows, while targeting nominal
 clearance for offending contacts and rechecking all unchanged full-panel
 oracles. The current result does not establish that this correction is
 feasible, nor that the deterministic wind can be adopted.
+
+## Cached pair-only edge/contact experiments (both rejected)
+
+An authorized local-only derived cache was prepared by the project
+owner's assistant from the same later-shape lab bd97aae and fixed PR9
+apparent-force case. Its metadata, official asset identity and all array
+hashes were checked before the experiments; no raw asset, cache file,
+pose arrays or geometry are published here. The unchanged pair oracles
+returned eleven tunica/toga pokes, zero body vertex and triangle-center
+errors. Full scene/raster checks are still independent required gates.
+
+The signed edge half-space and valid-clearance helper oracles passed in
+read-only Python: a .112 m one-endpoint edge shortened to .108 m, a
+.090 m edge extended to .092 m, equal mobile endpoints shared correction,
+contradictory length/contact rows retained nonzero residual, and known
+valid signed clearance targets were preserved. These are analytical tests,
+not an actual garment pass.
+
+The first integration of edge rows and strict original-vs-current nearest
+signed comparisons (c103455) did not converge. It took 48.4 s. The 12
+vertex patch had 1003 rows. A half-step would reduce eleven pokes to ten,
+with body errors still zero, but the strict valid-clearance comparison
+rejected it. Some nearest covering signed values changed by 90.5 mm at a
+4 mm step and by 39.0 mm even at a 1 mm step; a nearest-triangle change can
+make that comparison a different contact. No proposal was delivered.
+
+The subsequent fixed-correspondence experiment (0372ec5) retains the
+original material barycentric point and original contact normal for each
+existing valid contact row (rather than comparing unrelated nearest
+triangles). It also rechecks the unchanged full nearest body and covering
+queries, projects original material edge limits, restricts movement and
+shape as before, and rejects lost near valid coverage. Current failing
+contacts still target the nominal clearances; the previous material rows
+and current prospective rows act on the same displacement vector.
+
+That experiment also failed (110.8 s) on the same exact cache. The initial
+12-vertex patch had 896 prior material rows. One 4 mm bounded step reduced
+11 to 10 pokes, merit .0025220 to .0022289 m and worst positive layer
+error .00108076 to .00102256 m; body vertex/center errors were still zero.
+Prior material row residual decreased from .00049220 to .00030103 m;
+33 originally covered near samples switched nearest triangles, with
+no near valid coverage loss. The next full step violated the nonlinear
+shape bound, and reduced steps increased the old poke residual (ten or
+eleven pokes, max +.003149 to +.003193 m). The solve had 1728 rows and
+returned the original cached input byte-identically with an explicit
+nonconvergence result.
+
+Neither cached experiment passed the old pair gate. No complete scene,
+front raster, final coverage or production wind admission is claimed.
+Preserve the original zero-poke acceptance gate and movement/strain bounds.
+This data suggests the local patch may need a different feasible
+deformation or preconditioner; there is no justification for adopting the
+failed wind or iterating the same mutually conflicting projections blindly.
