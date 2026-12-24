@@ -152,7 +152,7 @@ def _fixed_world(data,route,plan,ticks):
               "planner_clock_or_sole_center_not_forced":True}
 
 
-def diagnose_cross_source(clip,asset,fixture_path):
+def diagnose_cross_source(clip,asset,fixture_path,detail_callback=None):
     if asset["manifest"]["sourceWeightsSha256"]!=SOURCE_WEIGHTS:
         raise RetargetError("unexpected verified GNM identity")
     cal,p,r,names,votes,selected,audit=_audit_source(clip)
@@ -221,4 +221,8 @@ def diagnose_cross_source(clip,asset,fixture_path):
             ss["nonpenetration"] and ss["source_relative_ankle_jerk_guard_1_15"] and
             all(ss.get("conditional_support",{}).get("gates",{}).values())
             for ss in measured[0]["sides"].values()))
+    if detail_callback is not None and ok.all():
+        # In-process diagnostic only, after the same unmodified solve.
+        # Do not return or serialize these private sample arrays.
+        detail_callback(d,local,targets,spec,masks,candidates,ticks)
     return report
