@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import sys
 from pathlib import Path
+from unittest.mock import patch
 
 import pytest
 
@@ -234,3 +235,19 @@ def test_mapping_reports_animated_intermediate_without_claiming_composition():
     assert not result.lower_schema_compatible
     assert "animated intermediate link needs composition: lfemur" in result.issues
     assert result.unmapped_animated_source == ("lhipjoint",)
+
+def test_internal_complexity_budgets():
+    # Exercise the actual guards without allocating near the production caps.
+    import lib.asf_amc_intake as intake
+
+    for key, limit in (("MAX_BONES", 2), ("MAX_FRAMES", 1), ("MAX_VALUES", 10)):
+        with patch.object(intake, key, limit):
+            with pytest.raises(IntakeError):
+                parse_cmu_pair(ASF, AMC, META)
+
+
+def test_truncated_last_frame_or_missing_headers_rejected():
+    for bad in (AMC[:-4], b"\n".join(AMC.split(b"\n")[3:]),
+                AMC.replace(b"lfoot 22 23\n", b"")):
+        with pytest.raises(IntakeError):
+            parse_cmu_pair(ASF, bad, META)
