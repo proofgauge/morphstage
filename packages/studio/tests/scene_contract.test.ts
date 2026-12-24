@@ -65,4 +65,17 @@ describe('scene import round-trip', () => {
     input.animation.morph_keys = [{ t: Infinity, morphs: input.character.morphs }];
     expect(() => parseScene(input)).toThrow('animation.morph_keys[0].t');
   });
+  it.each([12, 0, 180, null, NaN, Infinity, '12'])('explicitly rejects Blender-only finite sun angle in Studio preview: %s', (value) => {
+    const input = fresh();
+    const original = structuredClone(input);
+    expect(() => parseScene({ ...input, lighting: { ...input.lighting, preset: 'soft_daylight',
+      sun: { ...input.lighting.sun, angular_diameter_deg: value } } })).toThrow('Studio preview does not support it');
+    expect(input).toEqual(original);
+  });
+
+  it('retains the existing daylight scene without a false preview angle', () => {
+    const input = fresh();
+    const parsed = parseScene({ ...input, lighting: { ...input.lighting, preset: 'soft_daylight' } });
+    expect(parsed.lighting.sun).not.toHaveProperty('angular_diameter_deg');
+  });
 });
