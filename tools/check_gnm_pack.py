@@ -42,6 +42,7 @@ EXPECTED_PART_INDICES = {
     "idx_teeth": 16968, "idx_tongue": 5472,
 }
 OFFICIAL_WEIGHTS_SHA256 = "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
+FACIAL_GROUP_SPEC = json.loads((ROOT / "schema" / "facial-groom-groups.json").read_text(encoding="utf-8"))
 REQUIRED_FILES = (
     "body.json", "rig.json", "body.bin", "parts.bin", "gnm_body.glb", "LICENSE.GNM.txt",
 )
@@ -216,6 +217,24 @@ def check_pack(
         has_pupil = isinstance(manifest.get("chunks"), dict) and "mask_pupil" in manifest["chunks"]
         if has_pupil:
             required["mask_pupil"] = ("uint8", [vertices])
+        if "facialGroomGroups" in manifest:
+            if (manifest["facialGroomGroups"] != FACIAL_GROUP_SPEC["groups"]
+                    or claimed_digest != FACIAL_GROUP_SPEC["sourceWeightsSha256"]):
+                errors.append(f"{directory}: incompatible optional facial groom declaration")
+            prefix = FACIAL_GROUP_SPEC["prefix"]
+            for name in FACIAL_GROUP_SPEC["groups"]:
+                key = prefix + name
+                required[key] = ("uint8", [vertices])
+                if chunks.get(key) == required[key]:
+                    try:
+                        spec = manifest["chunks"][key]
+                        with (directory / "body.bin").open("rb") as stream:
+                            stream.seek(spec["offset"])
+                            data = stream.read(spec["bytes"])
+                        if len(data) != vertices or any(x > 1 for x in data) or 1 not in data:
+                            errors.append(f"{directory}: invalid optional facial group selection {key}")
+                    except OSError as exc:
+                        errors.append(f"{directory}: cannot read optional facial group {key}: {exc}")
         for name, expected in required.items():
             if chunks.get(name) != expected:
                 errors.append(f"{directory}: missing or wrong dtype/shape for {name}")

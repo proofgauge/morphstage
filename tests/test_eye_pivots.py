@@ -1,7 +1,7 @@
 """Numbers only: these synthetic pivot fixtures are not a body or visual evidence."""
 import numpy as np
 import pytest
-from blender.lib.gnm_io import actor_eye_asset
+from blender.lib.gnm_io import actor_eye_asset, groom_source_asset, neutral_joint_bind
 
 
 def test_legacy_identity_and_nonaccumulating_actor_eye_bind():
@@ -86,3 +86,17 @@ def test_real_pack_optional_eye_contract_rejects_invalid_data(tmp_path):
     with pytest.raises(ValueError, match="Invalid or incomplete") as caught:
         load_gnm_asset(tmp_path)
     assert "Ambiguous full-rig and ocular bind extensions" in str(caught.value.__cause__)
+
+def test_groom_source_requires_shared_neutral_geometry_and_bind():
+    neutral = np.zeros((3, 3), np.float32)
+    source = {"positions": np.ones((2, 3), np.float32),
+              "joint_bind": neutral, "manifest": {"morphs": ["height"]},
+              "eye_bind": ([1, 2], np.ones((1, 2, 3), np.float32), neutral)}
+    actor = actor_eye_asset(source, {"height": 1})
+    assert actor is not source
+    assert neutral_joint_bind(actor) is source["joint_bind"]
+    assert np.array_equal(actor["joint_bind"][1:], np.ones((2,3),np.float32))
+    assert groom_source_asset({"source_asset": source, "asset": source}) is source
+    assert groom_source_asset({"source_asset": source, "asset": actor}) is source
+    with pytest.raises(ValueError, match="do not correspond"):
+        groom_source_asset({"source_asset": source, "asset": {**actor, "positions": actor["positions"].copy()}})

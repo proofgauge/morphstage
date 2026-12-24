@@ -8,6 +8,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GNM_DIR = REPO_ROOT / "assets" / "gnm"
+FACIAL_GROUP_SPEC = json.loads((REPO_ROOT / "schema" / "facial-groom-groups.json").read_text(encoding="utf-8"))
 
 
 # The exporter writes these numeric types in little-endian form. Do not accept
@@ -39,6 +40,29 @@ def _read_chunk(blob: bytes, spec: dict) -> np.ndarray:
     ):
         raise ValueError("GNM chunk is misaligned, truncated, or inconsistent with its shape")
     return np.frombuffer(blob, dtype=dtype, count=math.prod(shape), offset=start).reshape(shape).copy()
+
+
+def _optional_facial_groups(manifest: dict, chunks: dict, vertices: int):
+    """No partial or inferred facial groups: absence is a valid legacy pack."""
+    prefix = FACIAL_GROUP_SPEC["prefix"]
+    names = FACIAL_GROUP_SPEC["groups"]
+    supplied = {name for name in chunks if name.startswith(prefix)}
+    if "facialGroomGroups" not in manifest:
+        if supplied:
+            raise ValueError("Unexpected undeclared facial groom group chunks")
+        return None
+    if (manifest["facialGroomGroups"] != names
+            or manifest.get("sourceWeightsSha256") != FACIAL_GROUP_SPEC["sourceWeightsSha256"]
+            or supplied != {prefix + name for name in names}):
+        raise ValueError("Incomplete or incompatible facial groom group declaration")
+    result = {}
+    for name in names:
+        mask = chunks[prefix + name]
+        if (mask.dtype != _DTYPES["uint8"] or mask.shape != (vertices,)
+                or np.any(mask > 1) or not np.any(mask)):
+            raise ValueError(f"Invalid facial groom group selection: {name}")
+        result[name] = mask.astype(bool)
+    return result
 
 
 def load_gnm_asset(directory: Path | None = None) -> dict:
@@ -124,6 +148,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
             if np.any(pupil > 1) or not np.any(pupil) or np.any(pupil.astype(bool) & ~masks["iris"]):
                 raise ValueError("Invalid GNM pupil source mask")
             masks["pupil"] = pupil.astype(bool)
+        facial_groom_groups = _optional_facial_groups(manifest, chunks, vertices)
         for name in ("skin", "eye", "cornea", "teeth", "tongue"):
             part = parts[name]
             if part.dtype != _DTYPES["uint32"] or part.ndim != 1 or part.size % 3 or np.any(part >= vertices):
@@ -169,6 +194,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
         "correctives": correctives,
         "anatomy": anatomy,
         "masks": masks,
+        **({"facial_groom_groups": facial_groom_groups} if facial_groom_groups is not None else {}),
         "parts": parts,
         "root": root,
     }
@@ -176,6 +202,24 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
 FACE_RELIEF = {"face_depth", "brow_depth", "nose_projection", "cheek_prominence", "jaw_sharpness"}
 TORSO_BIPOLAR = {"chest_volume", "bust_size", "pectoral_definition", "ribcage_width", "waist_hip_ratio"}
 BIPOLAR = FACE_RELIEF | TORSO_BIPOLAR
+
+
+def neutral_joint_bind(asset: dict) -> np.ndarray:
+    """Bind landmarks measured against immutable source positions, not actor eyes."""
+    ocular = asset.get("eye_bind")
+    return ocular[2] if ocular is not None else asset["joint_bind"]
+
+
+def groom_source_asset(evaluated: dict) -> dict:
+    """Neutral source identity for every groom; reject a mismatched actor view."""
+    source, actor = evaluated["source_asset"], evaluated["asset"]
+    if source is not actor and (
+        set(source) != set(actor)
+        or any(source[k] is not actor[k] for k in source if k != "joint_bind")
+        or neutral_joint_bind(actor) is not source["joint_bind"]
+    ):
+        raise ValueError("Groom source and actor asset do not correspond")
+    return source
 
 
 def actor_eye_asset(asset: dict, morphs: dict[str, float]) -> dict:

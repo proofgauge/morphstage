@@ -32,6 +32,9 @@ DEFAULT_WEIGHTS = Path.home() / ".cache" / "gnm" / "models" / "v4_0" / "gnm_body
 # Google publishes this checksum for BODY 4.0 in its official model card.
 MODEL_CARD = "https://huggingface.co/google/gnm-v4"
 BODY_V4_SHA256 = "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
+FACIAL_GROUP_SPEC = json.loads((ROOT / "schema" / "facial-groom-groups.json").read_text(encoding="utf-8"))
+if FACIAL_GROUP_SPEC["sourceWeightsSha256"] != BODY_V4_SHA256:
+    raise ValueError("Facial group source specification differs from verified Body 4.0")
 
 MORPH_NAMES = [
     "weight",
@@ -156,6 +159,17 @@ def _expression_index(model) -> dict[str, int]:
 
 def _group(model, name: str) -> np.ndarray:
     return np.asarray(model.vertex_group_mask(name), dtype=bool)
+
+
+def facial_groom_group_arrays(model) -> dict[str, np.ndarray]:
+    """Optional binary semantic selections from the verified official model."""
+    result = {}
+    for name in FACIAL_GROUP_SPEC["groups"]:
+        mask = np.asarray(model.vertex_group_mask(name))
+        if mask.dtype != np.bool_ or mask.shape != (model.num_vertices,) or not np.any(mask):
+            raise ValueError(f"Invalid official facial group: {name}")
+        result[FACIAL_GROUP_SPEC["prefix"] + name] = mask.astype(np.uint8)
+    return result
 
 
 def _eval(model, identity=None, expression=None) -> np.ndarray:
@@ -701,6 +715,7 @@ def eye_bind_endpoints(model) -> np.ndarray:
 def export(
     out_dir: Path, weights: Path = DEFAULT_WEIGHTS, *, license_file: Path | None = None,
     eye_pivots: bool = False,
+    facial_groom_masks: bool = False,
 ) -> None:
     # Verify an explicitly supplied license before model evaluation or writes.
     license_bytes = select_export_license(license_file)
@@ -777,6 +792,8 @@ def export(
     # Optional extension at the end preserves every prior chunk offset.
     # The official pupil group is a strict subset of the official iris.
     arrays["mask_pupil"] = _group(model, "pupils").astype(np.uint8)
+    if facial_groom_masks:
+        arrays.update(facial_groom_group_arrays(model))
 
     if eye_pivots:
         arrays["eyeBindDeltas"] = eye_bind_endpoints(model)
@@ -812,6 +829,7 @@ def export(
         "morphs": MORPH_NAMES,
         "correctives": POSE_CORRECTIVES,
         "anatomy": ANATOMY_CHANNELS,
+        **({"facialGroomGroups": FACIAL_GROUP_SPEC["groups"]} if facial_groom_masks else {}),
         "chunks": chunks,
         "parts": part_chunks,
         "height_m": float(basis[:, 1].max() - basis[:, 1].min()),
@@ -878,9 +896,12 @@ def main() -> None:
                         help="Exact LICENSE from the pinned official GNM source checkout")
     parser.add_argument("--eye-pivots", action="store_true",
                         help="Append only the two leaf eye bind endpoints per morph (candidate)")
+    parser.add_argument("--facial-groom-masks", action="store_true",
+                        help="Include optional verified semantic facial-groom selection masks")
     args = parser.parse_args()
     out = Path(args.out)
-    export(out, args.weights, license_file=args.license_file, eye_pivots=args.eye_pivots)
+    export(out, args.weights, license_file=args.license_file,
+           facial_groom_masks=args.facial_groom_masks, eye_pivots=args.eye_pivots)
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", LICENSE_NAME):
         shutil.copy2(out / name, STUDIO_DIR / name)

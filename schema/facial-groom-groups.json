@@ -1,0 +1,27 @@
+{
+  "sourceWeightsSha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "groups": [
+    "left_brow_region",
+    "right_brow_region",
+    "middle_brow_region",
+    "left_orbital_region",
+    "right_orbital_region",
+    "left_infraorbital_region",
+    "right_infraorbital_region",
+    "chin_region",
+    "left_parotid_region",
+    "right_parotid_region",
+    "left_cheek_region",
+    "right_cheek_region",
+    "upper_lip_region",
+    "lower_lip_region",
+    "mouth_sock",
+    "upper_lip",
+    "lower_lip",
+    "nose_region",
+    "eyes",
+    "eye_sockets",
+    "ears"
+  ],
+  "prefix": "mask_facial_groom_"
+}
