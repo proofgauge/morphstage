@@ -1,0 +1,2877 @@
+{
+  "parent": "7b40d5f0b5b825dc6eb4202c5a2f32db162b8b05",
+  "comparator": "Fixed identity chiton candidate (itself HOLD); does not assert baseline safe",
+  "oracle": {
+    "numeric_ring_oracle": true,
+    "mixed_rows": 4,
+    "old_max_mm": 10.25730477182768,
+    "new_max_mm": 0.000013350403706147151,
+    "equal_transform_exact": true,
+    "stiffness_invented": false
+  },
+  "transport_25": [
+    {
+      "frame": 0,
+      "target": true,
+      "rigid_rows": 0,
+      "unchanged_pure_rows": 8,
+      "rows": [],
+      "maximum_material_transport_difference_mm": 0,
+      "relative_rotation_max": 0,
+      "exact_all": true,
+      "row_edges": {
+        "old_p95_log": 0.000001102435723717576,
+        "new_p95_log": 0.000001102435723717576,
+        "old_max_log": 0.000002232153424847952,
+        "new_max_log": 0.000002232153424847952,
+        "max_individual_log_increase": 0
+      }
+    },
+    {
+      "frame": 1,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330621,
+            0.9999035433240265,
+            0.9999034835331966
+          ],
+          "old_max_ring_edge_abs_mm": 0.012711807423404498,
+          "rigid_max_ring_edge_abs_mm": 0.000013442771902572037,
+          "centre_change_mm": 0.0000031768587800502655,
+          "max_displacement_mm": 0.02593114717755023
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330617,
+            0.9999109734090874,
+            0.9999109155041962
+          ],
+          "old_max_ring_edge_abs_mm": 0.012474480872687321,
+          "rigid_max_ring_edge_abs_mm": 0.000011957669687756578,
+          "centre_change_mm": 0.0000023945431995208687,
+          "max_displacement_mm": 0.02470808556509452
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537704,
+            0.999935460703727,
+            0.9999354070330775
+          ],
+          "old_max_ring_edge_abs_mm": 0.008813558531800547,
+          "rigid_max_ring_edge_abs_mm": 0.00001043833992853127,
+          "centre_change_mm": 6.071480352487084e-7,
+          "max_displacement_mm": 0.019003181600779254
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871241,
+            0.9999726529855907,
+            0.9999726037622767
+          ],
+          "old_max_ring_edge_abs_mm": 0.003816635033043747,
+          "rigid_max_ring_edge_abs_mm": 0.00001331974124052504,
+          "centre_change_mm": 0.0000018223019122793594,
+          "max_displacement_mm": 0.008563025242654284
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.999999953849348,
+            0.9999990031625371,
+            0.9999989564650433
+          ],
+          "old_max_ring_edge_abs_mm": 0.00015834340050258078,
+          "rigid_max_ring_edge_abs_mm": 0.000010108963943711302,
+          "centre_change_mm": 0.0000017100376747003504,
+          "max_displacement_mm": 0.00036319192324895717
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.02593114717755023,
+      "relative_rotation_max": 0.029112713411450386,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.0038420862227700756,
+        "new_p95_log": 0.0038501297860174736,
+        "old_max_log": 0.006734357859125768,
+        "new_max_log": 0.006729491745691259,
+        "max_individual_log_increase": 0.000035396774062555845
+      }
+    },
+    {
+      "frame": 2,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.999999945933059,
+            0.9996364863652198,
+            0.9996364404771932
+          ],
+          "old_max_ring_edge_abs_mm": 0.047880833763530584,
+          "rigid_max_ring_edge_abs_mm": 0.000011618948740632629,
+          "centre_change_mm": 0.000001835120668280479,
+          "max_displacement_mm": 0.09764865461669163
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330595,
+            0.9996644987873249,
+            0.9996644558432529
+          ],
+          "old_max_ring_edge_abs_mm": 0.04692689734536737,
+          "rigid_max_ring_edge_abs_mm": 0.000013740508057746847,
+          "centre_change_mm": 0.0000044928405669898135,
+          "max_displacement_mm": 0.09316864375758506
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377052,
+            0.9997566470672884,
+            0.9997566107315466
+          ],
+          "old_max_ring_edge_abs_mm": 0.0331785463465184,
+          "rigid_max_ring_edge_abs_mm": 0.000015072197170895585,
+          "centre_change_mm": 8.191578056201257e-7,
+          "max_displacement_mm": 0.0716767480692703
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871369,
+            0.9998968619835273,
+            0.9998968325854032
+          ],
+          "old_max_ring_edge_abs_mm": 0.014383275460161382,
+          "rigid_max_ring_edge_abs_mm": 0.000015933604519124955,
+          "centre_change_mm": 0.000006134935565868065,
+          "max_displacement_mm": 0.03204051910741464
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538498698,
+            0.9999963003521113,
+            0.9999962748910096
+          ],
+          "old_max_ring_edge_abs_mm": 0.0005149457527331425,
+          "rigid_max_ring_edge_abs_mm": 0.000015798249292098276,
+          "centre_change_mm": 0.0000020372681391878085,
+          "max_displacement_mm": 0.0012357187172125541
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.09764865461669163,
+      "relative_rotation_max": 0.056500501930713654,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.007392069069806931,
+        "new_p95_log": 0.007401914094958511,
+        "old_max_log": 0.013075684272708468,
+        "new_max_log": 0.013060639976963159,
+        "max_individual_log_increase": 0.0001360160031998684
+      }
+    },
+    {
+      "frame": 3,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.999999945933066,
+            0.9992604064220237,
+            0.99926039192507
+          ],
+          "old_max_ring_edge_abs_mm": 0.09740865621635231,
+          "rigid_max_ring_edge_abs_mm": 0.000012484005190716019,
+          "centre_change_mm": 0.0000020024789934773715,
+          "max_displacement_mm": 0.19861974720541278
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330665,
+            0.9993174123883612,
+            0.9993173994324925
+          ],
+          "old_max_ring_edge_abs_mm": 0.09546343777500077,
+          "rigid_max_ring_edge_abs_mm": 0.000013166598582248223,
+          "centre_change_mm": 0.0000017772029700319912,
+          "max_displacement_mm": 0.1894992857484433
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537712,
+            0.9995048618783927,
+            0.999504852371214
+          ],
+          "old_max_ring_edge_abs_mm": 0.06750000958116731,
+          "rigid_max_ring_edge_abs_mm": 0.000017038946677205846,
+          "centre_change_mm": 0.0000011421649899356171,
+          "max_displacement_mm": 0.1457135147641453
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871453,
+            0.9997901553545296,
+            0.9997901494279419
+          ],
+          "old_max_ring_edge_abs_mm": 0.02924183272282055,
+          "rigid_max_ring_edge_abs_mm": 0.000017894805873219788,
+          "centre_change_mm": 0.000001639142613896253,
+          "max_displacement_mm": 0.06520882397750818
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538499621,
+            0.9999924961647014,
+            0.999992492209307
+          ],
+          "old_max_ring_edge_abs_mm": 0.0010614484547977199,
+          "rigid_max_ring_edge_abs_mm": 0.00002611550789510808,
+          "centre_change_mm": 0.0000030610422586656847,
+          "max_displacement_mm": 0.002431496150217329
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.19861974720541278,
+      "relative_rotation_max": 0.08055072277784348,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.010413265854071357,
+        "new_p95_log": 0.0104557604109894,
+        "old_max_log": 0.018649879506728383,
+        "new_max_log": 0.01862297091751954,
+        "max_individual_log_increase": 0.00028141186926443264
+      }
+    },
+    {
+      "frame": 4,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330609,
+            0.9988620288201567,
+            0.9988619646539971
+          ],
+          "old_max_ring_edge_abs_mm": 0.14988034781218684,
+          "rigid_max_ring_edge_abs_mm": 0.000017012872360888665,
+          "centre_change_mm": 0.000006281121648812105,
+          "max_displacement_mm": 0.3055833758271837
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330607,
+            0.9989497611887979,
+            0.9989496985557524
+          ],
+          "old_max_ring_edge_abs_mm": 0.1468802364081312,
+          "rigid_max_ring_edge_abs_mm": 0.000016130038131556557,
+          "centre_change_mm": 0.0000032014915031806746,
+          "max_displacement_mm": 0.2916126417363315
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377039,
+            0.9992381931364869,
+            0.999238133939268
+          ],
+          "old_max_ring_edge_abs_mm": 0.10384010935163279,
+          "rigid_max_ring_edge_abs_mm": 0.000013389768949850778,
+          "centre_change_mm": 0.000001305721222567657,
+          "max_displacement_mm": 0.22422985978952623
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871257,
+            0.9996771740028614,
+            0.999677118403622
+          ],
+          "old_max_ring_edge_abs_mm": 0.04500539276841575,
+          "rigid_max_ring_edge_abs_mm": 0.000015125269127447272,
+          "centre_change_mm": 0.0000031507513731018486,
+          "max_displacement_mm": 0.1003325564475354
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538494122,
+            0.9999884949578144,
+            0.9999884413962139
+          ],
+          "old_max_ring_edge_abs_mm": 0.0016362721230178678,
+          "rigid_max_ring_edge_abs_mm": 0.00001729720312815264,
+          "centre_change_mm": 0.0000030403252513756377,
+          "max_displacement_mm": 0.0037207650475429223
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.3055833758271837,
+      "relative_rotation_max": 0.09986302256584167,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.01279115607786606,
+        "new_p95_log": 0.01285793261613059,
+        "old_max_log": 0.023127850001715845,
+        "new_max_log": 0.02309120203229743,
+        "max_individual_log_increase": 0.00043523978946693673
+      }
+    },
+    {
+      "frame": 5,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330616,
+            0.998533091824542,
+            0.9985330488512537
+          ],
+          "old_max_ring_edge_abs_mm": 0.19319660995820165,
+          "rigid_max_ring_edge_abs_mm": 0.0000257762070438039,
+          "centre_change_mm": 0.0000031507286256089495,
+          "max_displacement_mm": 0.39392632086535256
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330627,
+            0.9986461985450786,
+            0.9986461542008234
+          ],
+          "old_max_ring_edge_abs_mm": 0.18931268352492814,
+          "rigid_max_ring_edge_abs_mm": 0.00001542466123577446,
+          "centre_change_mm": 0.0000019229330702241005,
+          "max_displacement_mm": 0.37592115743390037
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537708,
+            0.9990180141586483,
+            0.9990179667278499
+          ],
+          "old_max_ring_edge_abs_mm": 0.1338548743899104,
+          "rigid_max_ring_edge_abs_mm": 0.00001895624010192498,
+          "centre_change_mm": 7.34893319038373e-7,
+          "max_displacement_mm": 0.2890044622111527
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871384,
+            0.9995838696977773,
+            0.9995838190142802
+          ],
+          "old_max_ring_edge_abs_mm": 0.05801911299993523,
+          "rigid_max_ring_edge_abs_mm": 0.000015271892549184596,
+          "centre_change_mm": 0.0000017153097685614005,
+          "max_displacement_mm": 0.12929111767742485
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538498313,
+            0.9999851365135733,
+            0.9999850839779882
+          ],
+          "old_max_ring_edge_abs_mm": 0.0021053929084580147,
+          "rigid_max_ring_edge_abs_mm": 0.000012465676255124514,
+          "centre_change_mm": 0.0000030099383941646775,
+          "max_displacement_mm": 0.004808159684933677
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.39392632086535256,
+      "relative_rotation_max": 0.11332811415195465,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.014504986328542756,
+        "new_p95_log": 0.01450373833590016,
+        "old_max_log": 0.0262519890833633,
+        "new_max_log": 0.026208753096879703,
+        "max_individual_log_increase": 0.0005654484266687
+      }
+    },
+    {
+      "frame": 6,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330576,
+            0.9983495135176232,
+            0.9983494765994926
+          ],
+          "old_max_ring_edge_abs_mm": 0.21737401844978965,
+          "rigid_max_ring_edge_abs_mm": 0.00002122413100824616,
+          "centre_change_mm": 0.000006071761996513756,
+          "max_displacement_mm": 0.443195145936624
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330575,
+            0.99847678903275,
+            0.9984767512078107
+          ],
+          "old_max_ring_edge_abs_mm": 0.21300870981988407,
+          "rigid_max_ring_edge_abs_mm": 0.00001769611446267305,
+          "centre_change_mm": 0.000002267442637556135,
+          "max_displacement_mm": 0.42295824896705136
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537701,
+            0.9988951642358538,
+            0.9988951243748644
+          ],
+          "old_max_ring_edge_abs_mm": 0.15059840935330304,
+          "rigid_max_ring_edge_abs_mm": 0.0000266987580481437,
+          "centre_change_mm": 0.000003117285114544266,
+          "max_displacement_mm": 0.3251310490228687
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871207,
+            0.9995318551034584,
+            0.999531813103755
+          ],
+          "old_max_ring_edge_abs_mm": 0.06526737980760977,
+          "rigid_max_ring_edge_abs_mm": 0.000021710047828915613,
+          "centre_change_mm": 0.0000015694953118108521,
+          "max_displacement_mm": 0.14546973487279677
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538493048,
+            0.9999833319808317,
+            0.9999832887663378
+          ],
+          "old_max_ring_edge_abs_mm": 0.0023539457862653546,
+          "rigid_max_ring_edge_abs_mm": 0.00001629281553422457,
+          "centre_change_mm": 0.0000017440329294337345,
+          "max_displacement_mm": 0.0053433546570325514
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.443195145936624,
+      "relative_rotation_max": 0.12018260359764099,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.015376474717708711,
+        "new_p95_log": 0.015333745624862453,
+        "old_max_log": 0.027842262009522074,
+        "new_max_log": 0.02779620297997369,
+        "max_individual_log_increase": 0.0006383362549069703
+      }
+    },
+    {
+      "frame": 7,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.999999945933059,
+            0.9983533515415823,
+            0.9983533365263834
+          ],
+          "old_max_ring_edge_abs_mm": 0.21687159642777565,
+          "rigid_max_ring_edge_abs_mm": 0.000021637343541880405,
+          "centre_change_mm": 0.0000030269383304946517,
+          "max_displacement_mm": 0.44218419092493877
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330591,
+            0.9984803290727984,
+            0.9984803155277204
+          ],
+          "old_max_ring_edge_abs_mm": 0.21251661058560578,
+          "rigid_max_ring_edge_abs_mm": 0.000019929676027541365,
+          "centre_change_mm": 0.0000021242846090503736,
+          "max_displacement_mm": 0.4219400260575141
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377034,
+            0.9988977226840312,
+            0.9988977123524261
+          ],
+          "old_max_ring_edge_abs_mm": 0.15023970746463888,
+          "rigid_max_ring_edge_abs_mm": 0.00002091841853554821,
+          "centre_change_mm": 0.0000019910763224131883,
+          "max_displacement_mm": 0.32437941193691483
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871259,
+            0.9995329178565888,
+            0.9995329106252786
+          ],
+          "old_max_ring_edge_abs_mm": 0.06512101048400387,
+          "rigid_max_ring_edge_abs_mm": 0.000016964582641443293,
+          "centre_change_mm": 0.0000046478880620095114,
+          "max_displacement_mm": 0.14512343323203375
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538494524,
+            0.9999833339390554,
+            0.9999833281691057
+          ],
+          "old_max_ring_edge_abs_mm": 0.002364486525519016,
+          "rigid_max_ring_edge_abs_mm": 0.000018464653681049548,
+          "centre_change_mm": 0.0000021748000057358305,
+          "max_displacement_mm": 0.005363015688612181
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.44218419092493877,
+      "relative_rotation_max": 0.12004144489765167,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.015357235432951748,
+        "new_p95_log": 0.015316036490214577,
+        "old_max_log": 0.027808999448130225,
+        "new_max_log": 0.027763657205977996,
+        "max_individual_log_increase": 0.0006358518688249111
+      }
+    },
+    {
+      "frame": 8,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330641,
+            0.9985439181081431,
+            0.9985438606156937
+          ],
+          "old_max_ring_edge_abs_mm": 0.19176507892718075,
+          "rigid_max_ring_edge_abs_mm": 0.000025520219180952264,
+          "centre_change_mm": 0.000003093591084212065,
+          "max_displacement_mm": 0.3910071855381666
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330634,
+            0.998656192024427,
+            0.9986561365613312
+          ],
+          "old_max_ring_edge_abs_mm": 0.18792951204413266,
+          "rigid_max_ring_edge_abs_mm": 0.000021216916737398783,
+          "centre_change_mm": 0.0000013101250520011202,
+          "max_displacement_mm": 0.3731440486079752
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377063,
+            0.9990252720172731,
+            0.9990252210988833
+          ],
+          "old_max_ring_edge_abs_mm": 0.13286347467045267,
+          "rigid_max_ring_edge_abs_mm": 0.000027076668560055417,
+          "centre_change_mm": 0.000002930430551850509,
+          "max_displacement_mm": 0.28685821359373814
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871285,
+            0.9995869664865805,
+            0.9995869203202097
+          ],
+          "old_max_ring_edge_abs_mm": 0.05759441181329983,
+          "rigid_max_ring_edge_abs_mm": 0.000030252556945664644,
+          "centre_change_mm": 0.0000037327225820037687,
+          "max_displacement_mm": 0.12834164860873223
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538494672,
+            0.9999852839892915,
+            0.9999852405092092
+          ],
+          "old_max_ring_edge_abs_mm": 0.0020944465798089507,
+          "rigid_max_ring_edge_abs_mm": 0.000019407881926558623,
+          "centre_change_mm": 0.0000011017445745400643,
+          "max_displacement_mm": 0.004737444510218823
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.3910071855381666,
+      "relative_rotation_max": 0.11291255801916122,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.014451329522693304,
+        "new_p95_log": 0.014452993045017928,
+        "old_max_log": 0.026154948592207183,
+        "new_max_log": 0.02611249064869471,
+        "max_individual_log_increase": 0.0005604679447099997
+      }
+    },
+    {
+      "frame": 9,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330585,
+            0.998877240946862,
+            0.9988771785820127
+          ],
+          "old_max_ring_edge_abs_mm": 0.14786711445036183,
+          "rigid_max_ring_edge_abs_mm": 0.000026781547556031793,
+          "centre_change_mm": 0.000009252332364308392,
+          "max_displacement_mm": 0.3014792444754655
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330586,
+            0.9989637994295063,
+            0.9989637387489341
+          ],
+          "old_max_ring_edge_abs_mm": 0.14490477637327248,
+          "rigid_max_ring_edge_abs_mm": 0.00002491227924991679,
+          "centre_change_mm": 0.00000228224512520517,
+          "max_displacement_mm": 0.28773632179620523
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537702,
+            0.9992483760914885,
+            0.9992483191859362
+          ],
+          "old_max_ring_edge_abs_mm": 0.10244697038300221,
+          "rigid_max_ring_edge_abs_mm": 0.00003703040705321792,
+          "centre_change_mm": 8.960199172908514e-7,
+          "max_displacement_mm": 0.22123877623406069
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871237,
+            0.9996814927277556,
+            0.9996814397758822
+          ],
+          "old_max_ring_edge_abs_mm": 0.044417070929725355,
+          "rigid_max_ring_edge_abs_mm": 0.000042144656584031104,
+          "centre_change_mm": 0.000003963390404407815,
+          "max_displacement_mm": 0.09899115376504179
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538493914,
+            0.9999886566505933,
+            0.9999886059379466
+          ],
+          "old_max_ring_edge_abs_mm": 0.0015962955298987058,
+          "rigid_max_ring_edge_abs_mm": 0.00002785444509073587,
+          "centre_change_mm": 0.0000033651931945762404,
+          "max_displacement_mm": 0.0036843252886901746
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.3014792444754655,
+      "relative_rotation_max": 0.09919648617506027,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.012705527247615471,
+        "new_p95_log": 0.012776174931461876,
+        "old_max_log": 0.02297347957177739,
+        "new_max_log": 0.022937181874301646,
+        "max_individual_log_increase": 0.0004302157325904287
+      }
+    },
+    {
+      "frame": 10,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330574,
+            0.9992764806871497,
+            0.9992764446493068
+          ],
+          "old_max_ring_edge_abs_mm": 0.09530428032342164,
+          "rigid_max_ring_edge_abs_mm": 0.000041096208470980944,
+          "centre_change_mm": 0.0000010247193890124593,
+          "max_displacement_mm": 0.19428924151172816
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330575,
+            0.99933224707106,
+            0.9993322101764063
+          ],
+          "old_max_ring_edge_abs_mm": 0.093390217227457,
+          "rigid_max_ring_edge_abs_mm": 0.000048186336268352115,
+          "centre_change_mm": 0.0000033932373112023196,
+          "max_displacement_mm": 0.18542867281499595
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377007,
+            0.999515620862201,
+            0.9995155820397701
+          ],
+          "old_max_ring_edge_abs_mm": 0.06601793853672211,
+          "rigid_max_ring_edge_abs_mm": 0.00002222904283560867,
+          "centre_change_mm": 0.0000015017124408840851,
+          "max_displacement_mm": 0.14256979378392823
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871204,
+            0.9997947090555019,
+            0.9997946682028496
+          ],
+          "old_max_ring_edge_abs_mm": 0.028630906808269074,
+          "rigid_max_ring_edge_abs_mm": 0.000035313460267083485,
+          "centre_change_mm": 0.000001553523027209563,
+          "max_displacement_mm": 0.06384142316085643
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538492996,
+            0.999992648566391,
+            0.9999926065584716
+          ],
+          "old_max_ring_edge_abs_mm": 0.0010408636565983898,
+          "rigid_max_ring_edge_abs_mm": 0.000024677375694975856,
+          "centre_change_mm": 0.0000023134743722620925,
+          "max_displacement_mm": 0.0023634199968465375
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.19428924151172816,
+      "relative_rotation_max": 0.0796712189912796,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.01030562449136266,
+        "new_p95_log": 0.010344872696895218,
+        "old_max_log": 0.018446037213383976,
+        "new_max_log": 0.018419170887673728,
+        "max_individual_log_increase": 0.00027505679007139034
+      }
+    },
+    {
+      "frame": 11,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330663,
+            0.9996497779230428,
+            0.9996497404704495
+          ],
+          "old_max_ring_edge_abs_mm": 0.04612435379577895,
+          "rigid_max_ring_edge_abs_mm": 0.00004615317420603171,
+          "centre_change_mm": 0.000009065487590448207,
+          "max_displacement_mm": 0.09403521073386817
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330663,
+            0.999676766090014,
+            0.9996767276065842
+          ],
+          "old_max_ring_edge_abs_mm": 0.04520467488453028,
+          "rigid_max_ring_edge_abs_mm": 0.00003751223816295113,
+          "centre_change_mm": 0.000003872992685164158,
+          "max_displacement_mm": 0.08973607446730006
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377127,
+            0.9997655471909175,
+            0.9997655063908059
+          ],
+          "old_max_ring_edge_abs_mm": 0.03196059479898539,
+          "rigid_max_ring_edge_abs_mm": 0.00003131651297311189,
+          "centre_change_mm": 4.4478664501311737e-7,
+          "max_displacement_mm": 0.06901549982706338
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871455,
+            0.9999006352978482,
+            0.9999005920614527
+          ],
+          "old_max_ring_edge_abs_mm": 0.013861710935925142,
+          "rigid_max_ring_edge_abs_mm": 0.00003008892232592153,
+          "centre_change_mm": 0.0000018215929334146901,
+          "max_displacement_mm": 0.030899662403372236
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538499628,
+            0.9999964367348642,
+            0.9999963921129333
+          ],
+          "old_max_ring_edge_abs_mm": 0.0005087303412698585,
+          "rigid_max_ring_edge_abs_mm": 0.000034909325680176906,
+          "centre_change_mm": 6.752088749228946e-7,
+          "max_displacement_mm": 0.0011801117583050329
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.09403521073386817,
+      "relative_rotation_max": 0.055458907037973404,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.0072566739970076856,
+        "new_p95_log": 0.007268327025165196,
+        "old_max_log": 0.012834978687877845,
+        "new_max_log": 0.012820247641191024,
+        "max_individual_log_increase": 0.0001326217329088563
+      }
+    },
+    {
+      "frame": 12,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330936,
+            0.9999109340576907,
+            0.9999109140157937
+          ],
+          "old_max_ring_edge_abs_mm": 0.011721193165586952,
+          "rigid_max_ring_edge_abs_mm": 0.000048699506070143395,
+          "centre_change_mm": 0.0000061567749284822326,
+          "max_displacement_mm": 0.023931636011706597
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330983,
+            0.9999177943110757,
+            0.9999177746249456
+          ],
+          "old_max_ring_edge_abs_mm": 0.01150718449297039,
+          "rigid_max_ring_edge_abs_mm": 0.00004070779626580423,
+          "centre_change_mm": 0.00000471308113424507,
+          "max_displacement_mm": 0.02278835317030316
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377598,
+            0.9999404059870517,
+            0.9999403870996941
+          ],
+          "old_max_ring_edge_abs_mm": 0.008126703302191451,
+          "rigid_max_ring_edge_abs_mm": 0.00003763404372858492,
+          "centre_change_mm": 0.0000019436827485794686,
+          "max_displacement_mm": 0.017526451621856842
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980872661,
+            0.9999747397971839,
+            0.9999747217487844
+          ],
+          "old_max_ring_edge_abs_mm": 0.003517094828431322,
+          "rigid_max_ring_edge_abs_mm": 0.000032521471286794945,
+          "centre_change_mm": 0.0000034676576325646316,
+          "max_displacement_mm": 0.007864708089073389
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538534581,
+            0.9999990611425538,
+            0.9999990435667078
+          ],
+          "old_max_ring_edge_abs_mm": 0.00013770503959342761,
+          "rigid_max_ring_edge_abs_mm": 0.00003740034458521446,
+          "centre_change_mm": 0.000003268929001484177,
+          "max_displacement_mm": 0.0003601028315304092
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.023931636011706597,
+      "relative_rotation_max": 0.02797006443142891,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.003694037935651355,
+        "new_p95_log": 0.0037006260086773672,
+        "old_max_log": 0.006469536087685587,
+        "new_max_log": 0.00646539966420084,
+        "max_individual_log_increase": 0.00003376310240540536
+      }
+    },
+    {
+      "frame": 13,
+      "target": true,
+      "rigid_rows": 3,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459372111,
+            0.9999997831491932,
+            0.9999997577021992
+          ],
+          "old_max_ring_edge_abs_mm": 0.000052665068604740295,
+          "rigid_max_ring_edge_abs_mm": 0.00005147354919382563,
+          "centre_change_mm": 0.000006370035436869406,
+          "max_displacement_mm": 0.00014901161193847656
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459365932,
+            0.9999997975754377,
+            0.9999997720259609
+          ],
+          "old_max_ring_edge_abs_mm": 0.00007595342801230975,
+          "rigid_max_ring_edge_abs_mm": 0.0000377919799551818,
+          "centre_change_mm": 0.000006146728976397568,
+          "max_displacement_mm": 0.00012489448945403258
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005540126,
+            0.9999999022087201,
+            0.9999998764288637
+          ],
+          "old_max_ring_edge_abs_mm": 0.00007816507254648775,
+          "rigid_max_ring_edge_abs_mm": 0.000037191175958350975,
+          "centre_change_mm": 0.0000016700628996295207,
+          "max_displacement_mm": 0.00008940696716308594
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.00014901161193847656,
+      "relative_rotation_max": 0.0011761430650949478,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.00015612337652694505,
+        "new_p95_log": 0.00015653391520056118,
+        "old_max_log": 0.00027180976868253394,
+        "new_max_log": 0.00027219011342897987,
+        "max_individual_log_increase": 0.0000020725122076291786
+      }
+    },
+    {
+      "frame": 14,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.999999945933059,
+            0.9998958464502012,
+            0.9998958253018071
+          ],
+          "old_max_ring_edge_abs_mm": 0.013731554098894705,
+          "rigid_max_ring_edge_abs_mm": 0.000046443988814537374,
+          "centre_change_mm": 0.0000022395355872539523,
+          "max_displacement_mm": 0.027961190206603103
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330595,
+            0.9999038702749857,
+            0.9999038493704911
+          ],
+          "old_max_ring_edge_abs_mm": 0.013433094946918578,
+          "rigid_max_ring_edge_abs_mm": 0.000052818189155701134,
+          "centre_change_mm": 0.000004690945300836555,
+          "max_displacement_mm": 0.026735361768015685
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537704,
+            0.9999303092274906,
+            0.9999302888706094
+          ],
+          "old_max_ring_edge_abs_mm": 0.009508393931101367,
+          "rigid_max_ring_edge_abs_mm": 0.00005807695440881999,
+          "centre_change_mm": 0.000001541789002150333,
+          "max_displacement_mm": 0.020520846735689727
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871301,
+            0.9999704731581895,
+            0.9999704533765168
+          ],
+          "old_max_ring_edge_abs_mm": 0.004120659385653536,
+          "rigid_max_ring_edge_abs_mm": 0.00003958427468447878,
+          "centre_change_mm": 0.0000013919787167394772,
+          "max_displacement_mm": 0.009193291898335969
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538496267,
+            0.9999989316379466,
+            0.9999989121826756
+          ],
+          "old_max_ring_edge_abs_mm": 0.0001577655620588203,
+          "rigid_max_ring_edge_abs_mm": 0.00005665352764694376,
+          "centre_change_mm": 0.000002981687119841701,
+          "max_displacement_mm": 0.00036863436927953307
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.027961190206603103,
+      "relative_rotation_max": 0.030252588912844658,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.003978895954494659,
+        "new_p95_log": 0.0039923346568142585,
+        "old_max_log": 0.0069887335359677775,
+        "new_max_log": 0.006995285275554944,
+        "max_individual_log_increase": 0.00007843596451567693
+      }
+    },
+    {
+      "frame": 15,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330667,
+            0.9996230284392299,
+            0.999623014543866
+          ],
+          "old_max_ring_edge_abs_mm": 0.04965916215762811,
+          "rigid_max_ring_edge_abs_mm": 0.000052807515860120446,
+          "centre_change_mm": 0.000012016610303351128,
+          "max_displacement_mm": 0.10122112234735571
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330678,
+            0.9996520797208572,
+            0.9996520666444697
+          ],
+          "old_max_ring_edge_abs_mm": 0.04864552747471662,
+          "rigid_max_ring_edge_abs_mm": 0.00004622115632249568,
+          "centre_change_mm": 0.000003106435427236211,
+          "max_displacement_mm": 0.09662498007661013
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377163,
+            0.9997476422584299,
+            0.9997476310044242
+          ],
+          "old_max_ring_edge_abs_mm": 0.034395539643156114,
+          "rigid_max_ring_edge_abs_mm": 0.00005025571135630624,
+          "centre_change_mm": 0.000003727019162992964,
+          "max_displacement_mm": 0.0742596030389255
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871597,
+            0.9998930546920917,
+            0.999893045315957
+          ],
+          "old_max_ring_edge_abs_mm": 0.014904882818467247,
+          "rigid_max_ring_edge_abs_mm": 0.000037227817550888886,
+          "centre_change_mm": 0.000002237113570918989,
+          "max_displacement_mm": 0.03320845717275567
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538504416,
+            0.9999961798312038,
+            0.9999961714947484
+          ],
+          "old_max_ring_edge_abs_mm": 0.0005442984304382392,
+          "rigid_max_ring_edge_abs_mm": 0.00005794290313526629,
+          "centre_change_mm": 0.0000026927948487639765,
+          "max_displacement_mm": 0.0012360780422324233
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.10122112234735571,
+      "relative_rotation_max": 0.05753672122955322,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.007690736957189501,
+        "new_p95_log": 0.007619810992691534,
+        "old_max_log": 0.01328394732960056,
+        "new_max_log": 0.013308659035360298,
+        "max_individual_log_increase": 0.0002831986845800742
+      }
+    },
+    {
+      "frame": 16,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330575,
+            0.9992442403190778,
+            0.9992442346902574
+          ],
+          "old_max_ring_edge_abs_mm": 0.09952750344230377,
+          "rigid_max_ring_edge_abs_mm": 0.00004258915026894572,
+          "centre_change_mm": 0.0000030034251012374553,
+          "max_displacement_mm": 0.2029354015159829
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330574,
+            0.9993024917179798,
+            0.999302488209373
+          ],
+          "old_max_ring_edge_abs_mm": 0.09753913422236304,
+          "rigid_max_ring_edge_abs_mm": 0.00003994104854493363,
+          "centre_change_mm": 0.0000022605265455331393,
+          "max_displacement_mm": 0.19371405243592763
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537701,
+            0.999494034788651,
+            0.9994940323655946
+          ],
+          "old_max_ring_edge_abs_mm": 0.06896378264195646,
+          "rigid_max_ring_edge_abs_mm": 0.00005089313949435681,
+          "centre_change_mm": 0.000003432988998551968,
+          "max_displacement_mm": 0.14891304391963986
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871213,
+            0.9997855596373992,
+            0.9997855522664543
+          ],
+          "old_max_ring_edge_abs_mm": 0.029878032883456918,
+          "rigid_max_ring_edge_abs_mm": 0.0000352742477865986,
+          "centre_change_mm": 0.000002787751985947274,
+          "max_displacement_mm": 0.06662922885370302
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.999999953849338,
+            0.9999923185203099,
+            0.9999923081736667
+          ],
+          "old_max_ring_edge_abs_mm": 0.0010859355972503426,
+          "rigid_max_ring_edge_abs_mm": 0.000054453376824997735,
+          "centre_change_mm": 0.0000011926748716907973,
+          "max_displacement_mm": 0.002493485709304507
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.2029354015159829,
+      "relative_rotation_max": 0.08142261207103729,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.011016538159913,
+        "new_p95_log": 0.010934631810321588,
+        "old_max_log": 0.01878805255646029,
+        "new_max_log": 0.018840965450186518,
+        "max_individual_log_increase": 0.0005680029257420808
+      }
+    },
+    {
+      "frame": 17,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330579,
+            0.9988469319308841,
+            0.9988469256827969
+          ],
+          "old_max_ring_edge_abs_mm": 0.1518467339375884,
+          "rigid_max_ring_edge_abs_mm": 0.00004237474152818388,
+          "centre_change_mm": 0.0000016555961304125104,
+          "max_displacement_mm": 0.30962376164099686
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330582,
+            0.998935824971281,
+            0.9989358201974007
+          ],
+          "old_max_ring_edge_abs_mm": 0.14880368079947526,
+          "rigid_max_ring_edge_abs_mm": 0.00005170161582884747,
+          "centre_change_mm": 0.0000031361133369189177,
+          "max_displacement_mm": 0.29549846508472977
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537701,
+            0.9992280735700273,
+            0.9992280717982205
+          ],
+          "old_max_ring_edge_abs_mm": 0.10520900934860022,
+          "rigid_max_ring_edge_abs_mm": 0.00003935840536123392,
+          "centre_change_mm": 7.805905167002776e-7,
+          "max_displacement_mm": 0.2271831998334771
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871205,
+            0.9996728665495611,
+            0.9996728637963689
+          ],
+          "old_max_ring_edge_abs_mm": 0.04562021540960304,
+          "rigid_max_ring_edge_abs_mm": 0.00004980677760849095,
+          "centre_change_mm": 0.0000015834195860820208,
+          "max_displacement_mm": 0.101640331151506
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538493017,
+            0.9999883093849132,
+            0.9999883047430965
+          ],
+          "old_max_ring_edge_abs_mm": 0.0016543862542961474,
+          "rigid_max_ring_edge_abs_mm": 0.00003895860411357033,
+          "centre_change_mm": 0.000002240291785675608,
+          "max_displacement_mm": 0.003749056346836425
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.30962376164099686,
+      "relative_rotation_max": 0.10052015632390976,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.013548725048123107,
+        "new_p95_log": 0.013648409624747544,
+        "old_max_log": 0.023184850457565086,
+        "new_max_log": 0.023268970884895972,
+        "max_individual_log_increase": 0.0008673306676961531
+      }
+    },
+    {
+      "frame": 18,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330633,
+            0.9985225847413728,
+            0.9985225729832555
+          ],
+          "old_max_ring_edge_abs_mm": 0.19456672056844537,
+          "rigid_max_ring_edge_abs_mm": 0.00004415258711421011,
+          "centre_change_mm": 0.000006460161539744876,
+          "max_displacement_mm": 0.3966939701129624
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330635,
+            0.9986365051303556,
+            0.9986364951004644
+          ],
+          "old_max_ring_edge_abs_mm": 0.19065863679876283,
+          "rigid_max_ring_edge_abs_mm": 0.00004111193961306436,
+          "centre_change_mm": 0.00000470123349923633,
+          "max_displacement_mm": 0.3785994465759837
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377078,
+            0.9990109943607479,
+            0.9990109882080951
+          ],
+          "old_max_ring_edge_abs_mm": 0.13480012746341918,
+          "rigid_max_ring_edge_abs_mm": 0.000032039090720747954,
+          "centre_change_mm": 0.000006506606328928659,
+          "max_displacement_mm": 0.29106084185599873
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871358,
+            0.999580917519702,
+            0.9995809154136889
+          ],
+          "old_max_ring_edge_abs_mm": 0.058430218001476186,
+          "rigid_max_ring_edge_abs_mm": 0.000034942021373551846,
+          "centre_change_mm": 0.0000021360863688657688,
+          "max_displacement_mm": 0.1301906019664101
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538497009,
+            0.9999850680254705,
+            0.9999850675002693
+          ],
+          "old_max_ring_edge_abs_mm": 0.0021162834985544166,
+          "rigid_max_ring_edge_abs_mm": 0.00005472201979050961,
+          "centre_change_mm": 0.000004850542627560854,
+          "max_displacement_mm": 0.00478401542257524
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.3966939701129624,
+      "relative_rotation_max": 0.11373305320739746,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.015193428905761008,
+        "new_p95_log": 0.015525805762074088,
+        "old_max_log": 0.02622426002801393,
+        "new_max_log": 0.026335379234038146,
+        "max_individual_log_increase": 0.001111725554848145
+      }
+    },
+    {
+      "frame": 19,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330573,
+            0.9983459008149207,
+            0.9983458748582805
+          ],
+          "old_max_ring_edge_abs_mm": 0.2178467964767672,
+          "rigid_max_ring_edge_abs_mm": 0.000051546140945879504,
+          "centre_change_mm": 0.000011921281423494576,
+          "max_displacement_mm": 0.4441634867133825
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330571,
+            0.9984734555939052,
+            0.9984734295678849
+          ],
+          "old_max_ring_edge_abs_mm": 0.21347389226522573,
+          "rigid_max_ring_edge_abs_mm": 0.00005238823283515437,
+          "centre_change_mm": 0.0000047287554780795745,
+          "max_displacement_mm": 0.42387917202972847
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377005,
+            0.9988927458020257,
+            0.9988927196025231
+          ],
+          "old_max_ring_edge_abs_mm": 0.15092525701940196,
+          "rigid_max_ring_edge_abs_mm": 0.00003660298882046664,
+          "centre_change_mm": 0.0000029718531305257698,
+          "max_displacement_mm": 0.3258675960450685
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.999999998087121,
+            0.9995308259747627,
+            0.9995307995670922
+          ],
+          "old_max_ring_edge_abs_mm": 0.06542261624128964,
+          "rigid_max_ring_edge_abs_mm": 0.0000538463669139122,
+          "centre_change_mm": 0.0000030776828763110194,
+          "max_displacement_mm": 0.14576580707396977
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.999999953849333,
+            0.9999832867226377,
+            0.9999832601850924
+          ],
+          "old_max_ring_edge_abs_mm": 0.002351916776721641,
+          "rigid_max_ring_edge_abs_mm": 0.00004660906760198258,
+          "centre_change_mm": 0.0000017132598596189652,
+          "max_displacement_mm": 0.005348831952434142
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.4441634867133825,
+      "relative_rotation_max": 0.12031251192092896,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.01608304524234594,
+        "new_p95_log": 0.016376060802739865,
+        "old_max_log": 0.02773695366213938,
+        "new_max_log": 0.027863179106232358,
+        "max_individual_log_increase": 0.0012454805063773118
+      }
+    },
+    {
+      "frame": 20,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330586,
+            0.9983575757680515,
+            0.9983575628442253
+          ],
+          "old_max_ring_edge_abs_mm": 0.2163148197716902,
+          "rigid_max_ring_edge_abs_mm": 0.00005492567593801123,
+          "centre_change_mm": 0.000004495142974396451,
+          "max_displacement_mm": 0.4410220339450602
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330589,
+            0.9984842296337271,
+            0.9984842176825451
+          ],
+          "old_max_ring_edge_abs_mm": 0.2119622602935467,
+          "rigid_max_ring_edge_abs_mm": 0.00004524893555679643,
+          "centre_change_mm": 0.000004266601754189979,
+          "max_displacement_mm": 0.42089443368052293
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377019,
+            0.9989005594812141,
+            0.9989005497137994
+          ],
+          "old_max_ring_edge_abs_mm": 0.14985172360007515,
+          "rigid_max_ring_edge_abs_mm": 0.00003778427810213758,
+          "centre_change_mm": 0.0000025543548045408873,
+          "max_displacement_mm": 0.3235510648205356
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871235,
+            0.9995341360588968,
+            0.9995341285851101
+          ],
+          "old_max_ring_edge_abs_mm": 0.06495049809365772,
+          "rigid_max_ring_edge_abs_mm": 0.00004717113838426101,
+          "centre_change_mm": 0.000004216629794068162,
+          "max_displacement_mm": 0.14475079792605117
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.999999953849381,
+            0.9999834047249583,
+            0.9999833985536593
+          ],
+          "old_max_ring_edge_abs_mm": 0.002353443403907418,
+          "rigid_max_ring_edge_abs_mm": 0.0000529913086605438,
+          "centre_change_mm": 0.000001734101298608476,
+          "max_displacement_mm": 0.005336384406789896
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.4410220339450602,
+      "relative_rotation_max": 0.11988906562328339,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.016021827933145032,
+        "new_p95_log": 0.016320993568859382,
+        "old_max_log": 0.027639153782208457,
+        "new_max_log": 0.0277649681325534,
+        "max_individual_log_increase": 0.0012368297317878448
+      }
+    },
+    {
+      "frame": 21,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330577,
+            0.9985548817752814,
+            0.9985548724195628
+          ],
+          "old_max_ring_edge_abs_mm": 0.19031631521002068,
+          "rigid_max_ring_edge_abs_mm": 0.00007002424286250974,
+          "centre_change_mm": 0.0000015953096035348477,
+          "max_displacement_mm": 0.38804149084976836
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330582,
+            0.9986663065027076,
+            0.9986662942582332
+          ],
+          "old_max_ring_edge_abs_mm": 0.18650795781796625,
+          "rigid_max_ring_edge_abs_mm": 0.000048203447094996577,
+          "centre_change_mm": 0.0000015359764538451013,
+          "max_displacement_mm": 0.37032624823540683
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377016,
+            0.999032595620296,
+            0.9990325764267486
+          ],
+          "old_max_ring_edge_abs_mm": 0.1318541684683372,
+          "rigid_max_ring_edge_abs_mm": 0.00003841589118688815,
+          "centre_change_mm": 0.000004901845355820152,
+          "max_displacement_mm": 0.28470077465117133
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871235,
+            0.9995900432696285,
+            0.9995900165367647
+          ],
+          "old_max_ring_edge_abs_mm": 0.05715832932412512,
+          "rigid_max_ring_edge_abs_mm": 0.00004230537330174311,
+          "centre_change_mm": 0.000003071953119739252,
+          "max_displacement_mm": 0.12737953270343155
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538493957,
+            0.999985350097682,
+            0.9999853190396364
+          ],
+          "old_max_ring_edge_abs_mm": 0.002088286754103885,
+          "rigid_max_ring_edge_abs_mm": 0.00007581599426043084,
+          "centre_change_mm": 0.0000017219442042027804,
+          "max_displacement_mm": 0.004684561067373409
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.38804149084976836,
+      "relative_rotation_max": 0.11248640716075897,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.015039578309261717,
+        "new_p95_log": 0.015364055162427618,
+        "old_max_log": 0.025937680015349882,
+        "new_max_log": 0.026046151971851877,
+        "max_individual_log_increase": 0.001088271563987532
+      }
+    },
+    {
+      "frame": 22,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330602,
+            0.9988925170346948,
+            0.9988924783295855
+          ],
+          "old_max_ring_edge_abs_mm": 0.14585498830574362,
+          "rigid_max_ring_edge_abs_mm": 0.00007490020894479477,
+          "centre_change_mm": 0.0000029866166044968217,
+          "max_displacement_mm": 0.2973668634178163
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330607,
+            0.9989778991578192,
+            0.9989778593791289
+          ],
+          "old_max_ring_edge_abs_mm": 0.14294251955471182,
+          "rigid_max_ring_edge_abs_mm": 0.00005218853833116599,
+          "centre_change_mm": 0.000007591359140456574,
+          "max_displacement_mm": 0.28383308930042117
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377054,
+            0.9992586063236579,
+            0.9992585641337935
+          ],
+          "old_max_ring_edge_abs_mm": 0.10106395957629188,
+          "rigid_max_ring_edge_abs_mm": 0.00006238888895782058,
+          "centre_change_mm": 0.000003465971772955718,
+          "max_displacement_mm": 0.218185413602503
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871329,
+            0.9996858308808968,
+            0.9996857861574115
+          ],
+          "old_max_ring_edge_abs_mm": 0.043809634055008706,
+          "rigid_max_ring_edge_abs_mm": 0.000058190911048083827,
+          "centre_change_mm": 6.519258050063925e-7,
+          "max_displacement_mm": 0.09763090823499346
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538496647,
+            0.9999888160439576,
+            0.9999887698806957
+          ],
+          "old_max_ring_edge_abs_mm": 0.0015848613574009907,
+          "rigid_max_ring_edge_abs_mm": 0.00007128101379982876,
+          "centre_change_mm": 0.000004472099695145084,
+          "max_displacement_mm": 0.003607558507337883
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.2973668634178163,
+      "relative_rotation_max": 0.09852060675621033,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.013296305695161171,
+        "new_p95_log": 0.013362172804343046,
+        "old_max_log": 0.022725249307939538,
+        "new_max_log": 0.022805025091962625,
+        "max_individual_log_increase": 0.0008333039259084884
+      }
+    },
+    {
+      "frame": 23,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330586,
+            0.9992925319347222,
+            0.9992925044133518
+          ],
+          "old_max_ring_edge_abs_mm": 0.09318471566813202,
+          "rigid_max_ring_edge_abs_mm": 0.00008797334037635718,
+          "centre_change_mm": 0.000005381209305830838,
+          "max_displacement_mm": 0.18995565979457799
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330585,
+            0.9993470608957906,
+            0.999347033182479
+          ],
+          "old_max_ring_edge_abs_mm": 0.09130853585831433,
+          "rigid_max_ring_edge_abs_mm": 0.000097385274899775,
+          "centre_change_mm": 0.000004235470341072713,
+          "max_displacement_mm": 0.1813256958091526
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.0000000055377019,
+            0.9995263672634216,
+            0.9995263391172716
+          ],
+          "old_max_ring_edge_abs_mm": 0.06457013741739681,
+          "rigid_max_ring_edge_abs_mm": 0.00006995405360532558,
+          "centre_change_mm": 0.0000033323263122005774,
+          "max_displacement_mm": 0.13941310522835706
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.9999999980871236,
+            0.9997992639386343,
+            0.9997992353351371
+          ],
+          "old_max_ring_edge_abs_mm": 0.027980979967812125,
+          "rigid_max_ring_edge_abs_mm": 0.000054371069556358176,
+          "centre_change_mm": 0.0000032719126647626724,
+          "max_displacement_mm": 0.06240097484458182
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.9999999538493823,
+            0.9999928122746924,
+            0.9999927834101692
+          ],
+          "old_max_ring_edge_abs_mm": 0.0010316320318559669,
+          "rigid_max_ring_edge_abs_mm": 0.0000851723401251725,
+          "centre_change_mm": 0.000001518271849884003,
+          "max_displacement_mm": 0.002305831317536015
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.18995565979457799,
+      "relative_rotation_max": 0.07878418266773224,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.01064589413903903,
+        "new_p95_log": 0.01056352103165467,
+        "old_max_log": 0.01818066687325602,
+        "new_max_log": 0.018229676766245942,
+        "max_individual_log_increase": 0.0005319928797030719
+      }
+    },
+    {
+      "frame": 24,
+      "target": true,
+      "rigid_rows": 5,
+      "unchanged_pure_rows": 8,
+      "rows": [
+        {
+          "row": 0,
+          "active_weights": [
+            0.6499999761581421,
+            0.3499999940395355
+          ],
+          "blend_singular_values": [
+            0.9999999459330599,
+            0.999662860208401,
+            0.9996628522285085
+          ],
+          "old_max_ring_edge_abs_mm": 0.044392517180358304,
+          "rigid_max_ring_edge_abs_mm": 0.00007304016218928622,
+          "centre_change_mm": 0.00001351164200959569,
+          "max_displacement_mm": 0.09052917533429605
+        },
+        {
+          "row": 1,
+          "active_weights": [
+            0.7000755667686462,
+            0.29992440342903137
+          ],
+          "blend_singular_values": [
+            0.9999999459330599,
+            0.9996888381389192,
+            0.9996888321408394
+          ],
+          "old_max_ring_edge_abs_mm": 0.04352067478979871,
+          "rigid_max_ring_edge_abs_mm": 0.0000804681495394921,
+          "centre_change_mm": 0.0000016928326142115883,
+          "max_displacement_mm": 0.08640725331411114
+        },
+        {
+          "row": 2,
+          "active_weights": [
+            0.8125094771385193,
+            0.1874905526638031
+          ],
+          "blend_singular_values": [
+            1.000000005537703,
+            0.9997742986936923,
+            0.9997742961983669
+          ],
+          "old_max_ring_edge_abs_mm": 0.030760210876612515,
+          "rigid_max_ring_edge_abs_mm": 0.0000959699552466331,
+          "centre_change_mm": 0.000003732563794254201,
+          "max_displacement_mm": 0.066419824531808
+        },
+        {
+          "row": 3,
+          "active_weights": [
+            0.9306122660636902,
+            0.0693877562880516
+          ],
+          "blend_singular_values": [
+            0.999999998087124,
+            0.9999043338247283,
+            0.9999043289948291
+          ],
+          "old_max_ring_edge_abs_mm": 0.013337738828750334,
+          "rigid_max_ring_edge_abs_mm": 0.0000735482736519133,
+          "centre_change_mm": 0.0000054066866772320516,
+          "max_displacement_mm": 0.029736505788549
+        },
+        {
+          "row": 4,
+          "active_weights": [
+            0.9976946115493774,
+            0.002305366564542055
+          ],
+          "blend_singular_values": [
+            0.999999953849387,
+            0.9999965508428312,
+            0.9999965434196446
+          ],
+          "old_max_ring_edge_abs_mm": 0.0004883264907440399,
+          "rigid_max_ring_edge_abs_mm": 0.00007296124273498128,
+          "centre_change_mm": 0.0000029893131730941767,
+          "max_displacement_mm": 0.0011246181883879426
+        }
+      ],
+      "maximum_material_transport_difference_mm": 0.09052917533429605,
+      "relative_rotation_max": 0.05441204085946083,
+      "exact_all": false,
+      "row_edges": {
+        "old_p95_log": 0.007262060889014406,
+        "new_p95_log": 0.007192148578337674,
+        "old_max_log": 0.012563559917773736,
+        "new_max_log": 0.012585117641882332,
+        "max_individual_log_increase": 0.00025308104513858433
+      }
+    }
+  ],
+  "contact_partial": [
+    {
+      "neutral_source_all_layers_exact": true,
+      "lower_vertices": 520,
+      "material_reference_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "index_sha": "f04c0af12dd032662b68e259725b6c59a3673f52d244605822e3236b38a3d571",
+      "skin_i_sha": "632ce78e8900d6dfb343be8899771386138aea3b33496b0739b71551ecb31d4c",
+      "skin_w_sha": "6b1fbcafacbecce40d2ba74b1e66d038da618858cde2e8f254143123361eb8d2"
+    },
+    {
+      "frame": 0,
+      "transport": {
+        "target": true,
+        "rigid_rows": 0,
+        "unchanged_pure_rows": 8,
+        "rows": [],
+        "maximum_material_transport_difference_mm": 0
+      },
+      "pre_collision_edge_strain": {
+        "old_p95_log": 0.000001102435723717576,
+        "new_p95_log": 0.000001102435723717576,
+        "old_max_log": 0.000002232153424847952,
+        "new_max_log": 0.000002232153424847952,
+        "max_individual_log_increase": 0
+      }
+    },
+    {
+      "case": "rigid_ring_ordered_0",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {},
+      "before_after_max_rest_edge_change_mm": 0,
+      "old_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 304,
+            "new_deficits": 304,
+            "introduced_deficits": 0,
+            "old_crossings": 90,
+            "new_crossings": 90,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 26,
+              "new_deficits": 26,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 2.8576077239003497,
+              "new_min_if_near_mm": 2.8576077239003497
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 5,
+          "self_after": 5,
+          "introduced_self": 0,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.008558290658063603,
+        "new_p95": 0.008558290658063603,
+        "old_max": 1.330627239106672,
+        "new_max": 1.330627239106672,
+        "old_with_common_reference_p95": 0.008558290658063603,
+        "old_with_common_reference_max": 1.330627239106672,
+        "max_individual_increase": 0,
+        "old_area_p95": 0.031583339223149064,
+        "new_area_p95": 0.031583339223149064,
+        "old_area_max": 2.011018380101869,
+        "new_area_max": 2.011018380101869
+      },
+      "rest_hem_perimeter_mm": [
+        1956.9724341407186,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1975.3909482759502,
+        1975.3909482759502
+      ],
+      "no_new_safety_failures": true
+    },
+    {
+      "frame": 0,
+      "old_fixed_material_deficit_pairs": 304,
+      "rigid_material_deficit_pairs": 304,
+      "removed_deficits": 0,
+      "introduced_deficits": 0,
+      "removed_crossings": 0,
+      "introduced_crossings": 0,
+      "eligible_physical_gain": false
+    },
+    {
+      "frame": 2,
+      "transport": {
+        "target": true,
+        "rigid_rows": 5,
+        "unchanged_pure_rows": 8,
+        "rows": [
+          {
+            "row": 0,
+            "active_weights": [
+              0.6499999761581421,
+              0.3499999940395355
+            ],
+            "blend_singular_values": [
+              0.999999945933059,
+              0.9996364863652198,
+              0.9996364404771932
+            ],
+            "old_max_ring_edge_abs_mm": 0.047880833763530584,
+            "rigid_max_ring_edge_abs_mm": 0.000011618948740632629,
+            "centre_change_mm": 0.000001835120668280479,
+            "max_displacement_mm": 0.09764865461669163
+          },
+          {
+            "row": 1,
+            "active_weights": [
+              0.7000755667686462,
+              0.29992440342903137
+            ],
+            "blend_singular_values": [
+              0.9999999459330595,
+              0.9996644987873249,
+              0.9996644558432529
+            ],
+            "old_max_ring_edge_abs_mm": 0.04692689734536737,
+            "rigid_max_ring_edge_abs_mm": 0.000013740508057746847,
+            "centre_change_mm": 0.0000044928405669898135,
+            "max_displacement_mm": 0.09316864375758506
+          },
+          {
+            "row": 2,
+            "active_weights": [
+              0.8125094771385193,
+              0.1874905526638031
+            ],
+            "blend_singular_values": [
+              1.0000000055377052,
+              0.9997566470672884,
+              0.9997566107315466
+            ],
+            "old_max_ring_edge_abs_mm": 0.0331785463465184,
+            "rigid_max_ring_edge_abs_mm": 0.000015072197170895585,
+            "centre_change_mm": 8.191578056201257e-7,
+            "max_displacement_mm": 0.0716767480692703
+          },
+          {
+            "row": 3,
+            "active_weights": [
+              0.9306122660636902,
+              0.0693877562880516
+            ],
+            "blend_singular_values": [
+              0.9999999980871369,
+              0.9998968619835273,
+              0.9998968325854032
+            ],
+            "old_max_ring_edge_abs_mm": 0.014383275460161382,
+            "rigid_max_ring_edge_abs_mm": 0.000015933604519124955,
+            "centre_change_mm": 0.000006134935565868065,
+            "max_displacement_mm": 0.03204051910741464
+          },
+          {
+            "row": 4,
+            "active_weights": [
+              0.9976946115493774,
+              0.002305366564542055
+            ],
+            "blend_singular_values": [
+              0.9999999538498698,
+              0.9999963003521113,
+              0.9999962748910096
+            ],
+            "old_max_ring_edge_abs_mm": 0.0005149457527331425,
+            "rigid_max_ring_edge_abs_mm": 0.000015798249292098276,
+            "centre_change_mm": 0.0000020372681391878085,
+            "max_displacement_mm": 0.0012357187172125541
+          }
+        ],
+        "maximum_material_transport_difference_mm": 0.09764865461669163
+      },
+      "pre_collision_edge_strain": {
+        "old_p95_log": 0.007392069069806931,
+        "new_p95_log": 0.007401914094958511,
+        "old_max_log": 0.013075684272708468,
+        "new_max_log": 0.013060639976963159,
+        "max_individual_log_increase": 0.0001360160031998684
+      }
+    },
+    {
+      "case": "rigid_ring_ordered_2",
+      "neutral_fixed_material_exact": true,
+      "body_arrays_changed": [],
+      "other_layers_changed": {
+        "belt": [
+          "posed"
+        ]
+      },
+      "before_after_max_rest_edge_change_mm": 0,
+      "old_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "fixed_rest_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "posed_comparison": {
+        "positions": {
+          "body": {
+            "old_deficits": 0,
+            "new_deficits": 0,
+            "introduced_deficits": 0,
+            "old_crossings": 0,
+            "new_crossings": 0,
+            "introduced_crossings": 0,
+            "old_min_if_near_mm": 8,
+            "new_min_if_near_mm": 8
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 0,
+          "self_after": 0,
+          "introduced_self": 0,
+          "reversed": 0
+        },
+        "posed": {
+          "body": {
+            "old_deficits": 212,
+            "new_deficits": 210,
+            "introduced_deficits": 30,
+            "old_crossings": 80,
+            "new_crossings": 80,
+            "introduced_crossings": 20,
+            "old_min_if_near_mm": 0,
+            "new_min_if_near_mm": 0
+          },
+          "other_layers": {
+            "chiton": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "chiton_fold": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "belt": {
+              "old_deficits": 14,
+              "new_deficits": 14,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 3.24361386193567,
+              "new_min_if_near_mm": 3.242062913818753
+            },
+            "sandals_l": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            },
+            "sandals_r": {
+              "old_deficits": 0,
+              "new_deficits": 0,
+              "introduced_deficits": 0,
+              "old_crossings": 0,
+              "new_crossings": 0,
+              "introduced_crossings": 0,
+              "old_min_if_near_mm": 6,
+              "new_min_if_near_mm": 6
+            }
+          },
+          "self_before": 15,
+          "self_after": 15,
+          "introduced_self": 1,
+          "reversed": 0
+        }
+      },
+      "signed_moved_samples": {
+        "samples": 1400,
+        "near": 4,
+        "far_certified": 1396,
+        "old_deficit": 1,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 7.8426791007845456,
+        "new_min_exact_subset_mm": 8.094603140137387
+      },
+      "existing_before": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "existing_after": {
+        "body_vertices_and_centers": true,
+        "layer_legacy": false,
+        "waist_overlap": false
+      },
+      "strain": {
+        "old_p95": 0.009700231460179115,
+        "new_p95": 0.009727169456333166,
+        "old_max": 1.466504135744687,
+        "new_max": 1.5027423558024378,
+        "old_with_common_reference_p95": 0.009700231460179115,
+        "old_with_common_reference_max": 1.466504135744687,
+        "max_individual_increase": 0.22655381328704322,
+        "old_area_p95": 0.007402310879896918,
+        "new_area_p95": 0.007475450762735789,
+        "old_area_max": 2.391996206760983,
+        "new_area_max": 2.3778186034905127
+      },
+      "rest_hem_perimeter_mm": [
+        1956.9724341407186,
+        1956.9724341407186
+      ],
+      "posed_hem_perimeter_mm": [
+        1956.8587360498852,
+        1956.858741360679
+      ],
+      "no_new_safety_failures": false
+    },
+    {
+      "frame": 2,
+      "old_fixed_material_deficit_pairs": 212,
+      "rigid_material_deficit_pairs": 210,
+      "removed_deficits": 32,
+      "introduced_deficits": 30,
+      "removed_crossings": 20,
+      "introduced_crossings": 20,
+      "eligible_physical_gain": false
+    }
+  ],
+  "decision": "HOLD already at real frame2; remaining selected contacts in progress"
+}
