@@ -446,7 +446,13 @@ def _business_bottom_skin_mask(asset: dict) -> np.ndarray:
     return np.asarray(asset["masks"]["skin"], dtype=bool) & (weight < 0.5)
 
 
-def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[dict]:
+def build_wardrobe(
+    asset: dict,
+    positions: np.ndarray,
+    wardrobe: dict,
+    *,
+    fold_reference_positions: np.ndarray | None = None,
+) -> list[dict]:
     names = asset["manifest"]["jointNames"]
     bind = asset["joint_bind"]
     skin_index = asset["skin_index"]
@@ -632,11 +638,20 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
                 sash, sidx, ssi, ssw = _ring_mesh(chest_center, 0.214, 0.262, 1.172, 1.228, 32, 2, 0.15, chest_skin[0], chest_skin[1])
                 layers.append(_layer("safe_sash", sash, sidx, ssi, ssw, "fabric", "trim", fabric))
             if preset in {"greek_chiton", "roman_tunica", "roman_toga", "deity_drape"}:
-                add_shell(
-                    "chiton_fold",
-                    lambda p: (p[:, 1] > 1.10) & (p[:, 1] < 1.43) & (np.abs(p[:, 0]) < 0.22),
-                    "secondary",
-                )
+                # Material membership is separate from pose-corrected
+                # vertex geometry. Greek chiton's fold may use the
+                # morph-only material reference of this exact character;
+                # preserve original selection for every other caller/preset.
+                def fold_region(p):
+                    return (p[:, 1] > 1.10) & (p[:, 1] < 1.43) & (np.abs(p[:, 0]) < 0.22)
+
+                fold_faces = None
+                if preset == "greek_chiton" and fold_reference_positions is not None:
+                    ref = np.asarray(fold_reference_positions)
+                    if ref.shape != positions.shape or ref.dtype.kind != "f" or not np.isfinite(ref).all():
+                        raise ValueError("chiton fold material reference must match the finite body vertex array")
+                    fold_faces = fold_region(ref[indices.reshape(-1, 3)].mean(axis=1))
+                add_shell("chiton_fold", fold_region, "secondary", face_mask=fold_faces)
         # A body-derived chiton shell has no single joined skirt hem. A
         # separate rigid ring would span the gap between its leg surfaces.
         if preset not in HEM_TRIM_EXCLUDED_PRESETS:

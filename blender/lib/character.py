@@ -94,7 +94,15 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     force = force * damp
 
     layers = []
-    for layer in build_wardrobe(asset, rest, wardrobe):
+    # The Greek safe chiton fold has a body-source material chart.
+    # Its face membership depends on user body morphs, not the
+    # pose-dependent correctives applied to the actual skinned shape.
+    if wardrobe["preset"] == "greek_chiton" and wardrobe["modesty_mode"] == "youtube_safe":
+        fold_reference = apply_morphs(asset, morphs)
+        garments = build_wardrobe(asset, rest, wardrobe, fold_reference_positions=fold_reference)
+    else:
+        garments = build_wardrobe(asset, rest, wardrobe)
+    for layer in garments:
         posed = skin_layer(layer, asset["joint_bind"], joints, rots)
         skinned = posed
         if layer["name"] in {"staff", "cane", "cane_crook"}:
