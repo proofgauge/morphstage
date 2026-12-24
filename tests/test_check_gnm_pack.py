@@ -187,6 +187,8 @@ def test_optional_pupil_extension_rejects_malformed_containment(tmp_path):
     iris = body["chunks"]["mask_iris"]["offset"]
     data[eye:eye + 3] = b"\x01\x01\x00"
     data[iris:iris + 3] = b"\x01\x00\x00"
+    # Match the existing runtime chunk alignment; malformed offsets stay invalid.
+    data.extend(bytes((-len(data)) % 4))
     offset = len(data)
     data.extend(b"\x01\x00\x00")
     body["chunks"]["mask_pupil"] = {
