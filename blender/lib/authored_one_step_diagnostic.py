@@ -109,9 +109,13 @@ def _range(x):
     return [float(np.min(x)),float(np.max(x))]
 
 
-def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=False):
-    if type(reachable_height) is not bool:
-        raise ValueError('declare a boolean research height method')
+def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=False,
+                               zero_twist_branch=False, selection_observer=None):
+    if (type(reachable_height) is not bool or type(zero_twist_branch) is not bool or
+            (zero_twist_branch and not reachable_height)):
+        raise ValueError('declare the original height or one fixed analytic twist branch')
+    if selection_observer is not None and not callable(selection_observer):
+        raise ValueError('invalid selection observer')
     if sample_observer is not None and not callable(sample_observer):
         raise ValueError('invalid optional in-process sample observer')
     manifest=asset["manifest"]
@@ -157,6 +161,7 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
         "planner_unchanged":True,"route_root_xz_exact":True,
         "root_y_m":float(roots[0,1]),"authored_root_lowering_m":None if reachable_height else ROOT_LOWERING,
         "reachable_height_research":reachable_height,"reachable_height_evidence":height_evidence,
+        "fixed_zero_twist_research":zero_twist_branch,
         "root_height_range_m":_range(roots[:,1]),
         "root_y_speed_peak_m_s":_derivative(roots[:,[1]],1),
         "root_y_jerk_peak_m_s3":_derivative(roots[:,[1]],3),
@@ -166,19 +171,38 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
         "toe_ROM_unknown_neutral_only":True,"sides":{}}
     for s in SIDES:
         h,k,f=[bind[tn[s+"_"+j]] for j in ("leg","knee","foot")]
-        lists=[];cache={};fail_reach=[];fail_rom=[]
+        lists=[];cache={};fail_reach=[];fail_rom=[];root_counts=[];grid_counts=[];zero_reject=[]
         for i in range(len(times)):
             hip=roots[i]+(h-bind[tn["hips"]])
             key=(hip.tobytes(),goals[s][i].tobytes())
             if key not in cache:
                 cache[key]=fit_leg_candidates(s,k-h,f-k,tf[s+"_knee"][:,0],I,hip,
                     goals[s][i],I,(I,I,I),rom)
-            cs,n=cache[key];lists.append(cs)
+            cs,n=cache[key];root_counts.append(n);grid_counts.append(len(cs))
             if n==0:fail_reach.append(i)
             elif not cs:fail_rom.append(i)
+            if zero_twist_branch:
+                fixed=[c for c in cs if abs(c.twist_rad)<1e-14]
+                if n!=1 or len(fixed)!=1:
+                    zero_reject.append(i);fixed=[]
+                cs=fixed
+            lists.append(cs)
         report["sides"][s]={"reach_rejected_ticks":fail_reach,"ROM_rejected_ticks":fail_rom,
-                             "joint_feasible_ticks":sum(bool(x) for x in lists)}
-        if all(lists):seq[s]=choose_continuous(lists,DT)
+                             "joint_feasible_ticks":sum(bool(x) for x in lists),
+                             "analytic_root_count_range":[min(root_counts),max(root_counts)],
+                             "original_grid_candidate_count_range":[min(grid_counts),max(grid_counts)],
+                             "fixed_zero_branch_rejected_ticks":zero_reject}
+        if all(lists):
+            seq[s]=tuple(x[0] for x in lists) if zero_twist_branch else choose_continuous(lists,DT)
+            if selection_observer is not None:
+                # Callback receives local data in process only. The
+                # selected matrices remain unchanged by this observer.
+                ids=[next(j for j,c in enumerate(li) if c is selected)
+                     for li,selected in zip(lists,seq[s],strict=True)]
+                hips=roots+(h-bind[tn["hips"]])
+                selection_observer(s,seq[s],ids,root_counts,hips.copy(),goals[s].copy(),
+                                   (k-h).copy(),(f-k).copy(),tf[s+"_knee"][:,0].copy(),
+                                   dict(height_evidence) if height_evidence else None)
     report["all_rated_lower_IK_feasible"]=len(seq)==2
     if len(seq)!=2:
         report.update(weighted_evaluated=False,partial_kinematic_gate=False,
