@@ -471,5 +471,319 @@
       "old_mean_y": 1081.862,
       "cut_mean_y": 1081.191
     }
-  ]
+  ],
+  "physical_regression": {
+    "tested_display_implementation": "f53ea2a90346f150739e0dd6266447b7e2e573c8",
+    "same_physical_parent": "92cce1fa90ca85133b3b039a5839e3caacdf171f",
+    "all_eight_existing_fit_gates_passed": true,
+    "zero_wind_byte_equal_scenes": [
+      [
+        "neutral",
+        "walk"
+      ],
+      [
+        "default",
+        "walk"
+      ],
+      [
+        "athletic",
+        "walk"
+      ],
+      [
+        "tall_feminine",
+        "walk"
+      ],
+      [
+        "weight_only_heavy",
+        "walk"
+      ],
+      [
+        "belly_only_low_weight",
+        "walk"
+      ],
+      [
+        "athletic",
+        "pray_orans"
+      ],
+      [
+        "tall_feminine",
+        "pray_orans"
+      ]
+    ],
+    "zero_wind_fit": [
+      {
+        "shape": "neutral",
+        "clip": "walk",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.1224583238363266,
+          0.07154557853937149
+        ],
+        "old_to_new_physical_rim_mm": [
+          1605.771484375,
+          1605.7708740234375
+        ]
+      },
+      {
+        "shape": "default",
+        "clip": "walk",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.1260172575712204,
+          0.08856770396232605
+        ],
+        "old_to_new_physical_rim_mm": [
+          1930.0267333984375,
+          1930.0277099609375
+        ]
+      },
+      {
+        "shape": "athletic",
+        "clip": "walk",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.12102155387401581,
+          0.08404310792684555
+        ],
+        "old_to_new_physical_rim_mm": [
+          1883.3636474609375,
+          1883.363037109375
+        ]
+      },
+      {
+        "shape": "tall_feminine",
+        "clip": "walk",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.12044598907232285,
+          0.09017521142959595
+        ],
+        "old_to_new_physical_rim_mm": [
+          2034.056640625,
+          2034.045654296875
+        ]
+      },
+      {
+        "shape": "weight_only_heavy",
+        "clip": "walk",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.12777142226696014,
+          0.09132624417543411
+        ],
+        "old_to_new_physical_rim_mm": [
+          2039.71435546875,
+          2039.7138671875
+        ]
+      },
+      {
+        "shape": "belly_only_low_weight",
+        "clip": "walk",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.1298953890800476,
+          0.08848733454942703
+        ],
+        "old_to_new_physical_rim_mm": [
+          1934.86376953125,
+          1934.864501953125
+        ]
+      },
+      {
+        "shape": "athletic",
+        "clip": "pray_orans",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.08387719094753265,
+          0.0000383116421289742
+        ],
+        "old_to_new_physical_rim_mm": [
+          1873.994140625,
+          1873.994384765625
+        ]
+      },
+      {
+        "shape": "tall_feminine",
+        "clip": "pray_orans",
+        "rest_new_intersections": 0,
+        "posed_new_intersections": 0,
+        "rest_reversed": 0,
+        "posed_reversed": 0,
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "front_pixels": [
+          0,
+          0
+        ],
+        "strain_p95_abs_log": [
+          0.08754834532737732,
+          0.022071661427617073
+        ],
+        "old_to_new_physical_rim_mm": [
+          2024.09619140625,
+          2024.0921630859375
+        ]
+      }
+    ],
+    "wind": [
+      {
+        "case": "preset",
+        "self_introduced": 0,
+        "body_introduced": 0,
+        "layer_introduced": 0,
+        "reversed": 0,
+        "body_total_old_new": [
+          0,
+          0
+        ],
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "uncertified_sweeps": 0,
+        "front_pixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "strong",
+        "self_introduced": 0,
+        "body_introduced": 0,
+        "layer_introduced": 0,
+        "reversed": 0,
+        "body_total_old_new": [
+          50,
+          46
+        ],
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "uncertified_sweeps": 0,
+        "front_pixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "case": "raised",
+        "self_introduced": 0,
+        "body_introduced": 0,
+        "layer_introduced": 0,
+        "reversed": 0,
+        "body_total_old_new": [
+          55,
+          53
+        ],
+        "new_deficits": [
+          0,
+          0,
+          0
+        ],
+        "uncertified_sweeps": 0,
+        "front_pixels": [
+          0,
+          0
+        ]
+      }
+    ],
+    "additional_direct_python_regressions": 9,
+    "ordered_contour_max_absolute_change_of_mean_height_step_mm": 0.33152103424072266,
+    "pyts_source_hash_sleeve_values": [
+      0,
+      0.22,
+      0.55,
+      1
+    ]
+  }
 }

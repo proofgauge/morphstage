@@ -91,6 +91,20 @@ new cut helpers, diagnostics, docs and tests. The underlying physical
 Python/Studio wardrobe, collision, wind and character files are
 identical Git blobs; no acceptance threshold was modified.
 
+The unchanged physical-parent diagnostics were also rerun independently in
+full on the cut candidate. All eight waist-fit cases passed their rest and
+posed strict pair, signed sample, strain, perimeter and raster gates.
+Across all eight the largest old/new *physical* perimeter difference in
+the parent fit comparison was 0.01099 mm. Eight still-air poses matched
+all physical rows of the previous waist-fit source exactly. In the three
+parent wind cases, new triangle crossings and newly deficient samples
+were zero. Body-clearance deficits outside the repaired change cannot
+be called solved: original→fitted totals were 0→0, 50→46, 55→53.
+Nine additional Python regressions for the original fit, legacy/collar
+and wind also passed. Across the 25-frame display comparison the largest
+change to a single step in average edge height was 0.332 mm; this does not
+certify physical gait or gust realism. See [numeric evidence](qa/sport-continuous-hem-results.json).
+
 ## Visual review and limits
 
 In four matched 1200×900 CPU Blender renders (old/cut × front/side,
