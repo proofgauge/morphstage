@@ -77,12 +77,25 @@ samples from those datasets have been fetched, fitted or evaluated.
   previous comparable quantitative gates. Read the actual source-vertex
   residual of the selected fixed heel/toe target during each contact,
   require at least heel, toe, swing and double-support samples, and require
-  both actual target residuals within 2% bind leg length. The measured
-  contact-anchor X/Z slip must not exceed 0.30 leg lengths per second.
-  Require every actual foot sole vertex above the intended ground
+  both actual target residuals within 2% bind leg length. This distance
+  alone would permit a hovering foot: for **all** planned contacts including
+  both feet in double support, require the actual selected anchor vertical
+  gap and the minimum traced sole gap in absolute value below 2e-5 leg
+  lengths (prior stance-floor tolerance). Require at least four planned
+  heel, toe, true swing, mid-swing and double-support observations, and at
+  least two consecutive same-anchor pairs separately in heel and toe
+  contact. Measure the X/Z slip of each scheduled source contact (not an
+  automatically chosen low point); each maximum must not exceed 0.30 leg
+  lengths per second. Unavailable contact evidence is reported as null and
+  rejects the experiment. Require every actual foot sole vertex above the intended ground
   (allow 2e-5 leg-length numerical round-off), including true swing;
   require positive mid-swing clearance and the previous comparable
-  post-toe-off clearance and ankle motion non-regression.
+  post-toe-off clearance and ankle motion non-regression. Also retain the
+  former peak-knee reduction, and the comparable old heel/forefoot
+  near-ground primary-region speed proxy (at least two paired samples per
+  region, speed no more than old + 0.30 leg lengths/s). Those comparisons
+  do not choose the planned stance samples: the independently scheduled
+  actual contact tests remain mandatory.
 - In the old single-primary plant, the previous non-primary foot at phase
   0.50–0.60 was implicitly labeled unplanted even when legitimate second
   contact was intended. Its old positive gap and source-gate failure remain
