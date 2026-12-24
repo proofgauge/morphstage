@@ -1,0 +1,728 @@
+{
+  "seams": [
+    {
+      "centers": [
+        24,
+        72
+      ],
+      "old_min_m": 0.000553048481494547,
+      "new_min_m": 0.0005704385703294783,
+      "floor_m": 0.0003675879634101875,
+      "pass_gate": true
+    },
+    {
+      "centers": [
+        24,
+        36
+      ],
+      "old_min_m": 0.019892671617932147,
+      "new_min_m": 0.018979213693405585,
+      "floor_m": 0.001,
+      "pass_gate": true
+    },
+    {
+      "centers": [
+        36,
+        48
+      ],
+      "old_min_m": 0.000553048481494547,
+      "new_min_m": 0.0005797125613706552,
+      "floor_m": 0.00035732442484004423,
+      "pass_gate": true
+    },
+    {
+      "centers": [
+        48,
+        60
+      ],
+      "old_min_m": 0.000553048481494547,
+      "new_min_m": 0.0005704385703294783,
+      "floor_m": 0.000350653899658937,
+      "pass_gate": true
+    },
+    {
+      "centers": [
+        60,
+        72
+      ],
+      "old_min_m": 0.0016440327260837009,
+      "new_min_m": 0.0017288862363343466,
+      "floor_m": 0.0008220163630418504,
+      "pass_gate": true
+    },
+    {
+      "centers": [
+        24,
+        24
+      ],
+      "old_min_m": 0.023491444071187157,
+      "new_min_m": 0.023425470952018263,
+      "floor_m": 0.001,
+      "pass_gate": true
+    },
+    {
+      "centers": [
+        72,
+        72
+      ],
+      "old_min_m": 0.1586270125630176,
+      "new_min_m": 0.15745384016436595,
+      "floor_m": 0.001,
+      "pass_gate": true
+    }
+  ],
+  "rank": [
+    {
+      "pool_id": 533,
+      "radius_counts": [
+        76,
+        0,
+        6
+      ],
+      "worst_gap_um": -39.12247269489492,
+      "events": [
+        {
+          "link": 3,
+          "interval": 1,
+          "gap_um": -39.06529872885383
+        },
+        {
+          "link": 4,
+          "interval": 1,
+          "gap_um": -29.1821799161741
+        },
+        {
+          "link": 5,
+          "interval": 1,
+          "gap_um": -7.401372297737391
+        },
+        {
+          "link": 7,
+          "interval": 1,
+          "gap_um": -2.1506700729892194
+        },
+        {
+          "link": 8,
+          "interval": 1,
+          "gap_um": -39.12247269489492
+        },
+        {
+          "link": 9,
+          "interval": 1,
+          "gap_um": -30.309716569437015
+        }
+      ]
+    },
+    {
+      "pool_id": 1537,
+      "radius_counts": [
+        77,
+        0,
+        6
+      ],
+      "worst_gap_um": -28.15555076900673,
+      "events": [
+        {
+          "link": 2,
+          "interval": 1,
+          "gap_um": -18.369213236921855
+        },
+        {
+          "link": 3,
+          "interval": 1,
+          "gap_um": -28.118058936854535
+        },
+        {
+          "link": 4,
+          "interval": 1,
+          "gap_um": -20.944500397305625
+        },
+        {
+          "link": 5,
+          "interval": 1,
+          "gap_um": -0.45074243841610895
+        },
+        {
+          "link": 8,
+          "interval": 1,
+          "gap_um": -28.15555076900673
+        },
+        {
+          "link": 9,
+          "interval": 1,
+          "gap_um": -9.992299477789306
+        }
+      ]
+    },
+    {
+      "pool_id": 5265,
+      "radius_counts": [
+        82,
+        0,
+        1
+      ],
+      "worst_gap_um": -11.060455514781744,
+      "events": [
+        {
+          "link": 2,
+          "interval": 1,
+          "gap_um": -11.060455514781744
+        }
+      ]
+    },
+    {
+      "pool_id": 88320,
+      "radius_counts": [
+        81,
+        0,
+        2
+      ],
+      "worst_gap_um": -10.232488893832102,
+      "events": [
+        {
+          "link": 2,
+          "interval": 1,
+          "gap_um": -10.232488893832102
+        },
+        {
+          "link": 3,
+          "interval": 1,
+          "gap_um": -2.357723648238952
+        }
+      ]
+    },
+    {
+      "pool_id": 6528,
+      "radius_counts": [
+        82,
+        0,
+        1
+      ],
+      "worst_gap_um": -8.929584567498136,
+      "events": [
+        {
+          "link": 2,
+          "interval": 1,
+          "gap_um": -8.929584567498136
+        }
+      ]
+    },
+    {
+      "pool_id": 243,
+      "radius_counts": [
+        82,
+        0,
+        1
+      ],
+      "worst_gap_um": -8.67355439652637,
+      "events": [
+        {
+          "link": 2,
+          "interval": 1,
+          "gap_um": -8.67355439652637
+        }
+      ]
+    },
+    {
+      "pool_id": 131,
+      "radius_counts": [
+        82,
+        0,
+        1
+      ],
+      "worst_gap_um": -7.924343182163711,
+      "events": [
+        {
+          "link": 2,
+          "interval": 1,
+          "gap_um": -7.924343182163711
+        }
+      ]
+    }
+  ],
+  "shape": {
+    "pool_id": 533,
+    "root_status": "outward",
+    "first_three_link_um": [
+      45.92111437091453,
+      21.15637589589746,
+      33.86700420956943
+    ],
+    "root_angles_deg": [
+      18.00073111240349,
+      -16.57404198867661,
+      -32.206618970897395,
+      -32.24747844507634,
+      -29.598195279271557,
+      -7.637971421357204
+    ],
+    "first_three_turn_deg": [
+      66.61756634600032,
+      45.187285228233726
+    ],
+    "root12_min_curvature_m": 0.000031422665829108325,
+    "root_curvature_floor_m": 0.00039123071474023163,
+    "first_control_distance_mm": 1.7081180182996325,
+    "second_control_from_root_mm": 15.321712456130307,
+    "physical_boundary_arc_um": 78.09632370481268,
+    "third_link_fraction": 0.3253560122949172,
+    "boundary_exact": {
+      "source": {
+        "face_index": 1838,
+        "source_face": true,
+        "shared_source_vertices": 3,
+        "broadphase_candidate": true,
+        "feature": [
+          "face"
+        ],
+        "degenerate": false,
+        "projected_bary_min": 0.16743613245324623,
+        "projected_inside": true,
+        "squared_distance_exact": "8079077847443246028350819425694639403856369/1543609371856283813564986392297217818761913952158875648",
+        "exact_gap_um": -36.77600431259008,
+        "tag": "collision"
+      },
+      "nearest": {
+        "face_index": 1838,
+        "source_face": true,
+        "shared_source_vertices": 3,
+        "broadphase_candidate": true,
+        "feature": [
+          "face"
+        ],
+        "degenerate": false,
+        "projected_bary_min": 0.16743613245324623,
+        "projected_inside": true,
+        "squared_distance_exact": "8079077847443246028350819425694639403856369/1543609371856283813564986392297217818761913952158875648",
+        "exact_gap_um": -36.77600431259008,
+        "tag": "collision"
+      },
+      "adjacent_edges": [
+        {
+          "face_index": 4662,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.3791808085213911,
+          "projected_inside": false,
+          "squared_distance_exact": "79386975822710945254119880694972157753529/21708960192413682250184911553433576267336122368",
+          "exact_gap_um": 1873.232232497541,
+          "tag": "safe"
+        },
+        {
+          "face_index": 14247,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": false,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.6094440926402733,
+          "projected_inside": false,
+          "squared_distance_exact": "52463913763027354043884334758128679976089/3926613258904693869315075819939442609182736384",
+          "exact_gap_um": 3616.2215137360045,
+          "tag": "safe"
+        },
+        {
+          "face_index": 14248,
+          "source_face": false,
+          "shared_source_vertices": 2,
+          "broadphase_candidate": true,
+          "feature": [
+            "edge"
+          ],
+          "degenerate": false,
+          "projected_bary_min": -0.12635134788226138,
+          "projected_inside": false,
+          "squared_distance_exact": "2459921180403393855776909922310942373105/5656408593385282446757204517822604657058381824",
+          "exact_gap_um": 620.3988853893,
+          "tag": "safe"
+        }
+      ],
+      "all_exact_candidates": 14,
+      "broadphase_n": 3,
+      "incident_n": 14,
+      "bad_faces": [
+        {
+          "face_index": 1838,
+          "source_face": true,
+          "shared_source_vertices": 3,
+          "broadphase_candidate": true,
+          "feature": [
+            "face"
+          ],
+          "degenerate": false,
+          "projected_bary_min": 0.16743613245324623,
+          "projected_inside": true,
+          "squared_distance_exact": "8079077847443246028350819425694639403856369/1543609371856283813564986392297217818761913952158875648",
+          "exact_gap_um": -36.77600431259008,
+          "tag": "collision"
+        }
+      ],
+      "exact_all_safe": false,
+      "strict_point_tag": "collision",
+      "strict_point_gap_um": -36.77600431259008,
+      "point_guard_um": 0.10099999999999999
+    },
+    "radius_counts": [
+      76,
+      0,
+      6
+    ],
+    "old_counts": [
+      5,
+      2,
+      24,
+      0,
+      0
+    ]
+  },
+  "witness": {
+    "pool_id": 533,
+    "status": "one_theta",
+    "witness_count": 33,
+    "source_intervals": [
+      0
+    ],
+    "baseline_angle_deg": 18.00073111240349,
+    "allowed_angle_deg": 48.000731112403486,
+    "maximum_required_angle_deg": 35.8897273247581,
+    "rows": [
+      {
+        "link": 3,
+        "s_mm": 0.08238878262508204,
+        "kind": "continuous_collision",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.17472132255322026,
+        "need_um": 40.16629872885442,
+        "max_lift_um": 63.69191180829899,
+        "required_theta_deg": 35.64791378421445
+      },
+      {
+        "link": 4,
+        "s_mm": 0.10094449447638142,
+        "kind": "continuous_collision",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.2265625,
+        "need_um": 50.06128977441347,
+        "max_lift_um": 82.5897981894699,
+        "required_theta_deg": 34.901742768165086
+      },
+      {
+        "link": 5,
+        "s_mm": 0.14179071783351857,
+        "kind": "continuous_collision",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.33333333333333326,
+        "need_um": 71.87570620642235,
+        "max_lift_um": 121.51142722128904,
+        "required_theta_deg": 34.45923052370121
+      },
+      {
+        "link": 7,
+        "s_mm": 0.2782859444839266,
+        "kind": "continuous_collision",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.6744791666666667,
+        "need_um": 77.18670381434366,
+        "max_lift_um": 245.87077851807712,
+        "required_theta_deg": 26.44346958608025
+      },
+      {
+        "link": 8,
+        "s_mm": 0.38215776431835896,
+        "kind": "continuous_collision",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.7578923538514455,
+        "need_um": 40.22347269489844,
+        "max_lift_um": 276.2777447897742,
+        "required_theta_deg": 21.853434360939588
+      },
+      {
+        "link": 9,
+        "s_mm": 0.4069204576180607,
+        "kind": "continuous_collision",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.7777777777777777,
+        "need_um": 31.410716569437014,
+        "max_lift_um": 283.52666351634116,
+        "required_theta_deg": 20.923670357942793
+      },
+      {
+        "link": 3,
+        "s_mm": 0.08238878262508746,
+        "kind": "actual_center_intersection",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.17472132255323536,
+        "need_um": 40.16629872885442,
+        "max_lift_um": 63.691911808304475,
+        "required_theta_deg": 35.647913784212776
+      },
+      {
+        "link": 3,
+        "s_mm": 0.08401099237159672,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.1792534722222222,
+        "need_um": 41.027349288066375,
+        "max_lift_um": 65.34403573228174,
+        "required_theta_deg": 35.56324956357021
+      },
+      {
+        "link": 3,
+        "s_mm": 0.09247774342398907,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.2029079861111111,
+        "need_um": 45.544618591571975,
+        "max_lift_um": 73.96691696087584,
+        "required_theta_deg": 35.19339624409821
+      },
+      {
+        "link": 3,
+        "s_mm": 0.10094449447638142,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.2265625,
+        "need_um": 50.06128977441347,
+        "max_lift_um": 82.5897981894699,
+        "required_theta_deg": 34.901742768165086
+      },
+      {
+        "link": 4,
+        "s_mm": 0.11115605031566571,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.2532552083333333,
+        "need_um": 55.51454538915366,
+        "max_lift_um": 92.32020544742468,
+        "required_theta_deg": 34.75575889696063
+      },
+      {
+        "link": 4,
+        "s_mm": 0.12136760615495,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.27994791666666663,
+        "need_um": 60.96833162899327,
+        "max_lift_um": 102.05061270537948,
+        "required_theta_deg": 34.63795973429081
+      },
+      {
+        "link": 4,
+        "s_mm": 0.1315791619942343,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.30664062499999994,
+        "need_um": 66.4218516041559,
+        "max_lift_um": 111.78101996333426,
+        "required_theta_deg": 34.54072323317737
+      },
+      {
+        "link": 4,
+        "s_mm": 0.14179071783351857,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.33333333333333326,
+        "need_um": 71.87570620642235,
+        "max_lift_um": 121.51142722128904,
+        "required_theta_deg": 34.45923052370121
+      },
+      {
+        "link": 5,
+        "s_mm": 0.1505374878416139,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.36176215277777773,
+        "need_um": 76.19623060333923,
+        "max_lift_um": 131.87470649602136,
+        "required_theta_deg": 34.04631711074317
+      },
+      {
+        "link": 5,
+        "s_mm": 0.15928425784970915,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.3901909722222222,
+        "need_um": 80.51735668784475,
+        "max_lift_um": 142.2379857707537,
+        "required_theta_deg": 33.69528564928549
+      },
+      {
+        "link": 5,
+        "s_mm": 0.16803102785780447,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.41861979166666663,
+        "need_um": 84.84643312028582,
+        "max_lift_um": 152.60126504548606,
+        "required_theta_deg": 33.39463554107674
+      },
+      {
+        "link": 5,
+        "s_mm": 0.17677779786589976,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.4470486111111111,
+        "need_um": 89.1602032116434,
+        "max_lift_um": 162.9645443202184,
+        "required_theta_deg": 33.13028142245034
+      },
+      {
+        "link": 6,
+        "s_mm": 0.18527029980295592,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.4759114583333333,
+        "need_um": 90.29533137433152,
+        "max_lift_um": 173.48604159914512,
+        "required_theta_deg": 32.342582237764496
+      },
+      {
+        "link": 6,
+        "s_mm": 0.19376280174001206,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.5047743055555556,
+        "need_um": 91.43039202724411,
+        "max_lift_um": 184.00753887807187,
+        "required_theta_deg": 31.650640349298477
+      },
+      {
+        "link": 6,
+        "s_mm": 0.20225530367706823,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.5336371527777778,
+        "need_um": 92.56578554511451,
+        "max_lift_um": 194.5290361569986,
+        "required_theta_deg": 31.03791835537626
+      },
+      {
+        "link": 6,
+        "s_mm": 0.21074780561412437,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.5625,
+        "need_um": 93.69322848767568,
+        "max_lift_um": 205.05053343592527,
+        "required_theta_deg": 30.490296546042163
+      },
+      {
+        "link": 7,
+        "s_mm": 0.22763234033157495,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.5904947916666667,
+        "need_um": 89.56689638678016,
+        "max_lift_um": 215.25559470646326,
+        "required_theta_deg": 29.318650434212298
+      },
+      {
+        "link": 7,
+        "s_mm": 0.2445168750490255,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.6184895833333334,
+        "need_um": 85.43996617943138,
+        "max_lift_um": 225.4606559770012,
+        "required_theta_deg": 28.264571886766937
+      },
+      {
+        "link": 7,
+        "s_mm": 0.261401409766476,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.646484375,
+        "need_um": 81.3130359720826,
+        "max_lift_um": 235.66571724753913,
+        "required_theta_deg": 27.31082259797614
+      },
+      {
+        "link": 7,
+        "s_mm": 0.2782859444839266,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.6744791666666667,
+        "need_um": 77.18670381434366,
+        "max_lift_um": 245.87077851807712,
+        "required_theta_deg": 26.44346958608025
+      },
+      {
+        "link": 8,
+        "s_mm": 0.3821577643183589,
+        "kind": "actual_center_intersection",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.7578923538514455,
+        "need_um": 40.22347269489845,
+        "max_lift_um": 276.2777447897742,
+        "required_theta_deg": 21.853434360939588
+      },
+      {
+        "link": 8,
+        "s_mm": 0.31044457276746007,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.7003038194444444,
+        "need_um": 65.7505336695807,
+        "max_lift_um": 255.2847497676431,
+        "required_theta_deg": 24.887703330460653
+      },
+      {
+        "link": 8,
+        "s_mm": 0.3426032010509936,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.7261284722222222,
+        "need_um": 54.300583277319106,
+        "max_lift_um": 264.6987210172091,
+        "required_theta_deg": 23.458569951570805
+      },
+      {
+        "link": 8,
+        "s_mm": 0.3747618293345271,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.751953125,
+        "need_um": 42.85063379455221,
+        "max_lift_um": 274.1126922667751,
+        "required_theta_deg": 22.141394163455125
+      },
+      {
+        "link": 8,
+        "s_mm": 0.4069204576180607,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.7777777777777777,
+        "need_um": 31.407440422123162,
+        "max_lift_um": 283.52666351634116,
+        "required_theta_deg": 20.923362654508885
+      },
+      {
+        "link": 9,
+        "s_mm": 0.45934489028176595,
+        "kind": "projected_true_facet",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.8001302083333333,
+        "need_um": 10.580209391982658,
+        "max_lift_um": 291.674890732352,
+        "required_theta_deg": 18.952037542740822
+      },
+      {
+        "link": 3,
+        "s_mm": 0.07809632370481268,
+        "kind": "exposure_boundary",
+        "source_normal_alignment": 1.0000000000000002,
+        "native_gain": 0.16272899769109894,
+        "need_um": 37.87733045510191,
+        "max_lift_um": 59.32029827920586,
+        "required_theta_deg": 35.8897273247581
+      }
+    ]
+  }
+}
