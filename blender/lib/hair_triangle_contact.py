@@ -273,7 +273,12 @@ def _reroute_strand(surface,proxy,old,radii,root_normal):
             # Ordering cheaply evaluates shape before expensive BVH checks.
             options=[]
             for d in _directions(surface,p,old[k+1],dirs[k],prev,root_normal):
-                q=p+d*length
+                # Verify the *actual* Blender float32 control positions,
+                # not a temporary double path that may become unsafe on cast.
+                q=np.asarray(p+d*length,dtype=np.float32).astype(np.float64)
+                actual_direction=_unit(q-p)
+                if actual_direction is None:continue
+                d=actual_direction
                 displacement=float(np.linalg.norm(q-old[k+1]))
                 if displacement>MAX_TOTAL_OFFSET_M:continue
                 if prev is None:

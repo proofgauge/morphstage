@@ -51,3 +51,19 @@ def test_prefix_or_failed_route_cannot_mean_accepted():
     assert not TriangleContactResult(checked_strands=8192,requested_strands=120000,failed_routes=0,**common).accepted
     assert not TriangleContactResult(checked_strands=120000,requested_strands=120000,failed_routes=1,**common).accepted
     assert TriangleContactResult(checked_strands=120000,requested_strands=120000,failed_routes=0,**common).accepted
+
+def test_candidate_ray_checks_actual_float32_storage_points():
+    class ActualStoragePlane(PlaneSurface):
+        def segment(self,p,q,is_root):
+            # Both endpoints must be precisely what the eventual native
+            # float32 points will store. The segment itself is continuous.
+            for point in (p,q):
+                np.testing.assert_array_equal(np.asarray(point,dtype=np.float32).astype(float),point)
+            return super().segment(p,q,is_root)
+    surface=ActualStoragePlane();proxy=PlaneProxy()
+    q=np.array([[0.,0.,0.],[.001,0.,-.0003],[.002,0.,.0004],
+                [.003,0.,.0008],[.004,0.,.001],[.005,0.,.001],
+                [.006,0.,.001],[.007,0.,.001]],dtype=np.float32).astype(float)
+    fixed=_reroute_strand(surface,proxy,q,np.linspace(.00004,.000008,len(q)),surface.n)
+    assert fixed is not None
+    np.testing.assert_array_equal(fixed[0],q[0])
