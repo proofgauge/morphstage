@@ -1,0 +1,294 @@
+"""Isolated true-strand rest comb: surface-curved short hair and gravity drape.
+
+Only the guide lattice queries the posed head skin; native strands retain
+neutral barycentric roots. This is not a time-domain/collision-complete solver.
+The previous hair_strands builder remains available unchanged.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from itertools import product
+import math
+import numpy as np
+
+from .hair_groom import _smooth, _unit
+from .hair_strands import (
+    BATCH_SIZE, POINTS_PER_STRAND, StrandBundle, _guide_paths, _random,
+    _strand_count, prepare_scalp_binding,
+)
+from .lbs import recompute_normals
+
+INTERNAL_STEPS = 21
+CELL = .024
+SEARCH = .024
+CONTACT_TOLERANCE = .0002
+NEIGHBOURS = tuple(product((-1, 0, 1), repeat=3))
+
+
+@dataclass(frozen=True)
+class SurfaceHit:
+    near: np.ndarray
+    scalp: np.ndarray
+    signed: np.ndarray
+    distance: np.ndarray
+    normal: np.ndarray
+
+
+class HeadSurface:
+    """Batched nearest vertex within a bounded radius; no new dependency.
+
+    The signed gap is a local vertex-normal approximation, not exact triangle
+    signed distance. Queries outside the radius are explicitly unknown/far.
+    """
+    def __init__(self, asset, posed, scalp_ids):
+        mask=np.asarray(asset["masks"]["head"],bool)&np.asarray(asset["masks"]["skin"],bool)
+        self.ids=np.flatnonzero(mask)
+        if not len(self.ids):
+            raise ValueError("Missing genuine head skin")
+        self.positions=np.asarray(posed,dtype=np.float64)[self.ids]
+        self.normals=np.asarray(recompute_normals(posed,asset["indices"]),dtype=np.float64)[self.ids]
+        if not np.isfinite(self.normals).all() or np.any(np.linalg.norm(self.normals,axis=1)<.5):
+            raise ValueError("Invalid actual head skin normals")
+        self.scalp=np.isin(self.ids,scalp_ids)
+        keys=np.floor(self.positions/CELL).astype(np.int64)
+        self.buckets={}
+        self.near_cache={}
+        for index,key in enumerate(keys):
+            self.buckets.setdefault(tuple(key),[]).append(index)
+
+    def _candidates(self,key):
+        if key not in self.near_cache:
+            candidates=[]
+            for offset in NEIGHBOURS:
+                candidates.extend(self.buckets.get(tuple(key[i]+offset[i] for i in range(3)),()))
+            self.near_cache[key]=np.array(candidates,dtype=np.int32)
+        return self.near_cache[key]
+
+    def query(self,points):
+        p=np.asarray(points,dtype=np.float64)
+        count=len(p)
+        near=np.zeros(count,bool)
+        scalp=np.zeros(count,bool)
+        dist=np.full(count,np.inf)
+        signed=np.full(count,np.inf)
+        normal=np.zeros_like(p)
+        if count==0:
+            return SurfaceHit(near,scalp,signed,dist,normal)
+        if p.shape!=(count,3) or not np.isfinite(p).all():
+            raise ValueError("Invalid guide query")
+        keys=np.floor(p/CELL).astype(np.int64)
+        order=np.lexsort((keys[:,2],keys[:,1],keys[:,0]))
+        k=keys[order]
+        edges=np.r_[0,1+np.flatnonzero(np.any(k[1:]!=k[:-1],axis=1)),len(k)]
+        for start,stop in zip(edges[:-1],edges[1:]):
+            key=tuple(k[start])
+            candidates=self._candidates(key)
+            if not len(candidates):
+                continue
+            for ix in range(start,stop,128):
+                ids=order[ix:min(ix+128,stop)]
+                delta=p[ids,None,:]-self.positions[candidates][None,:,:]
+                d2=np.einsum("nki,nki->nk",delta,delta)
+                closest=np.argmin(d2,axis=1)
+                d=np.sqrt(d2[np.arange(len(ids)),closest])
+                ok=d<=SEARCH
+                if not np.any(ok):
+                    continue
+                target=ids[ok]
+                selected=candidates[closest[ok]]
+                v=p[target]-self.positions[selected]
+                n=self.normals[selected]
+                near[target]=True
+                scalp[target]=self.scalp[selected]
+                normal[target]=n
+                dist[target]=d[ok]
+                signed[target]=(v*n).sum(axis=1)
+        return SurfaceHit(near,scalp,signed,dist,normal)
+
+
+def _bounded_wind(wind):
+    w=np.asarray(wind,dtype=np.float64)
+    if w.shape!=(3,) or not np.isfinite(w).all():
+        raise ValueError("Invalid rest-comb wind")
+    s=float(np.max(np.abs(w)))
+    if s:
+        unit=w/s
+        w=unit*min(s,3./float(np.linalg.norm(unit)))
+    return w
+
+
+def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
+    old, _sides=_guide_paths(binding,rest,posed,style,length_m,(0.,0.,0.))
+    # The previous genuine guide arc supplies style and nominal length. A small
+    # increase leaves room for individual tip-length variation by sampling
+    # along the combed path rather than scaling its coordinates off the scalp.
+    lengths=np.linalg.norm(np.diff(old,axis=1),axis=2).sum(axis=1).astype(np.float64)*1.08
+    steps=INTERNAL_STEPS*(3 if float(lengths.max())>.32 else 2 if float(lengths.max())>.18 else 1)
+    step=lengths/steps
+    roots=old[:,0].astype(np.float64)
+    pos=roots.copy()
+    direction=_unit(old[:,1]-old[:,0],np.array([0.,0.,-1.])).astype(np.float64)
+    long=_smooth((lengths-.035)/.065)
+    rand=_random(binding.cap,0x6E624EB7)
+    target=(.0018+.0022*long)*(.8+.4*rand)
+    down=np.array([0.,-1.,0.])
+    w=_bounded_wind(wind)
+    path=np.empty((len(roots),steps+1,3),np.float32)
+    path[:,0]=roots
+    hit=field.query(pos)
+    for j in range(1,steps+1):
+        distance=step*j
+        q=j/steps
+        fall=long*_smooth((distance-.012)/.045)
+        # Keep contact near the hair-bearing scalp as long as the path is
+        # still in that region and within a bounded initial wrap arc.
+        wrap=hit.near&hit.scalp&(distance<.075+.015*long)
+        n=hit.normal
+        signed=np.where(hit.near,hit.signed,target)
+        transported=_unit(direction-n*(direction*n).sum(axis=1,keepdims=True),direction)
+        grav=down-n*(down*n).sum(axis=1,keepdims=True)
+        grav_len=np.linalg.norm(grav,axis=1)
+        grav=np.where((grav_len>.15)[:,None],_unit(grav,transported),transported)
+        comb=_unit(transported*(1.-fall[:,None])+grav*fall[:,None],transported)
+        clearance=np.minimum(target,distance*.40)
+        # Follow changing local surface curvature, not a fixed initial tangent.
+        # A bounded correction maintains the thin air gap over the skin.
+        adjust=np.clip((clearance-signed)/np.maximum(step,1e-8),-.57,.5)
+        comb=_unit(comb+n*adjust[:,None],comb)
+        free=_unit(direction*(1.-.38*fall[:,None])+down*(.38*fall[:,None])
+                   +w[None,:]*(.045*q*long[:,None]),direction)
+        desired=np.where(wrap[:,None],comb,free)
+        # At any near head/neck surface, avoid moving directly through it.
+        inward=(desired*n).sum(axis=1)
+        prevent=hit.near & (hit.signed<np.maximum(clearance,.0025)) & (inward<0.)
+        projected=desired-n*inward[:,None]
+        desired=np.where(prevent[:,None],_unit(projected+n*.10,transported),desired)
+        trial=pos+desired*step[:,None]
+        trial_hit=field.query(trial)
+        # Reorient a bounded arc-length step instead of teleporting a point
+        # after projection. This does not claim exact finite-fiber collision.
+        for _ in range(2):
+            bad=trial_hit.near&(trial_hit.signed<clearance)
+            if not np.any(bad):
+                break
+            correction=trial_hit.normal[bad]*(clearance[bad]-trial_hit.signed[bad])[:,None]
+            desired[bad]=_unit(trial[bad]+correction-pos[bad],desired[bad])
+            trial[bad]=pos[bad]+desired[bad]*step[bad,None]
+            corrected=field.query(trial[bad])
+            for field_name in ("near","scalp","signed","distance","normal"):
+                getattr(trial_hit,field_name)[bad]=getattr(corrected,field_name)
+        direction=_unit(trial-pos,desired)
+        pos=trial
+        hit=trial_hit
+        path[:,j]=pos
+    return path,lengths
+
+
+@dataclass(frozen=True)
+class RestCombResult:
+    bundle: StrandBundle
+    guide_paths: np.ndarray
+    guide_lengths_m: np.ndarray
+    guide_near_count: int
+    guide_inside_count: int
+    guide_min_signed_m: float | None
+    sample_near_count: int
+    sample_inside_count: int
+    sample_min_signed_m: float | None
+    child_near_count: int
+    child_inside_count: int
+    child_min_signed_m: float | None
+    child_projected_points: int
+    child_radius_gap_failures: int
+
+
+def _gaps(field,points):
+    h=field.query(points.reshape(-1,3))
+    count=int(h.near.sum())
+    inner=int(np.count_nonzero(h.near&(h.signed < -CONTACT_TOLERANCE)))
+    return count,inner,float(np.min(h.signed[h.near])) if count else None
+
+
+def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=None,
+                          density=None,wind=(0.,0.,0.),binding=None):
+    """Opt-in static rest comb, output still genuine 120k native strand curves."""
+    b=prepare_scalp_binding(asset,1. if density is None else density) if binding is None else binding
+    if b.source_positions_id!=id(asset["positions"]):
+        raise ValueError("Rest comb binding belongs to a different asset")
+    if density is not None and _strand_count(density)!=len(b.strand_ids):
+        raise ValueError("Density changed; prepare a new strand binding")
+    rest=np.asarray(rest)
+    posed=np.asarray(posed)
+    if (rest.shape!=(b.vertex_count,3) or posed.shape!=rest.shape or not np.isfinite(rest).all()
+            or not np.isfinite(posed).all() or np.max(np.abs(posed))>1e5):
+        raise ValueError("Invalid rest-comb body")
+    field=HeadSurface(asset,posed,b.cap)
+    guides,lengths=_rest_guides(asset,b,rest,posed,style,length_m,wind,field)
+    n=len(b.strand_ids)
+    steps=guides.shape[1]-1
+    pts=np.empty((n,POINTS_PER_STRAND,3),np.float32)
+    u=np.linspace(0.,1.,POINTS_PER_STRAND,dtype=np.float32)
+    for start in range(0,n,BATCH_SIZE):
+        stop=min(start+BATCH_SIZE,n)
+        ids=b.strand_ids[start:stop]
+        tri=b.faces[b.root_faces[start:stop]]
+        bary=b.barycentric[start:stop]
+        gtri=guides[tri]
+        curve=np.einsum("ni,nipd->npd",bary,gtri,optimize=True)
+        # Do not blend opposite paths around the head into a shortcut through
+        # its interior. In a genuinely diverging root triangle, take the
+        # dominant adjacent guide and a shrinking root-space offset instead.
+        spread=np.maximum.reduce([np.linalg.norm(gtri[:,i]-gtri[:,j],axis=2) for i,j in ((0,1),(1,2),(2,0))])
+        divergent=np.max(spread-spread[:,:1],axis=1)>.006
+        if np.any(divergent):
+            dg=gtri[divergent,np.argmax(bary[divergent],axis=1)]
+            offset=curve[divergent,:1]-dg[:,:1]
+            fade=np.linspace(1.,.45,steps+1,dtype=np.float32)
+            curve[divergent]=dg+offset*fade[None,:,None]
+        # Tip variation is a shortened sample of the same actual comb path.
+        # No radial scaling of the whole path through the head surface.
+        s=(.84+.16*_random(ids,0x9E3779B9)).astype(np.float32)[:,None]*u[None,:]*steps
+        i=np.minimum(np.floor(s).astype(np.int32),steps-1)
+        w=s-i
+        row=np.arange(stop-start)[:,None]
+        points=curve[row,i]*(1.-w[:,:,None])+curve[row,i+1]*w[:,:,None]
+        points[:,0]=curve[:,0]
+        pts[start:stop]=points
+    radii=(b.radius[:,None]*(1.-.86*u[None,:]**3)).astype(np.float32)
+    if not np.isfinite(pts).all():
+        raise ValueError("Invalid rest-comb strand")
+    # Every non-root native control point receives a bounded-radius query,
+    # with only rare low-gap points moved along the actual nearest skin normal.
+    # The root remains untouched. This is still a local vertex-normal gap
+    # diagnostic; segment interiors and true triangle/radius contact are not proven.
+    total_near=total_inner=projected=radius_failures=0
+    min_gap=None
+    for start in range(0,n,BATCH_SIZE):
+        stop=min(start+BATCH_SIZE,n)
+        child=pts[start:stop,1:].reshape(-1,3).copy()
+        goal=(radii[start:stop,1:]+.00008).reshape(-1)
+        h=field.query(child)
+        changed=np.zeros(len(child),bool)
+        for _ in range(3):
+            bad=h.near&(h.signed<goal)
+            if not np.any(bad):
+                break
+            changed|=bad
+            child[bad]+=h.normal[bad]*(goal[bad]-h.signed[bad])[:,None]
+            q=field.query(child[bad])
+            for key in ("near","scalp","signed","distance","normal"):
+                getattr(h,key)[bad]=getattr(q,key)
+        pts[start:stop,1:]=child.reshape(stop-start,POINTS_PER_STRAND-1,3)
+        projected+=int(changed.sum())
+        total_near+=int(h.near.sum())
+        total_inner+=int(np.count_nonzero(h.near&(h.signed < -CONTACT_TOLERANCE)))
+        # The positive local normal gap should exceed the actual shaft radius.
+        # Triangle interiors/segment smoothing remain outside this proxy.
+        radius_failures+=int(np.count_nonzero(h.near&(h.signed<radii[start:stop,1:].reshape(-1))))
+        if np.any(h.near):
+            local=float(np.min(h.signed[h.near]))
+            min_gap=local if min_gap is None else min(local,min_gap)
+    bundle=StrandBundle(pts,radii,b,len(b.cap))
+    gd=_gaps(field,guides[:,1:])
+    sd=_gaps(field,pts[:min(2048,len(pts)),1:])
+    return RestCombResult(bundle,guides,lengths,*gd,*sd,total_near,total_inner,min_gap,projected,radius_failures)
