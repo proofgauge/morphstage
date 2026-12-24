@@ -9,6 +9,7 @@ export interface BodyPose {
   root: [number, number, number];
   orient: [number, number, number];
   support: string;
+  continuousContact?: boolean;
   expression: Record<string, number>;
 }
 
@@ -86,6 +87,9 @@ function lerpKeys(u: number, keys: [number, number][]): number {
 
 const WALK_LEG: [number, number][] = [[0, 20], [0.1, 16], [0.3, 4], [0.48, -8], [0.62, -16], [0.76, 8], [0.9, 18], [1, 20]];
 const WALK_KNEE: [number, number][] = [[0, 5], [0.1, 16], [0.3, 7], [0.48, 26], [0.62, 40], [0.76, 68], [0.9, 24], [1, 5]];
+// Ordinary-walk recovery experiment; specialized gait and run keep their base.
+const WALK_RECOVERY_LEG: [number, number][] = [[0, 20], [0.1, 16], [0.3, 4], [0.48, -8], [0.55, -12], [0.62, -5], [0.76, 18], [0.9, 18], [1, 20]];
+const WALK_RECOVERY_KNEE: [number, number][] = [[0, 5], [0.1, 16], [0.3, 7], [0.48, 12], [0.55, 20], [0.62, 36], [0.76, 58], [0.9, 24], [1, 5]];
 const WALK_FOOT: [number, number][] = [[0, -14], [0.1, -3], [0.3, 1], [0.48, 10], [0.62, 18], [0.76, -8], [0.9, -14], [1, -14]];
 const WALK_TOE: [number, number][] = [[0, -6], [0.3, 0], [0.48, 8], [0.62, 16], [0.8, 2], [1, -6]];
 const RUN_LEG: [number, number][] = [[0, 28], [0.12, 18], [0.32, 2], [0.46, -16], [0.58, -26], [0.74, -4], [0.9, 20], [1, 28]];
@@ -100,20 +104,20 @@ export function locomotionTravel(clip: string, time: number): [number, number] {
   return [0, 0];
 }
 
-function applyLeg(pose: BodyPose, side: 'left' | 'right', u: number, run: boolean) {
-  joint(pose, `${side}_leg`).flex = lerpKeys(u, run ? RUN_LEG : WALK_LEG);
-  joint(pose, `${side}_knee`).flex = lerpKeys(u, run ? RUN_KNEE : WALK_KNEE);
+function applyLeg(pose: BodyPose, side: 'left' | 'right', u: number, run: boolean, recovery = false) {
+  joint(pose, `${side}_leg`).flex = lerpKeys(u, run ? RUN_LEG : (recovery ? WALK_RECOVERY_LEG : WALK_LEG));
+  joint(pose, `${side}_knee`).flex = lerpKeys(u, run ? RUN_KNEE : (recovery ? WALK_RECOVERY_KNEE : WALK_KNEE));
   joint(pose, `${side}_foot`).flex = lerpKeys(u, run ? RUN_FOOT : WALK_FOOT);
   joint(pose, `${side}_toe_base`).flex = lerpKeys(u, WALK_TOE) * (run ? 1.15 : 1);
 }
 
-function gaitCycle(t: number, run: boolean): BodyPose {
+function gaitCycle(t: number, run: boolean, recovery = false, continuousContact = false): BodyPose {
   const pose = empty();
   const period = run ? RUN_PERIOD : WALK_PERIOD;
   const step = run ? RUN_STEP : WALK_STEP;
   const phase = ((t / period) % 1 + 1) % 1;
-  applyLeg(pose, 'left', phase, run);
-  applyLeg(pose, 'right', phase + 0.5, run);
+  applyLeg(pose, 'left', phase, run, recovery);
+  applyLeg(pose, 'right', phase + 0.5, run, recovery);
   const swing = Math.sin(phase * Math.PI * 2);
   const arm = run ? 34 : 20;
   joint(pose, 'left_arm').flex = -arm * swing;
@@ -131,8 +135,15 @@ function gaitCycle(t: number, run: boolean): BodyPose {
   const bob = 0.5 - 0.5 * Math.cos(phase * Math.PI * 4);
   pose.root[1] = (run ? -0.016 : -0.01) + (run ? 0.028 : 0.018) * bob;
   const stanceLeft = phase < 0.5;
-  pose.root[0] = (stanceLeft ? -0.028 : 0.028) * (0.55 + 0.45 * Math.sin(((phase % 0.5) / 0.5) * Math.PI));
-  joint(pose, 'hips').roll = stanceLeft ? -4.2 : 4.2;
+  if (continuousContact && !run) {
+    const transfer = -Math.sin(phase * 2 * Math.PI + Math.PI / 6);
+    pose.root[0] = 0.028 * transfer;
+    joint(pose, 'hips').roll = 4.2 * transfer;
+    pose.continuousContact = true;
+  } else {
+    pose.root[0] = (stanceLeft ? -0.028 : 0.028) * (0.55 + 0.45 * Math.sin(((phase % 0.5) / 0.5) * Math.PI));
+    joint(pose, 'hips').roll = stanceLeft ? -4.2 : 4.2;
+  }
   pose.root[2] = (step / (period * 0.5)) * Math.max(0, t);
   pose.support = run ? 'run' : 'walk';
   return pose;
@@ -181,7 +192,7 @@ function resolveGait(gait: Partial<GaitState> | undefined, forceLimp: boolean): 
 }
 
 function poseLimp(time: number, gait: GaitState): BodyPose {
-  const pose = evaluateClip('walk', time);
+  const pose = gaitCycle(time, false);
   const weak = gait.limp_side === 'left' ? 'left' : 'right';
   const strong = weak === 'left' ? 'right' : 'left';
   const phase = Math.sin((time / WALK_PERIOD) * Math.PI * 2);
@@ -204,7 +215,7 @@ function poseLimp(time: number, gait: GaitState): BodyPose {
 }
 
 function poseWalkCane(time: number, gait: GaitState): BodyPose {
-  const pose = gait.limp_side !== 'none' ? poseLimp(time, gait) : evaluateClip('walk', time);
+  const pose = gait.limp_side !== 'none' ? poseLimp(time, gait) : gaitCycle(time, false);
   const hand = gait.cane_hand;
   const phase = Math.sin((time / WALK_PERIOD) * Math.PI * 2);
   // Cane plants as the opposite leg swings and unloads as body weight returns to that side.
@@ -231,6 +242,7 @@ function clonePose(pose: BodyPose): BodyPose {
     root: [pose.root[0], pose.root[1], pose.root[2]],
     orient: [pose.orient[0], pose.orient[1], pose.orient[2]],
     support: pose.support,
+    ...(pose.continuousContact ? { continuousContact: true } : {}),
     expression: { ...pose.expression },
   };
 }
@@ -401,7 +413,7 @@ export function applyJointOverrides(pose: BodyPose, overrides?: JointOverrides):
   return pose;
 }
 
-export function evaluateClip(name: string, time: number, gait?: Partial<GaitState>): BodyPose {
+export function evaluateClip(name: string, time: number, gait?: Partial<GaitState>, contactExperiment = true): BodyPose {
   const aliases: Record<string, string> = {
     walk_cycle: 'walk',
     turntable: 'idle',
@@ -415,11 +427,10 @@ export function evaluateClip(name: string, time: number, gait?: Partial<GaitStat
   };
   const clip = aliases[name] ?? name;
   if (clip === 'walk') {
-    const pose = gaitCycle(time, false);
     if (gait?.limp_side && gait.limp_side !== 'none') {
-      return blendPoses(pose, poseLimp(time, resolveGait(gait, false)), gait.limp_bias ?? 0.5);
+      return blendPoses(gaitCycle(time, false), poseLimp(time, resolveGait(gait, false)), gait.limp_bias ?? 0.5);
     }
-    return pose;
+    return gaitCycle(time, false, contactExperiment, contactExperiment);
   }
   if (clip === 'run') {
     const pose = gaitCycle(time, true);
@@ -581,17 +592,17 @@ export function sampleSequence(
 ): BodyPose {
   if (!sequence.length) return poseIdle(time);
   let cursor = 0;
-  let current = evaluateClip(sequence[0].clip, time, gait);
+  let current = evaluateClip(sequence[0].clip, time, gait, false);
   for (let i = 0; i < sequence.length; i += 1) {
     const item = sequence[i];
     const start = cursor;
     const end = cursor + item.duration;
     const local = time - start;
-    const pose = evaluateClip(item.clip, Math.max(0, local), gait);
+    const pose = evaluateClip(item.clip, Math.max(0, local), gait, false);
     if (i === 0) current = pose;
     else {
       const blend = item.blend ?? 0.35;
-      const prev = evaluateClip(sequence[i - 1].clip, Math.max(0, time - (start - sequence[i - 1].duration)), gait);
+      const prev = evaluateClip(sequence[i - 1].clip, Math.max(0, time - (start - sequence[i - 1].duration)), gait, false);
       current = local < blend ? blendPoses(prev, pose, local / Math.max(blend, 1e-4)) : pose;
     }
     if (time < end) return current;
@@ -670,6 +681,7 @@ export function evaluateAnimation(
   if (sequence && sequence.length) {
     const duration = sequence.reduce((sum, item) => sum + item.duration, 0);
     pose = sampleSequence(sequence, duration > 0 ? time % duration : time, gait);
+    delete pose.continuousContact;
   } else {
     pose = evaluateClip(clip, time, gait);
   }
