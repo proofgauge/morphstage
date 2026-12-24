@@ -164,3 +164,8 @@ and 61 passing Studio tests, a successful bake and a built Studio. The generated
 binaries are not committed by that run; a local fresh checkout still requires
 explicit preparation. This is not proof of GLB rig interoperability or a
 Blender-rendered production character. See the [GLB export contract](glb-export.md).
+
+For fresh CLI exports in the proposed ocular-default follow-up, the verified
+ocular bind extension is selected automatically. Explicit `--eye-pivots`
+continues to work; `--legacy-eye-pivots` requests the earlier v1 pack.
+Existing legacy packs remain loadable and are not silently regenerated.

@@ -876,11 +876,23 @@ def main() -> None:
                         help="Local official Body 4.0 NPZ; SHA-256 checked, no automatic download")
     parser.add_argument("--license-file", type=Path, default=None,
                         help="Exact LICENSE from the pinned official GNM source checkout")
-    parser.add_argument("--eye-pivots", action="store_true",
-                        help="Append only the two leaf eye bind endpoints per morph (candidate)")
+    ocular = parser.add_mutually_exclusive_group()
+    ocular.add_argument("--eye-pivots", dest="eye_pivots", action="store_true",
+                        help="Generate the verified per-actor ocular bind extension (default)")
+    ocular.add_argument("--legacy-eye-pivots", dest="eye_pivots", action="store_false",
+                        help="Generate the legacy v1 pack without the optional ocular extension")
+    parser.set_defaults(eye_pivots=True)
     args = parser.parse_args()
     out = Path(args.out)
     export(out, args.weights, license_file=args.license_file, eye_pivots=args.eye_pivots)
+    ocular_spec = json.loads((out / "body.json").read_text(encoding="utf-8"))["chunks"].get("eyeBindDeltas")
+    if args.eye_pivots:
+        if (ocular_spec is None or ocular_spec["shape"] != [len(MORPH_NAMES), 2, 3]
+                or ocular_spec["bytes"] != len(MORPH_NAMES) * 24):
+            raise ValueError("Export omitted the requested ocular extension")
+        print("GNM ocular bind extension:", ocular_spec["shape"], ocular_spec["bytes"], "bytes")
+    elif ocular_spec is not None:
+        raise ValueError("Legacy exporter generated an unexpected ocular extension")
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", LICENSE_NAME):
         shutil.copy2(out / name, STUDIO_DIR / name)

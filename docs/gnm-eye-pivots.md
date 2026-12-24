@@ -134,3 +134,16 @@ differences, dtype/shape differences and mutated captures are rejected.
 Independent targeted execution on the actual optional official pack passed
 11 tests (10 contract tests plus the original three-pose sleeve diagnostic).
 The complete corrected optional pack suite and exact CI remain pending.
+
+### Fresh-pack CLI default follow-up
+
+The ocular-only runtime and source extension was accepted independently
+after the full legacy and optional-pack CI lanes succeeded. This separate
+follow-up proposes choosing the verified ocular extension automatically
+for **fresh CLI exports**. The original explicit `--eye-pivots` remains
+valid; use `--legacy-eye-pivots` to generate the old pack. The programmatic
+`export(..., eye_pivots=False)` default and legacy loader behavior stay
+unchanged. Existing installed packs are not rewritten automatically.
+No source geometry is bundled or changed by this CLI selection; the new
+default affects only the locally generated optional bind chunk. Its
+specific CI must still pass before any adoption.
