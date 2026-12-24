@@ -702,8 +702,11 @@ def eye_bind_endpoints(model) -> np.ndarray:
 
 def export(
     out_dir: Path, weights: Path = DEFAULT_WEIGHTS, *, license_file: Path | None = None,
-    eye_pivots: bool = False,
+    eye_pivots: bool = False, research_distal_arm_warp: bool = False,
 ) -> None:
+    # The opt-in is isolated, never enabled by the production CLI/default.
+    if type(research_distal_arm_warp) is not bool:
+        raise ValueError("explicit distal arm warp research boolean required")
     # Verify an explicitly supplied license before model evaluation or writes.
     license_bytes = select_export_license(license_file)
     model = _load_gnm(weights)
@@ -722,6 +725,16 @@ def export(
     joint_map = {str(n): np.asarray(model.template_joint_positions[i], dtype=np.float32) for i, n in enumerate(model.joint_names)}
     official_head = _group(model, "head")
     basis = apply_proportion_warp(raw_neutral, zero, joint_map, head_mask=official_head)
+    distal_scope = None
+    if research_distal_arm_warp:
+        if __package__:
+            from .distal_arm_warp_scope import (official_geodesic_distal_warp_scope,
+                blend_legacy_warp,retain_legacy_endpoint_offset)
+        else:
+            from distal_arm_warp_scope import (official_geodesic_distal_warp_scope,
+                blend_legacy_warp,retain_legacy_endpoint_offset)
+        distal_scope,_geodesic_evidence=official_geodesic_distal_warp_scope(model)
+        scoped_basis=blend_legacy_warp(raw_neutral,basis,distal_scope)
     normals = _compute_normals(basis, triangles)
     anatomy = classify_anatomy(model, basis, normals)
     body_relief = body_relief_channels(basis, normals, _group(model, "skin"), anatomy)
@@ -730,9 +743,14 @@ def export(
     for name in MORPH_NAMES:
         ident, expr = morph_identity(model, name, 1.0)
         posed = _eval(model, identity=ident, expression=expr)
+        if distal_scope is not None:
+            original_raw_endpoint=posed
         state = dict(zero)
         state[name] = 1.0
         posed = apply_proportion_warp(posed, state, joint_map, head_mask=official_head)
+        if distal_scope is not None:
+            legacy_warped_endpoint=posed
+            scoped_warped_endpoint=blend_legacy_warp(original_raw_endpoint,posed,distal_scope)
         if name == "muscle":
             posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), body_relief, 1.0, 0.0, 0.0)
         if name == "weight":
@@ -743,6 +761,17 @@ def export(
             # Geometric thoracic flexion so the slider remains visible even before pose.
             posed = slouch_endpoint(posed)
         morph_deltas[name] = (posed - basis).astype(np.float32)
+        if distal_scope is not None:
+            support=distal_scope>0.
+            if name=="posture_slouch":
+                # Same existing slouch operation, independently applied to
+                # scoped source warp; non-target rows remain the old result.
+                scoped_endpoint=slouch_endpoint(scoped_warped_endpoint)
+            else:
+                # Preserve original downstream authored relief displacement.
+                scoped_endpoint=retain_legacy_endpoint_offset(
+                    posed,legacy_warped_endpoint,scoped_warped_endpoint,distal_scope)
+            morph_deltas[name][support]=(scoped_endpoint[support]-scoped_basis[support]).astype(np.float32)
         mag = float(np.linalg.norm(morph_deltas[name], axis=1).sum())
         print(f"morph {name}: magnitude {mag:.3f}")
         if mag < 0.05:
@@ -756,6 +785,14 @@ def export(
         correctives, trained_pose_correctives=model.pose_correctives_regressor is not None,
     )
 
+    if distal_scope is not None:
+        # Deliberately isolate this shape-only research change after the
+        # original anatomy/corrective build. No other array is rebuilt.
+        basis=scoped_basis
+        support=distal_scope>0.
+        new_normals=_compute_normals(basis,triangles)
+        normals=normals.copy()
+        normals[support]=new_normals[support]
     arrays = {
         "positions": basis.astype(np.float32),
         "normals": normals.astype(np.float32),
