@@ -12,7 +12,24 @@ morphstage is MIT licensed. See `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md
 
 ## GNM
 
-`tools/export_gnm.py` reads official GNM weights with pickle disabled and writes the runtime pack under `assets/gnm/`. Redistributions must keep the Apache-2.0 notice in `assets/gnm/LICENSE.GNM.txt`.
+Google's [Body guide](https://github.com/google/GNM/blob/main/gnm/shape/README_BODY.md)
+and [official v4 model card](https://huggingface.co/google/gnm-v4) identify the Body
+4.0 weights as Apache-2.0. The exporter pins the Body 4.0 SHA-256 published by
+Google. It uses the existing default local GNM cache, or a separately supplied
+`--weights /path/to/gnm_body.npz`, verifies the hash before opening the archive,
+reads the template with pickle disabled, and uses the official local-file API.
+It does **not** download weights automatically. Use only a trusted compatible
+official GNM installation; the hash identifies weights, not the installed Python
+code. No released body binaries are manufactured when weights are absent.
+
+The generated `LICENSE.GNM.txt` is an attribution reminder, not the complete
+license. Before distributing derivative meshes or runtime files, include the
+complete [upstream LICENSE](https://github.com/google/GNM/blob/main/LICENSE),
+including its MIT notice for the third-party tongue component, and preserve
+applicable upstream notices. The checked-in metadata alone is not a complete
+runtime pack. The Blender and studio loaders reject missing or inconsistent
+runtime files; re-export verified official weights instead of substituting
+synthetic character assets.
 
 ## Optional downloads
 
