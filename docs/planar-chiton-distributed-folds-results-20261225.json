@@ -1,0 +1,1877 @@
+{
+  "format": "morphstage-planar-distributed-fold-static-v1",
+  "fixture": "bd97aae1537e3a8d0f2148bd6bfaa051378fae8f",
+  "official_weights_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "same_panel_initial_pass": "e2777ef5e85adf0b88b69831d3458893a10e9e10",
+  "prior_dynamic_failure": "01dec04534858b07af2f458d6cdf8e3b512ed17f",
+  "global_tangent_cpu_no_go": "222467411120abbf897d3fcb49a987928d1524e2",
+  "scope": "one predeclared distributed-fold topology of same flat panels, actual static GNM cut witness, DP sign optimization under actual local clearances",
+  "local_contact_checks": {
+    "all_intervals_have_admissible_sign": true,
+    "number_one_option": 3,
+    "number_two_options": 37,
+    "no_options": 0,
+    "actual_local_contact_checks": [
+      {
+        "old_support_interval": 0,
+        "subdivisions": 4,
+        "old_support_distance_mm": 76.25732173189142,
+        "new_material_interval_mm": 81.51784805567712,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 47.78534919023514
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 56.91681429743767
+          }
+        ]
+      },
+      {
+        "old_support_interval": 1,
+        "subdivisions": 2,
+        "old_support_distance_mm": 42.7160037046026,
+        "new_material_interval_mm": 45.662719597996144,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 53.24680730700493
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 61.88342347741127
+          }
+        ]
+      },
+      {
+        "old_support_interval": 2,
+        "subdivisions": 2,
+        "old_support_distance_mm": 47.52680395668924,
+        "new_material_interval_mm": 50.805387542126226,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 54.52456325292587
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 61.88342347741127
+          }
+        ]
+      },
+      {
+        "old_support_interval": 3,
+        "subdivisions": 3,
+        "old_support_distance_mm": 71.95788209457913,
+        "new_material_interval_mm": 76.92181636823845,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 59.58157032728195
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 67.9166316986084
+          }
+        ]
+      },
+      {
+        "old_support_interval": 4,
+        "subdivisions": 3,
+        "old_support_distance_mm": 69.46429233123376,
+        "new_material_interval_mm": 74.25620909506077,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 81.70454204082489
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 85.37460118532181
+          }
+        ]
+      },
+      {
+        "old_support_interval": 5,
+        "subdivisions": 2,
+        "old_support_distance_mm": 43.51600867453211,
+        "new_material_interval_mm": 46.51791201888636,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 111.99261248111725
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 111.99261248111725
+          }
+        ]
+      },
+      {
+        "old_support_interval": 6,
+        "subdivisions": 2,
+        "old_support_distance_mm": 29.54744880725246,
+        "new_material_interval_mm": 31.58574662208717,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 132.7597051858902
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 132.7597051858902
+          }
+        ]
+      },
+      {
+        "old_support_interval": 7,
+        "subdivisions": 2,
+        "old_support_distance_mm": 32.57682495377567,
+        "new_material_interval_mm": 34.824100904761856,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 147.18829095363617
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 147.18829095363617
+          }
+        ]
+      },
+      {
+        "old_support_interval": 8,
+        "subdivisions": 2,
+        "old_support_distance_mm": 31.779771335156152,
+        "new_material_interval_mm": 33.97206343086142,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 163.21134567260742
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 163.38594257831573
+          }
+        ]
+      },
+      {
+        "old_support_interval": 9,
+        "subdivisions": 3,
+        "old_support_distance_mm": 63.28415388000719,
+        "new_material_interval_mm": 67.64974068273722,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 167.55077242851257
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 169.5813238620758
+          }
+        ]
+      },
+      {
+        "old_support_interval": 10,
+        "subdivisions": 2,
+        "old_support_distance_mm": 31.264931233330497,
+        "new_material_interval_mm": 33.4217076585836,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 157.94694423675537
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 158.04141759872437
+          }
+        ]
+      },
+      {
+        "old_support_interval": 11,
+        "subdivisions": 2,
+        "old_support_distance_mm": 29.439841307629184,
+        "new_material_interval_mm": 31.470715939069187,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 147.6047784090042
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 148.06655049324036
+          }
+        ]
+      },
+      {
+        "old_support_interval": 12,
+        "subdivisions": 2,
+        "old_support_distance_mm": 38.49268338910076,
+        "new_material_interval_mm": 41.14805823892098,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 132.57282972335815
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 132.60406255722046
+          }
+        ]
+      },
+      {
+        "old_support_interval": 13,
+        "subdivisions": 2,
+        "old_support_distance_mm": 47.386412439077354,
+        "new_material_interval_mm": 50.65531127218813,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 106.60136491060257
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 106.60136491060257
+          }
+        ]
+      },
+      {
+        "old_support_interval": 14,
+        "subdivisions": 3,
+        "old_support_distance_mm": 72.09568118399096,
+        "new_material_interval_mm": 77.06912137420728,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 74.05249774456024
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 77.74164527654648
+          }
+        ]
+      },
+      {
+        "old_support_interval": 15,
+        "subdivisions": 3,
+        "old_support_distance_mm": 56.72971064372737,
+        "new_material_interval_mm": 60.643146487059234,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 60.1348876953125
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 67.3648938536644
+          }
+        ]
+      },
+      {
+        "old_support_interval": 16,
+        "subdivisions": 3,
+        "old_support_distance_mm": 55.56419461510246,
+        "new_material_interval_mm": 59.397228634581495,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 56.822288781404495
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 67.20513105392456
+          }
+        ]
+      },
+      {
+        "old_support_interval": 17,
+        "subdivisions": 3,
+        "old_support_distance_mm": 52.938965322940646,
+        "new_material_interval_mm": 56.59090082645102,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 57.18384310603142
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 66.66970252990723
+          }
+        ]
+      },
+      {
+        "old_support_interval": 18,
+        "subdivisions": 3,
+        "old_support_distance_mm": 59.49013366935542,
+        "new_material_interval_mm": 63.59399421763766,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 51.249194890260696
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 57.15655907988548
+          }
+        ]
+      },
+      {
+        "old_support_interval": 19,
+        "subdivisions": 2,
+        "old_support_distance_mm": 22.023371583252736,
+        "new_material_interval_mm": 23.54262931904814,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 51.193710416555405
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 55.03290519118309
+          }
+        ]
+      },
+      {
+        "old_support_interval": 20,
+        "subdivisions": 2,
+        "old_support_distance_mm": 25.589043867917255,
+        "new_material_interval_mm": 27.455291985864143,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 49.81662705540657
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 55.03290519118309
+          }
+        ]
+      },
+      {
+        "old_support_interval": 21,
+        "subdivisions": 2,
+        "old_support_distance_mm": 24.726150483222664,
+        "new_material_interval_mm": 26.529466466483814,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 51.65518447756767
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 55.96572533249855
+          }
+        ]
+      },
+      {
+        "old_support_interval": 22,
+        "subdivisions": 2,
+        "old_support_distance_mm": 23.77006549765244,
+        "new_material_interval_mm": 25.503652740202227,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 51.40801519155502
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 54.80901151895523
+          }
+        ]
+      },
+      {
+        "old_support_interval": 23,
+        "subdivisions": 2,
+        "old_support_distance_mm": 22.800301262387254,
+        "new_material_interval_mm": 24.463162115617546,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 49.89033192396164
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 54.69539761543274
+          }
+        ]
+      },
+      {
+        "old_support_interval": 24,
+        "subdivisions": 2,
+        "old_support_distance_mm": 21.822415759185546,
+        "new_material_interval_mm": 23.413957926601018,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 51.588211208581924
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 54.69539761543274
+          }
+        ]
+      },
+      {
+        "old_support_interval": 25,
+        "subdivisions": 2,
+        "old_support_distance_mm": 40.06348646943069,
+        "new_material_interval_mm": 42.985377830745215,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 54.97312918305397
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 57.85132199525833
+          }
+        ]
+      },
+      {
+        "old_support_interval": 26,
+        "subdivisions": 4,
+        "old_support_distance_mm": 89.2684143110448,
+        "new_material_interval_mm": 95.77889633843171,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 62.706880271434784
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 69.44526731967926
+          }
+        ]
+      },
+      {
+        "old_support_interval": 27,
+        "subdivisions": 1,
+        "old_support_distance_mm": 12.5669563262932,
+        "new_material_interval_mm": 12.5669563262932,
+        "signs": [
+          {
+            "sign": 0,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 104.11661118268967
+          }
+        ]
+      },
+      {
+        "old_support_interval": 28,
+        "subdivisions": 2,
+        "old_support_distance_mm": 45.08215353718016,
+        "new_material_interval_mm": 48.37006396580076,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 109.35968160629272
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 109.35968160629272
+          }
+        ]
+      },
+      {
+        "old_support_interval": 29,
+        "subdivisions": 7,
+        "old_support_distance_mm": 154.34287280935584,
+        "new_material_interval_mm": 165.59933465239152,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 122.23675101995468
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 130.77479600906372
+          }
+        ]
+      },
+      {
+        "old_support_interval": 30,
+        "subdivisions": 2,
+        "old_support_distance_mm": 44.561276534431755,
+        "new_material_interval_mm": 47.81119860635256,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 113.59547078609467
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 113.59547078609467
+          }
+        ]
+      },
+      {
+        "old_support_interval": 31,
+        "subdivisions": 1,
+        "old_support_distance_mm": 10.764810977845443,
+        "new_material_interval_mm": 10.764810977845443,
+        "signs": [
+          {
+            "sign": 0,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 105.03417253494263
+          }
+        ]
+      },
+      {
+        "old_support_interval": 32,
+        "subdivisions": 4,
+        "old_support_distance_mm": 96.3154305088618,
+        "new_material_interval_mm": 103.33986220878049,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 55.55589124560356
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 61.57977506518364
+          }
+        ]
+      },
+      {
+        "old_support_interval": 33,
+        "subdivisions": 2,
+        "old_support_distance_mm": 32.64913834672874,
+        "new_material_interval_mm": 35.03028995624878,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 51.73231661319733
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 56.10144883394241
+          }
+        ]
+      },
+      {
+        "old_support_interval": 34,
+        "subdivisions": 2,
+        "old_support_distance_mm": 23.016163465649395,
+        "new_material_interval_mm": 24.694767479611027,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 51.84059217572212
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 56.10144883394241
+          }
+        ]
+      },
+      {
+        "old_support_interval": 35,
+        "subdivisions": 2,
+        "old_support_distance_mm": 23.073254186593147,
+        "new_material_interval_mm": 24.756021914176255,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 50.24886876344681
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 52.84501612186432
+          }
+        ]
+      },
+      {
+        "old_support_interval": 36,
+        "subdivisions": 2,
+        "old_support_distance_mm": 24.857404052913022,
+        "new_material_interval_mm": 26.670292559816428,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 45.6877201795578
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 48.82047697901726
+          }
+        ]
+      },
+      {
+        "old_support_interval": 37,
+        "subdivisions": 2,
+        "old_support_distance_mm": 23.071259800163112,
+        "new_material_interval_mm": 24.753882074092672,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 44.34511438012123
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 48.82047697901726
+          }
+        ]
+      },
+      {
+        "old_support_interval": 38,
+        "subdivisions": 2,
+        "old_support_distance_mm": 25.11127814233539,
+        "new_material_interval_mm": 26.94268207498216,
+        "signs": [
+          {
+            "sign": -1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 47.346655279397964
+          },
+          {
+            "sign": 1,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 49.47570711374283
+          }
+        ]
+      },
+      {
+        "old_support_interval": 39,
+        "subdivisions": 1,
+        "old_support_distance_mm": 19.022055768563305,
+        "new_material_interval_mm": 19.022055768563305,
+        "signs": [
+          {
+            "sign": 0,
+            "allowed": true,
+            "body_overlap": 0,
+            "other_overlap": {
+              "chiton": 0,
+              "chiton_fold": 0,
+              "belt": 0,
+              "sandals_l": 0,
+              "sandals_r": 0
+            },
+            "sample_body_margin_failure": 0,
+            "sample_other_margin_failure": 0,
+            "min_actual_body_gap_mm": 55.28242886066437
+          }
+        ]
+      }
+    ]
+  },
+  "material": {
+    "old_support_perimeter_m": 1.7565263689649822,
+    "same_panel_widths_m": [
+      1.0412463582861793,
+      0.8364520239689003
+    ],
+    "same_true_height_m": 0.6074707626783192,
+    "same_true_area_m2": 1.1406468683483393,
+    "same_mass_kg": 0.20531643630270108,
+    "original_support_count": 40,
+    "new_vertex_count": 960,
+    "new_face_count": 1728,
+    "new_edge_count": 2688,
+    "old_sharp_pattern_min_material_ring_mm": 5.753704730972142,
+    "new_min_material_ring_mm": 10.764810977845443,
+    "minimum_original_support_interval_mm": 10.764810977845443,
+    "target_spacing_mm": 26.955329167593217,
+    "unsubdivided_short_intervals": 3,
+    "distributed_arc_intervals": 37,
+    "arc_subdivisions": [
+      4,
+      2,
+      2,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      1,
+      2,
+      7,
+      2,
+      1,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "arc_signs": [
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      0,
+      1,
+      -1,
+      1,
+      0,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      0
+    ],
+    "inward_arcs": 16,
+    "outward_arcs": 21,
+    "fixed_support_turn_deg_quantiles": [
+      0.06384649856593201,
+      0.9211587088589406,
+      8.297865617372004,
+      23.381687785578837,
+      36.619690715795706
+    ],
+    "all_ring_turn_deg_quantiles": [
+      0.06384649856593201,
+      1.680927993542058,
+      19.075288924018302,
+      42.49429145815007,
+      42.49429145815026
+    ],
+    "all_ring_metric_bend_energy_j": 0.020279131325752778,
+    "chosen_support_transition_energy_j": 0.002051917677141379,
+    "all_outward_support_transition_energy_j": 0.014691631786225234,
+    "same_material_valid": true
+  },
+  "initial_results": [
+    {
+      "label": "old_authentic_initial",
+      "old_proxy_pokes": 0,
+      "old_proxy_retention": 1,
+      "flag_regions": {},
+      "true_material_edge_ratio": [
+        0.9999982490186681,
+        0.9999992059540699,
+        0.9999999984603427,
+        1.0000008492027586,
+        1.0000019584759832
+      ],
+      "n_compressed": 0,
+      "n_extended": 0,
+      "true_face_area_ratio": [
+        0.9999979538375371,
+        0.9999988434334458,
+        1.0000000279066805,
+        1.0000012220372927,
+        1.0000026835165252
+      ],
+      "true_total_area_ratio": 1.0000000044214739,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "true_body_signed_nearest_min_mm": [
+        61.88342347741127,
+        61.28409504890442,
+        65.35674631595612
+      ],
+      "true_body_margin_below_8mm_counts_v_e_f": [
+        0,
+        0,
+        0
+      ],
+      "other_layer_sample_gap_below_6mm_counts": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "true_body_triangle_overlap": 0,
+      "nonadjacent_self_triangle_overlap": 0,
+      "actual_other_layer_triangle_overlap": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_support_error_mm": 0,
+      "hem_min_y": 0.13094013929367065,
+      "all_normal_source_retention": 1,
+      "all_normal_source_n_retained": 8388,
+      "all_normal_source_loss_regions": {},
+      "all_radial_source_retention": 1,
+      "views": {
+        "0": {
+          "prior": 1416,
+          "retained": 1416,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "90": {
+          "prior": 727,
+          "retained": 727,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "180": {
+          "prior": 1425,
+          "retained": 1425,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-90": {
+          "prior": 729,
+          "retained": 729,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-35": {
+          "prior": 1417,
+          "retained": 1417,
+          "newly_visible": 0,
+          "retention": 1
+        }
+      },
+      "gates": {
+        "unchanged_old_proxy_zero": true,
+        "unchanged_old_proxy_retention": true,
+        "unchanged_true_edge_limits": true,
+        "true_area_8percent": true,
+        "true_total_area_error_le_point1percent": true,
+        "unchanged_body_sample_and_all_triangle_contact": true,
+        "true_sampled_body_and_other_margin": true,
+        "exact_original_cut_supports": true,
+        "true_baseline_confirmed_normals": true,
+        "all_five_exact_views": true
+      },
+      "all_initial_gates_pass": true
+    },
+    {
+      "label": "new_distributed_same_rectangular_pattern",
+      "old_proxy_pokes": 0,
+      "old_proxy_retention": 0.9716810883346444,
+      "flag_regions": {},
+      "true_material_edge_ratio": [
+        0.998672399701103,
+        0.9990242531159266,
+        0.9999999511044119,
+        1.00116717838212,
+        1.0013866878023243
+      ],
+      "n_compressed": 0,
+      "n_extended": 0,
+      "true_face_area_ratio": [
+        0.9999867321820242,
+        0.9999908630494724,
+        0.9999955049303704,
+        0.9999999822160365,
+        1.0000006796885381
+      ],
+      "true_total_area_ratio": 0.9999952549913047,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "true_body_signed_nearest_min_mm": [
+        44.70377415418625,
+        44.34511438012123,
+        45.77699676156044
+      ],
+      "true_body_margin_below_8mm_counts_v_e_f": [
+        0,
+        0,
+        0
+      ],
+      "other_layer_sample_gap_below_6mm_counts": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "true_body_triangle_overlap": 0,
+      "nonadjacent_self_triangle_overlap": 0,
+      "actual_other_layer_triangle_overlap": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_support_error_mm": 0,
+      "hem_min_y": 0.13228999078273773,
+      "all_normal_source_retention": 0.9889127324749643,
+      "all_normal_source_n_retained": 8295,
+      "all_normal_source_loss_regions": {
+        "left_foot": 35,
+        "left_knee_shin": 7,
+        "left_thigh": 6,
+        "pelvis_torso": 4,
+        "right_foot": 21,
+        "right_knee_shin": 9,
+        "right_thigh": 11
+      },
+      "all_radial_source_retention": 1,
+      "views": {
+        "0": {
+          "prior": 1416,
+          "retained": 1416,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "90": {
+          "prior": 727,
+          "retained": 727,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "180": {
+          "prior": 1425,
+          "retained": 1425,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-90": {
+          "prior": 729,
+          "retained": 729,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-35": {
+          "prior": 1417,
+          "retained": 1417,
+          "newly_visible": 0,
+          "retention": 1
+        }
+      },
+      "gates": {
+        "unchanged_old_proxy_zero": true,
+        "unchanged_old_proxy_retention": true,
+        "unchanged_true_edge_limits": true,
+        "true_area_8percent": true,
+        "true_total_area_error_le_point1percent": true,
+        "unchanged_body_sample_and_all_triangle_contact": true,
+        "true_sampled_body_and_other_margin": true,
+        "exact_original_cut_supports": true,
+        "true_baseline_confirmed_normals": true,
+        "all_five_exact_views": true
+      },
+      "all_initial_gates_pass": true
+    }
+  ],
+  "final": {
+    "all_initial_gates_pass": true,
+    "failed_gates": [],
+    "same_pattern_dimensions": true,
+    "same_cut_supports": true,
+    "new_material_topology": true,
+    "no_wind_or_gravity_integrated": true
+  },
+  "raster": {
+    "shape": [
+      400,
+      880,
+      3
+    ],
+    "sha256": "5c996967fa4ec0eac669e5c7b09f68b85e16e9e78c01c4ba5a88f95063849310",
+    "views": [
+      0,
+      90,
+      -90,
+      180,
+      -35
+    ]
+  }
+}
