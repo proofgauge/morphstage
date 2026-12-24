@@ -1,0 +1,29 @@
+# Independent QA: bounded inverse first-link Catmull emergence
+
+Parent exact `4a1f6e0e3ccafdd46e779604f7f9709015f88d32`. Candidate script blob `2a35d9b8855b9a770cb069f1110d228cb325a17a`; results blob `8c8e39743268d6963f46a6c79637ce7f77b53dcd`. Research only; source inspection and independent analytic synthetic/aggregate checks. **No production, threshold, actual model or geometry change and no repetition of the real 163-row run.**
+
+## Derivative and shape audit
+
+The independent uniform cubic Hermite formula for the first segment of a duplicated-endpoint Catmull curve uses tangents `m0=(P1−P0)/2`, `m1=(P2−P0)/2`. The P1 coefficient is therefore `(t³−2t²+t)/2 + (−2t³+3t²)`; at 1/12 this is exactly 7/128. This matches the candidate's `(t+4t²−3t³)/2`. The coefficient is positive and the proposed single P1 change uses the actual measured first-link displacement, not the model prediction of its starting point. If native interpolation differs or float32 storage prevents the result, the final native readback and guards, not the coefficient, decide.
+
+The source plane signed-distance formula and asin argument are dimensionally valid: target radius and guard in metres minus the actual stored root height, divided by arclength 2r from the same actual native radius. The projected witness barycentric formula ignores plane-normal height by construction. Eligibility uses an actual definite contact minimum at the first-link 2r boundary, and rejects cases with short first links, non-finite or unreachable values, excessive inclination, degenerate source faces, or projected center on/outside the source face. **That center-projection test cannot certify the radius footprint or adjacent triangles.** The real finite-sphere/finite-span re-evaluation is indispensable; no new exception or nearest-plane proxy replacement is introduced.
+
+Readback proves all 8 authored radii / 85 evaluated radii, root and all other authored knots unchanged, complete unaffected rows exact, and first-link arc-length error bounded. The unchanged evaluated tail from knot 3 is a particularly strong localization guard. The actual shape gates check no collapsed links, .75mm maximum knot1 displacement, 8mm overall maximum movement, 0.98–1.02 arc ratio, added turn ≤12°, total turns ≤1.25×original+10°, new departure ≤60°, addition ≤30°, local curvature floor, first-link difference ≤0.1µm, old eight-point contact clear, and old 85-point counts per component not worse. No selection solely on improved aggregate contact. The separate exact POLY readback certifies these 85-point linear spans with interpolated radii; it does not prove arbitrary continuous native cubic/renderer surface or all groom/other bodies.
+
+## Independent executed controls
+
+`python tests/audit_native_ear_catmull_tangent.py` loads the exact hash-checked candidate functions, old math helper and stored aggregate; no human assets or Blender required. Executed exit 0 with the exact source bytes supplied in memory in the read-only lab. The synthetic plane is a deliberately simple analytic positive/negative control, not an independent actual-surface verification.
+
+- Exact rational coefficient 7/128.
+- Interior 29° synthetic initial ray: candidate accepted by shape guards, arc ratio 1.000104643, new max turn 0.5631405°, first-link difference 0.00025223µm.
+- Interior 23° more severe straight-ray fixture: deterministic proposed aim obtains +1.10093µm source-radius gap and passes arc/curvature but **fails the old turn total**. Correctly still unaccepted by shape gate.
+- Source face edge, too-short first link, already noneligible contact and NaN controls each reject or preserve original as appropriate.
+- All 149 unique actual saved scalar rows pass each available recorded shape gate. Kept span counts [12512,0,4], only row 610 contains residual radius contact (4 spans); summed old counts [4,2,16,118,0], 89 old dense fail, 78 inside-then-out source statuses. Stable/relocated and changed/unchanged aggregate totals reproduce the full final. This is evidence consistency, not recomputation of actual geometry. Full actual 163 outcome from the reviewed run 152 radius-clear, 10 definite collision, 1 uncertain, hard HOLD 90, root HOLD 83, old dense 99.
+
+## Remaining limitations / disposition
+
+1. **HOLD unchanged.** 83 root HOLD and residual real radius contact are material failures. They may not be excused as rounding or visually insignificant. The 2r exception and all prior hard/legacy vetoes remain; no artwork or time/morph/density/length/full-groom contact approval.
+2. Per-component old dense counts not increasing is a weaker property than no event moving to another location. Baseline per-ID old and strict outcomes are not preserved in the scalar evidence; the prior aggregate alone cannot exclude exchanging a formerly passing row for a newly failing row. Root HOLD83 → 83 is not proof of the identical root HOLD IDs, despite stable root coordinates. For future already-planned measured runs, log same-row before/after transitions for strict root/contact/legacy (without raw assets), including the worst changed event; do not rerun this sample merely to duplicate CPU work. The result remains an honest large aggregate improvement, not a safety acceptance.
+3. Source helper is a pinned research entry with actual typed inputs; the source-triangle/normal/canonical shapes are supplied by the verified evaluator, not an independently hardened public input API. A future extracted runtime function must strictly reject malformed dimensions/dtypes, non-unit normal, mismatched source triangle and evaluated knots and nonfinite data before any candidate; actual pinned run has the proper dimensions. No API fix is required for this non-production static evidence.
+
+No changes to prior candidate, existing branch, PR or main. Independent synthetic + scalar checks completed in seconds; full static source and documentation review approximately 6–8 minutes.
