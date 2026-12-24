@@ -4,9 +4,9 @@
 
 # morphstage
 
-パラメトリックな 3D 人体 / キャラクター制御と、コード駆動のフォトリアル映像・ゲームアセット制作のためのリポジトリです。
+パラメトリックな 3D 人体 / キャラクター制御と、コード駆動の映像・ゲームアセット制作のための実験的なリポジトリです。
 
-ブランドは **proofgauge**。ライセンスは **MIT**。商用利用を前提とし、SMPL / SMPL-X および MakeHuman / MPFB2 の GPL コードは使いません。
+ブランドは **proofgauge**。コードのライセンスは **MIT**。SMPL / SMPL-X および MakeHuman / MPFB2 の GPL コードは使いません。個別の素材・配布・用途の権利要件は別途確認が必要です。
 
 English: [README.md](README.md)
 
@@ -14,10 +14,10 @@ English: [README.md](README.md)
 
 同じ JSON（`morphstage.scene.v1`）が次の両方を駆動します。
 
-1. **Web 3D Studio**（`packages/studio`）— GNM Body のモーフ、腰・胸椎・骨盤・左右の膝、跛行と杖歩行、無衣装の解剖人体と古典ドレープを含む衣装、教会美術を含む画風、カメラ、照明、風、雨、タイムライン、JSON 入出力、GLB 書き出し
+1. **Web 3D Studio**（`packages/studio`）— GNM Body のモーフ、腰・胸椎・骨盤・左右の膝、跛行と杖歩行、無衣装の解剖人体と古典ドレープを含む衣装、教会美術を含む画風、カメラ、照明、風、雨、タイムライン、JSON 入出力、静的人体 GLB 書き出し
 2. **Blender ヘッドレスレンダラ**（`blender/morphstage_render.py`）— 同じ GNM キャラクターによる Cycles CPU の連番 PNG / MP4、GLB / FBX
 
-人体メッシュは Google GNM Body（Apache-2.0）です。pickle を使わずに書き出します。衣装・髪・杖・ステッキはモーフ後のバインドメッシュ上で生成し、解剖学リグでスキニングします。
+人体メッシュは Google GNM Body（Apache-2.0）を使う設計です。pickle を使わずに書き出します。衣装・髪・杖・ステッキはモーフ後のバインドメッシュ上で生成し、解剖学リグでスキニングします。配布リポジトリに実体のあるバイナリメッシュは含まれないため、ローカルで生成するまでは人物を描画できません。
 
 ## クイックスタート
 
@@ -30,6 +30,15 @@ python3 tools/bake_assets.py --out assets/baked
 blender -b -P blender/morphstage_render.py -- presets/studio_turntable.json --out out/turntable
 blender -b -P blender/morphstage_render.py -- presets/church_fresco.json --out out/fresco --look fresco
 ```
+
+公式 [google/GNM](https://github.com/google/GNM) の手順で環境を用意し、Python から公式チェックアウトを参照できるようにしてから出力します。Linux/macOS の例は `PYTHONPATH=/path/to/GNM python3 tools/export_gnm.py`、Windows PowerShell では `$env:PYTHONPATH="C:\path\to\GNM"` の後に `python tools/export_gnm.py` を実行します。
+`assets/gnm/` と `packages/studio/public/gnm/` に作成された `body.bin`・`parts.bin`・`body.json`・`rig.json` を確認してください。
+必要なら Studio を再起動・再ビルドし、画面の **Retry GNM load** で再試行できます。
+
+メッシュ読込に失敗してもレシピのパラメータ編集、JSON 入出力はできます。人物プレビューや再生と GLB 出力は必要な素材が揃うまで無効です。ブラウザの **Export body GLB** は現時点では静的なモーフ後の人体メッシュのみをダウンロード要求する機能で、衣装・リグ・アニメーション・舞台全体を含みません。
+実際の書き出し先はブラウザ側で確認してください。作品品質や各制作工程の実素材検証は別途必要です。
+
+[実物資料の観察と受入条件](docs/studio-quality.md)を参照してください。
 
 ## モーフ・姿勢・歩行
 
@@ -49,7 +58,7 @@ blender -b -P blender/morphstage_render.py -- presets/church_fresco.json --out o
 
 フォトリアル、エコルシェ、大理石、ブロンズ、ビザンティン金地イコン、モザイク、教会フレスコ、ゴシック・ステンドグラス、サンギーヌ、スフマート、バロックのテネブリスム、浮世絵、印象派、点描、水彩、石墨・木炭デッサン、現代イラスト。
 
-各プリセットは実作品の顔料、調子、筆致、支持体の画法に合わせています。詳細は [docs/looks.md](docs/looks.md) を参照してください。
+各プリセットは実作品の顔料、調子、筆致、支持体から着想を得た手続き的な近似で、実作品と同等の再現性は未検証です。詳細は [docs/looks.md](docs/looks.md) を参照してください。
 
 ## ライセンス
 
