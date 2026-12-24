@@ -485,7 +485,10 @@ def landmark_relief(positions: np.ndarray, normals: np.ndarray, anatomy: dict[st
     return delta.astype(np.float32)
 
 
-def build_pose_correctives(positions: np.ndarray, normals: np.ndarray, anatomy: dict[str, np.ndarray], model) -> dict[str, np.ndarray]:
+def build_pose_correctives(
+    positions: np.ndarray, normals: np.ndarray, anatomy: dict[str, np.ndarray], model,
+    *, raw_neutral: np.ndarray | None = None,
+) -> dict[str, np.ndarray]:
     n = positions.shape[0]
     out = {name: np.zeros((n, 3), dtype=np.float32) for name in POSE_CORRECTIVES}
     left = positions[:, 0] > 0.02
@@ -502,9 +505,11 @@ def build_pose_correctives(positions: np.ndarray, normals: np.ndarray, anatomy: 
     out["raise_arm_r"] = bulge(anatomy["deltoid"] * right, 0.008) + bulge(anatomy["trapezius"] * right, 0.005)
     compress = (anatomy["rectus"] + anatomy["oblique"] + anatomy["fat"] * 0.6).clip(0, 1)
     out["crouch_compress"] = (-compress * 0.012)[:, None] * normals
-    # Expression correctives from real GNM expression bases.
+    # Expression correctives are measured entirely in the GNM model's
+    # neutral identity space. Subtracting the warped runtime basis instead
+    # would add the inverse proportion warp even at unrelated body vertices.
     eidx = _expression_index(model)
-    base = positions
+    base = _eval(model) if raw_neutral is None else raw_neutral
     smile = np.zeros(model.expression_dim, dtype=np.float32)
     smile[eidx["lower_face_region_000"]] = 2.2
     smile[eidx["lower_face_region_001"]] = 1.4
@@ -641,9 +646,9 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         zero[name] = 0.5
     base_ident, base_expr = morph_identity(model, "weight", 0.0)
     # Basis mesh: unidirectional morphs at 0, torso sliders at the classical mean.
-    basis = _eval(model, identity=np.zeros(model.identity_dim, np.float32), expression=base_expr)
+    raw_neutral = _eval(model, identity=np.zeros(model.identity_dim, np.float32), expression=base_expr)
     joint_map = {str(n): np.asarray(model.template_joint_positions[i], dtype=np.float32) for i, n in enumerate(model.joint_names)}
-    basis = apply_proportion_warp(basis, zero, joint_map)
+    basis = apply_proportion_warp(raw_neutral, zero, joint_map)
     normals = _compute_normals(basis, triangles)
     anatomy = classify_anatomy(model, basis, normals)
 
@@ -678,7 +683,7 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         if mag < 0.05:
             raise SystemExit(f"Morph {name} is too weak; refusing to export a dead control")
 
-    correctives = build_pose_correctives(basis, normals, anatomy, model)
+    correctives = build_pose_correctives(basis, normals, anatomy, model, raw_neutral=raw_neutral)
 
     arrays = {
         "positions": basis.astype(np.float32),
