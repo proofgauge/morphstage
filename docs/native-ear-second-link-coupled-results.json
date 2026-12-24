@@ -1,0 +1,629 @@
+{
+  "proposals": [
+    {
+      "pool_id": 131,
+      "status": "fixed_other_knots_rigid_pair_unreachable_HOLD",
+      "first_link_um": 54.786776399218276,
+      "second_link_um": 55.680825927842,
+      "exposure_arc_um": 59.686415625037625,
+      "boundary_tag": "collision",
+      "boundary_gap_um": -7.9243431821930015,
+      "actual_radius_um": 29.843461202043898,
+      "boundary_elevation_deg": 21.5437513702315,
+      "source_exposed_clearance_um": -7.924343182190701,
+      "axis_norm_mm": 0.28273775089792935,
+      "required_source_height_um": 30.94182609481745,
+      "attainable_height_range_um": [
+        14.902375740082336,
+        25.48598686987388
+      ],
+      "constrained_source_max_clearance_um": -4.354839224943573,
+      "source_height_shortfall_um": 5.455839224943572
+    },
+    {
+      "pool_id": 243,
+      "status": "fixed_other_knots_rigid_pair_unreachable_HOLD",
+      "first_link_um": 79.27277040140207,
+      "second_link_um": 90.97702347175074,
+      "exposure_arc_um": 95.44524073135108,
+      "boundary_tag": "collision",
+      "boundary_gap_um": -8.67355439652637,
+      "actual_radius_um": 47.72273588765541,
+      "boundary_elevation_deg": 24.155244722173066,
+      "source_exposed_clearance_um": -8.673554396529386,
+      "axis_norm_mm": 0.2747949065533809,
+      "required_source_height_um": 48.82925439427215,
+      "attainable_height_range_um": [
+        21.143949496708686,
+        45.09627163128038
+      ],
+      "constrained_source_max_clearance_um": -2.63198276299177,
+      "source_height_shortfall_um": 3.73298276299177
+    },
+    {
+      "pool_id": 1537,
+      "first_link_um": 47.56402992579693,
+      "second_link_um": 21.904376554693737,
+      "exposure_arc_um": 56.210763432318345,
+      "boundary_tag": "collision",
+      "boundary_gap_um": -15.275769053631038,
+      "actual_radius_um": 28.109835870001326,
+      "boundary_elevation_deg": 14.204996247219077,
+      "source_exposed_clearance_um": -15.275769053632638,
+      "axis_norm_mm": 0.7734449066775295,
+      "required_source_height_um": 29.210271215546133,
+      "attainable_height_range_um": [
+        -1.0509908372343482,
+        41.718592929645524
+      ],
+      "constrained_source_max_clearance_um": 13.609321714099389,
+      "source_height_shortfall_um": 0,
+      "status": "proposed",
+      "rotation_deg": -45.05656557917117,
+      "boundary_azimuth_change_deg": 3.857187958229249,
+      "target_boundary_elevation_deg": 33.95456762078787,
+      "model_predicted_clearance_um": 1.1010000000091973,
+      "first_control_delta_mm": 0.21382581953814062,
+      "design_first_link_m": 0.00004756402992579693,
+      "design_second_link_m": 0.000021904376554693736,
+      "design_turn_deg": 61.06391441789857,
+      "model_inverse_residual_nm": 7.203266990002872e-11
+    },
+    {
+      "pool_id": 5265,
+      "status": "fixed_other_knots_rigid_pair_unreachable_HOLD",
+      "first_link_um": 83.54028182034438,
+      "second_link_um": 96.52013477952902,
+      "exposure_arc_um": 96.30223939893767,
+      "boundary_tag": "collision",
+      "boundary_gap_um": -11.060455514781744,
+      "actual_radius_um": 48.151213021299306,
+      "boundary_elevation_deg": 22.651179976971523,
+      "source_exposed_clearance_um": -11.06045551477561,
+      "axis_norm_mm": 0.279786957866824,
+      "required_source_height_um": 49.2484028030668,
+      "attainable_height_range_um": [
+        26.65589295752559,
+        44.07535988948171
+      ],
+      "constrained_source_max_clearance_um": -4.072042913585091,
+      "source_height_shortfall_um": 5.173042913585093
+    },
+    {
+      "pool_id": 6528,
+      "status": "fixed_other_knots_rigid_pair_unreachable_HOLD",
+      "first_link_um": 81.83440623052311,
+      "second_link_um": 95.05785410184824,
+      "exposure_arc_um": 91.75106970360503,
+      "boundary_tag": "collision",
+      "boundary_gap_um": -8.929584567578678,
+      "actual_radius_um": 45.87559074449526,
+      "boundary_elevation_deg": 23.69254728333477,
+      "source_exposed_clearance_um": -8.92958456754187,
+      "axis_norm_mm": 0.2661261900960316,
+      "required_source_height_um": 46.898724218914786,
+      "attainable_height_range_um": [
+        31.80326405863812,
+        36.87628607655743
+      ],
+      "constrained_source_max_clearance_um": -8.921438142357362,
+      "source_height_shortfall_um": 10.022438142357363
+    },
+    {
+      "pool_id": 88320,
+      "status": "fixed_other_knots_rigid_pair_unreachable_HOLD",
+      "first_link_um": 48.92741936366063,
+      "second_link_um": 47.044579561300395,
+      "exposure_arc_um": 74.71576827811077,
+      "boundary_tag": "collision",
+      "boundary_gap_um": -10.23248889384539,
+      "actual_radius_um": 37.358830250574925,
+      "boundary_elevation_deg": 21.293772493327165,
+      "source_exposed_clearance_um": -10.23248889385239,
+      "axis_norm_mm": 0.28726501744267063,
+      "required_source_height_um": 38.461586442155,
+      "attainable_height_range_um": [
+        17.81968586636748,
+        31.731978799200345
+      ],
+      "constrained_source_max_clearance_um": -5.628607642954651,
+      "source_height_shortfall_um": 6.729607642954651
+    }
+  ],
+  "trial": [
+    {
+      "pool_id": 1537,
+      "kept": false,
+      "shape": {
+        "unchanged_fixed_knots": true,
+        "unchanged_after_third_knot": true,
+        "strict_half_um_root": true,
+        "shift_knot1_mm": 0.21382581953814062,
+        "max_shift_mm": 0.21382581953814062,
+        "arc_ratio": 0.9999640321494897,
+        "max_added_turn_deg": 0.23116014992326228,
+        "turn_total_ratio": 0.9970601800026857,
+        "turn_total_pass": true,
+        "new_angle": 32.204352485106064,
+        "added_angle": 14.013383261448233,
+        "curvature_min_m": 0.00003434061077990943,
+        "curvature_floor_m": 0.00028156367989140563,
+        "first_length_delta_um": 0.03435059229067245,
+        "failed": [
+          "curvature"
+        ],
+        "second_link_length_delta_um": 0.016527323161744205,
+        "first_two_turn_delta_deg": 0.07299689115040309,
+        "source_actual_boundary_clearance_um": 1.0901104270941737
+      },
+      "before_radius": [
+        77,
+        0,
+        6
+      ],
+      "after_radius": [
+        83,
+        0,
+        0
+      ],
+      "before_rootH": false,
+      "after_rootH": false,
+      "before_strict_H": true,
+      "after_strict_H": false,
+      "before_old": [
+        5,
+        2,
+        27,
+        0,
+        0
+      ],
+      "after_old": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "new_legacy_slots": [],
+      "before_bad_spans": {
+        "1": [
+          "collision",
+          -0.000018369213236921853
+        ],
+        "2": [
+          "collision",
+          -0.000028118058936854536
+        ],
+        "3": [
+          "collision",
+          -0.000020944500397305624
+        ],
+        "4": [
+          "collision",
+          -4.5074243841610893e-7
+        ],
+        "7": [
+          "collision",
+          -0.00002815555076900673
+        ],
+        "8": [
+          "collision",
+          -0.000009992299477789307
+        ]
+      },
+      "after_bad_spans": {}
+    }
+  ],
+  "final": {
+    "applied": 0,
+    "roots_and_radii_unchanged": true,
+    "unchanged_rows_native_bit_exact": true,
+    "other_authored_knots_unchanged": true,
+    "groups": {
+      "historical_retained": {
+        "n": 65,
+        "radius_clear": 60,
+        "radius_collisions": 5,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          5443,
+          0,
+          13
+        ],
+        "hard_HOLD": 39,
+        "root_HOLD": 36,
+        "old_fail_rows": 52,
+        "old_counts": [
+          9,
+          4,
+          46,
+          65,
+          0
+        ]
+      },
+      "migration_strata": {
+        "n": 54,
+        "radius_clear": 53,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          4535,
+          1,
+          0
+        ],
+        "hard_HOLD": 28,
+        "root_HOLD": 28,
+        "old_fail_rows": 39,
+        "old_counts": [
+          0,
+          0,
+          0,
+          50,
+          0
+        ]
+      },
+      "historical_relocated": {
+        "n": 6,
+        "radius_clear": 6,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          504,
+          0,
+          0
+        ],
+        "hard_HOLD": 3,
+        "root_HOLD": 3,
+        "old_fail_rows": 4,
+        "old_counts": [
+          0,
+          0,
+          0,
+          6,
+          0
+        ]
+      },
+      "new_edge_faces": {
+        "n": 45,
+        "radius_clear": 39,
+        "radius_collisions": 6,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          3758,
+          0,
+          17
+        ],
+        "hard_HOLD": 24,
+        "root_HOLD": 19,
+        "old_fail_rows": 9,
+        "old_counts": [
+          10,
+          4,
+          55,
+          6,
+          0
+        ]
+      },
+      "historical_source_drift": {
+        "n": 0,
+        "radius_clear": 0,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          0,
+          0,
+          0
+        ],
+        "hard_HOLD": 0,
+        "root_HOLD": 0,
+        "old_fail_rows": 0,
+        "old_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "stable": {
+        "n": 94,
+        "radius_clear": 86,
+        "radius_collisions": 8,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          7875,
+          0,
+          16
+        ],
+        "hard_HOLD": 56,
+        "root_HOLD": 50,
+        "old_fail_rows": 56,
+        "old_counts": [
+          9,
+          4,
+          48,
+          68,
+          0
+        ]
+      },
+      "relocated": {
+        "n": 69,
+        "radius_clear": 66,
+        "radius_collisions": 2,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          5784,
+          1,
+          8
+        ],
+        "hard_HOLD": 34,
+        "root_HOLD": 33,
+        "old_fail_rows": 43,
+        "old_counts": [
+          5,
+          2,
+          26,
+          53,
+          0
+        ]
+      },
+      "all": {
+        "n": 163,
+        "radius_clear": 152,
+        "radius_collisions": 10,
+        "radius_uncertain_only": 1,
+        "radius_span_counts": [
+          13659,
+          1,
+          24
+        ],
+        "hard_HOLD": 90,
+        "root_HOLD": 83,
+        "old_fail_rows": 99,
+        "old_counts": [
+          14,
+          6,
+          74,
+          121,
+          0
+        ]
+      },
+      "targeted": {
+        "n": 6,
+        "radius_clear": 0,
+        "radius_collisions": 6,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          486,
+          0,
+          12
+        ],
+        "hard_HOLD": 6,
+        "root_HOLD": 2,
+        "old_fail_rows": 6,
+        "old_counts": [
+          5,
+          2,
+          33,
+          1,
+          0
+        ]
+      },
+      "applied": {
+        "n": 0,
+        "radius_clear": 0,
+        "radius_collisions": 0,
+        "radius_uncertain_only": 0,
+        "radius_span_counts": [
+          0,
+          0,
+          0
+        ],
+        "hard_HOLD": 0,
+        "root_HOLD": 0,
+        "old_fail_rows": 0,
+        "old_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "transitions": [
+      {
+        "pool_id": 131,
+        "modified": false,
+        "before_radius": [
+          82,
+          0,
+          1
+        ],
+        "after_radius": [
+          82,
+          0,
+          1
+        ],
+        "before_rootH": false,
+        "after_rootH": false,
+        "before_strict_H": true,
+        "after_strict_H": true,
+        "before_old": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "after_old": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "pool_id": 243,
+        "modified": false,
+        "before_radius": [
+          82,
+          0,
+          1
+        ],
+        "after_radius": [
+          82,
+          0,
+          1
+        ],
+        "before_rootH": true,
+        "after_rootH": true,
+        "before_strict_H": true,
+        "after_strict_H": true,
+        "before_old": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "after_old": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "pool_id": 1537,
+        "modified": false,
+        "before_radius": [
+          77,
+          0,
+          6
+        ],
+        "after_radius": [
+          77,
+          0,
+          6
+        ],
+        "before_rootH": false,
+        "after_rootH": false,
+        "before_strict_H": true,
+        "after_strict_H": true,
+        "before_old": [
+          5,
+          2,
+          27,
+          0,
+          0
+        ],
+        "after_old": [
+          5,
+          2,
+          27,
+          0,
+          0
+        ]
+      },
+      {
+        "pool_id": 5265,
+        "modified": false,
+        "before_radius": [
+          82,
+          0,
+          1
+        ],
+        "after_radius": [
+          82,
+          0,
+          1
+        ],
+        "before_rootH": false,
+        "after_rootH": false,
+        "before_strict_H": true,
+        "after_strict_H": true,
+        "before_old": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "after_old": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "pool_id": 6528,
+        "modified": false,
+        "before_radius": [
+          82,
+          0,
+          1
+        ],
+        "after_radius": [
+          82,
+          0,
+          1
+        ],
+        "before_rootH": false,
+        "after_rootH": false,
+        "before_strict_H": true,
+        "after_strict_H": true,
+        "before_old": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "after_old": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "pool_id": 88320,
+        "modified": false,
+        "before_radius": [
+          81,
+          0,
+          2
+        ],
+        "after_radius": [
+          81,
+          0,
+          2
+        ],
+        "before_rootH": true,
+        "after_rootH": true,
+        "before_strict_H": true,
+        "after_strict_H": true,
+        "before_old": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "after_old": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

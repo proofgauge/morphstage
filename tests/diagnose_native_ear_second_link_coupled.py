@@ -1,0 +1,485 @@
+"""One constrained rigid-pair native Catmull second-link candidate (six locked IDs).
+blender -b -t 1 --factory-startup --python-exit-code 1 --python tests/diagnose_native_ear_second_link_coupled.py -- FORMAL_RUNTIME_PACK PRIOR_CALIBRATED_PACK PINNED_LOCAL_WEIGHTS
+No source-edge / third-link / midshaft changes, no threshold changes, no production.
+"""
+from pathlib import Path
+import sys,hashlib,json
+import numpy as np
+ROOT=Path(__file__).resolve().parents[1]
+repo=ROOT
+sys.path.insert(0,str(ROOT/"blender"));sys.path.insert(0,str(ROOT/"tests"))
+from lib.gnm_io import load_gnm_asset
+from lib.hair_strands import prepare_scalp_binding
+from lib import native_ear_migration_research as migration
+from lib import hair_rest_comb_adaptive as cm,hair_triangle_contact as ct
+import native_ear_contact_sample as selection
+import native_dense_curve_io as pr
+import native_dense_contact_math as maths
+import native_continuous_clearance as continuous
+
+def bit_equal(a,b):
+    return bool(np.array_equal(np.ascontiguousarray(a,dtype=np.float32).view(np.uint32),np.ascontiguousarray(b,dtype=np.float32).view(np.uint32)))
+
+args=sys.argv[sys.argv.index("--")+1:]
+if len(args)!=3:raise ValueError("Pass three authorized verified local input paths")
+pack,oldpack,weights=map(Path,args)
+assert hashlib.sha256((pack/"body.bin").read_bytes()).hexdigest()=="562a49ffc63168213e45390561e5b7bbb3860f277ee603a49587bd36342ac8cf"
+assert hashlib.sha256((oldpack/"body.bin").read_bytes()).hexdigest()=="4653de8455f695a63054072c2cb59fa110da983afae12b0ef65b835eb3524295"
+a=load_gnm_asset(pack);prior_a=load_gnm_asset(oldpack);prior=prepare_scalp_binding(prior_a,1.);old=prepare_scalp_binding(a,1.)
+full,report=migration.prepare_ear_migration(a,weights,1.);new=migration.checked_binding(a,full);ear=migration.verified_ears(weights)
+ids,tags,stable,sel=selection.select_sample(prior,old,new,ear)
+print("SELECTION",json.dumps(sel),flush=True)
+from dataclasses import replace
+from lib import character
+from lib.scene import load_scene,validate_scene_dict
+from lib.gnm_io import groom_source_asset
+from lib.hair_strands import StrandBundle,make_native_hair_object
+expected="2f382b2b172afc23f1feb59e4cf5cbd35fe7395e0f03dea00bfcb518034c605d"
+assert sel["selection_digest"]==expected and sel["sample"]==163
+assert report["source_fingerprint"]=="acddd994cf1c2538a61af1098ee720b9e6a3ab915bc8a1325198d6abab571624"
+assert report["policy_fingerprint"]=="d5304248572a9ffae8e3ff382df3c24040ca36866d8946cb5beeec5043b0c578"
+assert sel["retained_historical"]==65 and sel["historical_relocated"]==6 and sel["historical_source_drift"]==0
+assert sel["stable_sample"]==94 and sel["relocated_sample"]==69 and sel["new_edge_sample"]==45
+character._ASSET=a
+s=load_scene(repo/"presets"/"athletic_walk.json")
+s["animation"].update(clip="idle")
+s["character"].update(hair="short_textured",hair_present=False)
+e=character.evaluate_character(validate_scene_dict(s),0.)
+source=groom_source_asset(e);assert source is a
+# Actual stable source material projection identity on the real posed mesh,
+# separate from actual guide/interpolation/curve representation.
+allstable=~ear[migration.root_source_triangles(old)].any(1)
+assert migration.preserved_root_bits(old,new,allstable,e["body"])
+def subset(b):
+ x=replace(b,strand_ids=b.strand_ids[ids],root_faces=b.root_faces[ids],barycentric=b.barycentric[ids],radius=b.radius[ids])
+ # Detached diagnostic subset only; not returned to any renderer cache.
+ return x
+groups={**tags,"stable":stable,"relocated":~stable,"all":np.ones(len(ids),bool)}
+
+
+
+# Classification only; no polyline replacement candidate.
+b=subset(new)
+result=cm.build_scalp_rest_comb(source,e["rest"],e["body"],binding=b,style="short_textured",length_m=.10,wind=e["wind_force"])
+proof=ct.correct_native_triangle_contact(source,e["body"],result.bundle)
+assert proof.accepted and proof.checked_strands==163 and proof.requested_strands==163
+control_p=np.asarray(proof.bundle.positions,np.float32);control_r=np.asarray(proof.bundle.radii,np.float32)
+hair=make_native_hair_object("Actual native 163 root-cause baseline",proof.bundle,"#24190f")
+native_p,native_r=pr.read_evaluated(hair,len(ids))
+assert native_p.shape==(163,85,3) and bit_equal(native_p[:,::12],control_p) and bit_equal(native_r[:,::12],control_r)
+dense_obj=pr.make_poly("Exact finite evaluation test geometry",native_p,native_r)
+p,r=pr.read_evaluated(dense_obj,len(ids))
+assert bit_equal(p,native_p) and bit_equal(r,native_r)
+rootfaces=b.cap[b.faces[b.root_faces]]
+tri=e["body"][rootfaces].astype(float)
+normals=np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]);normals/=np.linalg.norm(normals,axis=1,keepdims=True)
+canonical=np.einsum("ni,nij->nj",b.barycentric.astype(float),tri)
+assert np.max(np.linalg.norm(p[:,0]-canonical,axis=1))<=5.e-7
+assert bit_equal(p[:,0],control_p[:,0]) and bit_equal(r[:,0],control_r[:,0])
+surface=ct.TriangleSurface(source,e["body"]);proxy=cm.HeadSurface(source,e["body"],b.cap)
+class Traced(continuous.ActualTriangles):
+ def span(self,p,q,r0,r1):
+  out=super().span(p,q,r0,r1)
+  if self.record and max(r0,r1)>0.:self.events.append((np.array(p),np.array(q),float(r0),float(r1),out))
+  return out
+ def __init__(self,*args):
+  super().__init__(*args);self.record=False;self.events=[]
+T=Traced(source,e["body"])
+assert np.array_equal(T.faces,surface.faces)
+def eval_trace(x,y,j):
+ T.events=[];T.record=True
+ try: row=continuous.inspect_continuous(T,surface,x,y,rootfaces[j],normals[j])
+ finally:T.record=False
+ ds=np.linalg.norm(np.diff(x.astype(float),axis=0),axis=1)
+ arc=np.r_[0.,np.cumsum(ds)];s=2.*float(y[0])
+ links=np.where(arc[1:]>s)[0]
+ assert len(T.events)==len(links)
+ return row,list(zip(links,T.events)),arc
+def catmull(x,duplicate=True):
+ q=x.astype(float)
+ padded=np.concatenate(((q[:,0:1] if duplicate else 2*q[:,0:1]-q[:,1:2]),q,(q[:,-1:] if duplicate else 2*q[:,-1:]-q[:,-2:-1])),axis=1)
+ out=[]
+ for k in range(7):
+  a,b,c,d=[padded[:,i:i+1] for i in range(k,k+4)]
+  for t in np.arange(12)/12.:
+   out.append(.5*(2*b+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t))
+ return np.concatenate(out+[q[:,-1:]],axis=1)
+def linear(x):
+ q=x.astype(float)
+ return np.concatenate([q[:,k:k+1]*(1.-u)+q[:,k+1:k+2]*u for k in range(7) for u in np.arange(12)/12.]+[q[:,-1:]],axis=1)
+def quant(v):
+ return np.quantile(v,[0,.25,.5,.95,1.]).tolist() if len(v) else []
+lin_p=linear(control_p);lin_r=linear(control_r)
+print("INTERPOLATION",json.dumps(dict(pos_duplicate_error_um_max=float(np.linalg.norm(p.astype(float)-catmull(control_p),axis=2).max()*1.e6),
+ pos_extrapolate_error_um_max=float(np.linalg.norm(p.astype(float)-catmull(control_p,False),axis=2).max()*1.e6),
+ radius_duplicate_error_um_max=float(np.abs(r.astype(float)-catmull(control_r)).max()*1.e6),
+ radius_extrapolate_error_um_max=float(np.abs(r.astype(float)-catmull(control_r,False)).max()*1.e6),
+ radius_linear_error_um_max=float(np.abs(r.astype(float)-lin_r).max()*1.e6),
+ radius_native_minus_linear_um=quant((r.astype(float)-lin_r).flatten()*1.e6),
+ position_native_minus_linear_um=quant(np.linalg.norm(p.astype(float)-lin_p,axis=2).flatten()*1.e6))),flush=True)
+def angle(v,n):
+ return float(np.degrees(np.arcsin(np.clip(np.dot(v,n)/np.linalg.norm(v),-1.,1.))))
+def nearest(p):
+ co,n,ix,d=surface.tree.find_nearest(surface.Vector(p),.024)
+ if co is None:return None,None,None
+ return np.asarray(n,dtype=float),float(d),int(ix)
+
+# Single source-face departure candidate on existing native Catmull controls.
+# No change to root, radii, interpolation representation or contact thresholds.
+TARGET_EXTRA_M=1.e-6
+FIRST_MAX_M=.00075
+def source_elevation_candidate(p,r,evaluated,evaluated_r,source_tri,n,canonical):
+ old=evaluated.astype(float);rad=evaluated_r.astype(float)
+ if (p.shape!=(8,3) or r.shape!=(8,) or old.shape!=(85,3) or rad.shape!=(85,) or
+     p.dtype!=np.float32 or r.dtype!=np.float32 or np.any(rad<=0.) or
+     not all(np.isfinite(a).all() for a in (p,r,old,rad,source_tri,n,canonical)) or
+     np.linalg.norm(old[0]-canonical)>5.e-7 or abs(np.linalg.norm(n)-1.)>1.e-6 or
+     not bit_equal(p[0],evaluated[0]) or not bit_equal(r,evaluated_r[::12])):
+  raise ValueError("Canonical/root/radius invalid; HOLD")
+ d=old[1]-old[0];L=float(np.linalg.norm(d));s0=2.*rad[0]
+ if L<=s0+1.e-6:return p.copy(),dict(status="boundary_not_first_link_HOLD")
+ v=d/L
+ r_at_s=float(rad[0]+(rad[1]-rad[0])*(s0/L))
+ # Eligibility is predeclared root-boundary definite actual finite radius
+ # overlap, not any later midshaft event or manually picked good case.
+ x=old[0]+v*s0
+ tag,t,g=T.span(x,old[1],r_at_s,float(rad[1]))
+ if not (tag=="collision" and t is not None and abs(t*(L-s0))<=1.e-10):
+  return p.copy(),dict(status="not_first_link_boundary_collision")
+ h=float(np.dot(old[0]-source_tri[0],n));goal=r_at_s+continuous.EPS+continuous.numeric_margin(old,source_tri)+TARGET_EXTRA_M
+ need=(goal-h)/s0
+ if not -1.<need<1.:return p.copy(),dict(status="required_source_angle_unreachable_HOLD",eligible=True)
+ theta=float(np.arcsin(need));required=float(np.degrees(theta));current=angle(d,n)
+ allowed=min(60.,current+30.)
+ if required>allowed:return p.copy(),dict(status="departure_bound_HOLD",eligible=True,current=current,required=required)
+ if current>=required:return p.copy(),dict(status="not_source_plane_deficit_HOLD",eligible=True,current=current,required=required)
+ tan=v-n*np.dot(v,n);norm=np.linalg.norm(tan)
+ if norm<1.e-6:return p.copy(),dict(status="undefined_source_azimuth_HOLD",eligible=True)
+ tan/=norm;direction=np.cos(theta)*tan+np.sin(theta)*n
+ candidate_witness=old[0]+direction*s0
+ ab=source_tri[1]-source_tri[0];ac=source_tri[2]-source_tri[0];N=np.cross(ab,ac);nn=float(np.dot(N,N))
+ if nn<=1.e-28:return p.copy(),dict(status="degenerate_source_face_HOLD",eligible=True)
+ z=candidate_witness-source_tri[0]
+ u=float(np.dot(np.cross(z,ac),N)/nn);w=float(np.dot(np.cross(ab,z),N)/nn)
+ if min(u,w,1.-u-w)<=1.e-8:return p.copy(),dict(status="source_face_edge_HOLD",eligible=True)
+ # With a duplicated first endpoint the standard cubic's first
+ # evaluated position's coefficient on original knot 1 is A(t).
+ # The observed native root-link displacement is changed by exactly
+ # A * the control correction in real arithmetic; actual float32
+ # native readback must subsequently satisfy every shape/contact gate.
+ t1=1./12.;A=.5*(t1+4.*t1*t1-3.*t1*t1*t1)
+ delta=(L*direction-d)/A
+ q=p.copy();q[1]=(p[1].astype(float)+delta).astype(np.float32)
+ shift=float(np.linalg.norm(q[1].astype(float)-p[1]))
+ info=dict(status="proposed",eligible=True,current=current,required=required,source_gap_um=h*1e6,design_first_link_m=L,
+     required_knot1_shift_mm=shift*1e3,baseline_boundary_gap_um=float(g*1e6),
+     deterministic_target_source_gap_um=float((s0*np.sin(theta)+h-r_at_s)*1e6))
+ if not np.isfinite(q).all() or shift>FIRST_MAX_M:
+  info["status"]="first_knot_0p75mm_HOLD";return p.copy(),info
+ if not bit_equal(p[np.r_[0,2:8]],q[np.r_[0,2:8]]):raise ValueError("Unexpected authored root/knot change")
+ return q,info
+def local_curvature_radii(path):
+ d=np.diff(path,axis=0);a=np.linalg.norm(d[:-1],axis=1);bb=np.linalg.norm(d[1:],axis=1)
+ chord=np.linalg.norm(path[2:]-path[:-2],axis=1);cross=np.linalg.norm(np.cross(d[:-1],d[1:]),axis=1)
+ return np.divide(.5*a*bb*chord,cross,out=np.full_like(a,np.inf),where=cross>1.e-15)
+def shape_measured(old,q,ra,n,info):
+ a,z=old.astype(float),q.astype(float);delta=np.linalg.norm(z-a,axis=1)
+ arc_ratio=float(maths.length(z)/maths.length(a));t0,t1=maths.turns(a),maths.turns(z)
+ growth=float(np.maximum(0.,t1-t0).max());a0=angle(a[1]-a[0],n);a1=angle(z[1]-z[0],n)
+ fixed=np.r_[0,np.arange(24,85,12)]
+ R0=float(np.min(local_curvature_radii(a[:13])));R1=float(np.min(local_curvature_radii(z[:13])))
+ R_floor=max(10.*float(np.max(ra[:13])),min(.001,.5*R0))
+ delta_link=abs(float(np.linalg.norm(z[1]-z[0]))-info["design_first_link_m"])
+ gate=dict(unchanged_fixed_knots=bit_equal(old[fixed],q[fixed]),unchanged_after_third_knot=bit_equal(old[36:],q[36:]),
+      strict_half_um_root=True,shift_knot1_mm=float(delta[12]*1e3),max_shift_mm=float(delta.max()*1e3),
+      arc_ratio=arc_ratio,max_added_turn_deg=growth,turn_total_ratio=float(t1.sum()/(t0.sum()+1.e-12)),
+      turn_total_pass=bool(t1.sum()<=1.25*t0.sum()+10.),new_angle=a1,added_angle=a1-a0,
+      curvature_min_m=R1,curvature_floor_m=R_floor,first_length_delta_um=delta_link*1e6)
+ tests=dict(knots=gate["unchanged_fixed_knots"] and gate["unchanged_after_third_knot"],
+      noncollapse=bool(np.linalg.norm(np.diff(z,axis=0),axis=1).min()>1.e-8),arc=.98<=arc_ratio<=1.02,
+      shift=bool(delta[12]<=FIRST_MAX_M and delta.max()<=.008),turn=growth<=12. and gate["turn_total_pass"],
+      angle=a1<=60. and a1-a0<=30.,curvature=R1>=R_floor,link=delta_link<=1.e-7)
+ gate["failed"]=[k for k,v in tests.items() if not v]
+ return not gate["failed"],gate
+# Keep exact original eight controls and radii for every unsupported row.
+candidate_p=control_p.copy();info=[]
+for j in range(len(ids)):
+ q,meta=source_elevation_candidate(control_p[j],control_r[j],p[j],r[j],tri[j],normals[j],canonical[j])
+ candidate_p[j]=q;info.append(meta)
+from collections import Counter
+print("PROPOSALS",json.dumps(dict(rows=len(ids),statuses=dict(Counter(x["status"] for x in info)),
+    eligible=int(sum(bool(x.get("eligible")) for x in info)),required_angle_deg=quant([x["required"] for x in info if "required" in x]),
+    first_control_shift_mm=quant([x["required_knot1_shift_mm"] for x in info if "required_knot1_shift_mm" in x]))),flush=True)
+assert bit_equal(candidate_p[:,0],control_p[:,0]) and bit_equal(candidate_p[:,2:],control_p[:,2:])
+bundle=replace(proof.bundle,positions=candidate_p,radii=proof.bundle.radii)
+trial=make_native_hair_object("Actual native source tangent candidate",bundle,"#24190f")
+tp,tr=pr.read_evaluated(trial,len(ids))
+assert tp.shape==p.shape and bit_equal(tr,r) and bit_equal(tp[:,::12],candidate_p) and bit_equal(tp[:,0],p[:,0])
+kept=np.zeros(len(ids),bool);shape_meta={};failed_guard=Counter()
+for j,meta in enumerate(info):
+ if meta["status"]!="proposed":continue
+ good,gate=shape_measured(p[j],tp[j],r[j],normals[j],meta)
+ shape_meta[j]=gate
+ # Preserve existing eight point/ray/radius/old proxy requirements too.
+ eight=ct.inspect_strand(surface,candidate_p[j],control_r[j],normals[j])[0]
+ before_c=maths.inspect(surface,proxy,control_p[j],control_r[j],normals[j],False)[0]
+ after_c=maths.inspect(surface,proxy,candidate_p[j],control_r[j],normals[j],False)[0]
+ assert eight.total()>=0 and not before_c.any()
+ if eight.total() or after_c.any():gate["failed"].append("old_eight_gate");good=False
+ old_dense_before=maths.inspect(surface,proxy,p[j],r[j],normals[j],False)[0]
+ old_dense_after=maths.inspect(surface,proxy,tp[j],tr[j],normals[j],False)[0]
+ if np.any(old_dense_after>old_dense_before):gate["failed"].append("old_dense_regression");good=False
+ if good:kept[j]=True
+ else:failed_guard.update(gate["failed"])
+q_final=control_p.copy();q_final[kept]=candidate_p[kept]
+actual_final=make_native_hair_object("Actual native guarded tangent candidate",replace(proof.bundle,positions=q_final,radii=proof.bundle.radii),"#24190f")
+fp,fr=pr.read_evaluated(actual_final,len(ids))
+assert bit_equal(fp[kept],tp[kept]) and bit_equal(fp[~kept],p[~kept]) and bit_equal(fr,r) and bit_equal(fp[:,0],p[:,0])
+# Measured readback exact span geometry only; rendered candidate object
+# remains the eight-control native Catmull instance.
+obj=pr.make_poly("Native tessellation collision readback",fp,fr)
+rp,rr=pr.read_evaluated(obj,len(ids))
+assert bit_equal(rp,fp) and bit_equal(rr,fr)
+assert bit_equal(q_final[:,np.r_[0,2:8]],control_p[:,np.r_[0,2:8]]) and bit_equal(fr[:,::12],control_r)
+print("GUARDS",json.dumps(dict(proposed=int(sum(x["status"]=="proposed" for x in info)),kept=int(kept.sum()),rejected=dict(failed_guard),
+ all_root_bits_unchanged=True,all_radius_bits_unchanged=True,all_other_authored_knots_unchanged=True,
+ native_interpolation_remains_catmull=True,shape_measurement_rows=len(shape_meta),
+ kept_metrics={k:quant([gate[k] for j,gate in shape_meta.items() if kept[j]]) for k in ("shift_knot1_mm","max_shift_mm","arc_ratio","max_added_turn_deg","new_angle","added_angle","first_length_delta_um")},
+ proposed_metrics={k:quant([gate[k] for gate in shape_meta.values()]) for k in ("shift_knot1_mm","arc_ratio","max_added_turn_deg","new_angle","first_length_delta_um")})),flush=True)
+
+# Classification committed before a further candidate is built.
+residual=[]
+for j in np.flatnonzero((~kept)|(ids==610)):
+ row,trace,arc=eval_trace(rp[j],rr[j],j)
+ all_bad=[]
+ for li,(a0,a1,r0,r1,(tag,t,g)) in trace:
+  if tag=="safe":continue
+  if t is None:raise ValueError("Uncertain or collision without witness; HOLD")
+  s0=2.*float(rr[j,0]);L=arc[li+1]-arc[li]
+  u=max(0.,min(1.,(s0-arc[li])/L))
+  ss=float(arc[li]+(u+(1.-u)*t)*L)
+  x=a0+(a1-a0)*t;ra=float(r0+(r1-r0)*t);n,d,ix=nearest(x)
+  if n is None:raise ValueError("Bad finite-radius witness lacks skin neighborhood")
+  all_bad.append(dict(link=int(li+1),control_interval=int(li//12+1),s_mm=ss*1e3,tag=tag,
+     gap_um=float(g*1e6),radius_um=ra*1e6,at_2r=bool(abs(ss-s0)<=1.e-10),
+     actual_nearest_normal_angle_deg=float(np.degrees(np.arccos(np.clip(np.dot(n,normals[j]),-1.,1.)))),
+     tangent_local_angle_deg=angle(rp[j,li+1].astype(float)-rp[j,li],n)))
+ arc0=2.*float(rr[j,0]);li=int(np.searchsorted(arc,arc0,side="right")-1)
+ defects=bool(row["radius_spans"][1] or row["radius_spans"][2])
+ kind="radius_clear"
+ if defects:
+  if info[j]["status"]=="source_face_edge_HOLD":kind="source_face_edge_HOLD"
+  elif int(ids[j])==610 and kept[j]:
+   kind="middle_unchanged_HOLD"
+   assert all(x["control_interval"]==4 for x in all_bad)
+  elif info[j]["status"]=="boundary_not_first_link_HOLD":
+   kind="boundary_inside_second_link_HOLD" if li==1 and arc[1]+1.e-6<arc0<arc[2]-1.e-6 else "boundary_other_or_too_close_HOLD"
+  else:kind="other_radius_HOLD"
+ res=dict(pool_id=int(ids[j]),kept_first=bool(kept[j]),first_candidate_status=info[j]["status"],kind=kind,
+     stable=bool(stable[j]),s0_um=arc0*1e6,first_link_um=float(arc[1]*1e6),second_link_um=float((arc[2]-arc[1])*1e6),
+     exposure_link=li+1,exposure_after_first_um=float((arc0-arc[1])*1e6),
+     root_status=row["root_source_status"],hard_hold=continuous.continuous_hold(row),
+     radius_counts=row["radius_spans"],events=all_bad)
+ residual.append(res)
+print("CLASSIFIED",json.dumps(residual),flush=True)
+assert len(residual)==15
+assert sum(bool(x["radius_counts"][2]) for x in residual)==10
+assert sum(bool(x["radius_counts"][1] and not x["radius_counts"][2]) for x in residual)==1
+print("CLASSIFICATION_COUNTS",json.dumps(dict(Counter(x["kind"] for x in residual))),flush=True)
+
+# Exactly the committed six source rows; no source-face-edge/third-link/mid/uncertain row.
+targets=(131,243,1537,5265,6528,88320)
+assert tuple(x["pool_id"] for x in residual if x["kind"]=="boundary_inside_second_link_HOLD")==targets
+
+def rodrigues(v,k,theta):
+ return v*np.cos(theta)+np.cross(k,v)*np.sin(theta)+k*np.dot(k,v)*(1.-np.cos(theta))
+def coefficient(t):
+ return .5*(t+4.*t*t-3.*t*t*t)
+A1=coefficient(1./12.);A2=coefficient(2./12.);B=A2-A1
+assert abs(A1-7./128.)<1.e-16 and B>0.
+
+def second_candidate(c,rad,p,r,source_tri,n,canonical):
+ p=p.astype(float);r=r.astype(float)
+ if (c.shape!=(8,3) or rad.shape!=(8,) or p.shape!=(85,3) or r.shape!=(85,) or
+     not all(np.isfinite(x).all() for x in (c,rad,p,r,source_tri,n,canonical)) or np.any(r<=0.) or
+     np.linalg.norm(p[0]-canonical)>5.e-7 or abs(np.linalg.norm(n)-1.)>1.e-6 or
+     not bit_equal(c[0],p[0]) or not bit_equal(rad,r[::12])):
+  raise ValueError("Actual finite canonical source mismatch; HOLD")
+ d1=p[1]-p[0];d2=p[2]-p[1];L1=float(np.linalg.norm(d1));L2=float(np.linalg.norm(d2))
+ s0=2.*r[0]
+ data=dict(first_link_um=L1*1e6,second_link_um=L2*1e6,exposure_arc_um=s0*1e6)
+ if not (L1+1.e-6<s0<L1+L2-1.e-6):return c.copy(),dict(status="boundary_not_second_HOLD",**data)
+ u=float((s0-L1)/L2);R=float((1.-u)*r[1]+u*r[2]);bd=d1+u*d2
+ exposure=p[0]+bd;tag,_,gap=T.span(exposure,exposure,R,R)
+ h=float(np.dot(p[0]-source_tri[0],n))
+ goal=R+continuous.EPS+continuous.numeric_margin(p,source_tri)+TARGET_EXTRA_M
+ current=float(np.dot(bd,n))
+ data.update(boundary_tag=tag,boundary_gap_um=None if gap is None else gap*1e6,actual_radius_um=R*1e6,
+      boundary_elevation_deg=angle(bd,n),source_exposed_clearance_um=(h+current-R)*1e6)
+ if tag!="collision" or current>=goal-h:return c.copy(),dict(status="not_definite_source_boundary_deficit_HOLD",**data)
+ # A single authored knot displacement delta adds A1*delta to d1
+ # and B*delta to d2. Thus z=d1/A1 and y=d2/B both translate by delta.
+ # Preserving both original link lengths is equivalent to preserving
+ # lengths of z and y and their fixed difference w=y-z; in nondegenerate
+ # geometry the rigid motion must be a rotation about the fixed axis w.
+ z=d1/A1;y=d2/B;w=y-z;wn=float(np.linalg.norm(w))
+ if wn<=1.e-8:return c.copy(),dict(status="degenerate_constrained_rotation_axis_HOLD",**data)
+ axis=w/wn
+ const=float(np.dot(axis,bd)*np.dot(n,axis))
+ C=float(np.dot(n,bd-axis*np.dot(axis,bd)));S=float(np.dot(n,np.cross(axis,bd)))
+ amp=float(np.hypot(C,S));required=float(goal-h)
+ data.update(axis_norm_mm=wn*1e3,required_source_height_um=required*1e6,
+    attainable_height_range_um=[(const-amp)*1e6,(const+amp)*1e6],
+    constrained_source_max_clearance_um=(h+const+amp-R)*1e6,
+    source_height_shortfall_um=max(0.,required-const-amp)*1e6)
+ if amp<=1.e-12:return c.copy(),dict(status="constrained_axis_no_normal_variation_HOLD",**data)
+ need=(required-const)/amp
+ if not -1.<=need<=1.:return c.copy(),dict(status="fixed_other_knots_rigid_pair_unreachable_HOLD",**data)
+ phi=float(np.arctan2(S,C));alpha=float(np.arccos(need))
+ roots=[float((v+np.pi)%(2.*np.pi)-np.pi) for v in (phi-alpha,phi+alpha)]
+ theta=min(roots,key=lambda v:(abs(v),v))
+ D1=rodrigues(d1,axis,theta);D2=rodrigues(d2,axis,theta)
+ delta=(D1-d1)/A1;delta2=(D2-d2)/B
+ if np.linalg.norm(delta-delta2)>1.e-10:raise ValueError("Rigid constrained inverse mismatch; HOLD")
+ exp=p[0]+D1+u*D2
+ ab=source_tri[1]-source_tri[0];ac=source_tri[2]-source_tri[0];N=np.cross(ab,ac);nn=float(np.dot(N,N))
+ if nn<=1.e-28:return c.copy(),dict(status="degenerate_source_face_HOLD",**data)
+ v=exp-source_tri[0];a=float(np.dot(np.cross(v,ac),N)/nn);b=float(np.dot(np.cross(ab,v),N)/nn)
+ if min(a,b,1.-a-b)<=1.e-8:return c.copy(),dict(status="source_face_boundary_HOLD",**data)
+ # Rigid constrained rotation is unique up to the stated least magnitude
+ # solution. Original boundary azimuth cannot be guaranteed with this
+ # fixed-second-knot contract. Record it rather than hiding this tradeoff.
+ t0=bd-n*np.dot(bd,n);target=D1+u*D2;t1=target-n*np.dot(target,n)
+ azimuth=float(np.degrees(np.arccos(np.clip(np.dot(t0,t1)/(np.linalg.norm(t0)*np.linalg.norm(t1)),-1.,1.))))
+ proposed=c.copy();proposed[1]=(c[1].astype(float)+delta).astype(np.float32)
+ shift=float(np.linalg.norm(proposed[1].astype(float)-c[1]))
+ data.update(status="proposed",rotation_deg=float(np.degrees(theta)),boundary_azimuth_change_deg=azimuth,
+     target_boundary_elevation_deg=angle(target,n),model_predicted_clearance_um=(np.dot(exp-source_tri[0],n)-R)*1e6,
+     first_control_delta_mm=shift*1e3,design_first_link_m=L1,design_second_link_m=L2,
+     design_turn_deg=float(maths.turns(p[:3])[0]),model_inverse_residual_nm=float(np.linalg.norm(delta-delta2)*1e9))
+ if not np.isfinite(proposed).all() or shift>FIRST_MAX_M:
+  data["status"]="first_knot_0p75mm_HOLD";return c.copy(),data
+ return proposed,data
+
+def old_slots(x,r,n):
+ # Preserve the exact legacy inspect event positions as well as its aggregate
+ # counts. No event relocation may create a new slot.
+ x=x.astype(float);r=r.astype(float)
+ seg=np.linalg.norm(np.diff(x,axis=0),axis=1);arc=np.r_[0.,np.cumsum(seg)]
+ slots=set()
+ if np.dot(x[1]-x[0],n)< -1.e-7:slots.add((4,1,0))
+ h=proxy.query(x[1:]);bad=h.near&(h.signed<r[1:])&(arc[1:]>2*r[0])
+ for j in np.flatnonzero(bad)+1:slots.add((3,int(j),0))
+ for j in range(1,len(x)):
+  _,g,_=surface.gap(x[j])
+  if g< -1.e-7:slots.add((0,j,0))
+  if arc[j]>2*r[0] and g<r[j]:slots.add((2,j,0))
+  n0,_,_=surface.segment(x[j-1],x[j],j==1)
+  if n0 is not None:slots.add((1,j,0))
+  for ix,u in enumerate((.25,.5,.75),1):
+   if arc[j-1]+u*seg[j-1]<=2*r[0]:continue
+   q=x[j-1]*(1.-u)+x[j]*u;R=r[j-1]*(1.-u)+r[j]*u
+   _,g,_=surface.gap(q)
+   if g<R:slots.add((2,j,ix))
+ counts=np.asarray([sum(s[0]==k for s in slots) for k in range(5)])
+ assert np.array_equal(counts,maths.inspect(surface,proxy,x,r,n,False)[0])
+ return slots,counts
+
+def strict_radius_bad_spans(trace):
+ return {int(li):(result[0],float(result[2])) for li,(*_,result) in trace if result[0]!="safe"}
+def root_hold(row):
+ return bool(row["root_source_status"]!="outward" or row["root_storage_crossings_um"] or row["root_other_hits"])
+def pair_regressions(before,after,old_trace,new_trace,bslots,aslots):
+ bad=[]
+ if aslots-bslots:bad.append("new_legacy_event_slot")
+ # Match physical continuous witness intervals, even if aggregate counts
+ # would improve. Newly bad intervals or worse classification are vetoes.
+ b=strict_radius_bad_spans(old_trace);a=strict_radius_bad_spans(new_trace)
+ order={"uncertain":1,"collision":2}
+ for k,(tag,g) in a.items():
+  if k not in b or order[tag]>order[b[k][0]] or g<b[k][1]:bad.append("new_or_worse_radius_span");break
+ for k in ("negative_dense_signed","centerline_uncertain","centerline_intersection_spans"):
+  if after[k]>before[k]:bad.append("new_"+k)
+ if (root_hold(after) and not root_hold(before)) or len(after["root_other_hits"])>len(before["root_other_hits"]) or len(after["root_storage_crossings_um"])>len(before["root_storage_crossings_um"]):
+  bad.append("root_regression")
+ if continuous.continuous_hold(after) and not continuous.continuous_hold(before):bad.append("strict_regression")
+ return bad
+before_by={}
+q_try=q_final.copy();proposals2={}
+for ident in targets:
+ j=int(np.flatnonzero(ids==ident)[0]);assert not kept[j]
+ b_row,b_trace,b_arc=eval_trace(rp[j],rr[j],j)
+ bslots,bcounts=old_slots(rp[j],rr[j],normals[j])
+ before_by[j]=(b_row,b_trace,bslots,bcounts)
+ q,meta=second_candidate(q_final[j],control_r[j],rp[j],rr[j],tri[j],normals[j],canonical[j])
+ q_try[j]=q;proposals2[j]=meta
+print("SECOND_PROPOSALS",json.dumps([dict(pool_id=int(ids[j]),**m) for j,m in proposals2.items()]),flush=True)
+assert bit_equal(q_try[:,np.r_[0,2:8]],q_final[:,np.r_[0,2:8]])
+trial2=make_native_hair_object("Actual native fixed-axis second-link trial",replace(proof.bundle,positions=q_try,radii=proof.bundle.radii),"#24190f")
+tp2,tr2=pr.read_evaluated(trial2,len(ids))
+assert bit_equal(tp2[:,::12],q_try) and bit_equal(tr2,rr) and bit_equal(tp2[:,0],rp[:,0])
+applied=np.zeros(len(ids),bool);trial_rows=[]
+for j,meta in proposals2.items():
+ b_row,b_trace,bslots,bcounts=before_by[j]
+ if meta["status"]!="proposed":
+  assert bit_equal(tp2[j],rp[j]);continue
+ good,gate=shape_measured(rp[j],tp2[j],tr2[j],normals[j],meta)
+ # Existing old rigid-pair shape restrictions maintained on actual native
+ # readback; never interpret a predicted rotation as measured success.
+ delta_L=float(abs(np.linalg.norm(tp2[j,2].astype(float)-tp2[j,1])-meta["design_second_link_m"]))
+ delta_turn=float(abs(maths.turns(tp2[j,:3].astype(float))[0]-meta["design_turn_deg"]))
+ gate["second_link_length_delta_um"]=delta_L*1e6;gate["first_two_turn_delta_deg"]=delta_turn
+ if delta_L>1.e-7:gate["failed"].append("second_link_0p1um")
+ if delta_turn>.1:gate["failed"].append("pair_turn_0p1deg")
+ eights=ct.inspect_strand(surface,q_try[j],control_r[j],normals[j])[0]
+ if eights.total() or maths.inspect(surface,proxy,q_try[j],control_r[j],normals[j],False)[0].any():gate["failed"].append("old_eight_gate")
+ after,a_trace,a_arc=eval_trace(tp2[j],tr2[j],j)
+ aslots,acounts=old_slots(tp2[j],tr2[j],normals[j])
+ s0=2.*float(tr2[j,0])
+ if not a_arc[1]+1.e-6<s0<a_arc[2]-1.e-6:gate["failed"].append("new_boundary_not_in_second_link")
+ else:
+  frac=(s0-a_arc[1])/(a_arc[2]-a_arc[1]);exp=tp2[j,1].astype(float)*(1.-frac)+tp2[j,2].astype(float)*frac
+  R=float(tr2[j,1])*(1.-frac)+float(tr2[j,2])*frac
+  a_n=np.cross(tri[j,1]-tri[j,0],tri[j,2]-tri[j,0]);a_nn=float(np.dot(a_n,a_n));z=exp-tri[j,0]
+  a_u=float(np.dot(np.cross(z,tri[j,2]-tri[j,0]),a_n)/a_nn);a_v=float(np.dot(np.cross(tri[j,1]-tri[j,0],z),a_n)/a_nn)
+  source_gap=float(np.dot(z,normals[j])-R)
+  gate["source_actual_boundary_clearance_um"]=source_gap*1e6
+  if min(a_u,a_v,1.-a_u-a_v)<=1.e-8 or source_gap<=continuous.EPS+continuous.numeric_margin(tp2[j],tri[j]):gate["failed"].append("actual_source_boundary_HOLD")
+ gate["failed"]+=pair_regressions(b_row,after,b_trace,a_trace,bslots,aslots)
+ if gate["failed"]:good=False
+ applied[j]=good
+ trial_rows.append(dict(pool_id=int(ids[j]),kept=bool(good),shape=gate,before_radius=b_row["radius_spans"],after_radius=after["radius_spans"],
+   before_rootH=root_hold(b_row),after_rootH=root_hold(after),before_strict_H=continuous.continuous_hold(b_row),
+   after_strict_H=continuous.continuous_hold(after),before_old=bcounts.tolist(),after_old=acounts.tolist(),
+   new_legacy_slots=sorted(aslots-bslots),before_bad_spans=strict_radius_bad_spans(b_trace),after_bad_spans=strict_radius_bad_spans(a_trace)))
+print("SECOND_TRIALS",json.dumps(trial_rows),flush=True)
+
+q_second=q_final.copy();q_second[applied]=q_try[applied]
+genuine=make_native_hair_object("Actual native guarded second-link result",replace(proof.bundle,positions=q_second,radii=proof.bundle.radii),"#24190f")
+sp,sr=pr.read_evaluated(genuine,len(ids))
+assert bit_equal(sp[~applied],rp[~applied]) and bit_equal(sp[applied],tp2[applied]) and bit_equal(sr,rr) and bit_equal(sp[:,0],rp[:,0])
+assert bit_equal(q_second[:,np.r_[0,2:8]],q_final[:,np.r_[0,2:8]])
+obj2=pr.make_poly("Exact native evaluated spans only",sp,sr)
+xp,xr=pr.read_evaluated(obj2,len(ids));assert bit_equal(sp,xp) and bit_equal(sr,xr)
+rechecked=[]
+for j in range(len(ids)):
+ assert np.linalg.norm(xp[j,0].astype(float)-canonical[j])<=5.e-7
+ row=continuous.inspect_continuous(T,surface,xp[j],xr[j],rootfaces[j],normals[j])
+ counts=maths.inspect(surface,proxy,xp[j],xr[j],normals[j],False)[0].tolist()
+ rechecked.append((row,counts))
+ if (j+1)%60==0:print("SECOND_PROGRESS",j+1,flush=True)
+def second_summary(mask):
+ vals=[rechecked[j] for j in np.flatnonzero(mask)];q=[v[0] for v in vals]
+ return dict(n=len(q),radius_clear=sum(not (x["radius_spans"][1] or x["radius_spans"][2]) for x in q),
+  radius_collisions=sum(bool(x["radius_spans"][2]) for x in q),radius_uncertain_only=sum(bool(x["radius_spans"][1] and not x["radius_spans"][2]) for x in q),
+  radius_span_counts=np.asarray([x["radius_spans"] for x in q],np.int64).reshape(-1,3).sum(0).tolist(),
+  hard_HOLD=sum(continuous.continuous_hold(x) for x in q),root_HOLD=sum(root_hold(x) for x in q),
+  old_fail_rows=sum(any(v[1]) for v in vals),old_counts=np.asarray([v[1] for v in vals],np.int64).reshape(-1,5).sum(0).tolist())
+transitions=[]
+for j,(b_row,b_trace,bslots,bcounts) in before_by.items():
+ after,acounts=rechecked[j]
+ transitions.append(dict(pool_id=int(ids[j]),modified=bool(applied[j]),before_radius=b_row["radius_spans"],after_radius=after["radius_spans"],
+    before_rootH=root_hold(b_row),after_rootH=root_hold(after),before_strict_H=continuous.continuous_hold(b_row),
+    after_strict_H=continuous.continuous_hold(after),before_old=bcounts.tolist(),after_old=acounts))
+print("SECOND_FINAL",json.dumps(dict(applied=int(applied.sum()),roots_and_radii_unchanged=True,unchanged_rows_native_bit_exact=True,other_authored_knots_unchanged=True,
+ groups={k:second_summary(v) for k,v in {**groups,"targeted":np.isin(ids,targets),"applied":applied}.items()},transitions=transitions)),flush=True)
