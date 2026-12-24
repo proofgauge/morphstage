@@ -60,6 +60,35 @@ both elbows at 0/10/45/90/120/150 degrees with 0/+7/−11 degree legacy rolls:
 36 fixtures, max local Euler difference 1.20e−7 radians, max world joint
 coordinate difference 0.000120 mm.
 
+## Nonregression and failed contact gates
+
+26 previously evaluable built-in clips × 3 sampled times (0, .36, 1.25 s)
+kept all **non-elbow local Euler data** and the existing corrective weights
+byte/number identical; the resulting skeleton bone lengths differed from
+bind by <0.0005 mm. The existing seated-prayer crash is separately tracked,
+not counted as a successful clip.
+
+Actual athletic-preset nearest-surface signed-gap proxy, forearm/wrist/hand
+dominant source vertices against torso-dominant skin:
+
+- idle, walk, run, pray, sit, reach, sleep_side, pray_orans at .36 s: old/new
+  zero counted penetrations against this torso proxy.
+- **pray_gassho** at .36 s: elbow angle **17.2 → 129.2°**, but old zero → new
+  **277** nearest-normal negative-gap vertices, worst −21.55 mm. This
+  is a concrete rejection even though a vertex-normal proxy is not a
+  continuous triangle intersection proof. A static angle remap is not
+  enough: arm/shoulder/wrist target geometry and contacts need calibration.
+
+Real dressed character gates reused without loosening:
+- sport_set walk: old/new pass existing outside-body and layer checks.
+- business_suit reach: old/new failed existing belt/top layer overlap
+  (3371 → 3301 counted pokes). Existing failure improved numerically but
+  is still not accepted.
+
+**No runtime integration.** A contact-preserving arm target solver, actual
+motion/cloth validation and independent visual review are required before
+this mapping can become the default. No existing collision check is relaxed.
+
 The seated-prayer crash repair is a separate branch and its visual gesture
 remains HOLD. Rendering a real seated scene with two hands together, head
 and neck relaxed and no intersecting fingers, sleeves or body is a distinct
