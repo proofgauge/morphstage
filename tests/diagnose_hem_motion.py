@@ -180,10 +180,7 @@ def _compare_same_time(reference, observed, hem_ids, label):
     }
 
 
-def test_observe_current_real_hem_motion(monkeypatch, capsys):
-    fps = int(os.environ.get("MORPHSTAGE_HEM_FPS", "24"))
-    assert fps in (24, 30, 60)
-    times = [tick / 120 for tick in range(60, 121, 120 // fps)]
+def _make_scene(fps):
     scene = load_scene(ROOT / "presets" / "studio_turntable.json")
     scene["character"]["outfit"] = "greek_chiton"
     scene["character"]["id"] = "hem-motion-observation"
@@ -195,28 +192,41 @@ def test_observe_current_real_hem_motion(monkeypatch, capsys):
     scene["animation"].update({"clip": "walk", "fps": fps, "sequence": [], "pose_keys": []})
     scene["animation"].pop("motion_source", None)
     scene["wind"] = {"direction_deg": 0, "strength": 0, "gust": 0, "turbulence": 0}
+    return scene
+
+
+def _track_sources(frames):
+    asset = frames[0]["asset"]
+    manifest = asset["manifest"]
+    assert (manifest["vertexCount"], manifest["triangleCount"], manifest["jointCount"]) == (37105, 74000, 64)
+    assert manifest.get("sourceWeightsSha256") == OFFICIAL_DIGEST
+    bind = asset["positions"]
+    knee_bind = asset["joint_bind"][manifest["jointNames"].index("left_knee")]
+    knee_region = (bind[:, 0] > 0.015) & (np.linalg.norm(bind - knee_bind, axis=1) <= 0.14) & asset["masks"]["skin"]
+    common = frames[0]["sources"]
+    for frame in frames[1:]:
+        common = np.intersect1d(common, frame["sources"])
+    left = common[bind[common, 0] > 0.015]
+    knee_ids = left[knee_region[left]]
+    assert len(left)
+    hem_bind_y = float(bind[left, 1].min())
+    hem_ids = left[bind[left, 1] <= hem_bind_y + 0.08]
+    assert len(knee_ids) >= 3 and len(hem_ids) >= 3, "Insufficient stable tracked knee or hem source IDs"
+    return common, knee_ids, hem_ids, knee_region, hem_bind_y
+
+
+def test_observe_current_real_hem_motion(monkeypatch, capsys):
+    fps = int(os.environ.get("MORPHSTAGE_HEM_FPS", "24"))
+    assert fps in (24, 30, 60)
+    times = [tick / 120 for tick in range(60, 121, 120 // fps)]
+    scene = _make_scene(fps)
 
     with monkeypatch.context() as patch:
         # Isolate the actual runtime's sampled state for this experiment.
         patch.setattr(character, "_WIND_STATE", {})
         patch.setattr(plant, "_STATE", {})
         frames = [_sample(scene, t, patch) for t in times]
-        asset = frames[0]["asset"]
-        manifest = asset["manifest"]
-        assert (manifest["vertexCount"], manifest["triangleCount"], manifest["jointCount"]) == (37105, 74000, 64)
-        assert manifest.get("sourceWeightsSha256") == OFFICIAL_DIGEST
-        bind = asset["positions"]
-        knee_bind = asset["joint_bind"][manifest["jointNames"].index("left_knee")]
-        knee_region = (bind[:, 0] > 0.015) & (np.linalg.norm(bind - knee_bind, axis=1) <= 0.14) & asset["masks"]["skin"]
-        common = frames[0]["sources"]
-        for frame in frames[1:]:
-            common = np.intersect1d(common, frame["sources"])
-        left = common[bind[common, 0] > 0.015]
-        knee_ids = left[knee_region[left]]
-        assert len(left)
-        hem_bind_y = float(bind[left, 1].min())
-        hem_ids = left[bind[left, 1] <= hem_bind_y + 0.08]
-        assert len(knee_ids) >= 3 and len(hem_ids) >= 3, "Insufficient stable tracked knee or hem source IDs"
+        common, knee_ids, hem_ids, knee_region, hem_bind_y = _track_sources(frames)
         rows = [_row(frame, knee_ids, hem_ids, knee_region) for frame in frames]
 
         target = min(range(len(times)), key=lambda i: abs(times[i] - 0.82))
