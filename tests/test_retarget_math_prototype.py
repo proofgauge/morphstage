@@ -129,6 +129,7 @@ def test_target_semantics_inverse_agrees_with_production(name, wanted, rotation)
 
 @pytest.mark.parametrize("name,rotation,reason", [
     ("left_knee", ry(1) @ rx(30), "yaw not representable"),
+    ("left_knee", ry(1) @ rx(-2), "yaw not representable"),
     ("right_knee", rz(1) @ rx(30), "roll not representable"),
     ("left_knee", rx(-2), "flex outside"),
     ("right_leg", rx(-121), "flex outside"),
@@ -214,3 +215,11 @@ def test_centroid_only_would_hide_false_contact_and_floor_violation():
 def test_contact_ids_must_be_fixed_valid_unique(ids):
     with pytest.raises(RetargetError):
         support_contact_residual(np.zeros((2, 3)), ids, np.zeros((len(ids), 3)), FLOOR)
+
+def test_nonfinite_and_overflowing_contact_rejected():
+    with pytest.raises(RetargetError):
+        minimum_floor_clearance([[0, -1e308, 0]], 1e308)
+    with pytest.raises(RetargetError):
+        support_contact_residual([[1e308, 0, 0]], (0,), [[-1e308, 0, 0]], FLOOR)
+    with pytest.raises(RetargetError):
+        minimum_floor_clearance([[0, np.nan, 0]], FLOOR)
