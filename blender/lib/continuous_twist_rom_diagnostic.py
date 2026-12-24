@@ -68,7 +68,7 @@ def trig_feasible_intervals(rows):
             feasible.append((a,a))
     return tuple(sorted(feasible))
 
-def continuous_twist_diagnostic(side,upper,lower,axis,pelvis,H,A,W,source_local,rom):
+def continuous_twist_diagnostic(side,upper,lower,axis,pelvis,H,A,W,source_local,rom,dense_grid=True):
     """Exact roots of all ROM inequalities on the remaining twist circle."""
     p=np.asarray(pelvis,dtype=np.float64);delta=p.T@(A-H)
     roots=hinge_reach_angles(upper,lower,axis,float(np.linalg.norm(delta)),_limits(rom,side+"_knee")[0])
@@ -93,6 +93,11 @@ def continuous_twist_diagnostic(side,upper,lower,axis,pelvis,H,A,W,source_local,
                     decode_semantic_angles(side+"_foot",foot,rom)
                 except RetargetError:continue
                 decoded.append(math.degrees(t))
+        summary={"knee_flex_deg":math.degrees(angle),"continuous_trig_interval_count":len(intervals),
+                 "continuous_trig_interval_width_deg":sum(math.degrees(hi-lo) for lo,hi in intervals),
+                 "exact_decoder_checked_candidate_count":len(decoded)}
+        if not dense_grid:
+            entries.append(summary);continue
         # Independent dense grid records how far the nearest raw angle
         # vector violates a declared bound. It is NOT the interval proof.
         ts=np.linspace(-math.pi,math.pi,36001)
@@ -109,10 +114,7 @@ def continuous_twist_diagnostic(side,upper,lower,axis,pelvis,H,A,W,source_local,
                 columns.append(col);labels.append(name+":"+("flex","yaw","roll")[i])
                 worst=np.maximum(worst,col)
         index=int(np.argmin(worst))
-        entries.append({"knee_flex_deg":math.degrees(angle),
-                        "continuous_trig_interval_count":len(intervals),
-                        "continuous_trig_interval_width_deg":sum(math.degrees(hi-lo) for lo,hi in intervals),
-                        "exact_decoder_checked_candidate_count":len(decoded),
+        entries.append({**summary,
                         "dense_0_01_deg_grid_nearest_max_ROM_violation_deg":float(worst[index]),
                         "dense_nearest_violated_fields":{label:float(col[index]) for label,col in zip(labels,columns,strict=True) if col[index]>1e-9}})
     return entries
