@@ -187,21 +187,31 @@ def _true_contact_metrics(samples, contact):
     active = contact[:, 0] > 0
     swing = ~active
     mid = swing & (samples[:, 0] >= .70) & (samples[:, 0] <= .84)
-    same = active[1:] & active[:-1] & (contact[1:, 0] == contact[:-1, 0])
+    heel_pairs = (contact[1:, 0] == 1) & (contact[:-1, 0] == 1)
+    toe_pairs = (contact[1:, 0] == 2) & (contact[:-1, 0] == 2)
+    same = heel_pairs | toe_pairs
     # Anchor world target is constant through each planned heel/toe interval.
     # Changes in residual XZ in consecutive samples measure actual skin slip.
     slip = np.linalg.norm(np.diff(contact[:, [1, 3]], axis=0), axis=1)/(PERIOD/SAMPLES_PER_CYCLE)
-    assert active.any() and swing.any() and mid.any() and same.any()
-    assert np.count_nonzero(contact[:, 0] == 1) and np.count_nonzero(contact[:, 0] == 2)
+    # Missing planned samples are explicit unavailable values, never invented
+    # zero errors or evidence of a stationary foot. The gate checks counts.
     return {
         "contact_count": int(active.sum()),
         "heel_count": int(np.count_nonzero(contact[:, 0] == 1)),
         "toe_count": int(np.count_nonzero(contact[:, 0] == 2)),
-        "target_residual_max": float(np.linalg.norm(contact[active, 1:], axis=1).max()),
-        "contact_slip_max": float(slip[same].max()),
+        "true_swing_count": int(swing.sum()),
+        "mid_swing_count": int(mid.sum()),
+        "heel_contact_pairs": int(heel_pairs.sum()),
+        "toe_contact_pairs": int(toe_pairs.sum()),
+        "target_residual_max": float(np.linalg.norm(contact[active, 1:], axis=1).max()) if active.any() else None,
+        "anchor_floor_gap_abs_max": float(np.abs(contact[active, 2]).max()) if active.any() else None,
+        "stance_sole_gap_abs_max": float(np.abs(samples[active, 4]).max()) if active.any() else None,
+        "contact_slip_max": float(slip[same].max()) if same.any() else None,
+        "heel_contact_slip_max": float(slip[heel_pairs].max()) if heel_pairs.any() else None,
+        "toe_contact_slip_max": float(slip[toe_pairs].max()) if toe_pairs.any() else None,
         "min_floor_all": float(samples[:, 4].min()),
-        "min_true_swing": float(samples[swing, 4].min()),
-        "min_mid_swing": float(samples[mid, 4].min()),
+        "min_true_swing": float(samples[swing, 4].min()) if swing.any() else None,
+        "min_mid_swing": float(samples[mid, 4].min()) if mid.any() else None,
     }
 
 
@@ -214,8 +224,10 @@ def test_real_gnm_deterministic_ik_contact_and_legacy_comparison(capsys):
     b = {side: _metrics(new[side]) for side in SIDES}
     actual = {side: _true_contact_metrics(new[side], contact[side]) for side in SIDES}
     dual = (contact["left"][:,0]>0) & (contact["right"][:,0]>0)
-    assert dual.any()
-    dual_error = max(float(np.linalg.norm(contact[side][dual,1:],axis=1).max()) for side in SIDES)
+    dual_count = int(dual.sum())
+    dual_error = max(float(np.linalg.norm(contact[side][dual,1:],axis=1).max()) for side in SIDES) if dual_count else None
+    dual_anchor_y = max(float(np.abs(contact[side][dual,2]).max()) for side in SIDES) if dual_count else None
+    dual_floor = max(float(np.abs(new[side][dual,4]).max()) for side in SIDES) if dual_count else None
     handoff = np.arange(SAMPLES_PER_CYCLE//2,len(times),SAMPLES_PER_CYCLE//2)
     old_jump = float(np.linalg.norm(old_root[handoff]-old_root[handoff-1],axis=1).max())
     new_jump = float(np.linalg.norm(new_root[handoff]-new_root[handoff-1],axis=1).max())
@@ -223,20 +235,29 @@ def test_real_gnm_deterministic_ik_contact_and_legacy_comparison(capsys):
     # rather than interpreting genuine secondary support as airborne swing.
     with capsys.disabled():
         print("MORPHSTAGE_WALK_IK_REAL " + json.dumps({
-            "old":a,"ik":b,"true_contact":actual,"double_support_samples":int(dual.sum()),
+            "old":a,"ik":b,"true_contact":actual,"double_support_samples":dual_count,
             "double_support_target_residual_max":dual_error,
+            "double_support_anchor_floor_gap_abs_max":dual_anchor_y,
+            "double_support_sole_gap_abs_max":dual_floor,
             "old_handoff":old_jump,"ik_handoff":new_jump,
             "old_samples":{side:np.round(old[side],5).tolist() for side in SIDES},
             "ik_samples":{side:np.round(new[side],5).tolist() for side in SIDES},
             "ik_contact_columns":["mode_0swing_1heel_2toe","x_residual","y_residual","z_residual"],
             "ik_contacts":{side:np.round(contact[side],5).tolist() for side in SIDES},
         }, allow_nan=False,separators=(",",":")))
-    assert dual_error <= 0.02
+    assert dual_count >= 4
+    assert dual_error <= 0.02 and dual_anchor_y < 2e-5 and dual_floor < 2e-5, (dual_error, dual_anchor_y, dual_floor)
     for side in SIDES:
         legacy, ik, real = a[side], b[side], actual[side]
+        assert min(real["heel_count"], real["toe_count"], real["true_swing_count"], real["mid_swing_count"]) >= 4, (side, real)
+        assert min(real["heel_contact_pairs"], real["toe_contact_pairs"]) >= 2, (side, real)
         assert real["min_floor_all"] >= -2e-5, (side, real)
         assert real["min_true_swing"] >= -2e-5 and real["min_mid_swing"] > .004, (side, real)
-        assert real["target_residual_max"] <= .02 and real["contact_slip_max"] <= .30, (side, real)
+        assert real["target_residual_max"] <= .02, (side, real)
+        # All scheduled contacts, including the secondary foot, must actually
+        # touch the plane. A target within 2% length alone could hover.
+        assert real["anchor_floor_gap_abs_max"] < 2e-5 and real["stance_sole_gap_abs_max"] < 2e-5, (side, real)
+        assert real["heel_contact_slip_max"] <= .30 and real["toe_contact_slip_max"] <= .30, (side, real)
         assert min(legacy["rear_sample_count"],ik["rear_sample_count"]) >= 4
         assert ik["rear_ankle_peak"] <= legacy["rear_ankle_peak"]-.015
         assert max(.02,.70*legacy["rear_ankle_distance"]) <= ik["rear_ankle_distance"] <= legacy["rear_ankle_distance"]+.02
@@ -245,6 +266,15 @@ def test_real_gnm_deterministic_ik_contact_and_legacy_comparison(capsys):
         assert ik["last_forefoot_contact_phase"] >= max(.50,legacy["last_forefoot_contact_phase"]-.04)
         assert ik["sole_min_swing"] >= max(0.,legacy["sole_min_swing"]-.01)
         assert ik["toe_joint_min_mid_swing"] >= legacy["toe_joint_min_mid_swing"]-.02
+        assert ik["peak_knee"] < legacy["peak_knee"], (side, legacy, ik)
+        # Retain the comparable old near-floor primary foot region proxies in
+        # addition to the physically scheduled contact checks above. The
+        # scheduled heel/toe samples are never selected by this proxy.
+        for region in ("heel", "forefoot"):
+            pairs = f"{region}_contact_pairs"
+            speed = f"{region}_contact_speed_max"
+            assert min(legacy[pairs], ik[pairs]) >= 2, (side, region, legacy, ik)
+            assert ik[speed] <= legacy[speed] + .30, (side, region, legacy, ik)
         assert ik["ankle_world_speed_max"] <= 1.15*legacy["ankle_world_speed_max"]
         assert ik["ankle_world_jerk_max"] <= 1.15*legacy["ankle_world_jerk_max"]
     assert new_jump <= old_jump+.02
