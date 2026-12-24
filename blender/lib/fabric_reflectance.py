@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import math
 from .materials import hex_to_rgb, srgb_linear
+from .wardrobe_colors import require_wardrobe_hex
 
 # Absorbency values are inherited from the existing weather.py artistic
 # model, not experimental measurements. Optical sheen damping / roughness
@@ -40,7 +41,7 @@ def configure_textile_bsdf(bsdf, authored_color: str, darken: bool, fabric: str,
     p = fabric_surface_parameters(fabric, spec, wetness)
     # Direct continuous color attenuation in sRGB channels (before decode),
     # avoids previous per-frame hex quantization. Three.js Color equivalent.
-    rgb = hex_to_rgb(authored_color)
+    rgb = hex_to_rgb(require_wardrobe_hex(authored_color, "authored_color"))
     if darken:
         rgb = tuple(c * (1.-p["darken"]) for c in rgb)
     bsdf.inputs["Base Color"].default_value = (*srgb_linear(rgb), 1.)

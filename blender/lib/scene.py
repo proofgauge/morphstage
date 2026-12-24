@@ -6,6 +6,7 @@ from typing import Any
 
 from .meshgen import MORPH_DEFAULTS, MORPH_NAMES, OUTFITS, SPEC, normalize_morphs
 from .paths import SCHEMA_PATH
+from .wardrobe_colors import check_wardrobe_colors
 
 LIGHTING = set(SPEC["lighting_presets"])
 CLIPS = set(SPEC["clips"])
@@ -55,9 +56,13 @@ def validate_scene_dict(data: dict) -> dict:
     outfit = character.get("outfit")
     if outfit not in OUTFITS:
         raise SceneError(f"Unknown outfit: {outfit}")
-    color = character.get("outfit_color", "")
-    if not isinstance(color, str) or not color.startswith("#"):
-        raise SceneError("outfit_color must be a hex color")
+    _require(character, "outfit_color")
+    try:
+        check_wardrobe_colors(character, "character")
+        for index, item in enumerate(data.get("characters") or []):
+            check_wardrobe_colors(item, f"characters[{index}]")
+    except ValueError as exc:
+        raise SceneError(str(exc)) from exc
     skin = character.get("skin")
     if skin not in SKINS and not (isinstance(skin, str) and skin.startswith("#")):
         raise SceneError("skin must be light|medium|deep or a hex color")

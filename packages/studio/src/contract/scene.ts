@@ -18,6 +18,7 @@ import { DEFAULT_GAIT, DEFAULT_POSTURE, type GaitState, type JointOverrides, typ
 import { DEFAULT_LIFE, type LifeState } from '../motion/life';
 import type { GuideId } from '../scene/CompositionGuide';
 import type { WardrobeState } from '../wardrobe/build';
+import { checkWardrobeColors } from '../wardrobe/colorContract';
 import type { WeatherState, WindState } from '../weather/fx';
 
 export interface CameraKey {
@@ -198,6 +199,8 @@ export function parseScene(raw: unknown): SceneDocument {
   const data = raw as Partial<SceneDocument>;
   if (data.schema !== 'morphstage.scene.v1') throw new Error('Unsupported schema; expected morphstage.scene.v1');
   const character = data.character ?? DEFAULT_SCENE.character;
+  checkWardrobeColors(character, 'character');
+  data.characters?.forEach((member, i) => checkWardrobeColors(member, `characters[${i}]`));
   const camera = data.camera ?? DEFAULT_SCENE.camera;
   const lighting = data.lighting ?? DEFAULT_SCENE.lighting;
   const animation = data.animation ?? DEFAULT_SCENE.animation;
