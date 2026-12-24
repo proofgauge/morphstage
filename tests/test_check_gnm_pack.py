@@ -172,3 +172,35 @@ def test_checker_rejects_incompatible_claimed_official_digest(tmp_path):
     manifest.write_text(json.dumps(body), encoding="utf-8")
     _, errors = _check_fixture(directory)
     assert any("sourceWeightsSha256 differs" in error for error in errors)
+
+
+def test_optional_pupil_extension_rejects_malformed_containment(tmp_path):
+    directory = tmp_path / "synthetic"
+    _write_manifest_pack(directory)
+    _, errors = _check_fixture(directory)
+    assert errors == []  # Existing manifest without pupil remains valid.
+    manifest_path = directory / "body.json"
+    body = json.loads(manifest_path.read_text(encoding="utf-8"))
+    data_path = directory / "body.bin"
+    data = bytearray(data_path.read_bytes())
+    eye = body["chunks"]["mask_eye"]["offset"]
+    iris = body["chunks"]["mask_iris"]["offset"]
+    data[eye:eye + 3] = b"\x01\x01\x00"
+    data[iris:iris + 3] = b"\x01\x00\x00"
+    offset = len(data)
+    data.extend(b"\x01\x00\x00")
+    body["chunks"]["mask_pupil"] = {
+        "offset": offset, "bytes": 3, "dtype": "uint8", "shape": [3],
+    }
+    manifest_path.write_text(json.dumps(body), encoding="utf-8")
+    data_path.write_bytes(data)
+    _, errors = _check_fixture(directory)
+    assert errors == []
+    data[offset:offset + 3] = b"\x00\x01\x00"
+    data_path.write_bytes(data)
+    _, errors = _check_fixture(directory)
+    assert any("pupil/iris/eye source mask containment" in e for e in errors)
+    data[offset:offset + 3] = b"\x02\x00\x00"
+    data_path.write_bytes(data)
+    _, errors = _check_fixture(directory)
+    assert any("pupil/iris/eye source mask containment" in e for e in errors)

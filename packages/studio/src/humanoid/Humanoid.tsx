@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { applyMorphs, loadGnmAsset, type GnmAsset } from '../gnm/load';
+import { eyeMaterialGroups } from '../gnm/eyeMaterials';
 import { forwardKinematics, linearBlendSkin, recomputeNormals, skinNormals } from '../gnm/lbs';
 import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLocal, type GaitState, type JointOverrides, type PostureState } from '../motion/engine';
 import { applyLife, type LifeState } from '../motion/life';
@@ -109,10 +110,27 @@ export function Humanoid(props: HumanoidProps) {
   const parts = useMemo(() => {
     if (!asset) return null;
     const skinGeo = geometryFrom(asset.positions, asset.parts.skin, asset.normals, look === 'ecorche' ? anatomy ?? undefined : undefined);
+    const eyeOptical = look === 'photoreal';
+    const groups = eyeOptical ? eyeMaterialGroups(asset.parts.eye, asset.masks.iris, asset.masks.pupil) : null;
+    const eyeGeo = geometryFrom(asset.positions, groups?.indices ?? asset.parts.eye, asset.normals);
+    if (groups) {
+      let offset = 0;
+      groups.counts.forEach((count, index) => {
+        if (count) eyeGeo.addGroup(offset, count, index);
+        offset += count;
+      });
+    }
+    const irisMat = new THREE.MeshStandardMaterial({ color: props.eyeColor, roughness: eyeOptical ? 0.22 : 0.2 });
+    const eyeMat = groups ? [
+      new THREE.MeshStandardMaterial({ color: '#f4f1ea', roughness: 0.18 }), irisMat,
+      new THREE.MeshStandardMaterial({ color: '#050505', roughness: 0.28 }),
+    ] : irisMat;
     return {
       skin: new THREE.Mesh(skinGeo, new THREE.MeshPhysicalMaterial({ color: props.skinHex, roughness: 0.42, clearcoat: 0.08 })),
-      eye: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.eye, asset.normals), new THREE.MeshStandardMaterial({ color: props.eyeColor, roughness: 0.2 })),
-      cornea: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.cornea, asset.normals), new THREE.MeshPhysicalMaterial({ color: '#dfe7ef', roughness: 0.04, transmission: 0.7, transparent: true, opacity: 0.35 })),
+      eye: new THREE.Mesh(eyeGeo, eyeMat),
+      cornea: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.cornea, asset.normals), new THREE.MeshPhysicalMaterial(eyeOptical
+        ? { color: '#ffffff', roughness: 0.04, transmission: 1, ior: 1.376, thickness: 0.003, opacity: 1 }
+        : { color: '#dfe7ef', roughness: 0.04, transmission: 0.7, transparent: true, opacity: 0.35 })),
       teeth: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.teeth, asset.normals), new THREE.MeshStandardMaterial({ color: '#f3efe4', roughness: 0.28 })),
       tongue: new THREE.Mesh(geometryFrom(asset.positions, asset.parts.tongue, asset.normals), new THREE.MeshStandardMaterial({ color: '#b85b62', roughness: 0.4 })),
       hair: new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: props.hairColor, roughness: 0.48, side: THREE.DoubleSide })),

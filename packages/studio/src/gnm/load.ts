@@ -163,6 +163,25 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
     }
     partMeshes[name] = array;
   }
+  const masks: Record<string, Uint8Array> = {
+    skin: u8(body, manifest.chunks.mask_skin, [v]),
+    eye: u8(body, manifest.chunks.mask_eye, [v]),
+    cornea: u8(body, manifest.chunks.mask_cornea, [v]),
+    teeth: u8(body, manifest.chunks.mask_teeth, [v]),
+    tongue: u8(body, manifest.chunks.mask_tongue, [v]),
+    head: u8(body, manifest.chunks.mask_head, [v]),
+    iris: u8(body, manifest.chunks.mask_iris, [v]),
+  };
+  if (masks.iris.some((value, i) => value > 1 || (value && !masks.eye[i]))) {
+    throw new Error('GNM iris is outside the eye interior.');
+  }
+  if (Object.prototype.hasOwnProperty.call(manifest.chunks, 'mask_pupil')) {
+    const pupil = u8(body, manifest.chunks.mask_pupil, [v]);
+    if (!pupil.some((value) => value === 1) || pupil.some((value, i) => value > 1 || (value && !masks.iris[i]))) {
+      throw new Error('Invalid GNM pupil source mask.');
+    }
+    masks.pupil = pupil;
+  }
   return {
     manifest,
     positions,
@@ -176,14 +195,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
     morphs,
     correctives,
     anatomy,
-    masks: {
-      skin: u8(body, manifest.chunks.mask_skin, [v]),
-      eye: u8(body, manifest.chunks.mask_eye, [v]),
-      cornea: u8(body, manifest.chunks.mask_cornea, [v]),
-      teeth: u8(body, manifest.chunks.mask_teeth, [v]),
-      tongue: u8(body, manifest.chunks.mask_tongue, [v]),
-      head: u8(body, manifest.chunks.mask_head, [v]),
-    },
+    masks,
     parts: partMeshes,
     rig,
   };
