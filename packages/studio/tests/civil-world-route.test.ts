@@ -1,5 +1,8 @@
 import { it } from 'vitest';
-import fixture from '../../../tests/fixtures/civil_world_route_v1.json';
+import fixtureText from '../../../tests/fixtures/civil_world_route_v1.json?raw';
+// Vite's JSON-to-JS transform can reinterpret __proto__ as a prototype
+// setter and drop the hostile OWN key. Test the actual parsed JSON bytes.
+const fixture=JSON.parse(fixtureText) as {cases:unknown;reject:unknown};
 import { CivilWorldRouteError,planCivilWorldRoute } from '../src/motion/civilWorldRoute';
 import { RouteTrajectory } from '../src/motion/routeTrajectoryPrototype';
 import type { RouteWaypoint,RouteSettings } from '../src/motion/routeTrajectoryPrototype';
@@ -95,7 +98,14 @@ it('immutable exact world anchors at lift/land and repeated/backward absolute cl
 });
 it('rejects non-JSON shapes, malformed inputs, run and budgets before planning',()=>{
   const base=cases[0].spec;
-  for(const r of rejects)rejection({...base,...r.patch},r.code,r.id);
+  for(const r of rejects){
+    if(r.id==='prototype_key'){
+      check(Object.hasOwn(r.patch,'__proto__'),'fixture own __proto__ key must survive loading');
+      check(Object.getPrototypeOf(r.patch)===Object.prototype,'fixture must still have ordinary JSON prototype');
+      check(Object.hasOwn({...base,...r.patch},'__proto__'),'spread must preserve hostile own key');
+    }
+    rejection({...base,...r.patch},r.code,r.id);
+  }
   for(const patch of [
     {sample_times_s:[NaN]},{sample_times_s:[Infinity]},{sample_times_s:[true]},
     {sample_times_s:Array(257).fill(0)},{waypoints:Array.from({length:65},(_,i)=>({x:i,z:0}))},
