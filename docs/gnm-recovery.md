@@ -59,7 +59,7 @@ the Body release as a preview with 352 identity and 383 expression components.
 Morphstage's exported four-weight runtime rig uses 64 control joints, not the
 official model's complete 88-joint procedural deformation rig. The initial
 official model has no trained pose correctives; Morphstage's locally authored
-morph and corrective fields must not be called trained Google correctives.
+morph and corrective fields must not be called trained Google correctives. Jaw, smile and blink use the difference between the raw GNM expression evaluation and the same raw neutral identity, not the proportion-warped Morphstage mesh. This prevents an unrelated neutral proportion change from leaking into expression weights. The offline regression uses independent numeric samples; the separate real-pack test requires head-side activity and bounds leakage below the head in the lower-region vertices. The gate does not establish that these PCA coefficient combinations produce anatomically accurate or natural expressions.
 
 The official package's [dependency manifest](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/pyproject.toml)
 also installs TensorFlow, SciPy, OpenCV and notebook-related dependencies.
