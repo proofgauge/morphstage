@@ -1,0 +1,268 @@
+{
+  "source": "4af08336f90cb1762421529b2fced6a3062380bc",
+  "baseline": "7213ef9e8de486a31dfeebbd8d01a134bb4e5ef0",
+  "comparison": "original material CPU wind audit; read-only official pack, no asset data",
+  "strict_waist_8_cases_exit": 0,
+  "zero_equivalence": [
+    {
+      "zero_waist_parent_exact": "neutral",
+      "clip": "walk"
+    },
+    {
+      "zero_waist_parent_exact": "default",
+      "clip": "walk"
+    },
+    {
+      "zero_waist_parent_exact": "athletic",
+      "clip": "walk"
+    },
+    {
+      "zero_waist_parent_exact": "tall_feminine",
+      "clip": "walk"
+    },
+    {
+      "zero_waist_parent_exact": "weight_only_heavy",
+      "clip": "walk"
+    },
+    {
+      "zero_waist_parent_exact": "belly_only_low_weight",
+      "clip": "walk"
+    },
+    {
+      "zero_waist_parent_exact": "athletic",
+      "clip": "pray_orans"
+    },
+    {
+      "zero_waist_parent_exact": "tall_feminine",
+      "clip": "pray_orans"
+    }
+  ],
+  "wind": [
+    {
+      "case": "preset",
+      "clip": "walk_cycle",
+      "wind": {
+        "direction_deg": 40,
+        "strength": 0,
+        "gust": 0.25,
+        "turbulence": 0.2
+      },
+      "changed_faces": 838,
+      "exact_remote_rows": 3695,
+      "bottom_exact": true,
+      "self": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "body": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "layer": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "reversed": 0,
+      "top_body": {
+        "samples": 2660,
+        "near": 0,
+        "far_certified": 2660,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "top_bottom": {
+        "samples": 2660,
+        "near": 0,
+        "far_certified": 2660,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "bottom_top": {
+        "samples": 10347,
+        "near": 187,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "became_under_including_unoriented": 10,
+        "oriented_under_to_over": 0,
+        "signs": {
+          "under_to_under": 142,
+          "unoriented_to_under": 10,
+          "unoriented_to_unoriented": 33,
+          "under_to_unoriented": 2
+        },
+        "uncertified_sweeps": 0
+      },
+      "front": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "strong",
+      "clip": "walk_cycle",
+      "wind": {
+        "direction_deg": 40,
+        "strength": 0.8,
+        "gust": 0.35,
+        "turbulence": 0.25
+      },
+      "changed_faces": 834,
+      "exact_remote_rows": 3695,
+      "bottom_exact": true,
+      "self": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "body": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "layer": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "reversed": 0,
+      "top_body": {
+        "samples": 2653,
+        "near": 51,
+        "far_certified": 2602,
+        "old_deficit": 50,
+        "new_deficit_total": 46,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 5.5045461205589605,
+        "new_min_exact_subset_mm": 5.5045461205589605
+      },
+      "top_bottom": {
+        "samples": 2653,
+        "near": 0,
+        "far_certified": 2653,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "bottom_top": {
+        "samples": 10347,
+        "near": 207,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "became_under_including_unoriented": 4,
+        "oriented_under_to_over": 0,
+        "signs": {
+          "under_to_under": 156,
+          "unoriented_to_under": 4,
+          "unoriented_to_unoriented": 42,
+          "under_to_unoriented": 5
+        },
+        "uncertified_sweeps": 0
+      },
+      "front": [
+        0,
+        0
+      ]
+    },
+    {
+      "case": "raised",
+      "clip": "pray_orans",
+      "wind": {
+        "direction_deg": 40,
+        "strength": 0.85,
+        "gust": 0.35,
+        "turbulence": 0.3
+      },
+      "changed_faces": 824,
+      "exact_remote_rows": 3695,
+      "bottom_exact": true,
+      "self": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "body": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "layer": {
+        "old": 0,
+        "new": 0,
+        "introduced": 0
+      },
+      "reversed": 0,
+      "top_body": {
+        "samples": 2630,
+        "near": 57,
+        "far_certified": 2573,
+        "old_deficit": 55,
+        "new_deficit_total": 53,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": 6.570678473604155,
+        "new_min_exact_subset_mm": 6.570678473604155
+      },
+      "top_bottom": {
+        "samples": 2630,
+        "near": 0,
+        "far_certified": 2630,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "introduced_inside": 0,
+        "missing": 0,
+        "old_min_exact_subset_mm": null,
+        "new_min_exact_subset_mm": null
+      },
+      "bottom_top": {
+        "samples": 10347,
+        "near": 203,
+        "old_deficit": 0,
+        "new_deficit_total": 0,
+        "introduced_deficit": 0,
+        "became_under_including_unoriented": 6,
+        "oriented_under_to_over": 0,
+        "signs": {
+          "under_to_under": 156,
+          "unoriented_to_under": 6,
+          "unoriented_to_unoriented": 39,
+          "under_to_unoriented": 2
+        },
+        "uncertified_sweeps": 0
+      },
+      "front": [
+        0,
+        0
+      ]
+    }
+  ],
+  "studio": {
+    "actual_cases": 8,
+    "winds_per_case": 4,
+    "body_vertices": 37105,
+    "scope": "same-engine original rest/posed reference, unchanged wind, exact coupled shorts, legacy untagged. No browser viewport."
+  },
+  "art_status": "HOLD"
+}

@@ -80,7 +80,8 @@ def reverse_gap(points, old, new, triangles, threshold):
         old_bad += int(prev); new_bad += int(curr); introduced += int(curr and not prev)
         inside += int(b.signed is not None and b.signed < -1e-5 and not (a.signed is not None and a.signed < -1e-5))
     return dict(samples=len(points), near=near, old_deficit=old_bad, new_deficit_total=new_bad,
-                introduced_deficit=introduced, introduced_inside=inside, signs=signs, uncertified_sweeps=uncertain)
+                introduced_deficit=introduced, became_under_including_unoriented=inside,
+                oriented_under_to_over=signs.get("under_to_over",0), signs=signs, uncertified_sweeps=uncertain)
 
 
 def check(asset, template, label, wind, clip):
@@ -141,7 +142,38 @@ def check(asset, template, label, wind, clip):
     return (not any(result[k]["introduced"] for k in ("self","body","layer"))
             and not any(result[k].get(v,0) for k in ("top_body","top_bottom","bottom_top")
                         for v in ("introduced_deficit","introduced_inside","missing"))
+            # A lower sample belongs UNDER the top. Acquiring an oriented
+            # under witness from an unoriented edge is not a crossing. Keep
+            # the raw transitions visible and reject even an uncertified sweep.
+            and result["bottom_top"]["oriented_under_to_over"] == 0
+            and result["bottom_top"]["uncertified_sweeps"] == 0
             and result["reversed"] == 0 and result["front"][1] <= result["front"][0])
+
+
+def zero_equivalence(asset, scene):
+    """Preserve every 7213 waist-ease posed coordinate in the eight zero-wind poses."""
+    from unittest.mock import patch
+    profiles = d.profiles(asset)
+    profiles["athletic"] = scene["character"]["morphs"]
+    profiles["weight_only_heavy"] = {**profiles["short_heavy"], "belly":0.}
+    profiles["belly_only_low_weight"] = {**profiles["short_heavy"], "weight":.15}
+    cases = [(k,"walk") for k in ("neutral","default","athletic","tall_feminine","weight_only_heavy","belly_only_low_weight")]
+    cases += [("athletic","pray_orans"),("tall_feminine","pray_orans")]
+    for key, clip in cases:
+        state = copy.deepcopy(scene)
+        state["animation"]["clip"] = clip
+        state["character"]["morphs"] = profiles[key]
+        state["wind"] = dict(strength=0,gust=0,turbulence=0,direction_deg=40)
+        state["weather"] = dict(rain_intensity=0,wetness=0)
+        with patch.object(d.wardrobe,"material_reference",lambda *_:None):
+            base, _ = d.evaluate(state,asset,True)
+        new, _ = d.evaluate(state,asset,True)
+        np.testing.assert_array_equal(base["body"],new["body"])
+        assert [l["name"] for l in base["layers"]] == [l["name"] for l in new["layers"]]
+        for old, fitted in zip(base["layers"],new["layers"],strict=True):
+            for k in ("positions","posed","indices","skin_index","skin_weight"):
+                np.testing.assert_array_equal(old[k],fitted[k])
+        print(json.dumps(dict(zero_waist_parent_exact=key,clip=clip)),flush=True)
 
 
 def main():
@@ -149,6 +181,7 @@ def main():
     if not asset["joint_morphs"]:
         raise SystemExit("Use the verified morph-aware GNM runtime pack")
     scene = d.load_scene(ROOT / "presets" / "athletic_walk.json")
+    zero_equivalence(asset,scene)
     for case in [
         ("preset",None,scene["animation"]["clip"]),
         ("strong",dict(strength=.8,gust=.35,turbulence=.25,direction_deg=40),scene["animation"]["clip"]),
