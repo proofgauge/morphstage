@@ -43,3 +43,44 @@ repaired rows within the fixed first 8,192 of the immutable 120k pool
 plus stride-128 controls in that prefix. No full-groom, animation,
 continuous capsule, performance, final Cycles raster or visual judgment
 is possible from this small sample. No private raw positions are saved.
+
+## Actual result, idle 10 cm: HOLD
+
+Authentic calibrated source pack SHA256
+`4653de8455f695a63054072c2cb59fa110da983afae12b0ef65b835eb3524295`.
+In the initial 8,192-strand prefix all eight-control straight checks passed
+after seven repairs (pool row indices 243, 610, 1352, 1537, 4970, 5265,
+7679). The seven repaired paths plus 64 evenly spaced comparison paths
+yielded 71 rows for independent dense physical testing, not a statistical
+sample of the whole groom. 6,035 native evaluated positions/radii per
+method. Explicit dense POLY readback matched **every** proposed stored
+position and radius exactly and retained all eight original knots including
+the roots. No effect from an implicitly smoothed output was assumed.
+
+Metric (actual re-evaluated geometry) | Baseline dense | Trial dense
+---|---:|---:
+Negative centreline vertices | 24 | 20
+Straight rays crossing posed triangles | 14 | 12
+Centre/interior shaft-radius sample failures | 180 | 159
+Near-head vertex-normal proxy failures | 125 | 118
+Negative initial root departure | 0 | 0
+Paths with one or more failures | 64 / 71 | 58 / 71
+
+Six failing paths were corrected within all bounds; seven initially clear
+paths remained clear. Failed rows were preserved and reported. 65/71
+shafts remained byte-identical. Across all rows final arc ratio vs native
+baseline 0.995535–1.000173, vs eight original controls 1.000141–1.041155;
+max displacement 1.4291 mm and max extra turn 11.2516°. Example row 610
+retained its original curved starting shape (attenuation 1.0) and its four
+negative samples, two ray hits and seventeen radius errors all cleared
+with 0.704 mm maximum displacement and 3.91° max extra turn. That local
+success does not establish a method for all rows or a full-groom fix.
+
+**Decision: no integration and no artistic acceptance.** The API-level
+85-point poly representation is now verified as an exact storage and
+readback alternative for subsequent work, not as an automatic physical
+fix. The dominant unresolved categories are actual shaft-radius and
+near-head proxy clearance; several centreline crossings persist. Simply
+joining eight points as a sparse poly is not the solution. No source
+mesh/groom arrays, render or paid service were used or distributed in the
+repository.
