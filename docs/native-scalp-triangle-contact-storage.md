@@ -48,3 +48,55 @@ samples passing, continuous finite-radius smoothed spline, hair-hair,
 body/cloth collision, dynamics and visual/artistic acceptance remain
 unproven. No renderer, workflow, asset, dependency or public release is
 changed by this experiment.
+
+## Actual revalidation after source-face coverage correction
+
+The exact coverage-binding code from PR18 head
+`8b9665bb9048110a0afcc1074036ae58e128b8f6` (hair_strands.py blob
+`1252b498e9137e3ad2f519e4aff73f4fd60bc5d6`) was injected into the same
+verified pack and tested with this exact storage-precision contact helper.
+The source before and after the binding preparation function matches the
+previous tested implementation byte for byte. Independently measured:
+4720/4720 original scalp faces represented; only ID 47735 changes root
+face (1876 → 895). Random barycentric attributes, radius and hash ID order
+unchanged. At t=0, all 119,999 other strands' eight control positions,
+all radii, and all guide paths are byte-identical to the old sampling.
+
+The new binding was nevertheless re-evaluated through the full original
+comb gate and all 120,000-strand triangle/straight segment/local-radius
+sample contact gate at each of the four poses, not accepted by inference.
+All four passed. Actual changed strand counts, remaining counts, arc ratios,
+maximum offset, minimum local gap and barycentric root errors exactly
+matched the previous table. Actual triangle-stage timings under different
+concurrent load: 127.43, 93.13, 317.17, 298.29 seconds. The new pool evidence
+is limited to this genuine pack, .035m, athletic walk and these four real
+poses. The coverage correction itself is managed in PR18, not copied into
+this branch.
+
+## Full .10m storage-precision experiment — still HOLD
+
+The prior sampling and same real calibrated pack, idle t=0, full 120,000
+strands with .10m nominal hair; old comb gate passed (50,202 near guides
+with zero inside; 831,850 near controls, zero inside/radius failures;
+guide arc .9999971–1.0000017). The initial 547 bad strands had 2 control,
+457 departure, 490 root ray, 55 other ray and 303 radius sample failures.
+544 repaired. Three unresolved routes remain: root departure 3, root ray
+3 and radius sample 2. No added post-float32 residual beyond the raw
+counts of those three unresolved routes, no old changed-control proxy,
+new kink or arc violations. Root/radius arrays exact, max actual
+displacement 7.980mm, corrected arc ratios .9999969–1.0000028.
+Actual experimental triangle stage 544.85 seconds. This remains a
+nonaccepted long-hair result rather than an invitation to relax gates.
+
+The three unresolved strands all failed in the first fixed-length link:
+
+- checked row 14092, source face [22372,22297,22294], first segment 16.536mm.
+- checked row 44884, source face [29011,29009,29008], first segment 11.485mm.
+- checked row 110986, source face [28939,29011,29012], first segment 11.323mm.
+
+The long first chords can shortcut the detailed underlying comb path;
+future root-near nonuniform arc sampling may avoid such a crossing, but
+must preserve strand/roots/nominal style and actual arc length, physical
+taper and strict contact gates. This is a design hypothesis, not yet a
+demonstrated solution. Long hair appearance, gravity/contact dynamics and
+full continuous finite-radius collision remain distinct unresolved work.
