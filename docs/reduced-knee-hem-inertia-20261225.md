@@ -1,0 +1,54 @@
+# Reduced contact-driven knee-to-hem inertia experiment (not a chiton fit)
+
+2026-12-25 JST. **Reduced mathematical/physical mechanism fixture, ours.** Actual Greek chiton stays HOLD. Its source poses already include body crossings and severe local material distortion; the [limited real-frame diagnostic](gnm-swept-linear-proxy-20261225.md) again found actual endpoint deficits and cannot determine the actual nonlinear frame interval. Unknown calibrated mass, direction-dependent membrane/bend behavior, friction, exact sewn constraints/anchors and measured contact trajectory cannot be invented. The [1991 walking-skirt observations](hem-causality-and-outline-validation-20261225.md) cannot provide a synchronized human knee→hem physical delay target. No changes to that real source material, fit, rest chart, solver or existing gates. No GNM reevaluation, asset transfer, dependencies, paid resources or main change.
+
+Reproduce:
+
+```sh
+python3 tools/probe_reduced_knee_hem_inertia.py
+```
+
+This one reduced candidate plus same-parameter step refinement and negative controls executed in 1.48772 s, exit 0. [Numeric results](qa/reduced-knee-hem-inertia-20261225.json). A source-comment-only abbreviated revision typo was corrected in the saved script; numerical code is the executed version.
+
+## Source input and no arbitrary phase fit
+
+[ea376 actual computed marker aggregate](https://github.com/proofgauge/morphstage/blob/ea376cb346b2c20949462996462a7499c18d5333/docs/qa/knee-hem-sequences.json), sequence athletic_chiton_external_zero, right chart of existing ordered walk at 24 fps, frames 8–19. All 12 kneecap sagittal positions (mm), 12 previous resolved hem sagittal positions and 12 incoming clearance deficit counts in this script were compared to the published aggregate and match exactly. These are measurements of an existing animated GNM geometry, **not a human reference video or force measurement**. The input event interval starts at frame8 with no incoming below8 pair, includes the marked forward kneecap excursion and several near/crossing-candidate frames, and returns below the starting marker by frame19. The original computed hem trajectory is retained for comparison only, not a target, time warp, or calibration curve.
+
+Input = unchanged relative sagittal marker displacement K(t)−K(frame8), same mm and same 24 Hz sample interval, linearly interpolated for this **constructed** obstacle motion. The finite box front starts at z=−18 mm in the fixture coordinate system (ours) then translates by this displacement. After frame19, explicitly hold the last box pose for 0.5 s (ours, 12 frames); no reconstruction of unmeasured actual marker motion. No scaling of time/amplitude or offsetting the output in time to manufacture a peak.
+
+## Declared reduced mechanics and continuous proof
+
+A strip of two **rigid rectangular inextensible panels** forming an articulated pendulum, not a woven, sewn garment. Lengths L1=.5 m and L2=.3 m, width .06 m. The two top vertices are fixed; the shared middle seam is freely hinged, as is hem mass movement downstream. Mass concentrated at hinge m1=.03 kg and at lower end m2=.02 kg, g=9.81 m/s²; damping at top .002 N·m·s/rad and between links .001 N·m·s/rad. These are explicit invented fixture values, not linen calibration. No actual mass or friction assigned to the GNM layer. No wind or spring curve fitted to the old hem. A finite convex box with x∈[−.02,+.02]m, y∈[.42,.44]m (y down from fixed top), depth .02 m along z behind the prescribed front, approximates the knee region only. Keep body clearance g_contact=.008 m. An extra 1 nm computational cushion is applied on the proposed unilateral support boundary and is NOT counted toward the proof of ≥8 mm; actual represented path is separately verified with 8 mm exactly.
+
+For each link, q_i=tan(theta_i) with the angle from downward vertical: local (y,z)=L_i(1,q_i)/sqrt(1+q_i²). Thus seam connectivity, every panel edge and triangle area are invariant analytically for arbitrary real q_i. Top row fixed. Second panel starts at the first endpoint and increases y thereafter; upper panel has y in [0,y_knee], lower in [y_knee,y_hem]. Their y interiors are disjoint and share only the intentional hinge line; no self-overlap of the two interiors in this reduced chart. This is a strongly restricted mechanism, not simulation of cloth stretch, wrinkles or intra-panel shear. Existing real garment per-edge/area/p95/hem checks remain unchanged. Numeric edge/area logs check the mathematical invariant in stored geometry to a predeclared 1e-12 consistency bound, much tighter than earlier diagnostic no-regression 1e-5; not a new physical material tolerance.
+
+Kinetic mass matrix for absolute angles is [[(m1+m2)L1²,m2 L1 L2 cos(theta1−theta2)],[same,m2 L2²]], with standard gravitational torques, velocity-dependent coupled terms and damping. Code transforms acceleration to q through theta=atan(q), including changing Jacobian. Integrates an internal velocity kick then a linear q drift. This is an explicit numerical fixture integrator, not a claim of exact ODE trajectory; inertia is determined by the coupled mass matrix, not a prescribed response time.
+
+**Finite-contact support proof on every drift interval:** expand box y interval by 8 mm each side to y_min=.412 m, y_max=.448 m. Outside it, a triangle point has >8 mm y separation from box. Verify y_knee>y_max using exact rational maximum |q1| over each linear subsegment: L1²>y_max²(1+max q1²). Then the lower panel cannot enter the expanded interval. Given fixed y on upper panel, z=y q1. Check y_min·q1−z_front≥.008 and y_max·q1−z_front≥.008 at every integration/impact subsegment endpoint, using the exact represented float q values converted to rational and the exact piecewise-linear front. Since both sides are affine in time per segment and z is affine in y, these inequalities certify full finite-face ≥8 mm separation for the actual represented nonlinear rigid map over that segment. This proof is conservative; not a general triangle-box CCD scheme. The lower panel scope must be checked, not silently bypassed if it enters the footprint.
+
+The proposed contact constraint q1≥max((z_front+.008+buffer)/y_min,(z_front+.008+buffer)/y_max) is piecewise-affine in time; split any slope kink at zero numerator. If free q drift would cross it, find first crossing on the affine pair, integrate to that point and apply a nonnegative inelastic impulse with coupled q mass matrix M_q. For approach rate v_boundary−v_free1>0, impulse lambda=(v_boundary−v_free1)/(M_q^{-1})11 and v^+=v_free+M_q^{-1}(lambda,0). Then drift for remaining subinterval with matched normal speed. No direct displacement of lower panel or delayed clock state. Both subsegments are verified independently as above. The impulse kinetic work test verifies Delta K=lambda v_boundary−lambda(v_boundary−v_free1)/2 (external moving boundary can do work). Any contact separation/analytic material invariant numerical violation rejects fixture; no geometric gate is loosened. This does not measure actual knee pressure or physical cloth force.
+
+## Controls and measured results
+
+One prescribed driven candidate at 16 and 32 substeps per 24Hz source frame, same geometry, masses and dynamics throughout. Compare remove-box/no-knee, box held at initial pose, box held at final pose with identical equilibrium initial cloth state. The final-pose hold is a distinct history and after driven episode the input and its subsequent motion are identical between it and driven control; any state difference there is not caused by different current box position. All three controls had zero generalized contact impulses, zero hem displacement throughout, zero strain log residual. Stationary boxes have exact certified support gap ≥18 and ≥28.07899 mm, respectively; no-box has no obstacle contact requirement.
+
+| Diagnostic | 16 substeps | 32 substeps |
+| --- | ---: | ---: |
+| First approach contact s from frame8 | .00970402 | .00970402 |
+| First detected nonzero hem displacement s, numerical threshold 10^-9 m | .01041667 | .01041667 |
+| Peak drive sample time s | .20833333 | .20833333 |
+| Hem sampled peak s | .50260417 | .50260417 |
+| Hem peak after drive peak s | .29427083 | .29427083 |
+| Hem peak displacement mm | 217.88931 | 217.95639 |
+| Common stationary suffix start hem difference vs held-final control mm | 212.51444 | 212.55676 |
+| Min exact support lower bound, displayed mm | 8.000001 | 8.000001 |
+| Max absolute log edge and area ratio (numeric residual) | 7.77×10^-16 | 5.55×10^-16 |
+| Nonnegative impulse updates | 13 | 25 |
+| Sum generalized impulses | .02006849 | .02009331 |
+| Max impulse energy-balance residual J | 1.09×10^-17 | 8.85×10^-18 |
+
+The onset detection interval is not a material lag measurement. The positive response arises after the contact event and the moving coupled state persists when box position and velocity coincide with held control. Contact impulse update count changes with numerical sample count, not physically separate distinct impacts. Predeclared same-candidate refinement discriminator: peak-time difference ≤1/24 s and peak displacement difference ≤1 mm. Here 0 s and .06708 mm, so limited peak consistency passes. Does not establish convergence of force, all geometry, or empirical cloth coefficients. Output field input_frame_hem_and_knee_shift_mm refers to **reduced mechanism** hem and hinge z values, not actual human/ GN M knee motion.
+
+**Important mismatch, not tuning/acceptance.** The original GNM marker in selected frame window has knee peak at frame13 and old hem marker peak at frame15 (1/12 s separation, not a measured causality time). Its old hem peak vs the frame8 marker is about +30.24 mm. In the same driven window the reduced hem already moves >212 mm; its 218 mm peak is in the extra artificial held suffix, and its final position is −129 mm. The reduced mechanical oscillation plainly does not reproduce the authored old garment, much less actual linen. These differences are intentionally reported; no mass/damping fitting to get a desired output, no claim that 294 ms is a real chiton lag or even that the old marker curve is physical truth. Held no-knee controls and analytic separation/length invariants support only an inertial/contact causality demonstration. The correct later path is real material and pattern data, initially non-intersecting fitted garment, actual anatomical trajectories and finite-face constraints, not retuning this rigid reduced fixture until the old curve agrees.
+
+**PASS: reduced inertial causal mechanism under its own mathematical geometry/units, continuous support and material invariants; HOLD: actual chiton, material behavior, knee-to-hem phase, wind, movement quality or production integration.** Existing actual contact/strain failures untouched; no additional expenditure.
