@@ -101,14 +101,19 @@ def collect(time_s, full):
         raise RuntimeError("Actual official body identity mismatch")
     data.update(time_s=time_s, seconds=time.perf_counter() - started, asset=asset,
                 hip=frame.hip, rotation=frame.hip_rotation, pins=pins,
-                anchors=frame.anchored_positions, post=initial)
+                anchors=frame.anchored_positions, post=initial,
+                pose_root=result["pose"].root.copy(), pose_support=result["pose"].support,
+                wind_force=result["wind_force"].copy())
     return data
 
 
 def verify_full_pre(full, fast):
     compared = {}
-    for key in ("body", "returned_body", "normals", "skin", "joints", "rest", "indices", "pre", "hip", "rotation", "pins"):
+    for key in ("body", "returned_body", "normals", "skin", "joints", "rest", "indices", "pre", "hip", "rotation", "pins", "pose_root", "wind_force"):
         compared[key] = exact(full[key], fast[key], key)
+    if full["pose_support"] != fast["pose_support"]:
+        raise RuntimeError("Same-state full/pre support mismatch")
+    compared["pose_support"] = full["pose_support"]
     compared["post_full_waist_vs_pre_fast"] = exact(full["anchors"], fast["anchors"], "post full / pre fast waist")
     np.testing.assert_array_equal(fast["pre"], fast["post"])
     compared["fast_lower_output"] = array_description(fast["post"])
@@ -142,6 +147,7 @@ def convex_hull(points):
 def perimeter(points):
     if len(points) < 2:
         return 0.
+    points = np.asarray(points, dtype=np.float64)
     return float(np.linalg.norm(points - np.roll(points, -1, axis=0), axis=1).sum())
 
 
@@ -236,7 +242,8 @@ def write_cache(out: Path):
     graph = ChitonCloth(rest, indices, full["pre"], pins)
     tracked = np.isin(graph.alpha, [STRETCH / (DT * DT), SHEAR / (DT * DT)])
     tri = indices.reshape(-1, 3)
-    triangle_lengths = np.linalg.norm(rest[tri] - rest[np.roll(tri, -1, axis=1)], axis=2)
+    rest64 = rest.astype(np.float64)
+    triangle_lengths = np.linalg.norm(rest64[tri] - rest64[np.roll(tri, -1, axis=1)], axis=2)
     angle = np.arange(72, dtype=np.float64) * (2 * math.pi / 72)
     directions = np.stack((np.cos(angle), np.sin(angle)), axis=1)
     pre_shapes, point_blocks, edge_blocks, rows, timings, reports = [], [], [], [], [], []
