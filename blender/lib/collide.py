@@ -485,25 +485,10 @@ def project_outside(cloth: np.ndarray, surface: SurfaceHash, clearance: float, i
     if cloth.shape[0] == 0 or surface.points.shape[0] == 0:
         return np.asarray(cloth, dtype=np.float32)
     out = np.asarray(cloth, dtype=np.float32).copy()
-    for _ in range(iterations):
-        moved = False
-        for i in range(out.shape[0]):
-            hit = surface.nearest(out[i], SEARCH_RADIUS)
-            if hit is None:
-                continue
-            index, _dist = hit
-            signed = (float(out[i, 0]) - surface.px[index]) * surface.nx[index] + (float(out[i, 1]) - surface.py[index]) * surface.ny[index] + (float(out[i, 2]) - surface.pz[index]) * surface.nz[index]
-            if signed < clearance:
-                push = clearance - signed
-                out[i, 0] += surface.nx[index] * push
-                out[i, 1] += surface.ny[index] * push
-                out[i, 2] += surface.nz[index] * push
-                moved = True
-        if not moved:
-            break
-    # Keep pushing along the nearest normal. Relocating a vertex onto that point
-    # tears a skirt when neighbouring vertices land on different parts of the body.
-    for _ in range(4):
+    # Both the initial and four cleanup passes use the same per-vertex
+    # normal push. Once a whole pass makes no movement, another identical
+    # pass over the unchanged surface and cloth cannot find a new violation.
+    for _ in range(max(0, iterations) + 4):
         moved = False
         for i in range(out.shape[0]):
             hit = surface.nearest(out[i], SEARCH_RADIUS)
@@ -549,7 +534,9 @@ def clear_triangle_interiors(cloth: np.ndarray, indices: np.ndarray, surface: Su
                     weight[int(vertex)] += 1.0
                 moved = True
         if not moved:
-            break
+            # The following seating phase uses the same samples and threshold.
+            # With no violating sample, it would only re-query this unchanged mesh.
+            return out
         chosen = weight > 0
         out[chosen] += push[chosen] / weight[chosen, None]
     # Averaged pushes can leave one centre a few millimetres inside. Seat that triangle.
@@ -1000,7 +987,6 @@ def resolve_garment_collisions(
             else:
                 posed = fit_jewelry(posed, indices, surface, BODY_CLEARANCE, 0.05)
                 posed = _clear_footwear_floor(posed, indices, surface, BODY_CLEARANCE)
-        garment_normals = orient_normals_outward(posed, recompute_normals(posed, np.asarray(layer["indices"])), surface)
         resolved[index] = {**layer, "posed": posed}
         colliders.append((rank, str(layer.get("name", "")), posed))
     _align_apron_hem(resolved)

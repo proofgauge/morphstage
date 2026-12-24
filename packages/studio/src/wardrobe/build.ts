@@ -1,4 +1,4 @@
-import { PRESET_DEFAULTS, WARDROBE_DEFAULTS, METALS } from '../humanoid/morphs';
+import { PRESET_DEFAULTS, WARDROBE_DEFAULTS, METALS, HEM_TRIM_EXCLUDED_PRESETS } from '../humanoid/morphs';
 import type { GnmAsset } from '../gnm/load';
 import { linearBlendSkin } from '../gnm/lbs';
 
@@ -492,7 +492,11 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
         add(shell((x, y) => y > 1.1 && y < 1.43 && Math.abs(x) < 0.22), 'chiton_fold', 'secondary');
       }
     }
-    add(ring(0, hipY, 0.01, 0.165 + wardrobe.drape * 0.03, 0.125, Math.max(hemY, 0.08), Math.max(hemY, 0.08) + 0.018, 28, 1, hips, wardrobe.drape * 0.4), 'hem_trim', 'trim', 'metal');
+    // A body shell without a joined skirt hem cannot support a separate ring.
+    // Use the same preset policy as the Python generator.
+    if (!HEM_TRIM_EXCLUDED_PRESETS.includes(preset)) {
+      add(ring(0, hipY, 0.01, 0.165 + wardrobe.drape * 0.03, 0.125, Math.max(hemY, 0.08), Math.max(hemY, 0.08) + 0.018, 28, 1, hips, wardrobe.drape * 0.4), 'hem_trim', 'trim', 'metal');
+    }
   } else {
     const sleeveY = 1.05 + (1 - wardrobe.sleeve_length) * 0.28;
     add(
