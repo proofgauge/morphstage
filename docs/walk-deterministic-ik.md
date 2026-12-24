@@ -119,3 +119,80 @@ to make the experiment pass. Real data, visible side-view motion across
 cycles, body/cloth integration and Python/Studio runtime equivalence must
 be established before enabling this technique. The isolated experiment is
 not yet executed or adopted.
+
+
+## Source-aware weighted residual stage (still isolated)
+
+Actual official-pack read-only measurements of the original rigid landmark
+prototype showed default morphed heel/toe source shifts of about 20 mm in X
+and 3–6 mm in Z; selected heel and toe vertices each had a single full joint
+weight. This explained most of the world anchor error. Merely calibrating
+the anchor to its default morphed rest point reduced maximum world-target
+residual from about 0.0264–0.0266 to 0.00060–0.00064 leg lengths but did not
+eliminate penetration or heel correction drift. At phase zero the lowest
+actual heel vertex was a different nearby source from the chosen bind
+landmark; at late toe roll a nearly full-toe-weight adjacent forefoot vertex
+could lie slightly under the target toe.
+
+The next isolated prototype keeps the same fixed phase schedule and
+two-leg solver, but calibrates a complete default-morphed flat source
+footprint once. The `walk_ik_contact.py` / `walkIKContact.ts` callback
+receives actual weighted posed foot vertices in the identical source
+order. At each requested time it iterates the two ankle targets against one
+pelvis: for each planned contact, the lowest actual vertex's fixed flat
+XZ reference follows the stride lattice, and its actual height must touch
+the floor; in true swing the actual weighted sole is raised only as much as
+required by the scheduled clearance envelope. At each iteration recompute
+the actual deformed feet (including dynamic corrections) from the solved
+transforms. Require residual ≤1e-6 m within ten bounded iterations or report
+failure. No root/state carry, interpolation from previous frames or
+whole-body post-skin lift is used. Moving from one source to another rolls
+over its own flat reference instead of pinning unrelated heel and toe
+vertices onto a single common XZ point.
+
+For actual GNM, measure each contact against its exact selected source and
+use same-source consecutive samples for slip. A near-flat foot can contact
+either region; the authored heel-up/toe-up roll beyond 2 degrees requires
+the appropriate forefoot or rear-foot source, independently classified by
+fixed joint weights and bind Z. This 2-degree classifier is an explicit
+engineering transition convention, not a clinical stance criterion. Also
+check local ankle flex against the current rig's flex bounds; the exported
+rig does not define a separate toe ROM, so toe angle alone cannot prove
+anatomical acceptability. The complete real tests still reject unresolved
+rear-lift/heel-rise/clearance/stride/velocity/jerk or playback differences.
+
+Read-only in-memory official-pack experiment (two cycles, prototype algorithm
+before this source was saved): world target residual ≤1.27e-7 leg lengths,
+maximum absolute selected-anchor and sole gap ≤1.64e-8 leg lengths, true
+swing gap minimum about +0.00143 leg lengths, and normalized stride advance
+about 1.39931 per gait cycle. The previous actual posterior-lift and velocity
+reductions remained; heel-rise proxy was only about 0.032 leg lengths and
+the original post-toe-off clearance comparison still failed. A simple
+quantile-based heel/forefoot region assignment also rejected 32 samples.
+This new source uses a phase/pitch and joint-weight region contract.
+A second read-only execution of the saved-source candidate logic on the same
+official pack found target residuals 7.34e-7 / 1.94e-7 leg lengths, sole absolute
+gaps 7.34e-7 / 3.49e-8 leg lengths, zero ineligible region samples, at least
+42 heel and 18 toe same-source pairs per side, maximum slip 4.14e-6 leg
+lengths/s, positive true-swing minimum about 0.00143 leg lengths, and ankle
+local flex within the existing -40 to +30 degree ROM. Both strides were
+1.399307 leg lengths. These were targeted local read-only measurements, not
+a full CI/adoption pass. Heel-rise remained only 0.03265 / 0.03189 leg lengths
+and post-toe-off minimum clearance 0.01077 / 0.01075 leg lengths, below the
+legacy comparison gates. An earlier exact IK long-cycle measurement had zero
+common 24/30/60 FPS/reverse-seek discrepancies and stable nominal stride but
+failed the old per-cycle comparison at the legacy discontinuous seventh
+cycle (old 1.2621 vs IK 1.3993 leg lengths); the comparison is retained.
+The actual weighted contact is a meaningful advance, **not** complete motion acceptance.
+The original rigid and prior failed curve/rolling candidates remain in the
+separate evidence records. No production caller is connected.
+
+For visual evaluation after numerical acceptance, render the same identity,
+outfit, position, side camera and 2.16 s walking interval with the prior
+renderer and the candidate. Use the same 24/30/60 sampling and fixed
+ground/world framing (rather than following the pelvis to hide drift);
+review full-body weight transfer, heel rise, toe departure, clearance,
+sleeve and hem response, silhouette, and cycle transition at normal
+playback. This requires full body skinning, wardrobe and both runtimes to
+consume the solved joints consistently; neither this diagnostic nor the
+rigid solver currently implements that production integration.
