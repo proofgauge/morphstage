@@ -9,12 +9,12 @@ type Contact={mode:'heel'|'toe'|null;sourceIndex:number;target:V3|null;actual:V3
 const add=(a:V3,b:V3):V3=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
 const sub=(a:V3,b:V3):V3=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
 export function solveWeightedContacts(legs:Record<Side,FootGeometry>,time:number,flatReference:FootPoints,
-  evaluateFeet:(root:V3,solved:Solved)=>FootPoints,period=1.08,step=.56,floor=.012,clearance=.045) {
+  evaluateFeet:(root:V3,solved:Solved)=>FootPoints,period=1.08,step=.56,floor=.012,clearance=.045,toeRollDeg=20) {
   for(const side of SIDES){
     const points=flatReference[side];
     if(!points.length||points.some(p=>p.length!==3||!p.every(Number.isFinite))) throw new Error('Invalid calibrated footprint');
   }
-  const plans={left:planFoot(legs.left,time,'left',period,step,floor,clearance),right:planFoot(legs.right,time,'right',period,step,floor,clearance)};
+  const plans={left:planFoot(legs.left,time,'left',period,step,floor,clearance,toeRollDeg),right:planFoot(legs.right,time,'right',period,step,floor,clearance,toeRollDeg)};
   const ankles:Record<Side,V3>={left:[...plans.left.ankle],right:[...plans.right.ankle]};
   let error=Infinity;
   for(let iteration=0;iteration<=ITERATIONS;iteration+=1){
