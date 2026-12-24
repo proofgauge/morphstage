@@ -374,6 +374,29 @@ def _gaps(field,points):
     return count,inner,float(np.min(h.signed[h.near])) if count else None
 
 
+def _native_arc_samples(style,length_m):
+    # Preserve short/default sampling byte-for-byte. Long hair needs more
+    # samples close to the rooted scalp bend, not long chords that shortcut
+    # the actual guide surface. Later straighter free lengths use wider
+    # intervals. Still eight real controls; never reduce strand count.
+    uniform=np.linspace(0.,1.,POINTS_PER_STRAND,dtype=np.float32)
+    amount=_long_style_amount(style,length_m)
+    if amount<=0.:
+        return uniform
+    from .hair_groom import SPEC
+    profile=SPEC["styles"].get(style,SPEC["styles"]["short_textured"])
+    nominal=.5*(profile["length"][0]+profile["length"][1]) if length_m is None else float(length_m)
+    if not np.isfinite(nominal) or nominal<=0.:
+        raise ValueError("Invalid native nominal hair length")
+    root=np.array([0.,.0035,.009,.018],dtype=np.float64)/nominal
+    tail=np.linspace(root[-1],1.,POINTS_PER_STRAND-len(root)+1)[1:]
+    dense=np.concatenate((root,tail))
+    u=((1.-amount)*uniform+amount*dense).astype(np.float32)
+    if len(u)!=POINTS_PER_STRAND or u[0]!=0. or u[-1]!=1. or np.any(np.diff(u)<=0.):
+        raise ValueError("Invalid native root arc sampling")
+    return u
+
+
 def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=None,
                           density=None,wind=(0.,0.,0.),binding=None):
     """Opt-in static rest comb, output still genuine 120k native strand curves."""
@@ -393,7 +416,7 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
     n=len(b.strand_ids)
     steps=guides.shape[1]-1
     pts=np.empty((n,POINTS_PER_STRAND,3),np.float32)
-    u=np.linspace(0.,1.,POINTS_PER_STRAND,dtype=np.float32)
+    u=_native_arc_samples(style,length_m)
     for start in range(0,n,BATCH_SIZE):
         stop=min(start+BATCH_SIZE,n)
         ids=b.strand_ids[start:stop]
