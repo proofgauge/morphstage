@@ -17,6 +17,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_COUNTS = (37105, 74000, 64)
+# Fixed prototype runtime contract from the original body.json at 3cafbfe.
+# These expectations are independent of the pack being examined.
+EXPECTED_GROUPS = {
+    "morphs": (
+        "weight", "muscle", "height", "age", "gender", "shoulder", "hip", "belly",
+        "chest_volume", "bust_size", "pectoral_definition", "ribcage_width",
+        "waist_hip_ratio", "limb_length", "posture_slouch", "face_depth", "brow_depth",
+        "nose_projection", "cheek_prominence", "jaw_sharpness",
+    ),
+    "correctives": (
+        "flex_elbow_l", "flex_elbow_r", "flex_knee_l", "flex_knee_r", "raise_arm_l",
+        "raise_arm_r", "crouch_compress", "jaw_open", "smile", "blink",
+    ),
+    "anatomy": (
+        "bone", "muscle", "fat", "landmark", "clavicle", "sternum", "ribcage",
+        "scapula", "iliac", "spine", "zygomatic", "brow", "mandible", "scm",
+        "trapezius", "deltoid", "pectoralis", "rectus", "oblique", "biceps",
+        "triceps", "quadriceps", "gastrocnemius", "facial",
+    ),
+}
+EXPECTED_PART_INDICES = {
+    "idx_skin": 190488, "idx_eye": 4464, "idx_cornea": 4608,
+    "idx_teeth": 16968, "idx_tongue": 5472,
+}
+OFFICIAL_WEIGHTS_SHA256 = "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
 REQUIRED_FILES = (
     "body.json", "rig.json", "body.bin", "parts.bin", "gnm_body.glb", "LICENSE.GNM.txt",
 )
@@ -88,8 +113,10 @@ def _check_chunk_table(
 
 def check_pack(
     directory: Path, expected_counts: tuple[int, int, int] = EXPECTED_COUNTS,
+    *, expected_groups: dict[str, tuple[str, ...]] = EXPECTED_GROUPS,
+    expected_part_indices: dict[str, int] = EXPECTED_PART_INDICES,
 ) -> tuple[dict[str, str], list[str]]:
-    """Return hashes and structural diagnostics. expected_counts is testable in isolation."""
+    """Return hashes and structural diagnostics; explicit contracts allow tiny test fixtures."""
     errors: list[str] = []
     hashes: dict[str, str] = {}
     if directory.is_symlink():
@@ -115,6 +142,9 @@ def check_pack(
             "morphstage.gnm.v1", "google/GNM Body v4", "Apache-2.0",
         ):
             errors.append(f"{directory}: unexpected runtime schema/source/license label")
+        claimed_digest = manifest.get("sourceWeightsSha256")
+        if claimed_digest is not None and claimed_digest != OFFICIAL_WEIGHTS_SHA256:
+            errors.append(f"{directory}: sourceWeightsSha256 differs from the expected official weights")
         counts = tuple(manifest.get(name) for name in ("vertexCount", "triangleCount", "jointCount"))
         if any(not _is_int(count) for count in counts) or counts != expected_counts:
             errors.append(f"{directory}: mesh counts {counts!r}; expected {expected_counts!r}")
@@ -156,17 +186,34 @@ def check_pack(
                 or len(set(entries)) != len(entries)
             ):
                 errors.append(f"{directory}: invalid {group} list")
-            else:
-                required.update({prefix + name: ("float32", shape) for name in entries})
+            elif tuple(entries) != expected_groups[group]:
+                expected_names = set(expected_groups[group])
+                missing = sorted(expected_names - set(entries))
+                extra = sorted(set(entries) - expected_names)
+                errors.append(
+                    f"{directory}: {group} differs from the fixed runtime control names/order "
+                    f"(missing={missing}, extra={extra})"
+                )
+            required.update({prefix + name: ("float32", shape) for name in expected_groups[group]})
         for mask in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head"):
             required["mask_" + mask] = ("uint8", [vertices])
         for name, expected in required.items():
             if chunks.get(name) != expected:
                 errors.append(f"{directory}: missing or wrong dtype/shape for {name}")
-        for part in ("skin", "eye", "cornea", "teeth", "tongue"):
-            item = parts.get("idx_" + part)
-            if item is None or item[0] != "uint32" or len(item[1]) != 1 or item[1][0] % 3:
-                errors.append(f"{directory}: missing or invalid triangle index chunk for {part}")
+        unexpected_chunks = sorted(set(chunks) - set(required))
+        if unexpected_chunks:
+            errors.append(f"{directory}: unexpected body chunks: {unexpected_chunks}")
+        part_total = 0
+        for name, expected_length in expected_part_indices.items():
+            item = parts.get(name)
+            if item != ("uint32", [expected_length]):
+                errors.append(f"{directory}: {name} does not match the expected {expected_length} indices")
+            if item is not None and item[0] == "uint32" and len(item[1]) == 1:
+                part_total += item[1][0]
+        if set(parts) != set(expected_part_indices):
+            errors.append(f"{directory}: unexpected or missing part index chunks")
+        if part_total != triangles * 3:
+            errors.append(f"{directory}: part index total {part_total}; expected {triangles * 3}")
 
     glb = directory / "gnm_body.glb"
     try:
