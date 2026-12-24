@@ -55,3 +55,7 @@ Preserve older code until checked integration. Worst residuals:
 unrealistic; (3) per-person chromophore contribution unknown, small
 proxy not calibrated in varying real illumination/age/expressions.
 Research hold, no merge until combined relevant tests and visual review.
+
+Independent actual full official GNM neutral source ratio parity: 111,315
+channels, Python and TypeScript Float32 output byte-identical, maximum
+absolute difference 0. No raw geometry or intermediate file uploaded.
