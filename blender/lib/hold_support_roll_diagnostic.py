@@ -246,7 +246,12 @@ def _subtick(data,asset,local,targets,spec_old,spec_new,ticks,j,alpha,q,vectors,
             "both_nonpenetration":rmin/L>=-FLOOR_TOL_L and lmin/data["lengths"]["left"]>=-FLOOR_TOL_L}
 
 
-def diagnose_support_roll(clip,asset):
+def diagnose_support_roll(clip,asset,frame_callback=None,visual_frames=()):
+    selected=tuple(visual_frames)
+    if (len(selected)>8 or len(set(selected))!=len(selected) or
+            any(type(i) is not int or not FIRST<=i<=LAST for i in selected) or
+            bool(selected)!=(frame_callback is not None)):
+        raise ValueError("invalid optional local-only visual callback selection")
     names,tn,local,meta,votes=_source_and_maps(clip,asset)
     state=explicit_marker_states(votes,FIRST,LAST)
     if state["no_marker_votes"]!=list(range(LEFT_LAST+1,RIGHT_FIRST)):
@@ -315,4 +320,16 @@ def diagnose_support_roll(clip,asset):
         all(passes(b) for k in ("old_phase_weighted_blocks","new_phase_weighted_blocks") for b in report[k])
         and sub.get("actual_weighted") and sub.get("both_legs_existing_ROM_valid") and
         sub.get("both_points_floor_and_anchor") and sub.get("stance_floor") and sub.get("both_nonpenetration"))
+    report["local_corrected_visual_frames_emitted"]=0
+    if frame_callback is not None and report["conditional_discrete_and_one_subtick_numeric_pass"]:
+        seq={s:choose_continuous(candidates[s],dt) for s in SIDES}
+        for i in selected:
+            wp,wr,cor=_partial_pose_frame(data,asset,seq,i-FIRST,i)
+            for s in SIDES:
+                foot,toe=[tn[s+"_"+key] for key in ("foot","toe_base")]
+                wr[toe]=wr[foot]@local[s][i]
+            p=wp.astype(np.float32);r=wr.astype(np.float32)
+            p.flags.writeable=False;r.flags.writeable=False
+            frame_callback(i,(i-FIRST)*dt,p,r,dict(cor))
+            report["local_corrected_visual_frames_emitted"]+=1
     return report
