@@ -1,0 +1,279 @@
+{
+  "status": "reference intake and metric controls pass, no simulated cloth",
+  "source_revision": "033bbe0ecc5283128cae590c447875066847f298",
+  "data_license": "MIT declared by publisher's dataset card",
+  "real_trial_audits": [
+    {
+      "status": "REAL_MEASURED_TRAJECTORY_AUDIT_ONLY",
+      "material_identity": "GAUGE / textile bending / satin",
+      "source_revision": "033bbe0ecc5283128cae590c447875066847f298",
+      "metadata_sha256": "05821bc1321455b2799759ab2dce54756c956c2c916a87a4414cf8986073fea5",
+      "trajectory": {
+        "trial": 1,
+        "trajectory_sha256": "9dd93c34b5fa8453fda4c3d060fc640087244e45df462da0ad645c606ecf4c2d",
+        "bytes": 475295,
+        "frames": 385,
+        "fps": 30,
+        "duration_between_samples_s": 12.8,
+        "marker_key_order": [
+          "marker-07",
+          "marker-08",
+          "marker-06",
+          "marker-09",
+          "marker-05",
+          "marker-10",
+          "marker-04",
+          "marker-11",
+          "marker-03",
+          "marker-12",
+          "marker-02",
+          "marker-13",
+          "marker-01",
+          "marker-14"
+        ],
+        "max_initial_xy_mismatch_mm": 12.682676427399562,
+        "min_initial_assignment_margin_mm": 34.08800572850808,
+        "expected_source_markers": 14,
+        "all_finite": true,
+        "initial_marker_chord_ratios": [
+          [
+            0.99606389,
+            1.00411049,
+            1.01667777,
+            1.00735721,
+            0.97141952,
+            1.028222
+          ],
+          [
+            1.02969938,
+            0.97338323,
+            1.00514824,
+            1.00474349,
+            1.05585616,
+            0.96468432
+          ]
+        ],
+        "observed_chord_length_ratio_minmax": [
+          0.5347861053988988,
+          1.0564810288262847
+        ],
+        "initial_rod_separation_mm": 404.6565210141766,
+        "final_rod_separation_mm": 123.47110819774274,
+        "min_rod_separation_mm": 105.7783765090123,
+        "fixed_rod_max_travel_mm": 0.41191014676624155,
+        "moving_rod_max_travel_mm": 432.23374527150503,
+        "max_marker_speed_mps": 0.2556813978731467,
+        "initial_midpoint_down_from_endpoint_mean_mm": [
+          11.13336199999998,
+          5.206253499999979
+        ],
+        "max_midpoint_down_from_endpoint_mean_mm": 107.79348750000001,
+        "last_midpoint_down_from_endpoint_mean_mm": [
+          85.04942300000005,
+          82.40774550000002
+        ],
+        "peak_three_point_curvature_per_m": 43.66713154697407,
+        "p95_three_point_curvature_per_m": 40.767799864072074,
+        "metadata_density_mass_closure": true,
+        "whole_surface_contact_gate": "not observable from sparse measured markers"
+      },
+      "metric_controls": {
+        "self_metric_zero": true,
+        "offset_control_mm": 1,
+        "offset_marker_rmse_mm": 1.000000000000001,
+        "offset_vertical_rmse_mm": 1.000000000000001,
+        "offset_curvature_rmse_per_m": 1.2283552248959843e-15,
+        "source_data_replay_not_simulation": true
+      },
+      "prediction": null,
+      "cloth_simulated": false
+    },
+    {
+      "status": "REAL_MEASURED_TRAJECTORY_AUDIT_ONLY",
+      "material_identity": "GAUGE / textile bending / satin",
+      "source_revision": "033bbe0ecc5283128cae590c447875066847f298",
+      "metadata_sha256": "05821bc1321455b2799759ab2dce54756c956c2c916a87a4414cf8986073fea5",
+      "trajectory": {
+        "trial": 2,
+        "trajectory_sha256": "1d9d9edb1919b8e0e63d96c464e1144fe9c34abc784e1a9d12ed80d471c5f727",
+        "bytes": 535540,
+        "frames": 434,
+        "fps": 30,
+        "duration_between_samples_s": 14.433333333333334,
+        "marker_key_order": [
+          "marker-07",
+          "marker-08",
+          "marker-06",
+          "marker-09",
+          "marker-05",
+          "marker-10",
+          "marker-04",
+          "marker-11",
+          "marker-03",
+          "marker-12",
+          "marker-02",
+          "marker-13",
+          "marker-01",
+          "marker-14"
+        ],
+        "max_initial_xy_mismatch_mm": 12.68952894134065,
+        "min_initial_assignment_margin_mm": 34.24771219363909,
+        "expected_source_markers": 14,
+        "all_finite": true,
+        "initial_marker_chord_ratios": [
+          [
+            0.99228058,
+            1.00714447,
+            1.01850671,
+            1.00644915,
+            0.97111952,
+            1.02881268
+          ],
+          [
+            1.02942108,
+            0.973062,
+            1.00561151,
+            1.004768,
+            1.05548456,
+            0.96511958
+          ]
+        ],
+        "observed_chord_length_ratio_minmax": [
+          0.536448561495716,
+          1.0565876212572793
+        ],
+        "initial_rod_separation_mm": 404.64816029788733,
+        "final_rod_separation_mm": 123.4615623795304,
+        "min_rod_separation_mm": 116.37811980984448,
+        "fixed_rod_max_travel_mm": 0.29181362216657425,
+        "moving_rod_max_travel_mm": 432.2041133846724,
+        "max_marker_speed_mps": 0.23891140464641042,
+        "initial_midpoint_down_from_endpoint_mean_mm": [
+          11.18338049999995,
+          5.1405485000000635
+        ],
+        "max_midpoint_down_from_endpoint_mean_mm": 103.67688050000001,
+        "last_midpoint_down_from_endpoint_mean_mm": [
+          85.12072800000003,
+          82.42076150000005
+        ],
+        "peak_three_point_curvature_per_m": 42.449324552462606,
+        "p95_three_point_curvature_per_m": 40.81795856961695,
+        "metadata_density_mass_closure": true,
+        "whole_surface_contact_gate": "not observable from sparse measured markers"
+      },
+      "metric_controls": {
+        "self_metric_zero": true,
+        "offset_control_mm": 1,
+        "offset_marker_rmse_mm": 1.0000000000000009,
+        "offset_vertical_rmse_mm": 1.0000000000000009,
+        "offset_curvature_rmse_per_m": 1.244808502013113e-15,
+        "source_data_replay_not_simulation": true
+      },
+      "prediction": null,
+      "cloth_simulated": false
+    },
+    {
+      "status": "REAL_MEASURED_TRAJECTORY_AUDIT_ONLY",
+      "material_identity": "GAUGE / textile bending / satin",
+      "source_revision": "033bbe0ecc5283128cae590c447875066847f298",
+      "metadata_sha256": "05821bc1321455b2799759ab2dce54756c956c2c916a87a4414cf8986073fea5",
+      "trajectory": {
+        "trial": 3,
+        "trajectory_sha256": "2dda28b6248b5f9ba3ec83cea52eb914bff93b9c2edd17d62f576b55759ace71",
+        "bytes": 520767,
+        "frames": 422,
+        "fps": 30,
+        "duration_between_samples_s": 14.033333333333333,
+        "marker_key_order": [
+          "marker-07",
+          "marker-08",
+          "marker-06",
+          "marker-09",
+          "marker-05",
+          "marker-10",
+          "marker-04",
+          "marker-11",
+          "marker-03",
+          "marker-12",
+          "marker-02",
+          "marker-13",
+          "marker-01",
+          "marker-14"
+        ],
+        "max_initial_xy_mismatch_mm": 12.694875542144572,
+        "min_initial_assignment_margin_mm": 34.17316382981994,
+        "expected_source_markers": 14,
+        "all_finite": true,
+        "initial_marker_chord_ratios": [
+          [
+            0.99629516,
+            1.00385973,
+            1.01785353,
+            1.00749939,
+            0.97048105,
+            1.02852111
+          ],
+          [
+            1.02962047,
+            0.97239927,
+            1.00617697,
+            1.00491048,
+            1.05635775,
+            0.96432886
+          ]
+        ],
+        "observed_chord_length_ratio_minmax": [
+          0.5383842463519499,
+          1.0564117353137836
+        ],
+        "initial_rod_separation_mm": 404.65354642592405,
+        "final_rod_separation_mm": 123.39732508486205,
+        "min_rod_separation_mm": 105.8095955305071,
+        "fixed_rod_max_travel_mm": 0.28589860846281173,
+        "moving_rod_max_travel_mm": 432.17197228571644,
+        "max_marker_speed_mps": 0.27922037289974594,
+        "initial_midpoint_down_from_endpoint_mean_mm": [
+          11.193374000000034,
+          5.081649500000007
+        ],
+        "max_midpoint_down_from_endpoint_mean_mm": 107.76560999999995,
+        "last_midpoint_down_from_endpoint_mean_mm": [
+          85.114929,
+          82.54170149999999
+        ],
+        "peak_three_point_curvature_per_m": 43.700271399115564,
+        "p95_three_point_curvature_per_m": 40.783096841676375,
+        "metadata_density_mass_closure": true,
+        "whole_surface_contact_gate": "not observable from sparse measured markers"
+      },
+      "metric_controls": {
+        "self_metric_zero": true,
+        "offset_control_mm": 1,
+        "offset_marker_rmse_mm": 1.000000000000001,
+        "offset_vertical_rmse_mm": 1.000000000000001,
+        "offset_curvature_rmse_per_m": 9.667829740858294e-17,
+        "source_data_replay_not_simulation": true
+      },
+      "prediction": null,
+      "cloth_simulated": false
+    }
+  ],
+  "corresponding_video_trial1": {
+    "sha256": "bc5960f3f28303d242b2770fbe9279a432ca5bea49a6c8df2096c8c2a1b7f9a7",
+    "data_sha_verified_in_memory": true,
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "video_frames": 458,
+    "avg_frame_rate": "234496/7807",
+    "duration_s": 15.248047,
+    "matching_mocap_frames": 385,
+    "mocap_fps": 30,
+    "mocap_duration_between_samples_s": 12.8,
+    "video_timeline_alignment": "not derived",
+    "visual_decode": "pipe decode failed; seekable in-memory decode timed out after 15s, no verified frame view"
+  },
+  "execution": "Actual full metadata and three time series read over HTTPS as bounded data, SHA verified/recorded, evaluated in memory. No raw files copied. Initial bulk fetch timed out; second completed. Final script pins newly observed SHA for records 2 and 3. The other 17 trials remain untouched.",
+  "full_material_or_animation_pass": false
+}
