@@ -470,7 +470,7 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
     l_wrist = bind[names.index("left_hand")]
     r_wrist = bind[names.index("right_hand")]
 
-    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True, source_mask=None, face_mask=None):
+    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True, source_mask=None, face_mask=None, fit_sleeve=False):
         admitted_skin = skin if source_mask is None else source_mask
         extracted = _extract_shell(positions, indices, admitted_skin, pred, offset, skin_index, skin_weight, normals, face_mask=face_mask)
         if extracted is None:
@@ -480,6 +480,8 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
             cloth = _apply_folds(cloth, drape)
         layer = _layer(name, cloth, idx, si, sw, mat, color_key, fabric)
         layer["sources"] = np.asarray(sources, dtype=np.int32)
+        if fit_sleeve:
+            layer["fit_business_sleeve"] = True
         layers.append(layer)
 
     hip_y = float(hips[1])
@@ -493,7 +495,7 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y
         neck_top = 1.505 if preset in {"hoodie_joggers", "overcoat", "trench_coat"} else 1.488
         if preset == "business_suit":
-            add_shell("top", None, face_mask=business_top_faces(asset, sleeve))
+            add_shell("top", None, face_mask=business_top_faces(asset, sleeve), fit_sleeve=True)
         elif preset != "trousers":
             add_shell(
                 "top",

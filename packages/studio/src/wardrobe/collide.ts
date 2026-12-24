@@ -1,5 +1,6 @@
 import { recomputeNormals } from '../gnm/lbs';
 import type { GarmentLayer } from './build';
+import { raisedUpperArmMobility, relaxSleeveStrain } from './sleeveStrain';
 
 export const BODY_CLEARANCE = 0.008;
 export const LAYER_CLEARANCE = 0.006;
@@ -753,6 +754,45 @@ export interface PosedLayer {
   posed: Float32Array;
 }
 
+function fitBusinessSleeve(
+  layer: GarmentLayer, reference: Float32Array, baseline: Float32Array, body: Float32Array, normals: Float32Array,
+  surface: SurfaceHash, joints: Float32Array | undefined, jointNames: string[] | undefined, innerLayers: PosedLayer[],
+): Float32Array {
+  const mobility = raisedUpperArmMobility(layer.skinIndex, layer.skinWeight, joints, jointNames);
+  if (!layer.sources || !mobility.some(v=>v>0)) return baseline;
+  const sources = layer.sources;
+  const required = new Float64Array(sources.length).fill(BODY_CLEARANCE);
+  const ownIndex = new Map<number,number>(Array.from(sources, (source,i)=>[source,i] as [number,number]));
+  type Point = [number,number,number];
+  const sourceGap = (point: Point, source: number): number =>
+    (point[0]-body[3*source])*normals[3*source] +
+    (point[1]-body[3*source+1])*normals[3*source+1] +
+    (point[2]-body[3*source+2])*normals[3*source+2];
+  for (const inner of innerLayers) {
+    const innerSources = inner.layer.sources;
+    if (!innerSources || 3*innerSources.length!==inner.posed.length) return baseline;
+    for (let i=0;i<innerSources.length;i+=1) {
+      const source=innerSources[i], own=ownIndex.get(source);
+      if (own===undefined) continue;
+      const gap=sourceGap([inner.posed[3*i],inner.posed[3*i+1],inner.posed[3*i+2]],source);
+      required[own]=Math.max(required[own],gap+SHELL_LAYER_CLEARANCE);
+    }
+  }
+  const signed = (point: Point): number => {
+    const hit=surface.nearest(point[0],point[1],point[2],SEARCH_RADIUS);
+    if (!hit) return BODY_CLEARANCE;
+    const i=hit.index*3;
+    return (point[0]-surface.points[i])*surface.normals[i] +
+      (point[1]-surface.points[i+1])*surface.normals[i+1] +
+      (point[2]-surface.points[i+2])*surface.normals[i+2];
+  };
+  const sampleOk=(before: Point,after: Point): boolean =>
+    signed(after)>=Math.min(BODY_CLEARANCE,signed(before))-1e-5;
+  const vertexOk=(i: number,before: Point,after: Point): boolean =>
+    after[1]>=0.012-1e-5 && sourceGap(after,sources[i])>=required[i]-1e-5 && sampleOk(before,after);
+  return relaxSleeveStrain(reference, baseline, layer.indices, mobility, vertexOk, sampleOk);
+}
+
 export function resolveGarmentCollisions(
   body: Float32Array,
   normals: Float32Array,
@@ -900,6 +940,11 @@ export function resolveGarmentCollisions(
         posed = fitJewelry(posed, entry.item.layer.indices, surface, BODY_CLEARANCE, 0.05);
         posed = clearFootwearFloor(posed, entry.item.layer.indices, surface, BODY_CLEARANCE);
       }
+    }
+    if (shell && entry.item.layer.fitBusinessSleeve) {
+      const innerLayers = colliders.filter(c=>c.rank<entry.rank! && staysUnderOuter(c.name))
+        .map(c=>resolved.find(item=>item.layer.name===c.name)).filter((item): item is PosedLayer=>item!==undefined);
+      posed = fitBusinessSleeve(entry.item.layer, entry.item.posed, posed, body, normals, surface, joints, jointNames, innerLayers);
     }
     resolved[entry.index] = { layer: entry.item.layer, posed };
     colliders.push({ rank: entry.rank, name: entry.item.layer.name, posed });

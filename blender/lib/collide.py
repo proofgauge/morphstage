@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 from .lbs import recompute_normals
+from .sleeve_strain import raised_upper_arm_mobility, relax_sleeve_strain
 
 BODY_CLEARANCE = 0.008
 LAYER_CLEARANCE = 0.006
@@ -832,6 +833,45 @@ def body_surface(body: np.ndarray, normals: np.ndarray, skin: np.ndarray | None 
     return SurfaceHash(body[mask], normals[mask])
 
 
+def _fit_business_sleeve(layer, baseline, body, normals, surface, joints, joint_names, inner_layers):
+    """Constrain local strain without undoing the old body/layer projection."""
+    mobility = raised_upper_arm_mobility(layer["skin_index"], layer["skin_weight"], joints, joint_names)
+    if not np.any(mobility > 0):
+        return baseline
+    sources = np.asarray(layer["sources"], dtype=np.int32)
+    required = np.full(len(sources), BODY_CLEARANCE, dtype=np.float64)
+    own_index = {int(source): i for i, source in enumerate(sources)}
+    for inner in inner_layers:
+        inner_sources = inner.get("sources")
+        # The pre-existing nearest non-shell contact lacks a common-source
+        # constraint here. Don't relax through such a lower layer.
+        if inner_sources is None or len(inner_sources) != len(inner["posed"]):
+            return baseline
+        for source, gap in zip(inner_sources, source_gaps(inner["posed"], body, normals, inner_sources)):
+            i = own_index.get(int(source))
+            if i is not None:
+                required[i] = max(required[i], float(gap) + SHELL_LAYER_CLEARANCE)
+
+    def signed(point):
+        hit = surface.nearest(point, SEARCH_RADIUS)
+        return BODY_CLEARANCE if hit is None else _signed(point, surface, hit[0])
+
+    def sample_ok(before, after):
+        # Shells can already have an imperfect nearest-surface sample despite
+        # a valid source gap. Never create or worsen such a local deficiency.
+        return signed(after) >= min(BODY_CLEARANCE, signed(before)) - 1e-5
+
+    def vertex_ok(i, before, after):
+        source = sources[i]
+        return (
+            after[1] >= 0.012 - 1e-5
+            and float(np.dot(after - body[source], normals[source])) >= required[i] - 1e-5
+            and sample_ok(before, after)
+        )
+
+    return relax_sleeve_strain(layer["posed"], baseline, layer["indices"], mobility, vertex_ok, sample_ok)
+
+
 def resolve_garment_collisions(
     body: np.ndarray,
     normals: np.ndarray,
@@ -987,6 +1027,12 @@ def resolve_garment_collisions(
             else:
                 posed = fit_jewelry(posed, indices, surface, BODY_CLEARANCE, 0.05)
                 posed = _clear_footwear_floor(posed, indices, surface, BODY_CLEARANCE)
+        if shell and layer.get("fit_business_sleeve"):
+            inner_layers = [
+                next(item for item in resolved if str(item.get("name", "")) == name)
+                for lower_rank, name, _points in colliders if lower_rank < rank and stays_under_outer(name)
+            ]
+            posed = _fit_business_sleeve(layer, posed, body, normals, surface, joints, joint_names, inner_layers)
         resolved[index] = {**layer, "posed": posed}
         colliders.append((rank, str(layer.get("name", "")), posed))
     _align_apron_hem(resolved)

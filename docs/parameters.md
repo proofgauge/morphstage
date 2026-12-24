@@ -82,6 +82,21 @@ sleeve construction, constant sleeve arc length/width after LBS and collision,
 or a correctly simulated shoulder/cloth seam. Other outfit generators and the
 existing collision clearance rules are unchanged.
 
+The business top has a bounded, stateless post-collision fit for raised upper
+arms. It references the actual pre-collision posed edges (not a bind-pose
+length or a prescribed shoulder ratio), anchors the torso/forearm/cuff, and
+uses a smooth elevation activation above 90 degrees. A maximum 2 mm step and
+20 mm total local displacement are numerical experiment limits, not human
+anatomical constraints. A proposal must keep the existing source-body and
+shared-inner-shell clearances; changed triangle centers and edge midpoints
+must not worsen the old nearest-body contact sample, and nondegenerate
+triangles must not flip or lose over half their area. Unresolved proposals
+fall back to the previous projected geometry. This neither guarantees a
+successful relief at every pose nor corrects LBS artifacts or simulates a
+continuous fabric. The real-GNM diagnostic explicitly rejects an unchanged
+fallback when testing the raised-arm improvement and preserves its previous
+source-correspondence and body/layer acceptance gates.
+
 Accessories include `staff` (classical wood staff) and `cane` (modern cane). Both plant on the ground and follow the chosen hand.
 
 ## character.skin

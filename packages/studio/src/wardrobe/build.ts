@@ -45,6 +45,7 @@ export interface GarmentLayer {
   skinIndex: Uint16Array;
   skinWeight: Float32Array;
   sources?: Int32Array;
+  fitBusinessSleeve?: boolean;
   colorKey: 'primary' | 'secondary' | 'trim' | 'accessory' | 'leather';
   material: 'fabric' | 'metal' | 'leather';
 }
@@ -534,7 +535,8 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     }
   } else {
     if (wardrobe.preset === 'business_suit') {
-      add(shell(() => false, asset.masks.skin, businessTopFaces(asset, wardrobe.sleeve_length)), 'top');
+      const top = shell(() => false, asset.masks.skin, businessTopFaces(asset, wardrobe.sleeve_length));
+      if (top) add({ ...top, fitBusinessSleeve: true }, 'top');
     } else {
       const sleeveY = 1.05 + (1 - wardrobe.sleeve_length) * 0.28;
       add(
