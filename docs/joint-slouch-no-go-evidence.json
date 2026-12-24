@@ -1,0 +1,280 @@
+{
+  "schema": "morphstage.joint-slouch-experiment.v1",
+  "decision": "NO_GO",
+  "source_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "source_revision": "69a73d4e70c0daacdb2af9e71cc8e52260868781",
+  "body_base": "4247348a6b75b20fe10e52db011480db7a439387",
+  "cloth_base": "fd3324cd98b9078ffd7adaf19b2f8330a59366bd",
+  "official_endpoint": {
+    "other_19_joint_chunks_exact": true,
+    "mesh_slouch_chunk_exact": true,
+    "old_slouch_zero": true,
+    "official_bind_exact": true,
+    "moved_joint_count": 12,
+    "max_displacement_mm": 157.88136291503906,
+    "joints": [
+      "spine_2",
+      "spine_3",
+      "neck",
+      "head",
+      "left_eye",
+      "right_eye",
+      "right_shoulder",
+      "right_arm",
+      "right_elbow",
+      "left_shoulder",
+      "left_arm",
+      "left_elbow"
+    ],
+    "new_delta_sha256": "cabade7dd032b274d27f9c2c7b64a309e2076f44b05f3f7f8a470f2c3403de58",
+    "old_delta_sha256": "ef115a0e0c15cdc41958ca46b5b14b456115f4baec5e3ca68599d2a8f435e3b8",
+    "mesh_delta_sha256": "462bfd6dc6d806a10188a6d253430861c499fd340334bccfe7762bddd892b1a5"
+  },
+  "cloth": [
+    {
+      "profile": "athletic",
+      "slouch": 0.04,
+      "outfit": "sport_set",
+      "clip": "walk",
+      "gates_legacy": [
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        },
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        }
+      ],
+      "source_topology_exact": true,
+      "layer_sizes": [
+        [
+          "top",
+          4121,
+          4121
+        ],
+        [
+          "bottom",
+          1773,
+          1773
+        ]
+      ],
+      "body_max_move_mm": 0.48364734649658203,
+      "seconds": 12.131936509998923
+    },
+    {
+      "profile": "athletic",
+      "slouch": 0.04,
+      "outfit": "sport_set",
+      "clip": "pray_orans",
+      "gates_legacy": [
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        },
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        }
+      ],
+      "source_topology_exact": true,
+      "layer_sizes": [
+        [
+          "top",
+          4121,
+          4121
+        ],
+        [
+          "bottom",
+          1773,
+          1773
+        ]
+      ],
+      "body_max_move_mm": 1.450528621673584,
+      "seconds": 14.782832475999385
+    },
+    {
+      "profile": "tall_feminine",
+      "slouch": 0.04,
+      "outfit": "sport_set",
+      "clip": "pray_orans",
+      "gates_legacy": [
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        },
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        }
+      ],
+      "source_topology_exact": true,
+      "layer_sizes": [
+        [
+          "top",
+          4121,
+          4121
+        ],
+        [
+          "bottom",
+          1773,
+          1773
+        ]
+      ],
+      "body_max_move_mm": 1.45064115524292,
+      "seconds": 33.32017437800096
+    },
+    {
+      "profile": "short_heavy",
+      "slouch": 0.04,
+      "outfit": "sport_set",
+      "clip": "walk",
+      "gates_legacy": [
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        },
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        }
+      ],
+      "source_topology_exact": true,
+      "layer_sizes": [
+        [
+          "top",
+          4121,
+          4121
+        ],
+        [
+          "bottom",
+          1773,
+          1773
+        ]
+      ],
+      "body_max_move_mm": 0.48358863592147827,
+      "seconds": 15.350642244000483
+    },
+    {
+      "profile": "athletic",
+      "slouch": 0.5,
+      "outfit": "sport_set",
+      "clip": "walk",
+      "gates_legacy": [
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        },
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        }
+      ],
+      "source_topology_exact": true,
+      "layer_sizes": [
+        [
+          "top",
+          4121,
+          4121
+        ],
+        [
+          "bottom",
+          1773,
+          1773
+        ]
+      ],
+      "body_max_move_mm": 6.0440897941589355,
+      "seconds": 30.055992568000875
+    },
+    {
+      "profile": "athletic",
+      "slouch": 1,
+      "outfit": "sport_set",
+      "clip": "walk",
+      "gates_legacy": [
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        },
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        }
+      ],
+      "source_topology_exact": true,
+      "layer_sizes": [
+        [
+          "top",
+          4121,
+          4121
+        ],
+        [
+          "bottom",
+          1773,
+          1773
+        ]
+      ],
+      "body_max_move_mm": 12.08815860748291,
+      "seconds": 37.92608129200016
+    },
+    {
+      "profile": "default",
+      "slouch": 0.04,
+      "outfit": "overcoat",
+      "clip": "run",
+      "gates_legacy": [
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        },
+        {
+          "_assert_outside_body": "PASS",
+          "_assert_layers": "PASS"
+        }
+      ],
+      "source_topology_exact": true,
+      "layer_sizes": [
+        [
+          "top",
+          12972,
+          12972
+        ],
+        [
+          "bottom",
+          8378,
+          8378
+        ],
+        [
+          "lapel",
+          265,
+          265
+        ],
+        [
+          "coat_body",
+          8246,
+          8246
+        ]
+      ],
+      "body_max_move_mm": 0.43838128447532654,
+      "seconds": 106.55497158599974
+    }
+  ],
+  "py_ts_parity": [
+    "BIND_PARITY neutral 0 true 12f50558fa9384aeb5b4e45c2506f818b0e493a6e3683920bb6ee6c512628674",
+    "BIND_PARITY neutral 0.04 true c71caba490b26a138b6b812eb026af661a32cce5d9d9c99c05958178537c8e17",
+    "BIND_PARITY athletic 0.04 true ce74ad3457de67f724eafb23de759b0920cb029219f0fa92a5269ddf80df79c2",
+    "BIND_PARITY tall_feminine 0.04 true 9b0a04788720ce0b9bbaf1164bdaa0cd5103ff95e33b6fb059b4ee0c6631b971",
+    "BIND_PARITY athletic 0.5 true ce04ef0118fb39195a2e20ac82251b568a472682a4bef078ba3a991911e44104",
+    "BIND_PARITY tall_feminine 1 true a5fc80c97ebd7f046c066cc864211328f6940f0b559c2c9eef145ed112b826dd",
+    "BIND_PARITY short_heavy 0.5 true db8d1a4467fe644f209ccf622b01ac7aa3460cd9dbd23187d2bff4682b6f94f2",
+    "MARKER_REJECT old-zero",
+    "MARKER_REJECT unknown",
+    "MARKER_REJECT missing",
+    "LEGACY_UNMARKED_OK"
+  ],
+  "python_contract": [
+    "PY_COMPILE 7",
+    "PY_CONTRACT test_full_endpoint_is_existing_float32_mesh_math PASS",
+    "PY_CONTRACT test_marker_is_opt_in_and_requires_the_correct_endpoint PASS"
+  ]
+}

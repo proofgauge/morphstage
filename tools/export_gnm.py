@@ -24,6 +24,9 @@ else:
     from gnm_license import LICENSE_NAME, license_metadata, select_export_license
 
 ROOT = Path(__file__).resolve().parents[1]
+# The authored slouch endpoint is shared with runtime validation.
+sys.path.insert(0, str(ROOT / "blender"))
+from lib.joint_morph_contract import JOINT_SLOUCH_CONVENTION, JOINT_SLOUCH_FIELD, slouch_endpoint
 OUT_DIR = ROOT / "assets" / "gnm"
 STUDIO_DIR = ROOT / "packages" / "studio" / "public" / "gnm"
 DEFAULT_WEIGHTS = Path.home() / ".cache" / "gnm" / "models" / "v4_0" / "gnm_body.npz"
@@ -673,6 +676,10 @@ def export(
         end_joints = np.asarray(model.joint_positions_bind_pose(ident), dtype=np.float32)
         if end_joints.shape != joint_basis.shape or not np.isfinite(end_joints).all():
             raise ValueError(f"Invalid official bind joint endpoint for {name}")
+        if name == "posture_slouch":
+            # This one authored geometric skeletal endpoint must move the
+            # same bind pivots as the full mesh endpoint, before blending.
+            end_joints = slouch_endpoint(end_joints)
         joint_morph_deltas[name] = (end_joints - joint_basis).astype(np.float32)
         posed = _eval(model, identity=ident, expression=expr)
         state = dict(zero)
@@ -685,17 +692,8 @@ def export(
         if name == "age":
             posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), anatomy, 0.15, 0.45, 1.0)
         if name == "posture_slouch":
-            # Geometric thoracic flexion so the slider remains visible even before pose.
-            pitched = posed.copy()
-            pivot_y = 1.05
-            ang = 0.28
-            cy, sy = np.cos(ang), np.sin(ang)
-            mask = pitched[:, 1] > pivot_y
-            y = pitched[mask, 1] - pivot_y
-            z = pitched[mask, 2]
-            pitched[mask, 1] = pivot_y + y * cy - z * sy
-            pitched[mask, 2] = y * sy + z * cy
-            posed = pitched
+            # Same geometric thoracic flexion as the original mesh endpoint.
+            posed = slouch_endpoint(posed)
         morph_deltas[name] = (posed - basis).astype(np.float32)
         mag = float(np.linalg.norm(morph_deltas[name], axis=1).sum())
         print(f"morph {name}: magnitude {mag:.3f}")
@@ -766,6 +764,7 @@ def export(
         "jointNames": [str(n) for n in model.joint_names],
         "morphs": MORPH_NAMES,
         "jointMorphs": MORPH_NAMES,
+        JOINT_SLOUCH_FIELD: JOINT_SLOUCH_CONVENTION,
         "correctives": POSE_CORRECTIVES,
         "anatomy": ANATOMY_CHANNELS,
         "chunks": chunks,

@@ -6,6 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .joint_morph_contract import validate_joint_slouch
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 GNM_DIR = REPO_ROOT / "assets" / "gnm"
 
@@ -112,6 +114,7 @@ def load_gnm_asset(directory: Path | None = None) -> dict:
                 raise ValueError(f"Invalid GNM names: {group}")
         morphs = {name: check(f"morph_{name}", "float32", (vertices, 3)) for name in manifest["morphs"]}
         joint_morphs = _read_joint_morphs(manifest, chunks, joints, check)
+        validate_joint_slouch(manifest, joint_bind, joint_morphs)
         correctives = {name: check(f"corr_{name}", "float32", (vertices, 3)) for name in manifest["correctives"]}
         anatomy = {name: check(f"anat_{name}", "float32", (vertices,)) for name in manifest["anatomy"]}
         masks = {

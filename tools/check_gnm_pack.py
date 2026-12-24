@@ -197,6 +197,11 @@ def check_pack(
             required.update({prefix + name: ("float32", shape) for name in expected_groups[group]})
         for mask in ("skin", "eye", "cornea", "teeth", "tongue", "iris", "head"):
             required["mask_" + mask] = ("uint8", [vertices])
+        # Optional authored slouch convention requires the full joint table.
+        # Numeric endpoint validation is performed by both runtime loaders.
+        if "jointMorphSlouch" in manifest:
+            if manifest["jointMorphSlouch"] != "mesh-full-endpoint-v1" or "jointMorphs" not in manifest:
+                errors.append(f"{directory}: Invalid or unsupported joint slouch endpoint convention")
         if "jointMorphs" in manifest:
             if manifest["jointMorphs"] != list(expected_groups["morphs"]):
                 errors.append(f"{directory}: jointMorphs must match the fixed morph names/order")

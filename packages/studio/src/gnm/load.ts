@@ -13,6 +13,7 @@ export interface GnmManifest {
   jointNames: string[];
   morphs: string[];
   jointMorphs?: string[];
+  jointMorphSlouch?: string;
   correctives: string[];
   anatomy: string[];
   chunks: Record<string, ChunkSpec>;
@@ -153,6 +154,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
   const morphs: Record<string, Float32Array> = {};
   for (const name of manifest.morphs) morphs[name] = f32(body, manifest.chunks[`morph_${name}`], [v, 3]);
   const jointMorphs = readJointMorphs(manifest, body, j);
+  validateJointSlouch(manifest, jointBind, jointMorphs);
   const correctives: Record<string, Float32Array> = {};
   for (const name of manifest.correctives) correctives[name] = f32(body, manifest.chunks[`corr_${name}`], [v, 3]);
   const anatomy: Record<string, Float32Array> = {};
@@ -210,6 +212,38 @@ export function readJointMorphs(manifest: Pick<GnmManifest, 'morphs' | 'chunks' 
   const result: Record<string, Float32Array> = {};
   for (const name of names) result[name] = f32(body, manifest.chunks[`joint_morph_${name}`], [joints, 3]);
   return result;
+}
+
+/** Marked packs must contain the authored full endpoint, never a second
+ * runtime rotation. Unmarked legacy packs keep their exact joint data. */
+export function validateJointSlouch(
+  manifest: Pick<GnmManifest, 'jointMorphSlouch'>,
+  jointBind: Float32Array,
+  jointMorphs: Record<string, Float32Array>,
+): void {
+  if (!Object.prototype.hasOwnProperty.call(manifest, 'jointMorphSlouch')) return;
+  const delta = jointMorphs.posture_slouch;
+  if (manifest.jointMorphSlouch !== 'mesh-full-endpoint-v1'
+      || !delta || delta.length !== jointBind.length || jointBind.length % 3) {
+    throw new Error('Invalid or unsupported joint slouch endpoint convention.');
+  }
+  const pivot = 1.05, pivot32 = Math.fround(pivot);
+  const cy = Math.cos(.28), sy = Math.sin(.28);
+  for (let i = 0; i < jointBind.length; i += 3) {
+    const y0 = jointBind[i + 1], z0 = jointBind[i + 2];
+    let ey = 0, ez = 0;
+    if (y0 > pivot32) {
+      // Mirror the source float32 subtraction and float64 endpoint math.
+      const y = Math.fround(y0 - pivot32);
+      ey = Math.fround(Math.fround(pivot + y*cy - z0*sy) - y0);
+      ez = Math.fround(Math.fround(y*sy + z0*cy) - z0);
+    }
+    if (!(Math.abs(delta[i]) <= 2e-7)
+        || !(Math.abs(delta[i + 1] - ey) <= 2e-7)
+        || !(Math.abs(delta[i + 2] - ez) <= 2e-7)) {
+      throw new Error('Joint slouch endpoint does not match the authored mesh endpoint.');
+    }
+  }
 }
 
 const BIPOLAR_MORPHS = new Set([
