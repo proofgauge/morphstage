@@ -20,8 +20,10 @@ import numpy as np
 
 if __package__:
     from .gnm_license import LICENSE_NAME, license_metadata, select_export_license
+    from .gnm_face_controls import FACE_CONTROL_NAMES, face_control_coefficients
 else:
     from gnm_license import LICENSE_NAME, license_metadata, select_export_license
+    from gnm_face_controls import FACE_CONTROL_NAMES, face_control_coefficients
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "gnm"
@@ -425,34 +427,28 @@ def morph_identity(model, morph: str, amount: float) -> tuple[np.ndarray, np.nda
         ident[idx["body_015"]] = (t - 0.5) * 1.1
     elif morph == "posture_slouch":
         pass
-    elif morph == "face_depth":
-        # GNM face identity: overall midface projection. Amount 1 is the deep end of the exported delta.
-        ident[idx["face_000"]] = 11.0
-        ident[idx["face_003"]] = 7.0
-        ident[idx["face_004"]] = 6.0
-        ident[idx["face_009"]] = 5.0
-    elif morph == "brow_depth":
-        ident[idx["face_004"]] = 10.0
-        ident[idx["face_009"]] = 8.0
-        ident[idx["face_001"]] = -6.0
-        ident[idx["face_005"]] = 4.0
-    elif morph == "nose_projection":
-        ident[idx["face_000"]] = 12.0
-        ident[idx["face_003"]] = 8.0
-        ident[idx["face_007"]] = -7.0
-    elif morph == "cheek_prominence":
-        ident[idx["face_010"]] = 11.0
-        ident[idx["face_015"]] = 7.0
-        ident[idx["face_004"]] = 5.0
-    elif morph == "jaw_sharpness":
-        ident[idx["face_002"]] = 9.0
-        ident[idx["face_006"]] = -7.0
-        ident[idx["face_017"]] = -6.0
+    elif morph in FACE_CONTROL_NAMES:
+        # Official residual identity modes calibrated together so simultaneous
+        # signed face controls remain in the reserved PCA coefficient budget.
+        for i, coefficient in enumerate(face_control_coefficients(morph, t)):
+            ident[idx[f"face_{i:03d}"]] = coefficient
     return ident, expr
 
 
-def apply_proportion_warp(positions: np.ndarray, morphs: dict[str, float], joints: dict[str, np.ndarray]) -> np.ndarray:
-    """Visible skeletal width / facial landmark warps on top of GNM evaluation."""
+def apply_proportion_warp(
+    positions: np.ndarray, morphs: dict[str, float], joints: dict[str, np.ndarray],
+    *, head_mask: np.ndarray | None = None,
+) -> np.ndarray:
+    """Retain body proportions without imposing hard facial masks on GNM's head.
+
+    Export passes the immutable official source head mask. Older standalone
+    calls without that mask retain their original behavior. The historical
+    non-head coordinate warps are intentionally unchanged in this face-only
+    correction; they require separate body-proportion validation.
+    """
+    protected_head = np.zeros(len(positions), dtype=bool) if head_mask is None else np.asarray(head_mask, dtype=bool)
+    if protected_head.shape != (len(positions),):
+        raise ValueError("The official head mask must match the source vertex count")
     out = positions.copy()
     shoulder = (morphs.get("shoulder", 0.5) - 0.5) * 2.0
     hip = (morphs.get("hip", 0.5) - 0.5) * 2.0
@@ -466,15 +462,17 @@ def apply_proportion_warp(positions: np.ndarray, morphs: dict[str, float], joint
     # Pelvis breadth
     hip_band = _smoothstep(0.82, 0.90, y) * (1.0 - _smoothstep(1.00, 1.08, y))
     out[:, 0] += x * hip * 0.09 * hip_band
-    # Gender: narrower waist / wider pelvis when feminine; broader jaw when masculine
+    # Gender: narrower waist / wider pelvis when feminine
     waist = _smoothstep(1.00, 1.08, y) * (1.0 - _smoothstep(1.18, 1.26, y))
     out[:, 0] *= 1.0 - gender * 0.045 * waist
     out[:, 0] += x * gender * 0.035 * hip_band
-    jaw = (y > 1.46) & (y < 1.54) & (out[:, 2] > 0.02)
+    # Preserve the historical non-head path, but never classify protected
+    # face, eyeball, teeth or tongue vertices by a moving world-coordinate box.
+    jaw = (y > 1.46) & (y < 1.54) & (out[:, 2] > 0.02) & ~protected_head
     out[jaw, 0] *= 1.0 - gender * 0.06
-    brow = (y > 1.60) & (y < 1.66) & (out[:, 2] > 0.06)
+    brow = (y > 1.60) & (y < 1.66) & (out[:, 2] > 0.06) & ~protected_head
     out[brow, 2] += (0.5 - morphs.get("gender", 0.5)) * 0.006
-    # Age softens the jaw slightly and adds a mild midface drop
+    # Keep the legacy non-head compatibility term only; the actual face uses GNM PCA.
     out[jaw, 1] -= age * 0.006
     # Torso sliders are bipolar around the classical mean and stay smooth on both sexes.
     chest = (morphs.get("chest_volume", 0.5) - 0.5) * 2.0
@@ -688,7 +686,8 @@ def export(
     # Basis mesh: unidirectional morphs at 0, torso sliders at the classical mean.
     raw_neutral = _eval(model, identity=np.zeros(model.identity_dim, np.float32), expression=base_expr)
     joint_map = {str(n): np.asarray(model.template_joint_positions[i], dtype=np.float32) for i, n in enumerate(model.joint_names)}
-    basis = apply_proportion_warp(raw_neutral, zero, joint_map)
+    official_head = _group(model, "head")
+    basis = apply_proportion_warp(raw_neutral, zero, joint_map, head_mask=official_head)
     normals = _compute_normals(basis, triangles)
     anatomy = classify_anatomy(model, basis, normals)
     body_relief = body_relief_channels(basis, normals, _group(model, "skin"), anatomy)
@@ -699,7 +698,7 @@ def export(
         posed = _eval(model, identity=ident, expression=expr)
         state = dict(zero)
         state[name] = 1.0
-        posed = apply_proportion_warp(posed, state, joint_map)
+        posed = apply_proportion_warp(posed, state, joint_map, head_mask=official_head)
         if name == "muscle":
             posed = posed + landmark_relief(posed, _compute_normals(posed, triangles), body_relief, 1.0, 0.0, 0.0)
         if name == "weight":
@@ -751,7 +750,7 @@ def export(
     arrays["mask_teeth"] = (_group(model, "teeth") | _group(model, "gums")).astype(np.uint8)
     arrays["mask_tongue"] = _group(model, "tongue").astype(np.uint8)
     arrays["mask_iris"] = _group(model, "irises").astype(np.uint8)
-    arrays["mask_head"] = _group(model, "head").astype(np.uint8)
+    arrays["mask_head"] = official_head.astype(np.uint8)
     # Optional extension at the end preserves every prior chunk offset.
     # The official pupil group is a strict subset of the official iris.
     arrays["mask_pupil"] = _group(model, "pupils").astype(np.uint8)

@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .materials import srgb_linear  # Backward-compatible shared color helper.
+
 
 def eye_material_indices(indices: np.ndarray, iris: np.ndarray, pupil: np.ndarray | None = None) -> np.ndarray:
     """One original triangle, one material: sclera 0, iris 1, pupil 2.
@@ -27,7 +29,3 @@ def eye_material_indices(indices: np.ndarray, iris: np.ndarray, pupil: np.ndarra
         labels[np.count_nonzero(pupil[tri],axis=1)>=2] = 2
     return labels
 
-
-def srgb_linear(color: tuple[float,float,float]) -> tuple[float,float,float]:
-    """Color controls are sRGB hex, Blender Principled inputs are scene-linear."""
-    return tuple(c/12.92 if c<=0.04045 else ((c+0.055)/1.055)**2.4 for c in color)
