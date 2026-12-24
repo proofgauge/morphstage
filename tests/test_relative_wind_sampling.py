@@ -47,3 +47,35 @@ def test_wind_formula_reference():
     strength=.4*(.65+gust)
     expected=np.array([math.sin(math.radians(40))*strength-.07, .08*.25*math.sin(t*2.4)*strength-.035, math.cos(math.radians(40))*strength-.42])
     np.testing.assert_allclose(wind_vector(wind,t,velocity), expected, atol=1e-6)
+
+
+def test_real_gnm_hem_relative_wind_same_time_after_seek(monkeypatch, capsys):
+    from lib import character, plant
+    from lib.scene import load_scene
+    scene = load_scene(ROOT / "presets" / "studio_turntable.json")
+    scene["character"]["outfit"] = "greek_chiton"
+    scene["character"]["id"] = "relative-wind-real-observation"
+    scene["character"]["wardrobe"] = {"modesty_mode":"youtube_safe","hem_length":.88}
+    scene["character"]["placement"] = {"x":0,"z":0,"yaw_deg":0}
+    scene["animation"].update({"clip":"walk","fps":24,"sequence":[],"pose_keys":[]})
+    scene["animation"].pop("motion_source", None)
+    scene["wind"] = {"strength":0,"gust":0,"turbulence":0,"direction_deg":0}
+    with monkeypatch.context() as patch:
+        patch.setattr(character,"_WIND_STATE",{})
+        patch.setattr(plant,"_STATE",{})
+        t = 98/120
+        character.evaluate_character(scene,.65)
+        sequential = character.evaluate_character(scene,t)
+        character.evaluate_character(scene,.5)
+        rewound = character.evaluate_character(scene,t)
+        manifest=sequential["asset"]["manifest"]
+        assert (manifest["vertexCount"],manifest["triangleCount"],manifest["jointCount"]) == (37105,74000,64)
+        assert manifest["sourceWeightsSha256"] == "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
+        assert {"chiton","chiton_fold","belt"}.issubset({layer["name"] for layer in sequential["layers"]})
+        assert np.linalg.norm(sequential["wind_force"]) > 0
+        np.testing.assert_array_equal(sequential["wind_force"], rewound["wind_force"])
+        difference = np.linalg.norm(sequential["wind_force"] - rewound["wind_force"])
+        with capsys.disabled():
+            print("MORPHSTAGE_RELATIVE_WIND_REAL same_time_force_difference=", float(difference), "force=", sequential["wind_force"].tolist())
+    # This only verifies the apparent force. Plant anchors, free-hem inertia,
+    # actual shape equality, and continuous contacts are not established.

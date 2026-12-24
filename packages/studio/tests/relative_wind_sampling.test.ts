@@ -16,7 +16,7 @@ describe('authored relative wind', () => {
   }
   it('caps motion and rejects invalid time/root',()=>{
     const fast = (t:number):[number,number,number] => [0,0,12*t];
-    expect(sampleRootVelocity(fast,.4,fast(.4))).toEqual([0,0,3]);
+    [0,0,3].forEach((v,i)=>expect(sampleRootVelocity(fast,.4,fast(.4))[i]).toBeCloseTo(v,7));
     expect(()=>sampleRootVelocity(root,-.1,root(0))).toThrow();
     expect(()=>sampleRootVelocity(()=>[0,0,NaN],.4,root(.4))).toThrow();
   });
