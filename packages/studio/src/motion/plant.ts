@@ -1,32 +1,26 @@
 const state = new Map<string, { time: number; support: string; side: 'left' | 'right'; anchor: [number, number, number] }>();
 
-function contact(points: Float32Array, left: boolean): { center: [number, number, number]; minY: number } {
+function contact(points: Float32Array, bind: Float32Array, left: boolean): { center: [number, number, number]; minY: number } | null {
+  // Select the same bind-space foot vertices as Blender. Never use the
+  // translated, rotated, or lifted pose to decide anatomical membership.
+  const belongs = (i: number): boolean => bind[i + 1] < 0.16 && (left ? bind[i] > 0.015 : bind[i] < -0.015);
   let minY = Infinity;
   for (let i = 0; i < points.length; i += 3) {
-    const x = points[i];
-    const y = points[i + 1];
-    if (y > 0.16) continue;
-    // GNM Body places the left-side joints on +X.
-    if (left ? x <= 0.015 : x >= -0.015) continue;
-    if (y < minY) minY = y;
+    if (belongs(i)) minY = Math.min(minY, points[i + 1]);
   }
+  if (!Number.isFinite(minY)) return null;
   let sx = 0;
   let sy = 0;
   let sz = 0;
   let n = 0;
   for (let i = 0; i < points.length; i += 3) {
-    const x = points[i];
-    const y = points[i + 1];
-    const z = points[i + 2];
-    if (y > 0.16 || y > minY + 0.016) continue;
-    if (left ? x <= 0.015 : x >= -0.015) continue;
-    sx += x;
-    sy += y;
-    sz += z;
+    if (!belongs(i) || points[i + 1] > minY + 0.016) continue;
+    sx += points[i];
+    sy += points[i + 1];
+    sz += points[i + 2];
     n += 1;
   }
-  const count = Math.max(n, 1);
-  return { center: [sx / count, sy / count, sz / count], minY: Number.isFinite(minY) ? minY : 0 };
+  return n ? { center: [sx / n, sy / n, sz / n], minY } : null;
 }
 
 export function plantLocomotion(
@@ -34,12 +28,20 @@ export function plantLocomotion(
   support: string,
   time: number,
   key = 'hero',
+  bind: Float32Array = body,
 ): [number, number, number] {
   if (support !== 'walk' && support !== 'run') return [0, 0, 0];
+  if (bind.length !== body.length) throw new RangeError('Stance bind and posed vertices must match');
   const period = support === 'run' ? 0.7 : 1.08;
   const phase = (Math.max(0, time) / period) % 1;
   const side: 'left' | 'right' = phase < 0.5 ? 'left' : 'right';
-  const planted = contact(body, side === 'left');
+  const planted = contact(body, bind, side === 'left');
+  if (!planted) {
+    // No candidate: do not invent a contact at the world origin, or reuse
+    // a stale anchor if the stance side becomes available again.
+    state.delete(key);
+    return [0, 0, 0];
+  }
   const prev = state.get(key);
   let anchor = planted.center;
   if (prev && time + 1e-6 >= prev.time && prev.support === support && prev.side === side) {
