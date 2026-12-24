@@ -876,11 +876,16 @@ def main() -> None:
                         help="Local official Body 4.0 NPZ; SHA-256 checked, no automatic download")
     parser.add_argument("--license-file", type=Path, default=None,
                         help="Exact LICENSE from the pinned official GNM source checkout")
-    parser.add_argument("--eye-pivots", action="store_true",
+    parser.add_argument("--eye-pivots", action="store_true", default=True,
                         help="Append only the two leaf eye bind endpoints per morph (candidate)")
     args = parser.parse_args()
     out = Path(args.out)
+    # Verification branch only: the unchanged CI invokes this CLI without a flag.
     export(out, args.weights, license_file=args.license_file, eye_pivots=args.eye_pivots)
+    eye_spec = json.loads((out / "body.json").read_text(encoding="utf-8"))["chunks"]["eyeBindDeltas"]
+    if eye_spec["shape"] != [len(MORPH_NAMES), 2, 3] or eye_spec["bytes"] != len(MORPH_NAMES)*24:
+        raise ValueError("Verification pack omitted the required ocular extension")
+    print("VERIFY-ONLY optional eye pivots present:", eye_spec["shape"], eye_spec["bytes"])
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", LICENSE_NAME):
         shutil.copy2(out / name, STUDIO_DIR / name)
