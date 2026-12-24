@@ -47,3 +47,44 @@ stay flagged and unchanged. This is not a method to repair middle faults.
 Reproduce: `tests/diagnose_native_root_transition.py` (Blender 4.3.2 CPU).
 This sample cannot certify full density, continuous swept radius, full
 head motion, real texture, perceived motion or artistic approval.
+
+## Measured native output: reduced failures; not ready
+
+The exact predecessor had 58/71 failing whole curves and 57/71 with a
+proximal event. Here “proximal” means the first two original spans. The
+previous localization established that all these events occurred within
+the first 1 mm, not throughout those spans. All variants were read from
+actual native Blender geometry after explicit dense POLY conversion;
+position/radius byte comparisons passed, and no trial moved the root.
+
+Actual event or limit | Previous dense | First internal knot fixed | First internal knot may move
+---|---:|---:|---:
+Failing whole paths / 71 | 58 | 23 | **20**
+Failing proximal paths / 71 | 57 | 20 | **17**
+Proximal negative centreline / ray | 7 / 6 | 0 / 0 | 0 / 0
+Proximal radius sample / old proxy | 107 / 100 | 21 / 49 | 18 / 43
+Whole negative centreline / ray | 20 / 12 | 13 / 6 | 13 / 6
+Whole radius sample / old proxy | 159 / 118 | 73 / 67 | 70 / 61
+Negative initial departure | 0 | 0 | 0
+Max first internal knot movement | 0 | 0 | 0.484 mm
+Maximum root-stage change from incoming dense path | — | 0.298 mm | 0.496 mm
+Maximum emergence angle among changed rows | — | 55.63° | 56.89°
+Final arc/original evaluated arc | 0.99553–1.00017 | 0.99553–1.00069 | 0.99553–1.00127
+
+For the first-knot-movable variant, 40 proximal paths gained a feasible
+transition; only 38 whole paths became clear because some have a separate
+middle defect. All remaining original knots were exactly retained. Across
+both variants, maximum additional local turn over the *original native
+baseline*, including the six predecessor repairs, was 11.252°; no original
+shape guard (arc, per-vertex added turn, aggregate turn) failed. The
+three nonproximal defect paths retain 13 negative samples, six ray crossings,
+52 radius failures and 18 proxy failures beyond 3 mm. They were deliberately
+not “fixed” with a root-specific modification. The 17 remaining proximal
+paths no longer have negative centres/rays after accepted modifications
+but the physical-radius and proxy gates still veto them.
+
+**Decision: HOLD.** Departure geometry explains much more of the initial
+failure count than pinning the first interior knot alone; keeping all original
+knots still produced a large improvement, and allowing just knot one won
+only three additional whole paths. No full 120k test, render, production
+integration or artistic pass. No missing hair hidden or threshold changed.
