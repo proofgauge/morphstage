@@ -96,6 +96,45 @@ structural alternative to investigate. Do not preserve point gap by
 weakening triangle/coverage thresholds, adjusting user shape/pose
 automatically, or adding a cosmetic edge to the overlapping shell.
 
+## Structural patch feasibility map (not a new garment)
+
+The actual 69 conflicting rest pairs were mapped back to the fixed neutral
+material graph. Minimum material-geodesic between the two triangle vertex
+sets (mm) L64.05–88.02, median81.05; R61.78–84.28, median78.01.
+This is a deep connected concavity: direct space gap is about26–35 mm
+where the path along the body-derived cloth is much longer.
+
+The crossing faces alone were 3 disconnected components on either side.
+Joining them by actual shortest neutral material graph paths and taking the
+incident triangles yields a connected local patch:
+
+| Side | Joined faces / vertices | Joined interface edges / actual cuff opening edges | One-ring expansion | Neutral cuff rows in expanded patch |
+|---|---|---|---|---|
+| Left | 254 / 153 | 43 / 7 | 343 faces / 200 vertices, 43 interface / 12 opening | 13/38 |
+| Right | 241 / 147 | 44 / 7 | 333 faces / 196 vertices, 45 interface / 12 opening | 13/38 |
+
+Each joined and expanded patch was one connected face component with
+degree-two boundary vertices, not arbitrary disconnected scraps. That
+defines a reproducible small region for a future independent armhole
+cap/underarm gusset material pattern. Actual cuff opening belongs to the
+boundary, so it must remain open and correctly sized instead of being
+closed by a cosmetic cap. The retained garment interface needs continuity,
+body and adjacent garment clearance, and material shape/strain tests.
+The original solver's source-anchor push cannot simply be reused on
+material that intentionally spans the axillary concavity. A new source
+correspondence/physical seam or true contact-aware independently assembled
+patch is required. No new patch, topology or production source was
+implemented or verified here.
+
+```sh
+python tools/diagnose_sport_axilla_patch.py
+```
+
+The direct graph experiment was executed with the same actual official
+neutral rest source; the packaged script is a read-only reproduction of
+that experiment. This is a topology map, not measured human tailoring
+dimensions.
+
 ## Reproduction
 
 With the existing verified local official pack and dependencies:
