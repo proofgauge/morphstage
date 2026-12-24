@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../tests/fixtures/world_footfalls_v1.json';
 import { RouteTrajectory, type RouteSettings, type RouteWaypoint } from '../src/motion/routeTrajectoryPrototype';
@@ -10,6 +11,13 @@ type Case = { id:string; waypoints:RouteWaypoint[]; route_settings?:Partial<Rout
 const SIDES=['left','right'] as const,TOL=1e-8;
 const close=(a:number,b:number,tol=TOL)=>expect(Math.abs(a-b)).toBeLessThanOrEqual(tol);
 const dist=(a:readonly number[],b:readonly number[])=>Math.hypot(a[0]-b[0],a[2]-b[2]);
+function quantized(value:unknown):unknown{
+  if(value===null||typeof value==='boolean'||typeof value==='string')return value;
+  if(typeof value==='number')return Math.floor(value*1e7+.5);
+  if(Array.isArray(value))return value.map(quantized);
+  const object=value as Record<string,unknown>;
+  return Object.fromEntries(Object.keys(object).sort().map(key=>[key,quantized(object[key])]));
+}
 function build(c:Case):[RouteTrajectory,WorldFootfallPlan]{
   const route=new RouteTrajectory(c.waypoints,{...fixture.route_settings,...c.route_settings});
   return [route,new WorldFootfallPlan(route,{...fixture.foot_settings,...c.foot_settings})];
@@ -113,6 +121,9 @@ describe('isolated world sole-reference footfall events',()=>{
       const a=plan.at(k/6);
       expect(plan.at(4*k/24)).toEqual(a);expect(plan.at(5*k/30)).toEqual(a);expect(plan.at(10*k/60)).toEqual(a);
     }
+    const parity={record,samples:Array.from({length:101},(_,i)=>plan.at(route.duration_s*i/100))};
+    const digest=createHash('sha256').update(JSON.stringify(quantized(parity))).digest('hex');
+    console.log('FOOTFALL_PARITY',item.id,plan.events.length,digest);
     const mutable=record.events[0].target as {yaw_rad:number};
     mutable.yaw_rad+=100;
     expect(plan.record().events[0].target.yaw_rad).not.toBe(mutable.yaw_rad);
