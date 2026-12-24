@@ -7,7 +7,7 @@ import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLoc
 import { applyLife, type LifeState } from '../motion/life';
 import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient';
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
-import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
+import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, sampleRootVelocity, windForce, type WeatherState, type WindState } from '../weather/fx';
 import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
@@ -137,8 +137,9 @@ export function Humanoid(props: HumanoidProps) {
   useFrame(() => {
     if (!asset || !parts) return;
     const t = props.playing || props.clip !== 'none' ? props.time : 0;
-    let pose = evaluateAnimation(props.clip, t, props.sequence, props.posture, props.gait, props.pose);
-    pose = applyLife(pose, t, props.life, props.jawOpen);
+    const authoredPoseAt = (time: number) => applyLife(evaluateAnimation(props.clip, time, props.sequence, props.posture, props.gait, props.pose), time, props.life, props.jawOpen);
+    let pose = authoredPoseAt(t);
+    const rootVelocity = sampleRootVelocity(time => authoredPoseAt(time).root, t, pose.root);
     pose = applyAnatomy(pose);
     pose = applyRom(pose, asset.rig.rom);
     const extras = correctiveWeights(pose);
@@ -158,7 +159,7 @@ export function Humanoid(props: HumanoidProps) {
     const normals = recomputeNormals(body, asset.indices);
     const weather = resolveWeather(props.weather, t);
     const wind = resolveWind(props.wind);
-    const force = windForce(wind, t, [0, 0, 0]);
+    const force = windForce(wind, t, rootVelocity);
     const damp = 1 - weather.wetness * 0.4;
     const wetForce: [number, number, number] = [force[0] * damp, force[1] * damp, force[2] * damp];
 

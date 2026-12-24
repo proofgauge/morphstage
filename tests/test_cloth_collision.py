@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "blender"))
@@ -77,7 +78,8 @@ def _stays_under_outer(name: str) -> bool:
     return name not in {"circlet", "headband", "necklace", "usekh", "staff", "cane", "cane_crook"}
 
 
-def _assert_layers(evaluated: dict) -> None:
+def _assert_layers(evaluated: dict, *, outfit: str = 'unknown', clip: str = 'unknown', time: float = 0.0) -> None:
+    case = f"outfit={outfit} clip={clip} t={time:.2f}s"
     body = evaluated["body"]
     normals = _collision_normals(evaluated)
     surface = body_surface(body, normals, evaluated["asset"]["masks"]["skin"])
@@ -99,7 +101,10 @@ def _assert_layers(evaluated: dict) -> None:
                         continue
                     outer_gap = float(np.dot(outer["posed"][index] - body[source], normals[source]))
                     inner_gap = float(np.dot(inner["posed"][inner_map[source]] - body[source], normals[source]))
-                    assert outer_gap >= inner_gap + SHELL_LAYER_CLEARANCE - 1e-4, (inner["name"], outer["name"])
+                    assert outer_gap >= inner_gap + SHELL_LAYER_CLEARANCE - 1e-4, (
+                        f"{case} inner={inner['name']} outer={outer['name']} "
+                        f"outer_gap={outer_gap} required_gap={inner_gap + SHELL_LAYER_CLEARANCE - 1e-4}"
+                    )
             elif _stays_under_outer(inner["name"]):
                 spine = spine_polyline(evaluated["joints"], evaluated["asset"]["manifest"]["jointNames"])
                 inner_points = inner["posed"]
@@ -122,7 +127,9 @@ def _assert_layers(evaluated: dict) -> None:
                 if reach is not None:
                     kwargs["reach"] = reach
                 pokes = covered_poke_count(inner_points, outer["posed"], outer["indices"], **kwargs)
-                assert pokes == 0, (inner["name"], outer["name"], pokes)
+                assert pokes == 0, (
+                    f"{case} inner={inner['name']} outer={outer['name']} remaining_covered_pokes={pokes}"
+                )
 
 
 def test_garments_stay_outside_the_body_across_poses_wind_and_morphs():
@@ -222,36 +229,55 @@ def _front_poke_pixels(
     return int(np.count_nonzero(facing))
 
 
-def test_outer_coats_and_drapes_stay_outside_inner_garments():
+@pytest.mark.parametrize(
+    ("outfit", "clip"),
+    [
+        ("overcoat", "walk"),
+        ("overcoat", "run"),
+        ("roman_toga", "walk"),
+        ("roman_toga", "run"),
+        ("roman_toga", "kneel"),
+    ],
+)
+def test_outer_coats_and_drapes_stay_outside_inner_garments(outfit: str, clip: str, capsys):
+    # Same five scenes, same wind, same time and tests; one evaluation per case.
+    # Separate cases ensure a failing early pose cannot conceal later ones.
+    time = 0.36
     wind = {"strength": 0.8, "direction_deg": 40, "gust": 0.35, "turbulence": 0.25}
-    for outfit, clip in (("overcoat", "walk"), ("overcoat", "run"), ("roman_toga", "walk"), ("roman_toga", "run"), ("roman_toga", "kneel")):
-        evaluated = evaluate_character(_scene(outfit, clip, wind), 0.36)
-        _assert_outside_body(evaluated)
-        _assert_layers(evaluated)
-        layers = {layer["name"]: layer for layer in evaluated["layers"]}
-        body = evaluated["body"]
-        body_normals = _collision_normals(evaluated)
-        if outfit == "roman_toga":
-            poke = _front_poke_pixels(
-                layers["toga"]["posed"],
-                layers["toga"]["indices"],
-                layers["tunica"]["posed"],
-                layers["tunica"]["indices"],
-                body,
-                body_normals,
-            )
-            assert poke == 0, (outfit, clip, poke)
-        if outfit == "overcoat":
-            poke = _front_poke_pixels(
-                layers["coat_body"]["posed"],
-                layers["coat_body"]["indices"],
-                layers["top"]["posed"],
-                layers["top"]["indices"],
-                body,
-                body_normals,
-            )
-            assert poke == 0, (outfit, clip, poke)
-
+    evaluated = evaluate_character(_scene(outfit, clip, wind), time)
+    with capsys.disabled():
+        print("MORPHSTAGE_WIND_CASE", outfit, clip, time, "actual_force", evaluated["wind_force"].tolist())
+    _assert_outside_body(evaluated)
+    _assert_layers(evaluated, outfit=outfit, clip=clip, time=time)
+    layers = {layer["name"]: layer for layer in evaluated["layers"]}
+    body = evaluated["body"]
+    body_normals = _collision_normals(evaluated)
+    if outfit == "roman_toga":
+        poke = _front_poke_pixels(
+            layers["toga"]["posed"],
+            layers["toga"]["indices"],
+            layers["tunica"]["posed"],
+            layers["tunica"]["indices"],
+            body,
+            body_normals,
+        )
+        assert poke == 0, (
+            f"outfit={outfit} clip={clip} t={time:.2f}s "
+            f"inner=tunica outer=toga remaining_front_poke_pixels={poke}"
+        )
+    if outfit == "overcoat":
+        poke = _front_poke_pixels(
+            layers["coat_body"]["posed"],
+            layers["coat_body"]["indices"],
+            layers["top"]["posed"],
+            layers["top"]["indices"],
+            body,
+            body_normals,
+        )
+        assert poke == 0, (
+            f"outfit={outfit} clip={clip} t={time:.2f}s "
+            f"inner=top outer=coat_body remaining_front_poke_pixels={poke}"
+        )
 
 def test_unclad_figure_has_no_garment_layers():
     evaluated = evaluate_character(_scene("anatomical_figure", "idle"), 0.0)
