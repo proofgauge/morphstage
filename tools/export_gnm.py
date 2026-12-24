@@ -9,6 +9,7 @@ assets/gnm/ and copied to packages/studio/public/gnm/.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import struct
@@ -20,6 +21,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "gnm"
 STUDIO_DIR = ROOT / "packages" / "studio" / "public" / "gnm"
+DEFAULT_WEIGHTS = Path.home() / ".cache" / "gnm" / "models" / "v4_0" / "gnm_body.npz"
+# Google publishes this checksum for BODY 4.0 in its official model card.
+MODEL_CARD = "https://huggingface.co/google/gnm-v4"
+BODY_V4_SHA256 = "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
 
 MORPH_NAMES = [
     "weight",
@@ -93,17 +98,34 @@ ANATOMY_CHANNELS = [
 ]
 
 
-def _assert_pickle_free_weights() -> None:
-    """Refuse GNM archives that cannot be read without pickle."""
-    cache = Path.home() / ".cache" / "gnm" / "models" / "v4_0" / "gnm_body.npz"
-    if cache.exists():
-        with np.load(cache, allow_pickle=False) as archive:
-            if "template_vertex_positions" not in archive.files:
-                raise SystemExit("GNM Body weights are missing template vertices")
+def _assert_pickle_free_weights(weights: Path = DEFAULT_WEIGHTS) -> Path:
+    """Verify the exact official local Body 4.0 archive before loading it."""
+    path = Path(weights).expanduser().resolve()
+    if not path.is_file():
+        raise SystemExit(
+            f"Missing local GNM Body 4.0 weights: {path}. "
+            f"Obtain the official archive separately from {MODEL_CARD} "
+            "and use --weights /path/to/gnm_body.npz; this exporter does not download it."
+        )
+    try:
+        with path.open("rb") as handle:
+            digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        if digest != BODY_V4_SHA256:
+            raise SystemExit("GNM Body 4.0 SHA-256 mismatch; refusing to load unverified weights")
+        # Reading a member (not just listing the keys) exercises the pickle-free
+        # NumPy decoder. The full pinned archive is then read by the trusted
+        # upstream local-file API, whose NumPy loader also disables pickle.
+        with np.load(path, allow_pickle=False) as archive:
+            template = archive["template_vertex_positions"]
+            if template.shape != (37105, 3) or not np.isfinite(template).all():
+                raise SystemExit("GNM Body 4.0 template vertices are invalid")
+    except (OSError, KeyError, ValueError, TypeError) as exc:
+        raise SystemExit("Could not read the verified GNM Body archive without pickle") from exc
+    return path
 
 
-def _load_gnm():
-    _assert_pickle_free_weights()
+def _load_gnm(weights: Path = DEFAULT_WEIGHTS):
+    verified = _assert_pickle_free_weights(weights)
     try:
         from gnm.shape import gnm_numpy
     except ImportError as exc:
@@ -111,10 +133,10 @@ def _load_gnm():
             "GNM is required to export. Use the official google/GNM source and set PYTHONPATH, "
             "for example: PYTHONPATH=/path/to/GNM python tools/export_gnm.py"
         ) from exc
-    return gnm_numpy.GNM.from_remote(
-        version=gnm_numpy.GNMMajorVersion.V4,
-        variant=gnm_numpy.GNMVariant.BODY,
-    )
+    model = gnm_numpy.GNM.from_custom_file(str(verified))
+    if model.variant != gnm_numpy.GNMVariant.BODY or model.num_vertices != 37105:
+        raise SystemExit("GNM loader did not return the expected Body 4.0 topology")
+    return model
 
 
 def _identity_index(model) -> dict[str, int]:
@@ -606,8 +628,8 @@ def write_glb(path: Path, positions, normals, uvs, indices, morphs: dict[str, np
     )
 
 
-def export(out_dir: Path) -> None:
-    model = _load_gnm()
+def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
+    model = _load_gnm(weights)
     out_dir.mkdir(parents=True, exist_ok=True)
     triangles = np.asarray(model.triangles, dtype=np.uint32).reshape(-1)
     uvs = np.asarray(model.vertex_uvs, dtype=np.float32)
@@ -706,6 +728,7 @@ def export(out_dir: Path) -> None:
     manifest = {
         "schema": "morphstage.gnm.v1",
         "source": "google/GNM Body v4",
+        "sourceWeightsSha256": BODY_V4_SHA256,
         "license": "Apache-2.0",
         "vertexCount": int(basis.shape[0]),
         "triangleCount": int(triangles.size // 3),
@@ -770,7 +793,9 @@ def export(out_dir: Path) -> None:
         "Copyright Google LLC.\n"
         "Licensed under the Apache License, Version 2.0.\n"
         "https://github.com/google/GNM\n"
-        "https://www.apache.org/licenses/LICENSE-2.0\n",
+        "https://www.apache.org/licenses/LICENSE-2.0\n"
+        "Before redistribution, include the complete upstream LICENSE, "
+        "including its third-party MIT notice.\n",
         encoding="utf-8",
     )
     print(f"Wrote GNM assets to {out_dir}")
@@ -779,9 +804,11 @@ def export(out_dir: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Export GNM Body assets for morphstage")
     parser.add_argument("--out", default=str(OUT_DIR))
+    parser.add_argument("--weights", default=str(DEFAULT_WEIGHTS), type=Path,
+                        help="Local official Body 4.0 NPZ; SHA-256 checked, no automatic download")
     args = parser.parse_args()
     out = Path(args.out)
-    export(out)
+    export(out, args.weights)
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
     for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", "LICENSE.GNM.txt"):
         shutil.copy2(out / name, STUDIO_DIR / name)
