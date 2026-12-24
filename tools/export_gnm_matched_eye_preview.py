@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import runpy
 import stat
+import subprocess
 import sys
 
 import numpy as np
@@ -23,6 +24,44 @@ RADIAL_TOLERANCE_M = 1e-7
 
 def _child_or_equal(path: Path, root: Path) -> bool:
     return path == root or root in path.parents
+
+
+def refuse_git_checkout(directory: Path) -> None:
+    """Reject real or uncertain Git storage without treating empty markers as repos.
+
+    Some managed environments provide empty read-only .git sentinel directories.
+    An empty marker alone is not a worktree. Only allow that case after local
+    read-only git discovery confirms this path is not a repository.
+    """
+    for ancestor in (directory, *directory.parents):
+        marker = ancestor / ".git"
+        if marker.is_symlink():
+            raise ValueError("Refusing a directory with an uncertain Git marker")
+        if marker.exists():
+            if not marker.is_dir():
+                raise ValueError("Refusing to put actual GNM geometry inside a Git checkout")
+            try:
+                nonempty = any(marker.iterdir())
+            except OSError as exc:
+                raise ValueError("Cannot verify whether a Git marker is real") from exc
+            if nonempty:
+                raise ValueError("Refusing to put actual GNM geometry inside a Git checkout")
+    try:
+        result = subprocess.run(
+            [
+                "git", "-C", str(directory), "rev-parse",
+                "--is-inside-work-tree", "--is-inside-git-dir", "--is-bare-repository",
+            ],
+            capture_output=True, text=True, check=False, timeout=5,
+            env={**os.environ, "LC_ALL": "C", "LANG": "C", "GIT_OPTIONAL_LOCKS": "0"},
+        )
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        raise ValueError("Cannot verify that the private directory is outside Git") from exc
+    if result.returncode == 0:
+        if result.stdout.strip().splitlines() != ["false", "false", "false"]:
+            raise ValueError("Refusing to put actual GNM geometry inside a Git checkout")
+    elif "not a git repository" not in result.stderr.casefold():
+        raise ValueError("Git discovery was inconclusive; choose a different private directory")
 
 
 def private_output_path(
@@ -38,8 +77,7 @@ def private_output_path(
         raise ValueError("Private output directory must already exist")
     if any(_child_or_equal(canonical, root.resolve()) for root in forbidden):
         raise ValueError("Private output directory must be outside source and asset trees")
-    if any((ancestor / ".git").exists() for ancestor in (canonical, *canonical.parents)):
-        raise ValueError("Refusing to put actual GNM geometry inside a Git checkout")
+    refuse_git_checkout(canonical)
     if os.name == "posix" and stat.S_IMODE(canonical.stat().st_mode) & 0o077:
         raise ValueError("Create a private directory with mode 0700")
     path = canonical / OUTPUT_NAME
@@ -218,12 +256,23 @@ def write_private_npz(path: Path, arrays: dict, meta: dict) -> str:
     fd = os.open(path, flags, 0o600)
     try:
         with os.fdopen(fd, "wb") as handle:
-            np.savez_compressed(
-                handle, **arrays,
-                metadata_json=np.asarray(json.dumps(meta, separators=(",", ":"))),
-            )
+            metadata_text = json.dumps(meta, separators=(",", ":"))
+            np.savez_compressed(handle, **arrays, metadata_json=np.asarray(metadata_text))
             handle.flush()
             os.fsync(handle.fileno())
+        if os.name == 'posix' and stat.S_IMODE(path.stat().st_mode) & 0o077:
+            raise RuntimeError('Private NPZ has unexpected access permissions')
+        # Verify actual persisted arrays and parseable metadata before success.
+        with np.load(path, allow_pickle=False) as archived:
+            if set(archived.files) != {*arrays, "metadata_json"}:
+                raise RuntimeError("Private NPZ did not preserve the exact fields")
+            if archived["metadata_json"].item() != metadata_text:
+                raise RuntimeError("Private NPZ metadata read-back differs")
+            for name, value in arrays.items():
+                read_back = archived[name]
+                if (read_back.shape != value.shape or read_back.dtype != value.dtype
+                        or _digest_array(read_back) != _digest_array(value)):
+                    raise RuntimeError(f"Private NPZ array read-back differs: {name}")
         return _digest_file(path)
     except BaseException:
         # The exclusively created output is ours; never delete an existing file.
