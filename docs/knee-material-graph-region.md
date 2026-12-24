@@ -94,6 +94,12 @@ distance, crossing identities, self crossing, edge/area and
 material length gates in ebdc still apply. Necessary reach
 conditions do not permit drawing/adopting anything.
 
+The [single connected-union experiment](knee-material-union-rejection.md)
+was performed without altering the support directions/offsets or
+thresholds; its remaining slack was 103.9976 mm and real new body
+crossings remained. It is HOLD. The necessary bounds are retained,
+not replaced by a claim of sufficient geometry or a larger untested chart.
+
 The independent [material graph applicability contract](https://github.com/proofgauge/morphstage/blob/e4f0afce3b34ec8083f670d811e5feb07d701dc0/docs/cloth-material-graph-region-20261225.md)
 derives a basic two-hop lower bound analytically from the prior
 single 311 obstruction. This document measures the complete
