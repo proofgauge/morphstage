@@ -11,6 +11,7 @@ import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
 import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
 import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
+import { isTextile, textileMaterialParameters } from '../wardrobe/fabricReflectance';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
 
@@ -258,11 +259,16 @@ export function Humanoid(props: HumanoidProps) {
         const mesh = new THREE.Mesh(
           geometryFrom(posed, layer.indices),
           new THREE.MeshPhysicalMaterial({
-            color: darkenHex(color, weather.wetness, layer.material === 'fabric' ? 0.34 : 0.1),
-            roughness: layer.material === 'metal' ? 0.34 : fabric.roughness - weather.wetness * 0.25,
-            metalness: layer.material === 'metal' ? 0.42 : fabric.metalness,
-            sheen: layer.material === 'fabric' ? fabric.sheen : 0,
-            clearcoat: weather.wetness * 0.35,
+            ...(look === 'photoreal' && layer.material === 'fabric' && isTextile(wardrobe.fabric)
+              ? textileMaterialParameters(wardrobe.fabric, fabric, weather.wetness, color,
+                  layer.colorKey === 'primary' || layer.colorKey === 'secondary')
+              : {
+                  color: darkenHex(color, weather.wetness, layer.material === 'fabric' ? 0.34 : 0.1),
+                  roughness: layer.material === 'metal' ? 0.34 : fabric.roughness - weather.wetness * 0.25,
+                  metalness: layer.material === 'metal' ? 0.42 : fabric.metalness,
+                  sheen: layer.material === 'fabric' ? fabric.sheen : 0,
+                  clearcoat: weather.wetness * 0.35,
+                }),
             side: THREE.DoubleSide,
           }),
         );
