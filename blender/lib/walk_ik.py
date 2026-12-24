@@ -88,9 +88,9 @@ def _foot_points(g, angle, toe_angle):
     return r, tr, toe, {"heel": heel, "forefoot": front, "toe": tip}
 
 
-def plan_foot(g, time, side, *, period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE):
+def plan_foot(g, time, side, *, period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE, toe_roll_deg=20.):
     """Fixed world stance anchors and a C1 swing envelope, independent of prior frames."""
-    if side not in ("left", "right") or not all(math.isfinite(v) for v in (time, period, step, floor, clearance)) or time < 0 or min(period, step, clearance) <= 0:
+    if side not in ("left", "right") or not all(math.isfinite(v) for v in (time, period, step, floor, clearance, toe_roll_deg)) or time < 0 or min(period, step, clearance) <= 0 or not 0 < toe_roll_deg <= 60:
         raise ValueError("Invalid direct walk time or parameters")
     offset = 0.0 if side == "left" else 0.5
     absolute = time / period + offset
@@ -105,7 +105,7 @@ def plan_foot(g, time, side, *, period=PERIOD, step=STEP, floor=FLOOR, clearance
         elif u < HEEL_RISE:
             tilt, toe_tilt, anchor = 0., 0., "heel"
         else:
-            tilt = math.radians(20) * _smooth((u-HEEL_RISE)/(TOE_OFF-HEEL_RISE))
+            tilt = math.radians(toe_roll_deg) * _smooth((u-HEEL_RISE)/(TOE_OFF-HEEL_RISE))
             toe_tilt, anchor = -tilt, "toe"
         angle = neutral + tilt
         r, tr, toe, points = _foot_points(g, angle, toe_tilt)
@@ -179,9 +179,9 @@ def solve_walk_targets(legs, time, plans, ankles, *, period=PERIOD, step=STEP):
     return root, result
 
 
-def solve_walk(legs, time, *, period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE):
+def solve_walk(legs, time, *, period=PERIOD, step=STEP, floor=FLOOR, clearance=CLEARANCE, toe_roll_deg=20.):
     """Solve the original rigid landmark target experiment."""
     plans = {side: plan_foot(legs[side], time, side, period=period, step=step,
-                             floor=floor, clearance=clearance) for side in ("left", "right")}
+                             floor=floor, clearance=clearance, toe_roll_deg=toe_roll_deg) for side in ("left", "right")}
     return solve_walk_targets(legs, time, plans, {side: plan["ankle"] for side, plan in plans.items()},
                               period=period, step=step)
