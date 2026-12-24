@@ -1,0 +1,465 @@
+{
+  "status": "small exact complete; wide running",
+  "parent": "b055524bd4228aab26761a9c1f0f4a2fa5fc4177",
+  "controls": [
+    {
+      "phase": "controls",
+      "strict_interior_positive": true,
+      "point_distance_only_false_clear": true,
+      "boundary": true,
+      "coplanar": true,
+      "near_coplanar_unresolved": true,
+      "coordinate_precision_unresolved": true,
+      "duplicate": true,
+      "shared_edge_separate": true,
+      "degenerate": true,
+      "gap_deficit_band_separate": true,
+      "brute_cross_pairs": 340,
+      "brute_self_pairs": 360,
+      "permutation": true
+    },
+    {
+      "phase": "fast_controls",
+      "random_full_pairs": {
+        "pair_identity": true,
+        "all_discrete_decisions_and_witness_counts_exact": true,
+        "max_abs_distance_delta_m": 1.1102230246251565e-16,
+        "compared_pairs": 340
+      },
+      "adverse_pairs": {
+        "pair_identity": true,
+        "all_discrete_decisions_and_witness_counts_exact": true,
+        "max_abs_distance_delta_m": 0,
+        "compared_pairs": 9
+      },
+      "random_fallback": 1,
+      "adverse_fallback": 8,
+      "nonmonotonic_sweep": true
+    },
+    {
+      "phase": "stress_controls",
+      "pairs": {
+        "pair_identity": true,
+        "all_discrete_decisions_and_witness_counts_exact": true,
+        "max_abs_distance_delta_m": 1.1102230246251565e-16,
+        "compared_pairs": 1000
+      },
+      "scalar_fallback": 750
+    }
+  ],
+  "scope": {
+    "phase": "scope",
+    "fixture": "actual 1d97152 135° athletic legacy pose",
+    "material_source_scope_rows": 1101,
+    "wide_face_count": 2264,
+    "small_face_count": 6,
+    "skin_faces": 63496,
+    "top_faces": 14674,
+    "legacy_gate": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "source_corrective_sha256": "3cf75840ac7c0e52a9cd3843dab18d85bf152b7c4d7f8b45f4eca5d371757f8a",
+    "world_coordinates_unchanged": true
+  },
+  "queries": [
+    {
+      "query": "small_pre_body",
+      "record": {
+        "parity": {
+          "pair_identity": true,
+          "all_discrete_decisions_and_witness_counts_exact": true,
+          "max_abs_distance_delta_m": 3.469446951953614e-18,
+          "compared_pairs": 323
+        },
+        "scalar": {
+          "checked_pairs": 323,
+          "broadphase_s": 0.15537808400040376,
+          "narrowphase_s": 4.036188122998283,
+          "oracle": null,
+          "contact_counts": {
+            "separated": 311,
+            "strict_interior_cross": 12
+          },
+          "clearance_counts": {
+            "diagnostic_separated": 211,
+            "deficit": 112
+          },
+          "topology_counts": {
+            "unrelated": 323
+          },
+          "strict_primitive_witnesses": 24,
+          "boundary_primitive_witnesses": 0,
+          "scope_faces": 6,
+          "other_faces": 63496,
+          "clearance_m": 0.008,
+          "band_m": 0.00001,
+          "signed_inside_outside": false,
+          "continuous_time": false,
+          "physical_pass": false,
+          "elapsed_s": 4.253002121000463,
+          "cpu_s": 2.502099775,
+          "rss_before_KiB": 465804,
+          "rss_peak_KiB": 476544,
+          "rss_peak_additional_KiB": 10740
+        },
+        "fast": {
+          "checked_pairs": 323,
+          "broadphase_s": 0.9210068280008272,
+          "narrowphase_s": 0.049081458997534355,
+          "scalar_fallback": 0,
+          "contact_counts": {
+            "separated": 311,
+            "strict_interior_cross": 12
+          },
+          "clearance_counts": {
+            "diagnostic_separated": 211,
+            "deficit": 112
+          },
+          "topology_counts": {
+            "unrelated": 323
+          },
+          "strict_primitive_witnesses": 24,
+          "boundary_primitive_witnesses": 0,
+          "physical_pass": false,
+          "elapsed_s": 1.0277142819977598,
+          "cpu_s": 0.47659325799999996,
+          "rss_before_KiB": 465808,
+          "rss_peak_KiB": 476944,
+          "rss_peak_additional_KiB": 11136
+        },
+        "speedup_cpu": 5.249968884368902,
+        "speedup_elapsed": 4.138311781298894,
+        "strict_pairs": [
+          [
+            4508,
+            13069
+          ],
+          [
+            4508,
+            13071
+          ],
+          [
+            4508,
+            44813
+          ],
+          [
+            4508,
+            44815
+          ],
+          [
+            4508,
+            44817
+          ],
+          [
+            4508,
+            44819
+          ],
+          [
+            11840,
+            13065
+          ],
+          [
+            11840,
+            13069
+          ],
+          [
+            11840,
+            44813
+          ],
+          [
+            11840,
+            44815
+          ],
+          [
+            11840,
+            44817
+          ],
+          [
+            11840,
+            44819
+          ]
+        ],
+        "deficit_pairs": 112
+      }
+    },
+    {
+      "query": "small_final_body",
+      "record": {
+        "parity": {
+          "pair_identity": true,
+          "all_discrete_decisions_and_witness_counts_exact": true,
+          "max_abs_distance_delta_m": 6.938893903907228e-18,
+          "compared_pairs": 517
+        },
+        "scalar": {
+          "checked_pairs": 517,
+          "broadphase_s": 1.1336684609996155,
+          "narrowphase_s": 7.772429974000261,
+          "oracle": null,
+          "contact_counts": {
+            "separated": 489,
+            "strict_interior_cross": 28
+          },
+          "clearance_counts": {
+            "diagnostic_separated": 343,
+            "deficit": 174
+          },
+          "topology_counts": {
+            "unrelated": 517
+          },
+          "strict_primitive_witnesses": 56,
+          "boundary_primitive_witnesses": 0,
+          "scope_faces": 6,
+          "other_faces": 63496,
+          "clearance_m": 0.008,
+          "band_m": 0.00001,
+          "signed_inside_outside": false,
+          "continuous_time": false,
+          "physical_pass": false,
+          "elapsed_s": 9.278429600999516,
+          "cpu_s": 6.918654227,
+          "rss_before_KiB": 465808,
+          "rss_peak_KiB": 476408,
+          "rss_peak_additional_KiB": 10600
+        },
+        "fast": {
+          "checked_pairs": 517,
+          "broadphase_s": 0.31497743900035857,
+          "narrowphase_s": 0.03168811900104629,
+          "scalar_fallback": 0,
+          "contact_counts": {
+            "separated": 489,
+            "strict_interior_cross": 28
+          },
+          "clearance_counts": {
+            "diagnostic_separated": 343,
+            "deficit": 174
+          },
+          "topology_counts": {
+            "unrelated": 517
+          },
+          "strict_primitive_witnesses": 56,
+          "boundary_primitive_witnesses": 0,
+          "physical_pass": false,
+          "elapsed_s": 0.43271957699835184,
+          "cpu_s": 0.25567830399999997,
+          "rss_before_KiB": 465808,
+          "rss_peak_KiB": 476796,
+          "rss_peak_additional_KiB": 10988
+        },
+        "speedup_cpu": 27.05999734338038,
+        "speedup_elapsed": 21.442130410094332,
+        "strict_pairs": [
+          [
+            4508,
+            10739
+          ],
+          [
+            4508,
+            13067
+          ],
+          [
+            4508,
+            13069
+          ],
+          [
+            4508,
+            13071
+          ],
+          [
+            4508,
+            42487
+          ],
+          [
+            4508,
+            44810
+          ],
+          [
+            4508,
+            44815
+          ],
+          [
+            4508,
+            44817
+          ],
+          [
+            4508,
+            44819
+          ],
+          [
+            5706,
+            10422
+          ],
+          [
+            5706,
+            42170
+          ],
+          [
+            7091,
+            10414
+          ],
+          [
+            7091,
+            11475
+          ],
+          [
+            7091,
+            43223
+          ],
+          [
+            7091,
+            43358
+          ],
+          [
+            11840,
+            10806
+          ],
+          [
+            11840,
+            13061
+          ],
+          [
+            11840,
+            13063
+          ],
+          [
+            11840,
+            13065
+          ],
+          [
+            11840,
+            42487
+          ],
+          [
+            11840,
+            42494
+          ],
+          [
+            11840,
+            44809
+          ],
+          [
+            11840,
+            44810
+          ],
+          [
+            11840,
+            44811
+          ],
+          [
+            11840,
+            44813
+          ],
+          [
+            11840,
+            44817
+          ],
+          [
+            13039,
+            42170
+          ],
+          [
+            14429,
+            10414
+          ]
+        ],
+        "deficit_pairs": 174
+      }
+    },
+    {
+      "query": "small_final_self",
+      "record": {
+        "parity": {
+          "pair_identity": true,
+          "all_discrete_decisions_and_witness_counts_exact": true,
+          "max_abs_distance_delta_m": 3.469446951953614e-18,
+          "compared_pairs": 239
+        },
+        "scalar": {
+          "checked_pairs": 239,
+          "broadphase_s": 0.04608682599791791,
+          "narrowphase_s": 1.0301658970020071,
+          "oracle": null,
+          "contact_counts": {
+            "separated": 172,
+            "boundary_contact_or_near": 63,
+            "strict_interior_cross": 4
+          },
+          "clearance_counts": {
+            "diagnostic_separated": 172,
+            "unresolved_contact": 67
+          },
+          "topology_counts": {
+            "unrelated": 176,
+            "shared_vertex_unresolved": 48,
+            "shared_edge_expected_contact": 15
+          },
+          "strict_primitive_witnesses": 8,
+          "boundary_primitive_witnesses": 312,
+          "scope_faces": 6,
+          "other_faces": 14674,
+          "clearance_m": 0,
+          "band_m": 0.00001,
+          "signed_inside_outside": false,
+          "continuous_time": false,
+          "physical_pass": false,
+          "elapsed_s": 1.093552473001182,
+          "cpu_s": 1.018287782,
+          "rss_before_KiB": 465808,
+          "rss_peak_KiB": 469796,
+          "rss_peak_additional_KiB": 3988
+        },
+        "fast": {
+          "checked_pairs": 239,
+          "broadphase_s": 0.021305670001311228,
+          "narrowphase_s": 0.25591845199960517,
+          "scalar_fallback": 63,
+          "contact_counts": {
+            "separated": 172,
+            "boundary_contact_or_near": 63,
+            "strict_interior_cross": 4
+          },
+          "clearance_counts": {
+            "diagnostic_separated": 172,
+            "unresolved_contact": 67
+          },
+          "topology_counts": {
+            "unrelated": 176,
+            "shared_vertex_unresolved": 48,
+            "shared_edge_expected_contact": 15
+          },
+          "strict_primitive_witnesses": 8,
+          "boundary_primitive_witnesses": 312,
+          "physical_pass": false,
+          "elapsed_s": 0.29109686900119414,
+          "cpu_s": 0.290537936,
+          "rss_before_KiB": 465808,
+          "rss_peak_KiB": 470136,
+          "rss_peak_additional_KiB": 4328
+        },
+        "speedup_cpu": 3.5048358779557107,
+        "speedup_elapsed": 3.756661748899457,
+        "strict_pairs": [
+          [
+            5706,
+            5795
+          ],
+          [
+            5755,
+            13039
+          ],
+          [
+            5795,
+            13039
+          ],
+          [
+            13039,
+            13083
+          ]
+        ],
+        "deficit_pairs": 0
+      }
+    }
+  ]
+}
