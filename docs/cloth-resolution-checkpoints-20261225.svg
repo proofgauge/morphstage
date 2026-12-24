@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title description">
+<title id="title">Actual Blender cloth resolution comparison: fixed GNM material strip</title>
+<desc id="description">Three panels. Five measured time checkpoints are circles connected by dashed guides, not continuous trajectories. The highest edge ratios over all 25 authored frames are shown as diamonds. Quality 16 resolves the pulse strain exception but the matching zero-wind trial fails, and signed displacement is opposite to wind during the pulse.</desc>
+<rect width="1200" height="820" fill="#f7f9fb"/>
+<g font-family="Arial, sans-serif" fill="#1b2734">
+<text x="42" y="43" font-size="27" font-weight="bold">Actual Blender cloth: resolution comparison</text>
+<text x="42" y="70" font-size="15" fill="#536172">Fixed authentic GNM hem strip · 24 fps · same material, support, gravity, collision geometry and wind pulse</text>
+<text x="42" y="97" font-size="14" fill="#536172">Circles = 5 measured checkpoints; dashed guides are not continuous trajectories. Diamonds = worst of all 25 authored frames.</text>
+
+<line x1="42" x2="78" y1="120" y2="120" stroke="#2366a8" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="60" cy="120" r="4" fill="#2366a8"/><text x="88" y="125" font-size="15">q8 pulse (c4/c8)</text>
+<line x1="362" x2="398" y1="120" y2="120" stroke="#087f72" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="380" cy="120" r="4" fill="#087f72"/><text x="408" y="125" font-size="15">q16 pulse (c4/c8)</text>
+<line x1="682" x2="718" y1="120" y2="120" stroke="#9f315b" stroke-width="2.5" stroke-dasharray="6 4"/><circle cx="700" cy="120" r="4" fill="#9f315b"/><text x="728" y="125" font-size="15">q16 zero (c4)</text>
+<rect x="34" y="145" width="1132" height="337" rx="12" fill="#fff" stroke="#dbe1e9"/>
+ <text x="53" y="171" font-size="18" font-weight="bold">A. Maximum true material edge ratio</text>
+ <text x="53" y="191" font-size="13" fill="#526070">All-frame limit is unchanged; higher quality passes pulse only, not zero-wind control.</text>
+<rect x="364" y="206" width="780" height="221" fill="#edf5f4"/>
+<line x1="104" x2="1144" y1="416.72093023255815" y2="416.72093023255815" stroke="#dce3eb"/><text x="94" y="420.72093023255815" text-anchor="end" font-size="12" fill="#5e6b79">1.00</text>
+<line x1="104" x2="1144" y1="375.6046511627907" y2="375.6046511627907" stroke="#dce3eb"/><text x="94" y="379.6046511627907" text-anchor="end" font-size="12" fill="#5e6b79">1.04</text>
+<line x1="104" x2="1144" y1="334.4883720930232" y2="334.4883720930232" stroke="#dce3eb"/><text x="94" y="338.4883720930232" text-anchor="end" font-size="12" fill="#5e6b79">1.08</text>
+<line x1="104" x2="1144" y1="293.37209302325573" y2="293.37209302325573" stroke="#dce3eb"/><text x="94" y="297.37209302325573" text-anchor="end" font-size="12" fill="#5e6b79">1.12</text>
+<line x1="104" x2="1144" y1="252.2558139534885" y2="252.2558139534885" stroke="#dce3eb"/><text x="94" y="256.25581395348854" text-anchor="end" font-size="12" fill="#5e6b79">1.16</text>
+<line x1="104" x2="1144" y1="211.13953488372107" y2="211.13953488372107" stroke="#dce3eb"/><text x="94" y="215.13953488372107" text-anchor="end" font-size="12" fill="#5e6b79">1.20</text>
+<line x1="104" x2="104" y1="206" y2="427" stroke="#e4e9ef"/><text x="104" y="445" text-anchor="middle" font-size="12" fill="#5e6b79">0.0</text>
+<line x1="364" x2="364" y1="206" y2="427" stroke="#e4e9ef"/><text x="364" y="445" text-anchor="middle" font-size="12" fill="#5e6b79">0.25</text>
+<line x1="624" x2="624" y1="206" y2="427" stroke="#e4e9ef"/><text x="624" y="445" text-anchor="middle" font-size="12" fill="#5e6b79">0.50</text>
+<line x1="884" x2="884" y1="206" y2="427" stroke="#e4e9ef"/><text x="884" y="445" text-anchor="middle" font-size="12" fill="#5e6b79">0.75</text>
+<line x1="1144" x2="1144" y1="206" y2="427" stroke="#e4e9ef"/><text x="1144" y="445" text-anchor="middle" font-size="12" fill="#5e6b79">1.0</text>
+<line x1="104" x2="1144" y1="427" y2="427" stroke="#7d8a97"/><line x1="104" x2="104" y1="206" y2="427" stroke="#7d8a97"/><text x="624" y="462" text-anchor="middle" font-size="12" fill="#5e6b79">Time (s)</text>
+<line x1="104" x2="1144" y1="334.4883720930232" y2="334.4883720930232" stroke="#b34a22" stroke-width="2" stroke-dasharray="9 5"/><text x="1141" y="328.4883720930232" text-anchor="end" font-size="12" font-weight="bold" fill="#b34a22">Limit 1.08</text>
+<polyline points="104,416.7189170767442 364,394.21495056 624,325.4800142930233 884,378.92701601348836 1144,394.8301392144185" fill="none" stroke="#2366a8" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="104" cy="416.7189170767442" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="364" cy="394.21495056" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="624" cy="325.4800142930233" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="884" cy="378.92701601348836" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1144" cy="394.8301392144185" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<polyline points="104,416.7189170767442 364,382.0459692776743 624,334.78675950883724 884,373.5432772604652 1144,366.0383897586047" fill="none" stroke="#087f72" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="104" cy="416.7189170767442" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="364" cy="382.0459692776743" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="624" cy="334.78675950883724" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="884" cy="373.5432772604652" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="1144" cy="366.0383897586047" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<polyline points="104,416.7189170767442 364,382.0459692776743 624,381.3399027506978 884,369.436458416279 1144,388.97708671162786" fill="none" stroke="#9f315b" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="104" cy="416.7189170767442" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="364" cy="382.0459692776743" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="624" cy="381.3399027506978" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="884" cy="369.436458416279" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="1144" cy="388.97708671162786" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<path d="M 1014,252.07625592372108 L 1021,259.0762559237211 1014,266.0762559237211 1007,259.0762559237211 Z" fill="#2366a8" stroke="#fff" stroke-width="1.5"/><text x="1001" y="249.07625592372108" font-size="12" font-weight="bold" text-anchor="end" fill="#2366a8">1.1534 · frame 21</text>
+<path d="M 797.3333333333333,214.85967007813963 L 804.3333333333333,221.85967007813963 797.3333333333333,228.85967007813963 790.3333333333333,221.85967007813963 Z" fill="#9f315b" stroke="#fff" stroke-width="1.5"/><text x="809.3333333333333" y="225.85967007813963" font-size="12" font-weight="bold" text-anchor="start" fill="#9f315b">1.1896 · frame 17</text>
+<path d="M 624,327.78675950883724 L 631,334.78675950883724 624,341.78675950883724 617,334.78675950883724 Z" fill="#087f72" stroke="#fff" stroke-width="1.5"/><text x="612" y="322.78675950883724" font-size="12" font-weight="bold" text-anchor="end" fill="#087f72">1.0797 · frame 13</text>
+<text x="52" y="473" font-size="11" fill="#536172">All-frame body vertex/midpoint/centre and pin observations passed. Material extrema did not.</text>
+<rect x="34" y="494" width="560" height="278" rx="12" fill="#fff" stroke="#dbe1e9"/>
+ <text x="53" y="520" font-size="18" font-weight="bold">B. Mean free-hem displacement (mm)</text>
+ <text x="53" y="540" font-size="13" fill="#526070">Gravity-only motion changes with simulation step density.</text>
+<rect x="221" y="555" width="351" height="162" fill="#edf5f4"/>
+<line x1="104" x2="572" y1="717" y2="717" stroke="#dce3eb"/><text x="94" y="721" text-anchor="end" font-size="12" fill="#5e6b79">0</text>
+<line x1="104" x2="572" y1="669.3529411764706" y2="669.3529411764706" stroke="#dce3eb"/><text x="94" y="673.3529411764706" text-anchor="end" font-size="12" fill="#5e6b79">10</text>
+<line x1="104" x2="572" y1="621.7058823529412" y2="621.7058823529412" stroke="#dce3eb"/><text x="94" y="625.7058823529412" text-anchor="end" font-size="12" fill="#5e6b79">20</text>
+<line x1="104" x2="572" y1="574.0588235294117" y2="574.0588235294117" stroke="#dce3eb"/><text x="94" y="578.0588235294117" text-anchor="end" font-size="12" fill="#5e6b79">30</text>
+<line x1="104" x2="104" y1="555" y2="717" stroke="#e4e9ef"/><text x="104" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.0</text>
+<line x1="221" x2="221" y1="555" y2="717" stroke="#e4e9ef"/><text x="221" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.25</text>
+<line x1="338" x2="338" y1="555" y2="717" stroke="#e4e9ef"/><text x="338" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.50</text>
+<line x1="455" x2="455" y1="555" y2="717" stroke="#e4e9ef"/><text x="455" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.75</text>
+<line x1="572" x2="572" y1="555" y2="717" stroke="#e4e9ef"/><text x="572" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">1.0</text>
+<line x1="104" x2="572" y1="717" y2="717" stroke="#7d8a97"/><line x1="104" x2="104" y1="555" y2="717" stroke="#7d8a97"/><text x="338" y="752" text-anchor="middle" font-size="12" fill="#5e6b79">Time (s)</text>
+<polyline points="104,717 221,668.6684773588236 338,667.4221822941176 455,665.9394734823529 572,664.9096761705882" fill="none" stroke="#2366a8" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="104" cy="717" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="221" cy="668.6684773588236" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="338" cy="667.4221822941176" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="455" cy="665.9394734823529" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="572" cy="664.9096761705882" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<polyline points="104,717 221,600.6387843705883 338,579.4897491705882 455,578.307833382353 572,575.010877517647" fill="none" stroke="#087f72" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="104" cy="717" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="221" cy="600.6387843705883" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="338" cy="579.4897491705882" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="455" cy="578.307833382353" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="572" cy="575.010877517647" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<polyline points="104,717 221,600.6387843705883 338,578.5718566941176 455,585.7803411529412 572,574.6764680647059" fill="none" stroke="#9f315b" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="104" cy="717" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="221" cy="600.6387843705883" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="338" cy="578.5718566941176" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="455" cy="585.7803411529412" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<circle cx="572" cy="574.6764680647059" r="4" fill="#9f315b" stroke="#fff" stroke-width="1"/>
+<text x="52" y="763" font-size="11" fill="#536172">Measured from the exact initial strip; not proof of natural silhouette.</text>
+<rect x="607" y="494" width="559" height="278" rx="12" fill="#fff" stroke="#dbe1e9"/>
+ <text x="626" y="520" font-size="18" font-weight="bold">C. Signed wind response (mm)</text>
+ <text x="626" y="540" font-size="13" fill="#526070">Pulse minus matched zero arm; positive = along wind.</text>
+<rect x="793.75" y="555" width="350.25" height="162" fill="#edf5f4"/>
+<line x1="677" x2="1144" y1="717" y2="717" stroke="#dce3eb"/><text x="667" y="721" text-anchor="end" font-size="12" fill="#5e6b79">-3</text>
+<line x1="677" x2="1144" y1="663" y2="663" stroke="#dce3eb"/><text x="667" y="667" text-anchor="end" font-size="12" fill="#5e6b79">0</text>
+<line x1="677" x2="1144" y1="609" y2="609" stroke="#dce3eb"/><text x="667" y="613" text-anchor="end" font-size="12" fill="#5e6b79">3</text>
+<line x1="677" x2="1144" y1="555" y2="555" stroke="#dce3eb"/><text x="667" y="559" text-anchor="end" font-size="12" fill="#5e6b79">6</text>
+<line x1="677" x2="677" y1="555" y2="717" stroke="#e4e9ef"/><text x="677" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.0</text>
+<line x1="793.75" x2="793.75" y1="555" y2="717" stroke="#e4e9ef"/><text x="793.75" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.25</text>
+<line x1="910.5" x2="910.5" y1="555" y2="717" stroke="#e4e9ef"/><text x="910.5" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.50</text>
+<line x1="1027.25" x2="1027.25" y1="555" y2="717" stroke="#e4e9ef"/><text x="1027.25" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">0.75</text>
+<line x1="1144" x2="1144" y1="555" y2="717" stroke="#e4e9ef"/><text x="1144" y="735" text-anchor="middle" font-size="12" fill="#5e6b79">1.0</text>
+<line x1="677" x2="1144" y1="717" y2="717" stroke="#7d8a97"/><line x1="677" x2="677" y1="555" y2="717" stroke="#7d8a97"/><text x="910.5" y="752" text-anchor="middle" font-size="12" fill="#5e6b79">Time (s)</text>
+<polyline points="677,663 793.75,663 910.5,656.0272689 1027.25,598.96212486 1144,640.7867725799999" fill="none" stroke="#2366a8" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="677" cy="663" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="793.75" cy="663" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="910.5" cy="656.0272689" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1027.25" cy="598.96212486" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<circle cx="1144" cy="640.7867725799999" r="4" fill="#2366a8" stroke="#fff" stroke-width="1"/>
+<polyline points="677,663 793.75,663 910.5,666.44452734 1027.25,692.90065536 1144,567.5914977" fill="none" stroke="#087f72" stroke-width="2.4" stroke-dasharray="6 4"/>
+<circle cx="677" cy="663" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="793.75" cy="663" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="910.5" cy="666.44452734" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="1027.25" cy="692.90065536" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<circle cx="1144" cy="567.5914977" r="4" fill="#087f72" stroke="#fff" stroke-width="1"/>
+<text x="625" y="763" font-size="11" fill="#536172">q16 response is opposite to wind at t=.5 and .75; positive after field returns to zero.</text>
+<text x="42" y="797" font-size="16" font-weight="bold" fill="#9f315b">NO-GO: do not select a pulse-only pass. Fixed material + stable natural response has not passed both controls.</text></g></svg>
