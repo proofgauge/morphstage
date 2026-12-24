@@ -171,7 +171,8 @@ A separate **reference material identity** defect is observable
 before adding any cloth response: the lower loft is rebuilt from
 the current pose-corrected anatomical rest surface. Across the
 25 sampled poses the current rest pattern's largest individual
-edge-length change relative to frame 0 is 8.026 mm (frame 20);
+edge-length change among the measured circumferential and meridional
+edges relative to frame 0 is 8.026 mm (frame 20);
 the largest ring circumference change is 0.734 mm (frame 7);
 largest waist-to-hem meridian change 2.429 mm (frame 20).
 Thus the current algorithm does not even supply one fixed set of
@@ -261,7 +262,10 @@ QA JSON wraps that unchanged schema and all 25 ordered records
 (no model vertices, images or textures). The summary script uses
 the complete ordered packet rather than selecting successful
 frames. This is no production dependency or automated workflow
-change. It requires the existing authorized local pack. No fees.
+change. It requires the existing authorized local pack. No fees. A separate replay of frame 0 through the final published
+diagnostic sources (including the optional existing KD nearest path)
+reproduced the entire aggregate frame JSON exactly; all three
+synthetic geometry oracles passed again.
 
 [All 25 aggregate records](qa/chiton-envelope-samples.json) ·
 [Summary and one conditional axial budget](qa/chiton-envelope-summary.json).
