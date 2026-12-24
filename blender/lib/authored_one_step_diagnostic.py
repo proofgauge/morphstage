@@ -110,12 +110,19 @@ def _range(x):
 
 
 def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=False,
-                               zero_twist_branch=False, selection_observer=None):
+                               zero_twist_branch=False, selection_observer=None,
+                               visual_observer=None, visual_ticks=()):
     if (type(reachable_height) is not bool or type(zero_twist_branch) is not bool or
             (zero_twist_branch and not reachable_height)):
         raise ValueError('declare the original height or one fixed analytic twist branch')
     if selection_observer is not None and not callable(selection_observer):
         raise ValueError('invalid selection observer')
+    selected=tuple(visual_ticks)
+    if (len(selected)>25 or any(type(i) is not int or not 0<=i<=240 for i in selected)
+            or len(set(selected))!=len(selected) or bool(selected)!=(visual_observer is not None)
+            or (visual_observer is not None and not callable(visual_observer))):
+        raise ValueError('invalid bounded local visual observer')
+    selected=set(selected)
     if sample_observer is not None and not callable(sample_observer):
         raise ValueError('invalid optional in-process sample observer')
     manifest=asset["manifest"]
@@ -242,6 +249,8 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
     root_patch_outside_count=0; root_patch_outside_max=0.
     for i in range(len(times)):
         wp,wr,cor=_partial_pose_frame(data,asset,seq,i,i)
+        if i in selected:
+            visual_observer(i,float(times[i]),wp.copy(),wr.copy(),dict(cor))
         for a,b in pairs:
             bone=max(bone,abs(float(np.linalg.norm(wp[a]-wp[b])-np.linalg.norm(bind[a]-bind[b]))))
         rest=apply_morphs(subset,{},cor)
