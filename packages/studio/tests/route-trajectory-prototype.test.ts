@@ -85,6 +85,10 @@ describe('independent ordered route trajectory prototype', () => {
         expect(speed ** 2 / arc.radius_m!).toBeLessThanOrEqual(r.settings.lateral_accel_mps2 + TOL);
       }
     }
+    const adjacent = route('adjacent_rounds');
+    expect(adjacent.primitives.map(q => q.kind)).toEqual(['line', 'arc', 'line', 'arc', 'line']);
+    close(adjacent.primitives[2].length_m, .025);
+    for (const corner of adjacent.corners) close(corner.radius_m, byName('adjacent_rounds').expected.radius_m!);
   });
 
   it.each(['walk_run_stop', 'duplicate_hold'])('continues speed changes and stops on %s', name => {
