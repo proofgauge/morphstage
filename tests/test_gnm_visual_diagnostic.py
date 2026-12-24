@@ -109,6 +109,10 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys):
     for scene in (business, classic):
         evaluated = evaluate_character(scene, 0.0)
         assert evaluated["layers"]
+        if scene["character"]["outfit"] == "greek_chiton":
+            names = {layer["name"] for layer in evaluated["layers"]}
+            assert {"chiton", "chiton_fold", "belt"}.issubset(names)
+            assert "hem_trim" not in names
         meshes = _meshes(evaluated)
         panels.extend(_project(meshes, yaw) for yaw in (0, 45))
     sheet = np.concatenate(panels, axis=1)
