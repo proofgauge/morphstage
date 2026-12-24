@@ -34,7 +34,14 @@ The verified official counts are 912 sclera, 384 iris and 192 pupil
 triangles, total 1,488. Majority assignment also resolves mixed
 source-border triangles; no duplicated or discarded faces.
 Direct read-only Python and TypeScript fixture and actual source grouping
-checks matched these counts. The current old pack's omission of pupil
+checks matched these counts. The parent regenerated official source and
+verified the structural checker/license; formal targeted Python eye tests
+passed 2/2. Independent exact local comparison of regenerated shape-only
+vs combined optics pack found every existing chunk descriptor and payload
+byte identical, only mask_pupil appended at offset 20,148,716 (37,105
+bytes; 3 padding bytes). The 98 true pupil flags exactly match the official
+local NPZ group, every pupil belongs to iris. rig.json, parts.bin, the GLB,
+license and all other manifest fields are byte identical. The current old pack's omission of pupil
 is tested via the 912/576/0 fallback.
 
 Photoreal mode only: existing off-white sclera color, authored iris
@@ -67,8 +74,14 @@ Render genuine same-scene/camera/light/pose comparisons:
    opaque exterior shell remains).
 3. Same face-relief candidate + this eye material-only change.
 
-Inspect both eyes at front/oblique, high/low morphs, wet/dry and different
-authored iris colors. The eyelid seam should not show skin penetration,
+The actual fixed-camera frontal comparison on the previously used actor
+was independently inspected: the source shape-only result had white
+opaque eyeballs but the combined candidate shows dark actual iris/pupil
+and white scleral corners in the same aperture. This is a clear scoped
+improvement; narrow slit, uneven lid seam, forehead and mouth depressions,
+waxy skin and unrelated hair/wardrobe remain. No natural-human or
+commercial face-quality claim. Further inspect both eyes at front/oblique,
+high/low morphs, wet/dry and different authored iris colors. The eyelid seam should not show skin penetration,
 odd refraction, dead highlights, sclera tint or invented pupils. This is
 not a claim of completed physically accurate eye optics, correct
 blink/eyelid closure, clinical iris, Studio or Eevee optical rendering
