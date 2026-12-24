@@ -1,0 +1,123 @@
+{
+  "fixture": "neutral source GNM; local weights SHA256 checked; game wardrobe hem target borrowed independently",
+  "raw_mesh_uploaded": false,
+  "whole_pattern": {
+    "dimensions": {
+      "panel_width_m": 0.8683802796410345,
+      "panel_height_m": 1.3487931651115417,
+      "hem_target_y_m": 0.1332799845695496,
+      "head_silhouette_m": 0.602462451594733,
+      "sampled_upper_arm_m": [
+        0.2917072261360194,
+        0.29435663157109854
+      ],
+      "sampled_trunk_max_m": 1.0457065719930987,
+      "shoulder_joint_span_m": 0.3515774065858601,
+      "neck_opening_m": 0.6927279340521697,
+      "shoulder_join_m": 0.025
+    },
+    "topology": {
+      "nodes_unsewn": 2080,
+      "nodes_sewn": 1996,
+      "material_faces": 3900,
+      "chi": -2,
+      "loop_count": 4,
+      "measured_loop_lengths_m": [
+        0.4720163126149496,
+        0.4720163126149496,
+        0.6927279340521696,
+        1.736760559282069
+      ],
+      "arm_opening_m": 0.47201631261494964,
+      "area_m2": 2.342530771794953,
+      "sample_C_mass_kg": 0.2836804764643688,
+      "sample_C_weight_N": 2.782905474115458,
+      "side_stitch_rows": 40,
+      "shoulder_world_pins": 0,
+      "projected_head_margin_m": 0.09026548245743671,
+      "sampled_arm_margin_m": 0.1776596810438511,
+      "sampled_trunk_margin_m": 0.6910539872889703,
+      "uniform_vs_tributary_mass_range": [
+        0.6982769250445685,
+        3.4141600280617843
+      ],
+      "dimension_screen_pass": true
+    },
+    "drape_run": false,
+    "contact_pass": null
+  },
+  "linen_nominal": {
+    "mass_kg_m2": 0.1211,
+    "thickness_mm": 0.268,
+    "measured_dc_percent": 39.8,
+    "cloth_diameter_m": 0.3,
+    "support_diameter_m": 0.18,
+    "source": "Ying Li (2006), Table 3.1, fabric C; section 3.2.2"
+  },
+  "native_init": {
+    "v": 441,
+    "f": 800,
+    "sample_diameter_m": 0.3,
+    "support_diameter_m": 0.18,
+    "nominal_area_m2": 0.07068583470577035,
+    "mesh_area_m2": 0.07061318615506045,
+    "mass_kg": 0.008551256843377819,
+    "vertex_requested_kg": 0.00001939060508702453,
+    "vertex_accepted_kg": 0.000019390605302760378,
+    "tributary_mass_ratio_range": [
+      0.673315575671181,
+      2.721088435374153
+    ],
+    "native_collision_distance_m": 0.0010000000474974513,
+    "no_duplicate_samples": true
+  },
+  "native": {
+    "status": "MATERIAL_OR_CONTACT_FAIL",
+    "frames": 2,
+    "records": [
+      {
+        "frame": 1,
+        "elapsed_s": 0.011077045001002261,
+        "edges": [
+          0.999999300828618,
+          1.000000536441802
+        ],
+        "face_areas": [
+          0.9999992633764653,
+          1.0000005474285554
+        ],
+        "total_area_ratio": 0.999999972018027,
+        "center_drift_mm": 7.487833486932716e-8,
+        "fixture_vertex_centroid_violations": 0,
+        "fixture_triangle_overlaps": 0,
+        "self_nonadjacent_overlaps": 0,
+        "rms_speed_mps": null,
+        "instantaneous_dc_512_pct": 99.84550404607057,
+        "instantaneous_dc_256_pct": 99.77119158790084
+      },
+      {
+        "frame": 2,
+        "elapsed_s": 0.817063283000607,
+        "edges": [
+          0.9967841046648623,
+          1.020117247571948
+        ],
+        "face_areas": [
+          0.9889934400497001,
+          1.0243387862630167
+        ],
+        "total_area_ratio": 1.0021162447841312,
+        "center_drift_mm": 7.487833486932716e-8,
+        "fixture_vertex_centroid_violations": 0,
+        "fixture_triangle_overlaps": 0,
+        "self_nonadjacent_overlaps": 0,
+        "rms_speed_mps": 0.07663838564056893,
+        "instantaneous_dc_512_pct": 96.32768341594723,
+        "instantaneous_dc_256_pct": 96.39216040171213
+      }
+    ],
+    "measured_target_dc_pct": 39.8,
+    "accepted_drape_coefficient": null
+  },
+  "physical_scope": "Single static droop diagnostic; initial transient only, not a mature coupon or a full garment simulation; no dynamics/wind validation."
+}
