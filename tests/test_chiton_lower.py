@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64
 from collections import Counter
 import copy
+import json
 import sys
 from pathlib import Path
 
@@ -79,7 +80,7 @@ def _assert_annulus(positions, indices, skin_index, skin_weight, hips, spine):
     assert np.all(skin_index[-n:, 0] == hips)
 
 
-def test_numeric_support_loft_preserves_one_perimeter_and_actual_profile():
+def test_numeric_support_loft_preserves_one_perimeter_and_actual_profile(capsys):
     asset = _sample_profile()
     rest = asset["positions"].copy()
     old = build_chiton_lower(asset, rest, .12, 0.0, .02)
@@ -88,7 +89,11 @@ def test_numeric_support_loft_preserves_one_perimeter_and_actual_profile():
     # Independent rectangle-support oracle at the first waist/hem vertex.
     assert posed[0, 0] == pytest.approx(.18 + .02 + SPEC["overlap_ease_m"], abs=2e-6)
     assert posed[-SPEC["segments"], 0] == pytest.approx(.20 + .02 + SPEC["overlap_ease_m"] + SPEC["hem_extra_ease_m"], abs=2e-6)
-    np.testing.assert_array_equal(indices[:6], [0, SPEC["segments"], 1, 1, SPEC["segments"], SPEC["segments"] + 1])
+    np.testing.assert_array_equal(indices[:6], [0, 1, SPEC["segments"], 1, SPEC["segments"] + 1, SPEC["segments"]])
+    a, b, c = (posed[indices.reshape(-1, 3)[:, i]] for i in range(3))
+    face_normals = np.cross(b - a, c - a)
+    centroids = (a + b + c) / 3.0
+    assert float(np.einsum("ij,ij->i", face_normals[:, [0, 2]], centroids[:, [0, 2]]).min()) > 0
     wide = rest.copy()
     wide[:, 0] *= 1.2
     widened = build_chiton_lower(asset, wide, .12, 0.0, .02)[0]
@@ -104,6 +109,9 @@ def test_numeric_support_loft_preserves_one_perimeter_and_actual_profile():
     outlier["skin_weight"] = np.vstack([asset["skin_weight"], [1, 0, 0, 0]]).astype(np.float32)
     for got, want in zip(build_chiton_lower(outlier, outlier["positions"], .12, 0.0, .02), old, strict=True):
         np.testing.assert_array_equal(got, want)
+    selected = [{"index": i, "position": folded[i].tolist(), "weight": sw[i].tolist()} for i in [0, 1, 40, 260, 480, 519]]
+    with capsys.disabled():
+        print("MORPHSTAGE_CHITON_LOWER_PATTERN_PY " + json.dumps(selected, separators=(",", ":")))
 
 
 def _layers(result):
@@ -183,17 +191,21 @@ def _evaluate(scene, t, monkeypatch, independent):
         return character.evaluate_character(copy.deepcopy(scene), t)
 
 
-def _contiguous_profile(image):
-    mask = np.any(image != np.array([31, 36, 45]), axis=2)
+def _garment_mask(image):
+    return np.any(image != np.array([31, 36, 45]), axis=2)
+
+
+def _contiguous_profile(mask):
     rows = np.flatnonzero(mask.any(axis=1))
     assert len(rows) >= 10
-    # Exclude the irregular silhouette tips and openings; quantify only the
-    # central height of this lower piece, in the actual depth-tested view.
-    inner = rows[len(rows) // 5 : len(rows) - len(rows) // 5]
+    # Exclude the irregular silhouette tips and openings; an entirely
+    # empty interior row also counts as a gap.
+    padding = (int(rows[-1]) - int(rows[0]) + 1) // 5
+    inner = range(int(rows[0]) + padding, int(rows[-1]) - padding + 1)
     good = 0
     for row in inner:
         xs = np.flatnonzero(mask[row])
-        good += int(xs[-1] - xs[0] + 1 - len(xs) <= 1)
+        good += int(len(xs) > 0 and xs[-1] - xs[0] + 1 - len(xs) <= 1)
     return good / len(inner)
 
 
@@ -211,11 +223,23 @@ def test_real_chiton_stand_and_walk_gates_with_matched_clothed_images(monkeypatc
     png = base64.b64encode(_png(np.concatenate(panels, axis=1))).decode("ascii")
     assert len(png) <= 180_000
     lower = _layers(new["layers"])["chiton_lower"]
-    profiles = [_contiguous_profile(_project([(2, lower["posed"], lower["indices"], (111, 143, 171))], yaw)) for yaw in (0, 90)]
+    old_shell = _layers(old["layers"])["chiton"]
+    hip = float(old["asset"]["joint_bind"][old["asset"]["manifest"]["jointNames"].index("hips"), 1])
+    old_tris = old_shell["indices"].reshape(-1, 3)
+    old_lower_tris = old_tris[old_shell["positions"][old_tris].mean(axis=1)[:, 1] <= hip - SPEC["upper_overlap_m"]].reshape(-1)
+    assert old_lower_tris.size
+    new_masks, old_masks = [], []
+    for yaw in (0, 90):
+        new_masks.append(_garment_mask(_project([(2, lower["posed"], lower["indices"], (111, 143, 171))], yaw)))
+        old_masks.append(_garment_mask(_project([(2, old_shell["posed"], old_lower_tris, (111, 143, 171))], yaw)))
+    profiles = [_contiguous_profile(mask) for mask in new_masks]
+    old_profiles = [_contiguous_profile(mask) for mask in old_masks]
+    coverage = [float(np.count_nonzero(a & b)) / int(np.count_nonzero(b)) for a, b in zip(new_masks, old_masks, strict=True)]
     with capsys.disabled():
-        print("MORPHSTAGE_CHITON_LOWER_PROFILE " + ",".join(f"{ratio:.5f}" for ratio in profiles))
+        print("MORPHSTAGE_CHITON_LOWER_PROFILE " + json.dumps({"old_contiguous": old_profiles, "new_contiguous": profiles, "old_lower_mask_retained": coverage}))
         print("MORPHSTAGE_CHITON_LOWER_COMPARISON_PNG " + png)
     assert min(profiles) >= .95, "Lower cloth has gaps across its intended silhouette"
+    assert min(coverage) >= .95, "New lower cloth does not retain the previous lower garment projection"
     np.testing.assert_array_equal(old["body"], new["body"])
     for evaluated in (new, moving):
         layers = _layers(evaluated["layers"])
