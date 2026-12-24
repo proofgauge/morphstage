@@ -94,9 +94,8 @@ geometry, not a proof over the continuous shape space. The coefficient
 bound is mathematically global; visual fidelity is not.
 
 The official eye_socket boundary rings have 40 points per eye;
-upper and lower paths split at source canthi. Their actual margin
-gaps at seven central samples across all 1,458 states retained
-.8257–1.1743 of each open actor reference. The official mouth_sock
+upper and lower paths split at source canthi. Their inner source-ring gap proxy at seven central samples across all 1,458 states retained
+.8257–1.1743 of each open actor reference. The official socket subset boundary is inside the corneal shell in the open reference; this measures stable source-ring geometry, not the visible outer eyelid margin or physical cornea contact. The official mouth_sock
 boundary ring has 58 points, with two paths of 31/29 points;
 its internal socket gap change was at most 1.227mm over all tested
 states, not external visible lip aperture. At the fixed portrait
