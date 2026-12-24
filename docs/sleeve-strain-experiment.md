@@ -48,3 +48,43 @@ These are **not accepted improvements**. Independently compare nearest actual sk
 ## Next experiment
 
 Keep all existing hard body/inner-layer clearance, source/edge identity and visibility gates. Investigate a fixed **connected** shoulder patch first; use actual posed body geometry, joint/arm-local coordinates and adequate fabric ease. A sample-point constraint at each changed triangle center and edge midpoint must be satisfied along with endpoints, instead of application of isolated point pushes. Optimize a coherent patch without reverting an isolated spike or hiding real body contact. Measure the same left/right track/section dimensions and independent triangle distances before considering broader application. Residual LBS deformation and sewn sleeve/shoulder structure remain distinct unresolved problems.
+
+### Connected validation attempts (still rejected)
+
+A left-only raised upper-arm/shoulder patch (1,400 eligible source vertices,
+forearm, cuff and right side anchored) applied face contact followed by
+18 passes of actual-triangle sample correction and conservative rollback.
+The final 214 changed vertices, 818 affected edge midpoints and 606 affected
+centers had **zero observed distance/signed deficiency regressions and zero
+new reference-relative inversions**, with 664 ambiguous face-side witnesses
+and no missing distance witnesses. The old source clearance remained
+14.2092 mm. However, the left track **worsened** 308.513897 → 310.036774 mm
+and root section changed 220.317783 × 201.992176 →
+219.993580 × 202.905313 mm. Right track/middle/cuff and left mid/cuff remained
+unchanged within numerical precision. Not accepted: local contact safety
+alone did not meet the dimension requirement.
+
+A smaller, five-neighbor-ring connected patch around the observed worst
+edge and its adjacent endpoint (sources 32/175/57) had 135 movable sources,
+452 incident edges, 318 incident triangles, and 905 vertex/midpoint/center
+samples. Starting from the old accepted geometry, linearized exact
+closest-face/distance and source-gap constraints were applied to a tentative
+edge-length/smooth-displacement descent, followed by a nonlinear exact
+sample/triangle guard. The first proposed step had a 2 mm limit and was
+backtracked through 1, 1/2, 1/4, 1/8, 1/16 and 1/32 scales. No candidate
+satisfied both objective descent and the guard; the result stayed exactly
+at the old mesh, objective 0.030315052717924118 unchanged, no vertices moved.
+For this last trial, reliable oriented signed distance was used as the
+physical clearance (decreasing an unsigned distance while inside is not
+itself a worsening of signed penetration); ambiguous cases retained the
+conservative unsigned-distance check. Every actual acceptance result was a
+no-change fallback, not proof of an improved garment.
+
+These failed searches do not prove geometric impossibility. They indicate
+that pulling individual body-shell corrections back, even with a small
+connected descent, is not enough to establish a sewn sleeve with stable
+shoulder support. A separately designed sleeve-cap/armhole and a posed
+arm-local fabric envelope with sufficient ease are the next structural
+experiments. Rig/body LBS deformation and cloth material coordinates
+must be measured jointly; a different shade, a looser threshold or an
+unverified body-normal substitution cannot be considered a fix.
