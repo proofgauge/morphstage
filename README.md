@@ -16,7 +16,7 @@ Brand: **proofgauge**. Project code license: **MIT**. The design excludes SMPL /
 One JSON document, `morphstage.scene.v1`, drives both:
 
 1. **Web 3D Studio** (`packages/studio`) — GNM Body morphs, posture and gait, wardrobe including unclad anatomical figures and classical drapery, church-art and art-history looks, camera, lighting, wind, rain, timeline, JSON I/O, static body GLB export
-2. **Blender headless renderer** (`blender/morphstage_render.py`) — the same GNM character, Cycles CPU frames, MP4, GLB/FBX
+2. **Blender headless renderer** (`blender/morphstage_render.py`) — the same GNM character, Cycles CPU frames, MP4, GLB/FBX scene snapshots
 
 The intended character mesh is Google GNM Body (Apache-2.0), exported without pickle. Clothing, hair, staff, and cane are generated on the morphed bind mesh and skinned to the anatomical rig. The binary runtime asset pack is not committed, so a fresh clone cannot render the character until the pack has been exported locally. The studio shows this as loading or an actionable asset error, rather than a placeholder character or a ready viewport.
 
@@ -34,7 +34,7 @@ npm --prefix packages/studio run dev
 # Production build
 npm --prefix packages/studio run build
 
-# Bake the GNM GLB
+# Copy the neutral GNM GLB and license into a baked asset directory
 python3 tools/bake_assets.py --out assets/baked
 
 # Experimental studio/art-history render
@@ -56,8 +56,12 @@ the character viewport and Play/GLB buttons are unavailable.
 The browser **Export body GLB** button currently requests a download of the
 static morphed body mesh, not a dressed character, rig, animation, or entire
 scene. A download request is not confirmation that the file was saved. Use
-JSON for editing/hand-off and see the Blender workflow for the other output
-paths; these outputs still need real asset and visual verification.
+JSON for editing/hand-off. The runtime pack's `gnm_body.glb` is a neutral
+body mesh with editable morph targets but no connected glTF skeleton; baking
+copies it rather than creating a posed/rigged character. Blender GLB/FBX exports
+build a scene at its initial pose, not a baked character animation. See the
+[GLB export contract](docs/glb-export.md) for the three distinct routes and
+remaining interoperability checks.
 
 [Studio reference observations and acceptance limits](docs/studio-quality.md)
 document the missing assets, the known prototype issues, and the classical
