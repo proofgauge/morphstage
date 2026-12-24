@@ -29,8 +29,13 @@ Two isolated views:
   of cutting through a forearm by world Y. This is not a whole-body slouch
   change, and the rest of the body is untouched.
 
-Neither is adopted. Both are local in-memory research candidates, not
-new runtime asset releases.
+C: 9 cm geodesic Dirichlet transition inside the **same** support.
+The target geometry is raw official; interpolate the old-minus-raw residual
+with a fixed 320-iteration weighted harmonic operator (equivalent to a
+raw-frame Poisson transition). Apply the same linear operator separately
+to the neutral basis and every raw morph endpoint, not a profile-specific
+shape edit. Exterior and official hand/forearm data remain exact.
+All candidates are local research views, not new runtime asset releases.
 
 ## Direct real render entry, same source and same camera
 
@@ -49,11 +54,13 @@ from diagnose_arm_source_protection import prepare_candidates
 source = load_gnm_asset(Path("/private/verified-legacy-pack"))
 model = _load_gnm(Path("/private/official-gnm-body.npz"))
 view_a, view_b, weight = prepare_candidates(model, source)
+from diagnose_arm_source_protection import prepare_poisson_candidate
+view_c, mask, distance = prepare_poisson_candidate(model, source)
 # Existing real renderer, SAME scene, same camera and lighting, same
 # time and legacy pose, fresh resets for both. Only choose the asset view.
 character._ASSET = source
 # render legacy ...
-character._ASSET = view_b
+character._ASSET = view_b  # or view_c (raw-frame 9 cm transition)
 # render candidate ... (no runtime pose or bone change)
 ```
 
@@ -116,3 +123,28 @@ strain; residual arm intersections after posing due fixed/premapped joints;
 unverified visual quality and temporal fabric/hand/other profiles.
 Do not combine the bone-frame or static pose candidate into this
 source-only comparison.
+
+## Transition feasibility follow-up
+
+The solid official hand/forearm mask lies at least 330 mm source-geodesic
+distance from the shoulder boundary, allowing a transition entirely inside
+the existing affected-arm support. Direct weight blends and geodesic alpha
+2.5–6 cm alone did not make the shoulder smooth; in heavy they reduced the
+54 remaining crossings to as few as 2 but local dihedral errors remained
+large. A raw-relative 9 cm harmonic/Poisson residual instead removed **all
+arm-region crossings** in the initial four-profile final-shape trial and
+substantially reduced dihedral p95/max versus legacy:
+
+| Profile | old shoulder band dihedral difference to raw p95/max | Poisson trial |
+| --- | --- | --- |
+| neutral | 3.29 / 8.29° | 3.40 / 16.60° |
+| athletic | 16.04 / 83.93° | 7.04 / 83.49° |
+| tall | 21.37 / 114.94° | 10.18 / 92.82° |
+| heavy | 20.88 / 121.33° | 8.28 / 64.56° |
+
+The endpoint-linear implementation C is retained on this branch for an
+exact exported-view follow-up. The original final-shape experiment and
+endpoints implementation are distinct; confirm the latter on real
+profiles rather than carrying over the earlier pass. Even the trial's
+neutral seam deviation was worse than old, so art/shape adoption remains
+HOLD.

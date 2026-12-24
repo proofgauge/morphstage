@@ -63,11 +63,110 @@ def prepare_candidates(model,asset):
           "official hand+forearm fully protected",int(np.count_nonzero(core)),"outside bytes exact on base/normal/all20 morphs/10 correctives",flush=True)
     return a,b,alpha
 
+def prepare_poisson_candidate(model, asset, band_m=.09):
+    """Return the C view: raw-frame harmonic residual on fixed source topology.
+
+    Exactly the same linear local smoothing operator is applied to neutral
+    positions and every morph endpoint, NOT fitted separately per character
+    or pose. The mask's non-arm support is never expanded. No runtime bones,
+    correctives, anatomy, or topology are changed.
+    """
+    import heapq
+
+    if not .02 <= band_m <= .15:
+        raise ValueError("Use only an explicitly bounded shoulder transition")
+    alpha, official_core = arm_weight(model, asset)
+    active = alpha > 0
+    raw = _eval(model, identity=np.zeros(model.identity_dim, np.float32))
+    tri = asset["parts"]["skin"].reshape(-1, 3)
+    edges = np.unique(np.sort(np.concatenate((tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]])), axis=1), axis=0)
+    distance = np.full(len(active), np.inf)
+    adj = [[] for _ in active]
+    weighted_adj = [[] for _ in active]
+    queue = []
+    for i, j in edges:
+        length = float(np.linalg.norm(raw[i] - raw[j]))
+        weight = 1. / max(length, 1e-6)
+        weighted_adj[i].append((int(j), weight))
+        weighted_adj[j].append((int(i), weight))
+        if active[i] and active[j]:
+            adj[i].append((int(j), length))
+            adj[j].append((int(i), length))
+        elif active[i] and not active[j] and length < distance[i]:
+            distance[i] = length
+            heapq.heappush(queue, (length, int(i)))
+        elif active[j] and not active[i] and length < distance[j]:
+            distance[j] = length
+            heapq.heappush(queue, (length, int(j)))
+    while queue:
+        dist, i = heapq.heappop(queue)
+        if dist != distance[i]:
+            continue
+        for j, length in adj[i]:
+            value = dist + length
+            if value < distance[j]:
+                distance[j] = value
+                heapq.heappush(queue, (value, j))
+    if not np.isfinite(distance[active]).all() or np.min(distance[official_core]) < band_m:
+        raise ValueError("Source transition is not separated from official hand/forearm")
+    fixed = active & (distance >= band_m)
+    transition = active & ~fixed
+    unknown = np.flatnonzero(transition)
+    capacity = max(len(weighted_adj[i]) for i in unknown)
+    neighbors = np.zeros((len(unknown), capacity), dtype=int)
+    weights = np.zeros((len(unknown), capacity), dtype=np.float64)
+    for row, i in enumerate(unknown):
+        for column, (j, weight) in enumerate(weighted_adj[i]):
+            neighbors[row, column] = j
+            weights[row, column] = weight
+    weights /= weights.sum(axis=1, keepdims=True)
+    ramp = np.clip(distance[unknown] / band_m, 0., 1.)
+    ramp = ramp * ramp * (3. - 2. * ramp)
+
+    def solve(old, target):
+        # Raw source's shape coordinates are the reference. Smooth only the
+        # old-minus-raw residual between fixed raw interior and exact old
+        # exterior. Fixed iteration count keeps this a linear operator.
+        delta = np.zeros_like(old, dtype=np.float64)
+        delta[~active] = np.asarray(old[~active], dtype=np.float64) - target[~active]
+        delta[unknown] = (np.asarray(old[unknown], dtype=np.float64) - target[unknown]) * (1. - ramp[:, None])
+        for _ in range(320):
+            avg = np.einsum("ij,ijk->ik", weights, delta[neighbors])
+            delta[unknown] = .15 * delta[unknown] + .85 * avg
+        out = old.copy()
+        out[fixed] = target[fixed]
+        out[unknown] = np.asarray(target[unknown], dtype=np.float64) + delta[unknown]
+        if not np.array_equal(out[~active], old[~active]) or not np.array_equal(out[official_core], target[official_core]):
+            raise ValueError("Arm source Dirichlet constraints changed")
+        return out
+
+    basis = solve(asset["positions"], raw)
+    normals = protected(asset["normals"], recompute_normals(basis, asset["indices"]), active.astype(np.float32))
+    morphs = {}
+    for name in MORPH_NAMES:
+        identity, expression = morph_identity(model, name, 1.)
+        actual = _eval(model, identity=identity, expression=expression)
+        if name == "posture_slouch":
+            actual = rigid_slouch(raw)
+        morphs[name] = solve(asset["morphs"][name], (actual - raw).astype(np.float32))
+    view = {**asset, "positions": basis, "normals": normals, "morphs": morphs}
+    print("Poisson source-only endpoint view", "band m", band_m, "mask", int(active.sum()),
+          "raw core", int(fixed.sum()), "transition", int(transition.sum()),
+          "official hand/forearm", int(official_core.sum()), "all exterior arrays exact", flush=True)
+    return view, active, distance
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument("--weights",required=True,type=Path);ap.add_argument("--asset-dir",type=Path);ap.add_argument("--full-skin",action="store_true")
+    ap.add_argument("--variant", choices=("all","poisson"), default="all")
     args=ap.parse_args()
     model=_load_gnm(args.weights);asset=load_gnm_asset(args.asset_dir)
-    A,B,alpha=prepare_candidates(model,asset)
+    alpha,_=arm_weight(model,asset)
+    C,_,_=prepare_poisson_candidate(model,asset)
+    variants=[("raw Poisson 9cm endpoint", C)]
+    if args.variant=="all":
+        A,B,alpha=prepare_candidates(model,asset)
+        variants=[("raw non-slouch",A),("raw+whole-arm rigid slouch",B),*variants]
     tri=asset["parts"]["skin"].reshape(-1,3)
     chosen=tri if args.full_skin else tri[(alpha[tri]>0).any(1)]
     labels=face_categories(asset,chosen)
@@ -82,7 +181,7 @@ def main():
     for label,state in profiles.items():
         ref=apply_morphs(asset,state);old=strict_skin_pairs(ref,chosen)
         print(label,"legacy pairs",len(old),classify(old),flush=True)
-        for name,candidate in (("raw non-slouch",A),("raw+whole-arm rigid slouch",B)):
+        for name,candidate in variants:
             pos=apply_morphs(candidate,state)
             assert np.array_equal(pos[alpha==0],ref[alpha==0])
             pairs=strict_skin_pairs(pos,chosen)
