@@ -29,8 +29,13 @@ def stance_side(support: str, time: float) -> str:
 
 def plant_locomotion(body: np.ndarray, bind: np.ndarray, support: str, time: float, key: str = "hero") -> tuple[float, float, float]:
     """Return the XYZ shift that pins the stance sole. Caller applies it to every layer."""
-    if support not in {"walk", "run"} or body is None or body.shape[0] == 0:
+    if support not in {"walk", "run"}:
         return 0.0, 0.0, 0.0
+    if body is None or body.shape[0] == 0:
+        _STATE.pop(key, None)
+        return 0.0, 0.0, 0.0
+    if bind.shape != body.shape:
+        raise ValueError("Stance bind and posed vertices must match")
     left, right = foot_masks(bind)
     side = stance_side(support, time)
     mask = left if side == "left" else right
