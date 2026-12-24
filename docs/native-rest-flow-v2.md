@@ -29,3 +29,30 @@ preservation with exact canonical roots/first controls; rigid yaw/pitch/
 translation covariance and detached-input refusal; enumerated unchanged
 shafts under an intentionally strict test surface. No artist score is
 inferred from these tests. Source: `blender/lib/hair_rest_flow_isometry.py`.
+
+## Actual full-pool geometry comparison, idle at 10 cm
+
+Blender 4.3.2, athletic morph in its idle pose, calibrated head pack
+`4653de8455f695a63054072c2cb59fa110da983afae12b0ef65b835eb3524295`,
+new-pool sampling blob `1252b498e9137e3ad2f519e4aff73f4fd60bc5d6`.
+Canonical stored float32 roots matched all 120,000 genuine posed
+barycentric roots; maximum difference to the same double-precision sum
+was 0.060 µm. Compared with the previous raw float representation,
+maximum movement was 0.239 µm. The first nonroot control and every
+native radius were unchanged on all curves. 91,641 shafts changed
+beyond these first two controls. The local-radius safeguard limited 11
+rotations; zero shafts needed an identity fallback. A separate check
+over all 840,000 nonroot controls found zero local proxy failures.
+
+**Length.** Median stored native path length 94.040525 → 94.040516 mm;
+all-fibre new-to-baseline arc ratios 0.99999569–1.00000715; zero outside
+[0.90, 1.18]. Nominal 100 mm is the authored length, not a claim every
+individual strand measures exactly 100 mm.
+
+**Ear-side profile.** On the 36,900 roots with neutral lateral-membership
+weight >0.5, take each path's maximum signed-outward head-frame displacement
+relative to its own root. Median / P95 / P99 / max: 3.664 / 16.646 /
+22.112 / 27.849 mm → 3.526 / 16.298 / 21.333 / 26.680 mm. Crown rise
+5.40018 → 5.40006 mm; not a meaningful change. This is a same-body,
+same-membership comparison, not a comparison to other selected subsets
+and not an assertion of natural photographic hair. The change is small.
