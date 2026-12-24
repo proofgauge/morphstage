@@ -374,6 +374,66 @@ def _gaps(field,points):
     return count,inner,float(np.min(h.signed[h.near])) if count else None
 
 
+def _curve_samples(curve,tip,parameters):
+    steps=curve.shape[1]-1
+    s=tip[:,None]*parameters*steps
+    i=np.minimum(np.floor(s).astype(np.int32),steps-1)
+    w=s-i
+    row=np.arange(len(curve))[:,None]
+    return curve[row,i]*(1.-w[:,:,None])+curve[row,i+1]*w[:,:,None]
+
+
+def _adaptive_native_samples(curve,tip,style,length_m):
+    """Eight control knots, retaining a near-root knot and curvature bends.
+
+    Candidates are actual internal guide polyline knots (before the selected
+    tip); insert the maximum geometric chord-error point into the current
+    partition. This is not a collision check. The unchanged strict actual
+    geometry gate is still required after sampling.
+    """
+    uniform=np.linspace(0.,1.,POINTS_PER_STRAND,dtype=np.float32)
+    amount=_long_style_amount(style,length_m)
+    if amount<=0.:
+        return np.broadcast_to(uniform,(len(curve),len(uniform)))
+    from .hair_groom import SPEC
+    profile=SPEC["styles"].get(style,SPEC["styles"]["short_textured"])
+    nominal=.5*(profile["length"][0]+profile["length"][1]) if length_m is None else float(length_m)
+    if not np.isfinite(nominal) or nominal<=0.:
+        raise ValueError("Invalid native nominal hair length")
+    root_u=min(float(uniform[1]),.0035/nominal)
+    steps=curve.shape[1]-1
+    # Normalized parameter for each actual guide vertex along the shortened
+    # guide path. Points past the actual tip are excluded as candidates.
+    candidate_u=(np.arange(steps+1,dtype=np.float64)[None,:]/(tip[:,None]*steps))
+    candidate_u=np.minimum(candidate_u,1.)
+    candidate_points=_curve_samples(curve,tip,candidate_u)
+    selected=np.broadcast_to(np.array([0.,root_u,1.]),(len(curve),3)).copy()
+    row=np.arange(len(curve))[:,None]
+    while selected.shape[1]<POINTS_PER_STRAND:
+        points=_curve_samples(curve,tip,selected)
+        index=np.sum(candidate_u[:,:,None]>=selected[:,None,:],axis=2)-1
+        index=np.clip(index,0,selected.shape[1]-2)
+        p=points[row,index];q=points[row,index+1]
+        d=q-p
+        relative=candidate_points-p
+        proj=np.clip(np.sum(relative*d,axis=2)/np.maximum(np.sum(d*d,axis=2),1e-18),0.,1.)
+        residual=relative-d*proj[:,:,None]
+        error=np.sum(residual*residual,axis=2)
+        valid=(candidate_u>root_u+1e-6)&(candidate_u<1.-1e-6)&(
+            np.min(np.abs(candidate_u[:,:,None]-selected[:,None,:]),axis=2)>1e-6)
+        if not np.all(np.any(valid,axis=1)):
+            raise ValueError("Insufficient guide knots for native strand")
+        # Tiny deterministic midpoint tie-break for perfectly straight paths.
+        # Geometric squared error remains the dominant score.
+        tie=(candidate_u-selected[row,index])*(selected[row,index+1]-candidate_u)
+        choice=np.argmax(np.where(valid,error+1e-12*tie,-np.inf),axis=1)
+        selected=np.sort(np.concatenate((selected,candidate_u[np.arange(len(curve)),choice,None]),axis=1),axis=1)
+    u=((1.-amount)*uniform[None,:]+amount*selected).astype(np.float32)
+    if not np.isfinite(u).all() or np.any(u[:,0]!=0.) or np.any(u[:,-1]!=1.) or np.any(np.diff(u,axis=1)<=0.):
+        raise ValueError("Invalid curvature-adaptive native arc samples")
+    return u
+
+
 def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=None,
                           density=None,wind=(0.,0.,0.),binding=None):
     """Opt-in static rest comb, output still genuine 120k native strand curves."""
@@ -394,6 +454,8 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
     steps=guides.shape[1]-1
     pts=np.empty((n,POINTS_PER_STRAND,3),np.float32)
     u=np.linspace(0.,1.,POINTS_PER_STRAND,dtype=np.float32)
+    adaptive=_long_style_amount(style,length_m)>0.
+    radii=np.empty((n,POINTS_PER_STRAND),np.float32) if adaptive else None
     for start in range(0,n,BATCH_SIZE):
         stop=min(start+BATCH_SIZE,n)
         ids=b.strand_ids[start:stop]
@@ -413,14 +475,22 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
             curve[divergent]=dg+offset*fade[None,:,None]
         # Tip variation is a shortened sample of the same actual comb path.
         # No radial scaling of the whole path through the head surface.
-        s=(.84+.16*_random(ids,0x9E3779B9)).astype(np.float32)[:,None]*u[None,:]*steps
-        i=np.minimum(np.floor(s).astype(np.int32),steps-1)
-        w=s-i
-        row=np.arange(stop-start)[:,None]
-        points=curve[row,i]*(1.-w[:,:,None])+curve[row,i+1]*w[:,:,None]
+        tip=(.84+.16*_random(ids,0x9E3779B9)).astype(np.float32)
+        if adaptive:
+            local_u=_adaptive_native_samples(curve,tip,style,length_m)
+            points=_curve_samples(curve,tip,local_u)
+            radii[start:stop]=(b.radius[start:stop,None]*(1.-.86*local_u**3)).astype(np.float32)
+        else:
+            # Keep the original short-hair arithmetic and storage exactly.
+            s=tip[:,None]*u[None,:]*steps
+            i=np.minimum(np.floor(s).astype(np.int32),steps-1)
+            w=s-i
+            row=np.arange(stop-start)[:,None]
+            points=curve[row,i]*(1.-w[:,:,None])+curve[row,i+1]*w[:,:,None]
         points[:,0]=curve[:,0]
         pts[start:stop]=points
-    radii=(b.radius[:,None]*(1.-.86*u[None,:]**3)).astype(np.float32)
+    if not adaptive:
+        radii=(b.radius[:,None]*(1.-.86*u[None,:]**3)).astype(np.float32)
     if not np.isfinite(pts).all():
         raise ValueError("Invalid rest-comb strand")
     # Every non-root native control point receives a bounded-radius query,
