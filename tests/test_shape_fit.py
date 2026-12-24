@@ -1,10 +1,14 @@
 """Shape-fit detection and unchanged requested shape/renderer semantics."""
 from copy import deepcopy
 from pathlib import Path
+import sys
 from unittest.mock import patch
 
 import numpy as np
 import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'blender'))
 
 from lib import character
 from lib.gnm_io import apply_joint_morphs, load_gnm_asset
@@ -14,8 +18,6 @@ from lib.shape_fit import (
     sample_times, strict_crossing_pairs,
 )
 from test_morph_joint_bind import profiles, segment_hits
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_crossing_witness_strict_and_canonical():
