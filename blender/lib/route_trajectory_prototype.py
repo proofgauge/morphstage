@@ -154,6 +154,8 @@ class RouteTrajectory:
             previous = h - primitive["sign"] * primitive["angle_rad"] if primitive["kind"] == "arc" else h
             primitive["h1"] = previous
         self.distance_m = distance
+        if not math.isfinite(distance / c["stride_m"]):
+            raise ValueError("Phase distance overflow")
         self._ends = [q["s1"] for q in self.primitives]
         self._build_timeline()
 
@@ -177,6 +179,8 @@ class RouteTrajectory:
             if duration <= 0:
                 return
             end = t + duration
+            if end <= t and duration <= EPS:
+                return  # unrepresentable sub-nanosecond arithmetic residue
             if not math.isfinite(end) or end <= t:
                 raise ValueError("Invalid motion duration")
             self.timeline.append({**record, "t0": t, "t1": end})
@@ -240,7 +244,7 @@ class RouteTrajectory:
         s = min(self.distance_m, max(0., _number(distance_m, "distance_m")))
         i = min(len(self.primitives) - 1, bisect_right(self._ends, s))
         q = self.primitives[i]
-        xz, heading = self._geometry(q, s - q["s0"])
+        xz, heading = (q["p1"], q["h1"]) if s == self.distance_m else self._geometry(q, s - q["s0"])
         return {"position": [xz[0], 0., xz[1]], "distance_m": s,
                 "heading_rad": heading, "phase_cycles": s / self.settings["stride_m"]}
 
