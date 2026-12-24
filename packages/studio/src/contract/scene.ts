@@ -32,6 +32,13 @@ export interface MorphKey {
   morphs: MorphState;
 }
 
+export interface PoseKey {
+  t: number;
+  root?: [number, number, number];
+  support?: string;
+  joints?: JointOverrides;
+}
+
 export interface SceneDocument {
   schema: 'morphstage.scene.v1';
   name?: string;
@@ -71,6 +78,7 @@ export interface SceneDocument {
     fps: number;
     duration: number;
     morph_keys?: MorphKey[];
+    pose_keys?: PoseKey[];
     sequence?: { clip: string; duration: number; blend?: number }[];
     motion_source?: string | null;
     audio?: string | null;
@@ -154,6 +162,37 @@ function isClip(value: unknown): value is ClipId {
   return typeof value === 'string' && (CLIPS as readonly string[]).includes(value);
 }
 
+// Keep the UI's core numeric inputs inside the shared v1 schema's bounds.
+function finiteWithin(
+  value: unknown, fallback: number, path: string, min: number, max: number, integer = false,
+): number {
+  if (value === undefined || value === null) return fallback;
+  if (typeof value !== 'number' || !Number.isFinite(value) ||
+      value < min || value > max || (integer && !Number.isInteger(value))) {
+    throw new Error(`Invalid scene number: ${path}`);
+  }
+  return value;
+}
+
+function checkedKeyNumber(value: unknown, path: string, min: number, max: number): number {
+  if (value === null || value === undefined) throw new Error(`Missing scene number: ${path}`);
+  return finiteWithin(value, 0, path, min, max);
+}
+
+function checkedCameraKeys(keys: CameraKey[] | undefined): CameraKey[] {
+  if (!Array.isArray(keys) || keys.length === 0) return DEFAULT_SCENE.camera.move;
+  return keys.map((key, index) => {
+    if (!key || typeof key !== 'object') throw new Error(`Invalid camera.move[${index}]`);
+    const path = `camera.move[${index}]`;
+    return {
+      t: checkedKeyNumber(key.t, `${path}.t`, 0, Number.POSITIVE_INFINITY),
+      orbit_deg: checkedKeyNumber(key.orbit_deg, `${path}.orbit_deg`, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY),
+      elevation_deg: checkedKeyNumber(key.elevation_deg, `${path}.elevation_deg`, -80, 80),
+      distance: checkedKeyNumber(key.distance, `${path}.distance`, 0.4, 30),
+    };
+  });
+}
+
 export function parseScene(raw: unknown): SceneDocument {
   if (!raw || typeof raw !== 'object') throw new Error('Scene JSON must be an object');
   const data = raw as Partial<SceneDocument>;
@@ -189,20 +228,26 @@ export function parseScene(raw: unknown): SceneDocument {
       posture: { ...DEFAULT_POSTURE, ...(character.posture ?? {}) },
       gait: { ...DEFAULT_GAIT, ...(character.gait ?? {}) },
       pose: character.pose,
+      id: character.id,
+      placement: character.placement,
     },
     camera: {
-      focal_mm: camera.focal_mm ?? DEFAULT_SCENE.camera.focal_mm,
-      fstop: camera.fstop ?? DEFAULT_SCENE.camera.fstop,
+      focal_mm: finiteWithin(camera.focal_mm, DEFAULT_SCENE.camera.focal_mm, 'camera.focal_mm', 12, 200),
+      fstop: finiteWithin(camera.fstop, DEFAULT_SCENE.camera.fstop, 'camera.fstop', 0.7, 32),
       dof: Boolean(camera.dof),
-      focus: camera.focus ?? DEFAULT_SCENE.camera.focus,
-      move: Array.isArray(camera.move) && camera.move.length > 0 ? camera.move : DEFAULT_SCENE.camera.move,
+      focus: finiteWithin(camera.focus, DEFAULT_SCENE.camera.focus, 'camera.focus', 0.2, 40),
+      move: checkedCameraKeys(camera.move),
     },
     lighting: resolveLighting(lighting as Partial<LightingState>, preset),
     animation: {
       clip,
-      fps: animation.fps ?? 24,
-      duration: animation.duration ?? 4,
-      morph_keys: animation.morph_keys?.map((key) => ({ t: key.t, morphs: normalizeMorphs(key.morphs) })),
+      fps: finiteWithin(animation.fps, 24, 'animation.fps', 1, 120, true),
+      duration: finiteWithin(animation.duration, 4, 'animation.duration', 0.1, 120),
+      morph_keys: animation.morph_keys?.map((key, index) => ({
+        t: checkedKeyNumber(key.t, `animation.morph_keys[${index}].t`, 0, Number.POSITIVE_INFINITY),
+        morphs: normalizeMorphs(key.morphs),
+      })),
+      pose_keys: animation.pose_keys,
       sequence: animation.sequence,
       motion_source: animation.motion_source,
       audio: animation.audio ?? null,
@@ -212,9 +257,9 @@ export function parseScene(raw: unknown): SceneDocument {
     render: {
       engine: render.engine === 'eevee' ? 'eevee' : 'cycles',
       device: render.device === 'GPU' ? 'GPU' : 'CPU',
-      samples: render.samples ?? 64,
-      width: render.width ?? 1280,
-      height: render.height ?? 720,
+      samples: finiteWithin(render.samples, 64, 'render.samples', 1, 4096, true),
+      width: finiteWithin(render.width, 1280, 'render.width', 16, 7680, true),
+      height: finiteWithin(render.height, 720, 'render.height', 16, 4320, true),
       format: render.format ?? 'mp4',
       look,
       export_passes: Boolean(render.export_passes),
