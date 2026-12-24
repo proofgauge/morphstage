@@ -22,7 +22,9 @@ New optional Studio character fields, in addition to scalp controls:
   sRGB #rrggbb, default #1b1410). Legacy mode retains authored but inactive
   settings. Cast members inherit primary region objects; a member's explicit
   object replaces that whole region and resolves any omitted values to its
-  own defaults. Nulls, wrong types, unknown nested keys and out-of-range
+  own defaults. Studio edits affect the primary and first shown actor;
+  other actors inheriting those fields also update. Counts refer to the
+  first shown actor only. Nulls, wrong types, unknown nested keys and out-of-range
   values are rejected rather than silently clamped.
 - Native visible requests are accepted only for Cycles PNG sequence/MP4;
   existing body-only GLB is not changed. Python/schema wiring must be
