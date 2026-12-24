@@ -1,0 +1,307 @@
+{
+  "status": "NO-GO: first zero-field authored frame after initialization fails; no wind or gait run",
+  "source_commit": "5fb93364a4a549ae9902dbf2c4017c3edec4fb64",
+  "source_blob": "93f8f0ae946b2c284a3f1325725f2bb277b7f99f",
+  "distributed_static_commit": "ab926e5e11c3266f634c3a4d6f8b400fccc08aaa",
+  "authentic_fixture_commit": "bd97aae1537e3a8d0f2148bd6bfaa051378fae8f",
+  "official_weights_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "blender_version": "4.3.2",
+  "static_control": {
+    "all_initial_gates_pass": true,
+    "failed_gates": [],
+    "same_pattern_dimensions": true,
+    "same_cut_supports": true,
+    "new_material_topology": true,
+    "no_wind_or_gravity_integrated": true
+  },
+  "material": {
+    "native_vertices": 980,
+    "native_faces": 1728,
+    "native_true_edges": 2706,
+    "loose_sewing_pairs": 20,
+    "physical_cut_supports": 40,
+    "native_pinned_vertices": 42,
+    "same_panel_widths_m": [
+      1.0412463582861793,
+      0.8364520239689003
+    ],
+    "same_panel_height_m": 0.6074707626783192,
+    "true_material_area_m2": 1.1406468683483393,
+    "total_mass_kg": 0.20531643630270105,
+    "uniform_vertex_mass_kg": 0.0002095065676558174,
+    "native_uniform_vs_true_tributary_mass_ratio": [
+      0.6674740394675317,
+      0.6725336047998671,
+      0.9845290369086581,
+      2.5601265336000676,
+      8.789588579730802
+    ],
+    "rest_edge_mm": [
+      10.76481097784554,
+      12.566956326293122,
+      67.49675140870215,
+      71.89211643205596,
+      72.27210316443855
+    ],
+    "initial_seams_gap_mm": 0,
+    "geometry_native_rest_2d": true,
+    "old_skin_shell_not_rest": true,
+    "uniform_mass_not_area_mass_equal": true,
+    "quantile_order": [
+      0,
+      0.05,
+      0.5,
+      0.95,
+      1
+    ]
+  },
+  "native_settings": {
+    "wind": false,
+    "fps": 24,
+    "steps_per_frame": 16,
+    "collision_iterations": 4,
+    "per_vertex_mass_kg": 0.00020950657199136913,
+    "sewing": true,
+    "sewing_force_max": 0,
+    "rest_shape_key": "ActualSeparateRectangleMaterialRest",
+    "dynamic_mesh": false,
+    "bending_model": "ANGULAR",
+    "native_field_strengths": [
+      0,
+      0,
+      5,
+      5,
+      0
+    ],
+    "native_wind_not_calibrated_mps": true
+  },
+  "frame_1": {
+    "wind": false,
+    "frame": 1,
+    "time_s": 0,
+    "native_field_strength": 0,
+    "elapsed_s": 5.997799038999801,
+    "edge_min": 0.998672399701103,
+    "edge_max": 1.0013866878023243,
+    "compressed": 0,
+    "extended": 0,
+    "face_area_min": 0.9999867321820242,
+    "face_area_max": 1.0000006796885381,
+    "face_area_outside": 0,
+    "total_area_ratio": 0.9999952549913049,
+    "native_pin_error_mm": 0,
+    "max_actual_seam_gap_mm": 0,
+    "old_body_v_e_f": [
+      [
+        0,
+        0.001
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "actual_signed_body_min_mm": [
+      44.70377415418625,
+      44.34511438012123,
+      45.77699676156044
+    ],
+    "actual_body_margin_counts_v_e_f": [
+      0,
+      0,
+      0
+    ],
+    "other_layer_sample_margin_counts": {
+      "chiton": 0,
+      "chiton_fold": 0,
+      "belt": 0,
+      "sandals_l": 0,
+      "sandals_r": 0
+    },
+    "actual_body_triangles": 0,
+    "actual_other_layer_triangles": {
+      "chiton": 0,
+      "chiton_fold": 0,
+      "belt": 0,
+      "sandals_l": 0,
+      "sandals_r": 0
+    },
+    "actual_self_overlap_nonadjacent_after_logical_seam_adjacency": 0,
+    "native_distinct_id_raw_self_overlap": 3,
+    "min_hem_y": 0.13228999078273773,
+    "all_frame_gates": true,
+    "gates": {
+      "material_edge": true,
+      "face_area": true,
+      "total_area": true,
+      "pin": true,
+      "sewing_gap_le_1mm": true,
+      "body_and_all_triangle_contact": true,
+      "actual_body_other_margin": true,
+      "hem_above_floor": true,
+      "old_proxy_zero": true,
+      "old_proxy_retention": true,
+      "true_normal_source_retention": true,
+      "all_five_views": true
+    },
+    "old_proxy_pokes": 0,
+    "old_proxy_retention": 0.9716810883346444,
+    "old_proxy_flag_regions": {},
+    "true_normal_prior_count": 8388,
+    "true_normal_retained": 8295,
+    "true_normal_retention": 0.9889127324749643,
+    "true_radial_retention": 1,
+    "views": {
+      "0": {
+        "prior": 1416,
+        "retained": 1416,
+        "newly_visible": 0,
+        "retention": 1
+      },
+      "90": {
+        "prior": 727,
+        "retained": 727,
+        "newly_visible": 0,
+        "retention": 1
+      },
+      "180": {
+        "prior": 1425,
+        "retained": 1425,
+        "newly_visible": 0,
+        "retention": 1
+      },
+      "-90": {
+        "prior": 729,
+        "retained": 729,
+        "newly_visible": 0,
+        "retention": 1
+      },
+      "-35": {
+        "prior": 1417,
+        "retained": 1417,
+        "newly_visible": 0,
+        "retention": 1
+      }
+    },
+    "all_full_gates_pass": true
+  },
+  "frame_2_observed_partial": {
+    "wind": false,
+    "frame": 2,
+    "time_s": 0.041666666666666664,
+    "native_field_strength": 0,
+    "elapsed_s": 42.910494439000104,
+    "actual_body_triangles": 0,
+    "actual_other_layer_triangles": {
+      "chiton": 0,
+      "chiton_fold": 0,
+      "belt": 0,
+      "sandals_l": 0,
+      "sandals_r": 0
+    },
+    "actual_self_overlap_nonadjacent_after_logical_seam_adjacency": 0,
+    "native_distinct_id_raw_self_overlap": 20,
+    "min_hem_y": 0.13175615668296814,
+    "all_frame_gates": false,
+    "gates": {
+      "material_edge": false,
+      "face_area": false,
+      "total_area": false,
+      "pin": true,
+      "sewing_gap_le_1mm": true,
+      "body_and_all_triangle_contact": true,
+      "actual_body_other_margin": true,
+      "hem_above_floor": true,
+      "old_proxy_zero": false,
+      "old_proxy_retention": true,
+      "true_normal_source_retention": true,
+      "all_five_views": true
+    },
+    "old_proxy_pokes": 244,
+    "old_proxy_retention": 0.9920410901855536,
+    "old_proxy_flag_regions": {
+      "left_foot": 32,
+      "right_foot": 212
+    },
+    "true_normal_prior_count": 8388,
+    "true_normal_retained": 8276,
+    "true_normal_retention": 0.9866475917978064,
+    "true_radial_retention": 1,
+    "views": {
+      "0": {
+        "prior": 1416,
+        "retained": 1416,
+        "newly_visible": 0,
+        "retention": 1
+      },
+      "90": {
+        "prior": 727,
+        "retained": 726,
+        "newly_visible": 1,
+        "retention": 0.9986244841815681
+      },
+      "180": {
+        "prior": 1425,
+        "retained": 1425,
+        "newly_visible": 0,
+        "retention": 1
+      },
+      "-90": {
+        "prior": 729,
+        "retained": 729,
+        "newly_visible": 0,
+        "retention": 1
+      },
+      "-35": {
+        "prior": 1417,
+        "retained": 1417,
+        "newly_visible": 0,
+        "retention": 1
+      }
+    },
+    "all_full_gates_pass": false
+  },
+  "frame_2_missing_data": "Tool output truncated 131 tokens from the middle of the second frame log. Missing edge/area numeric extrema and counts, actual signed distance and seam/pin numeric results are not reconstructed. Exact named boolean gates and retained visible scalar suffix are recorded. No repeat simulation.",
+  "arm": {
+    "wind": false,
+    "complete": false,
+    "all_observed_frames_pass": false,
+    "reason": "first authored material/seam/contact/coverage gate failure",
+    "observed_authored_frames": 2,
+    "elapsed_s": 72.82782074399984,
+    "native_internal_substeps_unobserved": true
+  },
+  "final": {
+    "zero": {
+      "wind": false,
+      "complete": false,
+      "all_observed_frames_pass": false,
+      "reason": "first authored material/seam/contact/coverage gate failure",
+      "observed_authored_frames": 2,
+      "elapsed_s": 72.82782074399984,
+      "native_internal_substeps_unobserved": true
+    },
+    "pulse": null,
+    "both_authored_arms_pass": false,
+    "full_garment_or_gait_claim": false,
+    "pulse_not_run_reason": "zero control failed strict prerequisite"
+  },
+  "only_local_scalar_evidence": true,
+  "no_image_checked_for_dynamic_failure": true,
+  "raster_hash_only": {
+    "shape": [
+      400,
+      528,
+      3
+    ],
+    "sha256": "54014a242286b80f119ba28ea10bea7403ed25ba70032b532ea7e7af9518a01b",
+    "debug_cloth_only_no_full_garment_claim": true
+  },
+  "process_exit_code": 0,
+  "process_exit_note": "Blender quit; temporary directory cleanup read-only warning after complete scalar and in-memory raster hash. No raster content saved.",
+  "budget_note": "180s arm time budget checked before each authored frame, not mid-frame hard interrupt. Actual first-failure stop 72.8278s."
+}
