@@ -13,9 +13,9 @@ the source sampling, renderer, primitive radius or contact tolerances.
 On the 17 proximal rows:
 - Real native root radius 25.885–47.873 µm. Actual first departure angle
   10.479–27.968° relative to the source triangle tangent plane.
-- 13 paths had a true radius-sample event at stored evaluated points or
+- 13 paths had a triangle-normal projection radius-sample event at stored evaluated points or
   intervening quarters (18 events altogether), with no negative centre or
-  ray event. The measured worst missing triangle clearance per affected
+  ray event. The measured worst missing projected clearance per affected
   path was 0.019–24.325 µm. For those worst points, the actual nearest
   triangle normal agrees with the source face normal to float precision.
 - All 17 paths failed the original nearest-vertex plane proxy. At their
@@ -119,7 +119,7 @@ first internal knot movement 0.48389 mm, no additional geometry change.
 ## 4. Independent middle-shaft measurements (no modifications)
 
 The three remaining whole-curve failures outside the proximal set are
-different problems. Their worst physical radius witnesses were:
+different problems. Their worst triangle-normal projected radius witnesses were:
 - 37.596 mm from root, true signed gap −324.352µm, shaft radius 31.073µm:
   clearance deficit 355.426µm, local curvature radius 16.459mm, actual
   witness normal dot root normal 0.1148.
@@ -147,3 +147,14 @@ static contacts.
 Reproduce: `tests/diagnose_root_support.py` with Blender 4.3.2 CPU and
 the specified locally exported verified pack. This deliberately returns
 failure while any actual contact condition remains unresolved.
+
+**Independent distance clarification.** The earlier triangle BVH helper's
+`gap` returns (point − nearest surface coordinate) · face normal, not
+the Euclidean point-to-finite-triangle distance. These projected radius
+events (and measured signed gaps) are therefore not independently sufficient
+to prove finite-radius physical collision near edges/vertices. The separate
+continuous exact-feature audit enumerates all span features and calculates
+Euclidean distance minus linearly interpolated radius; see
+the research branch `quality/morphstage-continuous-native-radius-proof-20261225`.
+It preserves the conclusions of this proxy-support proof without conflating
+the two metrics.
