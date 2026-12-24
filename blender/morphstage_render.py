@@ -25,7 +25,7 @@ from lib.looks import canonical_look, needs_stylize, stylize_sequence  # noqa: E
 from lib.passes import enable_passes, write_passes  # noqa: E402
 from lib.presentation import apply_presentation, hide_character_from_camera, resolve_presentation  # noqa: E402
 from lib.render import configure_render, encode_mp4, export_fbx, export_glb  # noqa: E402
-from lib.scene import load_scene, try_jsonschema  # noqa: E402
+from lib.scene import load_scene, try_jsonschema, validate_daylight_angular_diameter  # noqa: E402
 from lib.stage import apply_stage_weather  # noqa: E402
 
 
@@ -136,6 +136,8 @@ def main() -> None:
     if args.background:
         scene.setdefault("stage", {})["background"] = args.background
         scene["stage"]["match_background"] = True
+    # CLI overrides must not make a Blender-only angular diameter silently ineffective.
+    validate_daylight_angular_diameter(scene, skip_render=args.skip_render)
     scene = apply_stage_weather(scene)
     plate = (scene.get("stage") or {}).get("background")
     if plate and (scene.get("stage") or {}).get("match_background", True):
