@@ -1,0 +1,212 @@
+{
+  "parent": "7b2490d454f6d7de87dfb250045fa910d9fe53f7",
+  "source_fixture": "official GNM Body 4.0 exact pinned C/B/D",
+  "controls": {
+    "positive_separated": true,
+    "negative_strict_segment_hit": true
+  },
+  "source_corrective_sha256": "3cf75840ac7c0e52a9cd3843dab18d85bf152b7c4d7f8b45f4eca5d371757f8a",
+  "exit_code": 0,
+  "results": {
+    "profile": "athletic",
+    "top_rows": 7468,
+    "scope_rows": 1069,
+    "affected_faces": 2258,
+    "affected_edges": 3328,
+    "source_region_limit": 0.32,
+    "pinned_tracks": 5,
+    "material_hash": "5d61e62eca25555c6cb737c52ec20d8f04b82ab5d8ad4c7f12c7594ef70a3027",
+    "unchanged_exterior": true,
+    "max_displacement_mm": 58.64504435328193,
+    "old_stage_arm_edge": {
+      "lower": {
+        "p95_ratio": 1.052917264900364,
+        "max_ratio": 4.167712090493735,
+        "min_ratio": 0.11579317885176381,
+        "p95_abs_log": 0.1392236799491872,
+        "max_abs_log": 2.155949620139809,
+        "max_absolute_edge_error_mm": 10.846415109188074,
+        "rms_absolute_edge_error_mm": 0.9128227035968088
+      },
+      "skinned": {
+        "p95_ratio": 1.4762437876896175,
+        "max_ratio": 26.880871069963913,
+        "min_ratio": 0.0635243245068923,
+        "p95_abs_log": 0.5638005227257452,
+        "max_abs_log": 3.2914149210065236,
+        "max_absolute_edge_error_mm": 46.53049298115196,
+        "rms_absolute_edge_error_mm": 4.460099550778658
+      },
+      "raised": {
+        "p95_ratio": 1.5416063875586015,
+        "max_ratio": 43.69544810770861,
+        "min_ratio": 0.04845367615577027,
+        "p95_abs_log": 0.6170800507255053,
+        "max_abs_log": 3.7772439343812785,
+        "max_absolute_edge_error_mm": 55.75424981940893,
+        "rms_absolute_edge_error_mm": 5.170672446056944
+      },
+      "candidate": {
+        "p95_ratio": 1.525160008011699,
+        "max_ratio": 23.332955543070675,
+        "min_ratio": 0.12339171628549568,
+        "p95_abs_log": 0.4760048379920044,
+        "max_abs_log": 3.1498667622389167,
+        "max_absolute_edge_error_mm": 46.402471948020256,
+        "rms_absolute_edge_error_mm": 4.591849823108718
+      }
+    },
+    "affected_edge_old": {
+      "p95_ratio": 2.6729670581352942,
+      "max_ratio": 43.69544810770861,
+      "min_ratio": 0.04845367615577027,
+      "p95_abs_log": 1.1286992529180733,
+      "max_abs_log": 3.7772439343812785,
+      "max_absolute_edge_error_mm": 55.75424981940893,
+      "rms_absolute_edge_error_mm": 8.05342213937437
+    },
+    "affected_edge_candidate": {
+      "p95_ratio": 2.7046231367962856,
+      "max_ratio": 23.332955543070675,
+      "min_ratio": 0.12339171628549568,
+      "p95_abs_log": 1.00591370670047,
+      "max_abs_log": 3.1498667622389167,
+      "max_absolute_edge_error_mm": 46.402471948020256,
+      "rms_absolute_edge_error_mm": 7.129869412440814
+    },
+    "affected_area_old": {
+      "p95_abs_log": 1.6527886813319532,
+      "max_abs_log": 6.649570906077626
+    },
+    "affected_area_candidate": {
+      "p95_abs_log": 1.1527322925893075,
+      "max_abs_log": 6.037532709192726
+    },
+    "affected_reversed_from_old": 116,
+    "old_legacy": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "candidate_legacy": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "candidate_source_min_mm": 7.999980926513672,
+    "track_mm": {
+      "0": [
+        307.4127197265625,
+        307.41278076171875,
+        307.4126892089844,
+        307.4126892089844
+      ],
+      "1": [
+        317.5960388183594,
+        317.5960998535156,
+        317.595947265625,
+        317.595947265625
+      ],
+      "2": [
+        334.7794189453125,
+        334.7794189453125,
+        334.7793884277344,
+        334.7793884277344
+      ],
+      "3": [
+        319.8810729980469,
+        319.8811340332031,
+        319.8809509277344,
+        319.8809509277344
+      ],
+      "shortest": [
+        307.4127197265625,
+        307.41278076171875,
+        307.4126892089844,
+        307.4126892089844
+      ]
+    },
+    "width_mm": {
+      "lower": {
+        "0.2": [
+          192.65780362046453,
+          158.2866421265107
+        ],
+        "0.5": [
+          146.78448186831773,
+          134.79847298758824
+        ],
+        "0.9": [
+          109.55372769496469,
+          111.08938031912145
+        ]
+      },
+      "raised": {
+        "0.2": [
+          196.8494505248406,
+          155.52552992405234
+        ],
+        "0.5": [
+          146.7845457123309,
+          134.79838437776158
+        ],
+        "0.9": [
+          109.55367436477306,
+          111.0893455591788
+        ]
+      },
+      "candidate": {
+        "0.2": [
+          204.46016057930012,
+          154.66777581909906
+        ],
+        "0.5": [
+          146.7845457123309,
+          134.79838437776158
+        ],
+        "0.9": [
+          109.55367436477306,
+          111.0893455591788
+        ]
+      }
+    },
+    "body8_finite": {
+      "old_crossings": 280,
+      "new_crossings": 4,
+      "introduced_crossings": 4,
+      "old_deficit_pairs": 3579,
+      "new_deficit_pairs": 3927,
+      "introduced_deficit_pairs": 3648,
+      "old_min_mm": 0,
+      "new_min_mm": 0,
+      "old_broadphase_pairs": 27682,
+      "new_broadphase_pairs": 32674
+    },
+    "self_finite": {
+      "old_crossings": 412,
+      "new_crossings": 1659,
+      "introduced_crossings": 1576,
+      "old_deficit_pairs": 412,
+      "new_deficit_pairs": 1659,
+      "introduced_deficit_pairs": 1576,
+      "old_min_mm": null,
+      "new_min_mm": null,
+      "old_broadphase_pairs": 5629,
+      "new_broadphase_pairs": 12415
+    },
+    "other_layer6_finite": {
+      "bottom": {
+        "old_crossings": 0,
+        "new_crossings": 0,
+        "introduced_crossings": 0,
+        "old_deficit_pairs": 0,
+        "new_deficit_pairs": 0,
+        "introduced_deficit_pairs": 0,
+        "old_min_mm": null,
+        "new_min_mm": null,
+        "old_broadphase_pairs": 0,
+        "new_broadphase_pairs": 0
+      }
+    },
+    "all_material_tracks_byte_exact": true,
+    "decision": "HOLD"
+  }
+}
