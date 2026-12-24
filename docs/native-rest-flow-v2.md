@@ -56,3 +56,39 @@ relative to its own root. Median / P95 / P99 / max: 3.664 / 16.646 /
 5.40018 → 5.40006 mm; not a meaningful change. This is a same-body,
 same-membership comparison, not a comparison to other selected subsets
 and not an assertion of natural photographic hair. The change is small.
+
+## Actual eight controls versus native evaluated spline: HOLD / reject
+
+The actual all-120k strict audit of **straight** controls first found
+8 control, 7 departure, 11 first-link, 89 other-link, and 99 interior
+radius-sample events on 97 distinct paths. All 97 were corrected; every
+remaining count and original proxy/arc/kink/displacement failure was zero,
+max correction 5.257 mm. Root and radii stayed exact. Final side maximum
+26.680 mm and final per-path arc bounds were unchanged to the digits above.
+The V2 candidate thus required more repairs than the 63 baseline at idle.
+
+But this did **not** survive actual Blender interpolation. With the unaltered
+native curve API used by the renderer, eight stored controls evaluate to
+85 centreline positions, not eight straight points. Geometry Nodes Curve
+to Points in EVALUATED mode, followed by Points to Vertices, was read back
+in Blender 4.3.2. Every twelfth position equals the corresponding native
+control exactly, including both end points (all maximum knot errors = 0).
+Against the actual posed head-skin BVH, each nonroot evaluated point was
+checked for a negative signed gap (<−0.1 µm), and every evaluated interpoint
+segment was ray-tested. This diagnostic considers centreline, not continuous
+shaft radius, the final Cycles raster, every temporal frame or all 120k curves.
+
+Sample | adaptive corrected | V2 corrected
+---|---|---
+Uniform stride 193 through original pool (622 curves, 52,870 evaluated points each method) | 0 affected, 0 negative, 0 ray | 2 affected, 10 negative, 4 ray, deepest 0.481 mm
+Same sample + all 97 V2 changed rows (719 curves, 61,115 evaluated points each method) | **45 affected**, 222 negative, 112 ray, deepest 1.849 mm | **46 affected**, 212 negative, 107 ray, deepest 1.395 mm
+
+The second sample deliberately over-represents repaired curves; do not
+extrapolate its rates to the full hair. The identical subset of baseline
+paths received its own strict correction. Rare crossings are missed by
+the uniform-only sample. Both methods are **rejected for adoption** on
+actual native centreline contact. Root attachment, small ear-side improvement
+and all-eight-controls numerical PASS cannot outweigh a true intersection.
+The prepared same-camera portraits are diagnostic only; no portrait,
+human/photographic score or visual acceptance asserted here. No main,
+renderer defaults, assets or public user controls changed.
