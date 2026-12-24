@@ -1,0 +1,1280 @@
+{
+  "interpolation": {
+    "pos_duplicate_error_um_max": 0.42039563860112045,
+    "pos_extrapolate_error_um_max": 5784.617811280708,
+    "radius_duplicate_error_um_max": 0.000011065518876088136,
+    "radius_extrapolate_error_um_max": 2.922345039998482,
+    "radius_linear_error_um_max": 2.8397638137297108,
+    "radius_native_minus_linear_um": [
+      -1.8764934566206648,
+      0.0012905729818174791,
+      0.02267006493639201,
+      1.083948734503792,
+      2.8397638137297108
+    ],
+    "position_native_minus_linear_um": [
+      0,
+      198.27242086035574,
+      390.0307165796848,
+      1800.2758552705739,
+      5505.093813006971
+    ]
+  },
+  "comparison": {
+    "historical_retained": {
+      "n": 65,
+      "control_clear": 0,
+      "native_clear": 1,
+      "control_collisions": 65,
+      "native_collisions": 64,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 0,
+      "control_clear_native_collision": 0,
+      "control_collision_native_clear": 1,
+      "both_collision": 64,
+      "control_hard_hold": 65,
+      "native_hard_hold": 64,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 61,
+      "control_span_counts": [
+        390,
+        0,
+        65
+      ],
+      "native_span_counts": [
+        5381,
+        0,
+        75
+      ],
+      "n_events": 75,
+      "collision_events": 75,
+      "collision_by_control_span": [
+        71,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 60,
+      "collision_in_first_two_native_links": 66,
+      "collision_at_2r_in_first_native_link": 60,
+      "collision_by_arc": [
+        71,
+        0,
+        4
+      ],
+      "collision_at_2r_boundary": 63,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 75,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 75,
+      "root_angles_control_deg": [
+        19.25291114867964,
+        20.88425842420123,
+        22.47264414058766,
+        26.40454334226827,
+        27.567272497226586
+      ],
+      "root_angles_native_deg": [
+        18.19096922365783,
+        21.84566881026066,
+        23.356255885921446,
+        27.560894840051372,
+        33.68126010272736
+      ],
+      "root_angles_change_deg": [
+        -4.230329003421861,
+        0.25051779784370964,
+        0.5420122075789671,
+        2.8719186756527026,
+        8.817385908493012
+      ],
+      "collider_native_radius_um": [
+        25.63978938411135,
+        30.980711433313864,
+        39.255898600918655,
+        48.53469058982027,
+        49.52142130560245
+      ],
+      "collider_radius_delta_um": [
+        -0.0000663498812437783,
+        0.000065026539820221,
+        0.00010710784581306754,
+        0.013953941028938757,
+        0.05167748895473778
+      ],
+      "collider_center_delta_um": [
+        43.0822289054803,
+        60.70780311598565,
+        73.32740192332975,
+        677.1948637921862,
+        1189.6100834849453
+      ],
+      "collider_center_normal_delta_um": [
+        -1045.3062709602862,
+        -30.258737993488452,
+        -26.940626491660765,
+        -16.52504518017976,
+        -14.653692679320034
+      ],
+      "collider_native_gap_um": [
+        -35.22702051908328,
+        -10.884686848965233,
+        -8.513765414535062,
+        -1.892719725264794,
+        -0.320219191538052
+      ],
+      "collider_actual_root_normal_offset_deg": [
+        0,
+        0,
+        0.0075325375002294435,
+        16.16733364946436,
+        94.81504122277322
+      ],
+      "collider_native_local_angle_deg": [
+        -39.06983818244033,
+        21.53642862621784,
+        22.919729211761116,
+        26.864673179190653,
+        29.53430078831863
+      ],
+      "collider_control_local_angle_deg": [
+        -61.566534136361405,
+        20.77157639458764,
+        22.42129769893154,
+        25.737005299659103,
+        27.567271685755685
+      ]
+    },
+    "migration_strata": {
+      "n": 54,
+      "control_clear": 0,
+      "native_clear": 0,
+      "control_collisions": 54,
+      "native_collisions": 53,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 1,
+      "control_clear_native_collision": 0,
+      "control_collision_native_clear": 0,
+      "both_collision": 53,
+      "control_hard_hold": 54,
+      "native_hard_hold": 54,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 49,
+      "control_span_counts": [
+        324,
+        0,
+        54
+      ],
+      "native_span_counts": [
+        4481,
+        1,
+        54
+      ],
+      "n_events": 55,
+      "collision_events": 54,
+      "collision_by_control_span": [
+        54,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 53,
+      "collision_in_first_two_native_links": 54,
+      "collision_at_2r_in_first_native_link": 53,
+      "collision_by_arc": [
+        54,
+        0,
+        0
+      ],
+      "collision_at_2r_boundary": 53,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 54,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 54,
+      "root_angles_control_deg": [
+        19.80540686558876,
+        21.530399484713683,
+        23.2332585289593,
+        25.944006215829223,
+        26.950903663479735
+      ],
+      "root_angles_native_deg": [
+        20.649948596894163,
+        22.40421589008717,
+        23.713718437306518,
+        28.103510719369268,
+        29.96469624326178
+      ],
+      "root_angles_change_deg": [
+        0.05456851745187663,
+        0.23120474309697592,
+        0.4999080908738378,
+        3.4509046209354,
+        7.41752821284221
+      ],
+      "collider_native_radius_um": [
+        25.868010245735693,
+        31.80018782467151,
+        37.284637600103586,
+        48.94255442018043,
+        49.38501207450496
+      ],
+      "collider_radius_delta_um": [
+        0.000028708795188131173,
+        0.00006431397794087377,
+        0.00009592018690017957,
+        0.0003043954868517726,
+        0.0003647073754109442
+      ],
+      "collider_center_delta_um": [
+        43.593568505703544,
+        59.93609998547779,
+        68.4317790231895,
+        82.36828037274731,
+        97.07177418825512
+      ],
+      "collider_center_normal_delta_um": [
+        -37.46165712560552,
+        -29.140797958509665,
+        -24.38775034861043,
+        -16.92812680467862,
+        -15.187560672973408
+      ],
+      "collider_native_gap_um": [
+        -13.32778059925396,
+        -9.208648991432026,
+        -6.972877501279045,
+        -3.046884356816354,
+        -0.9539869944903818
+      ],
+      "collider_actual_root_normal_offset_deg": [
+        0,
+        0,
+        0,
+        0.019240258383717374,
+        0.02094866214005462
+      ],
+      "collider_native_local_angle_deg": [
+        20.649947981960047,
+        22.404215034245933,
+        23.713718528243398,
+        27.262294379413255,
+        29.17944044513197
+      ],
+      "collider_control_local_angle_deg": [
+        19.805409141357373,
+        21.53039794003091,
+        23.07118194709689,
+        25.9440050031349,
+        26.950905006186378
+      ]
+    },
+    "historical_relocated": {
+      "n": 6,
+      "control_clear": 0,
+      "native_clear": 0,
+      "control_collisions": 6,
+      "native_collisions": 6,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 0,
+      "control_clear_native_collision": 0,
+      "control_collision_native_clear": 0,
+      "both_collision": 6,
+      "control_hard_hold": 6,
+      "native_hard_hold": 6,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 6,
+      "control_span_counts": [
+        36,
+        0,
+        6
+      ],
+      "native_span_counts": [
+        498,
+        0,
+        6
+      ],
+      "n_events": 6,
+      "collision_events": 6,
+      "collision_by_control_span": [
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 6,
+      "collision_in_first_two_native_links": 6,
+      "collision_at_2r_in_first_native_link": 6,
+      "collision_by_arc": [
+        6,
+        0,
+        0
+      ],
+      "collision_at_2r_boundary": 6,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 6,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 6,
+      "root_angles_control_deg": [
+        19.99929698755086,
+        21.20133001381598,
+        22.991224174984044,
+        26.198503075889924,
+        26.875245756052664
+      ],
+      "root_angles_native_deg": [
+        23.363996253519865,
+        23.659659847519674,
+        24.3047118794611,
+        26.577297634467026,
+        27.019185558865395
+      ],
+      "root_angles_change_deg": [
+        0.14393980281273144,
+        0.8762676967698386,
+        1.0445997833593061,
+        3.7845196563264354,
+        4.1527572519977305
+      ],
+      "collider_native_radius_um": [
+        30.087971853982904,
+        33.086808684342806,
+        36.11632105044494,
+        42.77492937572879,
+        42.92111754224535
+      ],
+      "collider_radius_delta_um": [
+        0.000029550488107649066,
+        0.00005351651486532375,
+        0.0000891068092928474,
+        0.00022604485924424304,
+        0.00024231385071339174
+      ],
+      "collider_center_delta_um": [
+        48.65457361246326,
+        58.75287740010831,
+        64.59370784801781,
+        81.76316494824354,
+        85.61276021800784
+      ],
+      "collider_center_normal_delta_um": [
+        -28.02527432188835,
+        -26.289583523693523,
+        -22.166189617540102,
+        -19.201228180314487,
+        -18.692796777399785
+      ],
+      "collider_native_gap_um": [
+        -7.575738463614085,
+        -7.149886849286355,
+        -6.434105454065281,
+        -3.814116570788724,
+        -3.3556980239293788
+      ],
+      "collider_actual_root_normal_offset_deg": [
+        0,
+        0,
+        0,
+        0.015711496605040967,
+        0.02094866214005462
+      ],
+      "collider_native_local_angle_deg": [
+        23.36399394949484,
+        23.659660213676062,
+        24.30471236460136,
+        26.57729948767386,
+        27.019187632719355
+      ],
+      "collider_control_local_angle_deg": [
+        19.99929708763731,
+        21.201329714165066,
+        22.99122342103562,
+        26.198504878880627,
+        26.875247806060145
+      ]
+    },
+    "new_edge_faces": {
+      "n": 45,
+      "control_clear": 4,
+      "native_clear": 3,
+      "control_collisions": 41,
+      "native_collisions": 42,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 0,
+      "control_clear_native_collision": 1,
+      "control_collision_native_clear": 0,
+      "both_collision": 41,
+      "control_hard_hold": 43,
+      "native_hard_hold": 44,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 29,
+      "control_span_counts": [
+        274,
+        0,
+        41
+      ],
+      "native_span_counts": [
+        3717,
+        0,
+        58
+      ],
+      "n_events": 58,
+      "collision_events": 58,
+      "collision_by_control_span": [
+        58,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 38,
+      "collision_in_first_two_native_links": 46,
+      "collision_at_2r_in_first_native_link": 38,
+      "collision_by_arc": [
+        58,
+        0,
+        0
+      ],
+      "collision_at_2r_boundary": 40,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 58,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 58,
+      "root_angles_control_deg": [
+        19.270667476642597,
+        21.32065503342838,
+        21.920405743448367,
+        32.225281894850774,
+        37.377959781992566
+      ],
+      "root_angles_native_deg": [
+        18.00073111240349,
+        21.494246717501508,
+        21.873769512104555,
+        31.23895618816027,
+        37.376080848645366
+      ],
+      "root_angles_change_deg": [
+        -8.248965468236197,
+        -0.00650177504660121,
+        0.29038678161463594,
+        1.4993210030551798,
+        2.633219339369205
+      ],
+      "collider_native_radius_um": [
+        26.08025754679503,
+        28.2705386659174,
+        39.07879727194086,
+        48.46245904759838,
+        49.84990477824759
+      ],
+      "collider_radius_delta_um": [
+        0.000011610361835086205,
+        0.00008370599617160451,
+        0.00012066053881141115,
+        0.05482179403770712,
+        0.07587004802189767
+      ],
+      "collider_center_delta_um": [
+        35.969832868516924,
+        62.13593131449052,
+        73.54917404373019,
+        937.2589317299911,
+        947.9589531161471
+      ],
+      "collider_center_normal_delta_um": [
+        -424.3716595739573,
+        -35.54246771234692,
+        -27.12918282402761,
+        -16.257381649996294,
+        -13.423368224646564
+      ],
+      "collider_native_gap_um": [
+        -39.12247269489492,
+        -11.251946701750429,
+        -8.407214174905636,
+        -1.9744022881593997,
+        -0.45074243841610895
+      ],
+      "collider_actual_root_normal_offset_deg": [
+        0,
+        0,
+        0.0038789140450164092,
+        0.019699506141299117,
+        2.5163380374250877
+      ],
+      "collider_native_local_angle_deg": [
+        -32.247477162305195,
+        21.309722642595958,
+        21.849751519740735,
+        25.030246082152015,
+        27.29955940416963
+      ],
+      "collider_control_local_angle_deg": [
+        19.27066723102343,
+        21.351312037718937,
+        22.358558772885427,
+        24.54258688983893,
+        32.205181841441146
+      ]
+    },
+    "historical_source_drift": {
+      "n": 0,
+      "control_clear": 0,
+      "native_clear": 0,
+      "control_collisions": 0,
+      "native_collisions": 0,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 0,
+      "control_clear_native_collision": 0,
+      "control_collision_native_clear": 0,
+      "both_collision": 0,
+      "control_hard_hold": 0,
+      "native_hard_hold": 0,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 0,
+      "control_span_counts": 0,
+      "native_span_counts": 0,
+      "n_events": 0,
+      "collision_events": 0,
+      "collision_by_control_span": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 0,
+      "collision_in_first_two_native_links": 0,
+      "collision_at_2r_in_first_native_link": 0,
+      "collision_by_arc": [
+        0,
+        0,
+        0
+      ],
+      "collision_at_2r_boundary": 0,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 0,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 0,
+      "root_angles_control_deg": [],
+      "root_angles_native_deg": [],
+      "root_angles_change_deg": [],
+      "collider_native_radius_um": [],
+      "collider_radius_delta_um": [],
+      "collider_center_delta_um": [],
+      "collider_center_normal_delta_um": [],
+      "collider_native_gap_um": [],
+      "collider_actual_root_normal_offset_deg": [],
+      "collider_native_local_angle_deg": [],
+      "collider_control_local_angle_deg": []
+    },
+    "stable": {
+      "n": 94,
+      "control_clear": 3,
+      "native_clear": 3,
+      "control_collisions": 91,
+      "native_collisions": 91,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 0,
+      "control_clear_native_collision": 1,
+      "control_collision_native_clear": 1,
+      "both_collision": 90,
+      "control_hard_hold": 93,
+      "native_hard_hold": 93,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 80,
+      "control_span_counts": [
+        567,
+        0,
+        91
+      ],
+      "native_span_counts": [
+        7785,
+        0,
+        106
+      ],
+      "n_events": 106,
+      "collision_events": 106,
+      "collision_by_control_span": [
+        102,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 86,
+      "collision_in_first_two_native_links": 97,
+      "collision_at_2r_in_first_native_link": 86,
+      "collision_by_arc": [
+        102,
+        0,
+        4
+      ],
+      "collision_at_2r_boundary": 90,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 106,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 106,
+      "root_angles_control_deg": [
+        19.25291114867964,
+        21.1344160318499,
+        22.539387761478647,
+        26.988991406082,
+        37.377959781992566
+      ],
+      "root_angles_native_deg": [
+        18.19096922365783,
+        21.696245381779367,
+        23.369521207435685,
+        27.77296010128153,
+        37.376080848645366
+      ],
+      "root_angles_change_deg": [
+        -8.248965468236197,
+        0.19297753819926733,
+        0.46887342629906215,
+        2.3473452010785865,
+        8.817385908493012
+      ],
+      "collider_native_radius_um": [
+        25.63978938411135,
+        30.976075040910303,
+        39.672562501121845,
+        48.31527169122378,
+        49.52142130560245
+      ],
+      "collider_radius_delta_um": [
+        -0.0000663498812437783,
+        0.00006574468567956972,
+        0.00010715980968857152,
+        0.007648926233136039,
+        0.05167748895473778
+      ],
+      "collider_center_delta_um": [
+        35.969832868516924,
+        60.62143425414041,
+        71.25100037969165,
+        381.2159374661849,
+        1189.6100834849453
+      ],
+      "collider_center_normal_delta_um": [
+        -1045.3062709602862,
+        -29.826237095368196,
+        -26.4158606222365,
+        -16.560679384691603,
+        -13.423368224646564
+      ],
+      "collider_native_gap_um": [
+        -35.22702051908328,
+        -10.396738046344456,
+        -8.140947570811718,
+        -2.351466937730555,
+        -0.320219191538052
+      ],
+      "collider_actual_root_normal_offset_deg": [
+        0,
+        0,
+        0,
+        0.8908182577393868,
+        94.81504122277322
+      ],
+      "collider_native_local_angle_deg": [
+        -39.06983818244033,
+        21.581213681537378,
+        22.848649603346395,
+        26.722506836571522,
+        29.53430078831863
+      ],
+      "collider_control_local_angle_deg": [
+        -61.566534136361405,
+        21.134415591315207,
+        22.42129769893154,
+        25.660615907476316,
+        32.205181841441146
+      ]
+    },
+    "relocated": {
+      "n": 69,
+      "control_clear": 1,
+      "native_clear": 1,
+      "control_collisions": 68,
+      "native_collisions": 67,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 1,
+      "control_clear_native_collision": 0,
+      "control_collision_native_clear": 0,
+      "both_collision": 67,
+      "control_hard_hold": 68,
+      "native_hard_hold": 68,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 58,
+      "control_span_counts": [
+        415,
+        0,
+        68
+      ],
+      "native_span_counts": [
+        5717,
+        1,
+        75
+      ],
+      "n_events": 76,
+      "collision_events": 75,
+      "collision_by_control_span": [
+        75,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 65,
+      "collision_in_first_two_native_links": 68,
+      "collision_at_2r_in_first_native_link": 65,
+      "collision_by_arc": [
+        75,
+        0,
+        0
+      ],
+      "collision_at_2r_boundary": 66,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 75,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 75,
+      "root_angles_control_deg": [
+        19.80540686558876,
+        21.40705520911665,
+        22.69086721811034,
+        26.079497823201937,
+        34.47269342355804
+      ],
+      "root_angles_native_deg": [
+        18.00073111240349,
+        21.675507629443835,
+        23.518591673867803,
+        28.381891957668675,
+        34.45639801379619
+      ],
+      "root_angles_change_deg": [
+        -4.357828186679399,
+        0.1834469597948143,
+        0.44308161599037277,
+        2.915713131789203,
+        7.41752821284221
+      ],
+      "collider_native_radius_um": [
+        25.868010245735693,
+        31.946472657924513,
+        38.69480072049777,
+        49.06487005466996,
+        49.84990477824759
+      ],
+      "collider_radius_delta_um": [
+        0.000026219583016513174,
+        0.00007158857891320755,
+        0.0000990793934662346,
+        0.028269641916267532,
+        0.07587004802189767
+      ],
+      "collider_center_delta_um": [
+        42.36807578776049,
+        59.49128191606452,
+        70.21437913895068,
+        449.34324378450316,
+        947.9589531161471
+      ],
+      "collider_center_normal_delta_um": [
+        -424.3716595739573,
+        -30.025892439806885,
+        -25.97105665370065,
+        -16.324512327826824,
+        -15.187560672973408
+      ],
+      "collider_native_gap_um": [
+        -39.12247269489492,
+        -10.493010460767252,
+        -7.401372297737391,
+        -2.295607575664033,
+        -0.638275845797738
+      ],
+      "collider_actual_root_normal_offset_deg": [
+        0,
+        0,
+        0,
+        0.01913643221956506,
+        0.02094866214005462
+      ],
+      "collider_native_local_angle_deg": [
+        -32.247477162305195,
+        21.558818130602617,
+        23.12603528577425,
+        26.730940750304743,
+        29.17944044513197
+      ],
+      "collider_control_local_angle_deg": [
+        19.805409141357373,
+        21.335571567923914,
+        22.358558772885427,
+        25.73477525911874,
+        26.950905006186378
+      ]
+    },
+    "all": {
+      "n": 163,
+      "control_clear": 4,
+      "native_clear": 4,
+      "control_collisions": 159,
+      "native_collisions": 158,
+      "control_uncertain_only": 0,
+      "native_uncertain_only": 1,
+      "control_clear_native_collision": 1,
+      "control_collision_native_clear": 1,
+      "both_collision": 157,
+      "control_hard_hold": 161,
+      "native_hard_hold": 161,
+      "old_control_fail_rows": 0,
+      "old_native_fail_rows": 138,
+      "control_span_counts": [
+        982,
+        0,
+        159
+      ],
+      "native_span_counts": [
+        13502,
+        1,
+        181
+      ],
+      "n_events": 182,
+      "collision_events": 181,
+      "collision_by_control_span": [
+        177,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "collision_in_first_native_link": 151,
+      "collision_in_first_two_native_links": 165,
+      "collision_at_2r_in_first_native_link": 151,
+      "collision_by_arc": [
+        177,
+        0,
+        4
+      ],
+      "collision_at_2r_boundary": 156,
+      "collision_counterfactual_control_exempt": 0,
+      "collision_counterfactual_control_exposed_clear": 181,
+      "collision_counterfactual_control_exposed_collide": 0,
+      "collision_counterfactual_control_exposed_uncertain": 0,
+      "collision_counterfactual_native_linear_radius_still_collides": 181,
+      "root_angles_control_deg": [
+        19.25291114867964,
+        21.203672563533416,
+        22.589275913194907,
+        26.84464714325765,
+        37.377959781992566
+      ],
+      "root_angles_native_deg": [
+        18.00073111240349,
+        21.67333009169026,
+        23.495528383510035,
+        27.942990000007747,
+        37.376080848645366
+      ],
+      "root_angles_change_deg": [
+        -8.248965468236197,
+        0.19057856024116937,
+        0.4508688318790277,
+        2.675148116318216,
+        8.817385908493012
+      ],
+      "collider_native_radius_um": [
+        25.63978938411135,
+        31.53062682507897,
+        39.08570215571672,
+        48.95444708976967,
+        49.84990477824759
+      ],
+      "collider_radius_delta_um": [
+        -0.0000663498812437783,
+        0.00006666914960498432,
+        0.00010418001747738992,
+        0.016413650882896036,
+        0.07587004802189767
+      ],
+      "collider_center_delta_um": [
+        35.969832868516924,
+        60.0583414459935,
+        71.1712140251494,
+        398.6421582345716,
+        1189.6100834849453
+      ],
+      "collider_center_normal_delta_um": [
+        -1045.3062709602862,
+        -29.945997263112904,
+        -26.340967896772447,
+        -16.410770544676605,
+        -13.423368224646564
+      ],
+      "collider_native_gap_um": [
+        -39.12247269489492,
+        -10.490855352679104,
+        -7.924343182163711,
+        -2.3223819578692595,
+        -0.320219191538052
+      ],
+      "collider_actual_root_normal_offset_deg": [
+        0,
+        0,
+        0,
+        0.02171040149522691,
+        94.81504122277322
+      ],
+      "collider_native_local_angle_deg": [
+        -39.06983818244033,
+        21.580840816333346,
+        22.950669757428027,
+        26.74937309234318,
+        29.53430078831863
+      ],
+      "collider_control_local_angle_deg": [
+        -61.566534136361405,
+        21.143256633164935,
+        22.406442413197542,
+        25.73328798551725,
+        32.205181841441146
+      ]
+    }
+  },
+  "interval": {
+    "0": {
+      "n": 177,
+      "gap_um": [
+        -39.12247269489492,
+        -10.344050407534546,
+        -7.787070541550173,
+        -2.2880395808932534,
+        -0.320219191538052
+      ],
+      "root_distance_mm": [
+        0.051279548642924055,
+        0.06877257692394778,
+        0.08238878262508204,
+        0.10747691872068355,
+        0.41303133733271247
+      ],
+      "center_normal_shift_um": [
+        -424.3716595739573,
+        -29.80108778650842,
+        -26.2883991314692,
+        -16.4043800095375,
+        -13.423368224646564
+      ],
+      "radius_shift_um": [
+        0.000011610361835086205,
+        0.00006666914960498432,
+        0.00010383588897023253,
+        0.016617172549634258,
+        0.07587004802189767
+      ]
+    },
+    "1": {
+      "n": 0,
+      "gap_um": [],
+      "root_distance_mm": [],
+      "center_normal_shift_um": [],
+      "radius_shift_um": []
+    },
+    "2": {
+      "n": 0,
+      "gap_um": [],
+      "root_distance_mm": [],
+      "center_normal_shift_um": [],
+      "radius_shift_um": []
+    },
+    "3": {
+      "n": 4,
+      "gap_um": [
+        -35.22702051908328,
+        -35.101427203726686,
+        -30.945907101073637,
+        -19.72635961318493,
+        -18.472378703122363
+      ],
+      "root_distance_mm": [
+        34.74694531275645,
+        34.76687716873106,
+        35.11179023336638,
+        35.46774128934496,
+        35.470861632286386
+      ],
+      "center_normal_shift_um": [
+        -1045.3062709602862,
+        -1031.5979313579883,
+        -654.4135642457722,
+        -258.6790408569986,
+        -254.59911094923558
+      ],
+      "radius_shift_um": [
+        -0.0000663498812437783,
+        0.00040723706071693405,
+        0.003087180192206702,
+        0.006118626050780564,
+        0.006208513999204858
+      ]
+    },
+    "4": {
+      "n": 0,
+      "gap_um": [],
+      "root_distance_mm": [],
+      "center_normal_shift_um": [],
+      "radius_shift_um": []
+    },
+    "5": {
+      "n": 0,
+      "gap_um": [],
+      "root_distance_mm": [],
+      "center_normal_shift_um": [],
+      "radius_shift_um": []
+    },
+    "6": {
+      "n": 0,
+      "gap_um": [],
+      "root_distance_mm": [],
+      "center_normal_shift_um": [],
+      "radius_shift_um": []
+    }
+  },
+  "worst": [
+    {
+      "pool_id": 533,
+      "k": 0,
+      "li": 7,
+      "s_mm": 0.38215776431835896,
+      "native_gap_um": -39.12247269489492,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 383.714163348015,
+      "radius_delta_um": 0.07524815812394138,
+      "center_delta_um": 945.0444256494155,
+      "delta_into_local_plane_um": -422.761376900493,
+      "root_angle_control": 22.358559299082888,
+      "root_angle_native": 18.00073111240349,
+      "control_local_angle": 22.358558772885427,
+      "native_local_angle": 20.84938629891011
+    },
+    {
+      "pool_id": 533,
+      "k": 0,
+      "li": 2,
+      "s_mm": 0.08238878262508204,
+      "native_gap_um": -39.06529872885383,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 93.73191237667658,
+      "radius_delta_um": 0.017431259216587204,
+      "center_delta_um": 309.59389550945787,
+      "delta_into_local_plane_um": -132.77977652530816,
+      "root_angle_control": 22.358559299082888,
+      "root_angle_native": 18.00073111240349,
+      "control_local_angle": 22.358558772885427,
+      "native_local_angle": -32.20661766692277
+    },
+    {
+      "pool_id": 610,
+      "k": 3,
+      "li": 43,
+      "s_mm": 34.74694531275645,
+      "native_gap_um": -35.22702051908328,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": null,
+      "radius_delta_um": -0.0000663498812437783,
+      "center_delta_um": 1189.6100834849453,
+      "delta_into_local_plane_um": -1045.3062709602862,
+      "root_angle_control": 24.146766606553673,
+      "root_angle_native": 25.200569756177735,
+      "control_local_angle": -61.566534136361405,
+      "native_local_angle": -39.06983818244033
+    },
+    {
+      "pool_id": 610,
+      "k": 3,
+      "li": 47,
+      "s_mm": 35.470861632286386,
+      "native_gap_um": -35.05956276527449,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 219.54516146202363,
+      "radius_delta_um": 0.005609261009709566,
+      "center_delta_um": 296.82449072966847,
+      "delta_into_local_plane_um": -254.59911094923558,
+      "root_angle_control": 24.146766606553673,
+      "root_angle_native": 25.200569756177735,
+      "control_local_angle": -29.54547968983278,
+      "native_local_angle": 23.31465891151596
+    },
+    {
+      "pool_id": 533,
+      "k": 0,
+      "li": 8,
+      "s_mm": 0.4069204576180607,
+      "native_gap_um": -30.309716569437015,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 394.1378240856026,
+      "radius_delta_um": 0.07587004802189767,
+      "center_delta_um": 947.9589531161471,
+      "delta_into_local_plane_um": -424.3716595739573,
+      "root_angle_control": 22.358559299082888,
+      "root_angle_native": 18.00073111240349,
+      "control_local_angle": 22.358558772885427,
+      "native_local_angle": 23.40905459489737
+    },
+    {
+      "pool_id": 533,
+      "k": 0,
+      "li": 3,
+      "s_mm": 0.10094449447638142,
+      "native_gap_um": -29.1821799161741,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 123.39939756919854,
+      "radius_delta_um": 0.024090695660561323,
+      "center_delta_um": 398.6421582345716,
+      "delta_into_local_plane_um": -172.33690739296148,
+      "root_angle_control": 22.358559299082888,
+      "root_angle_native": 18.00073111240349,
+      "control_local_angle": 22.358558772885427,
+      "native_local_angle": -32.247477162305195
+    },
+    {
+      "pool_id": 1537,
+      "k": 0,
+      "li": 7,
+      "s_mm": 0.3622198716806734,
+      "native_gap_um": -28.15555076900673,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 391.7926654378924,
+      "radius_delta_um": 0.05082689138914624,
+      "center_delta_um": 936.4182917298613,
+      "delta_into_local_plane_um": -419.8973784033515,
+      "root_angle_control": 22.421298227079692,
+      "root_angle_native": 18.19096922365783,
+      "control_local_angle": 22.42129769893154,
+      "native_local_angle": 20.945496979134543
+    },
+    {
+      "pool_id": 1537,
+      "k": 0,
+      "li": 2,
+      "s_mm": 0.0881647289479746,
+      "native_gap_um": -28.118058936854535,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 113.95427933380743,
+      "radius_delta_um": 0.01289977966295708,
+      "center_delta_um": 329.7387748762891,
+      "delta_into_local_plane_um": -142.0594349301725,
+      "root_angle_control": 22.421298227079692,
+      "root_angle_native": 18.19096922365783,
+      "control_local_angle": 22.42129769893154,
+      "native_local_angle": -31.411347247967374
+    },
+    {
+      "pool_id": 610,
+      "k": 3,
+      "li": 46,
+      "s_mm": 35.45005934601017,
+      "native_gap_um": -26.832251436872777,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 238.96395768956583,
+      "radius_delta_um": 0.006208513999204858,
+      "center_delta_um": 328.53507847337585,
+      "delta_into_local_plane_um": -281.79864366765554,
+      "root_angle_control": 24.146766606553673,
+      "root_angle_native": 25.200569756177735,
+      "control_local_angle": -29.54547968983278,
+      "native_local_angle": 21.308929894307386
+    },
+    {
+      "pool_id": 1537,
+      "k": 0,
+      "li": 3,
+      "s_mm": 0.1019355065801761,
+      "native_gap_um": -20.944500397305625,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 137.34602871803418,
+      "radius_delta_um": 0.016413650882896036,
+      "center_delta_um": 398.37499166281685,
+      "delta_into_local_plane_um": -172.62818264243697,
+      "root_angle_control": 22.421298227079692,
+      "root_angle_native": 18.19096922365783,
+      "control_local_angle": 22.42129769893154,
+      "native_local_angle": -31.86534466085298
+    },
+    {
+      "pool_id": 610,
+      "k": 3,
+      "li": 44,
+      "s_mm": 34.77352112072259,
+      "native_gap_um": -18.472378703122363,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": null,
+      "radius_delta_um": 0.0005650993747038382,
+      "center_delta_um": 1170.567922325468,
+      "delta_into_local_plane_um": -1027.0284848238891,
+      "root_angle_control": 24.146766606553673,
+      "root_angle_native": 25.200569756177735,
+      "control_local_angle": -61.566534136361405,
+      "native_local_angle": -31.06713767448067
+    },
+    {
+      "pool_id": 1537,
+      "k": 0,
+      "li": 1,
+      "s_mm": 0.06946840648049067,
+      "native_gap_um": -18.369213236921855,
+      "control_exempt": false,
+      "matched_control_tag": "safe",
+      "matched_control_gap_um": 82.19574679145937,
+      "radius_delta_um": 0.008129063644446433,
+      "center_delta_um": 236.6008373350044,
+      "delta_into_local_plane_um": -100.5568284746747,
+      "root_angle_control": 22.421298227079692,
+      "root_angle_native": 18.19096922365783,
+      "control_local_angle": 22.42129769893154,
+      "native_local_angle": -13.477807751607424
+    }
+  ]
+}
