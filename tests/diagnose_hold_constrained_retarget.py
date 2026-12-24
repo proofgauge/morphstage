@@ -13,6 +13,7 @@ from lib.hold_constrained_retarget_diagnostic import diagnose_constrained_hold
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--support",choices=("left","right"),default="left")
     p.add_argument("reference_file",type=Path)
     p.add_argument("verified_gnm_pack",type=Path)
     args=p.parse_args()
@@ -22,7 +23,7 @@ def main():
         raw=f.read(HOLD_REFERENCES["004"][0]+1)
     clip=parse_hold_reference(raw,"004")
     asset=load_gnm_asset(args.verified_gnm_pack)
-    print(json.dumps(diagnose_constrained_hold(clip,asset),allow_nan=False,indent=2))
+    print(json.dumps(diagnose_constrained_hold(clip,asset,args.support),allow_nan=False,indent=2))
 
 if __name__=="__main__":
     main()
