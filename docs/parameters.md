@@ -89,7 +89,13 @@ coverage. Sleeve length follows the bind shoulder–elbow–wrist chain; hand
 and finger sources are excluded even if positioned at shirt or shorts
 height. The shorts remain the preset's short style, cut at 80% of the bind
 thigh length, above the knee. A shared bind hips–spine waist band gives an
-overlap between shirt hem and shorts waist across shape changes. These
+overlap between shirt hem and shorts waist across shape changes. With a freshly
+exported verified pack containing the complete identity-specific joint morph
+basis, the existing head/neck-adjacent collar loop is fitted to a 12 mm target
+along consistent geometric and neutral normals. The transition uses the
+neutral garment's geodesic band, preserving its sources and topology. The
+8 mm body clearance remains unchanged. Older packs retain the previous collar
+geometry (re-export to enable fitted binding). These
 source-weight and geometric style rules do not represent sewn clothing,
 a clinical segmentation, or a cloth simulation. Other presets are unchanged.
 

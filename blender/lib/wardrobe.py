@@ -9,6 +9,7 @@ import numpy as np
 
 from .business_sleeve import business_top_faces
 from .sport_pattern import sport_pattern_faces
+from .sport_collar import fit_sport_collar
 from .chiton_lower import SPEC as CHITON_LOWER_SPEC, build_chiton_lower
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -495,6 +496,10 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict, *, bind_j
     elif preset == "sport_set":
         top_faces, bottom_faces = sport_pattern_faces(asset, sleeve)
         add_shell("top", None, face_mask=top_faces)
+        # This fitted edge requires the verified identity-specific skeleton.
+        # Legacy packs retain the previous open shell exactly.
+        if asset.get("joint_morphs") and layers and layers[-1]["name"] == "top":
+            layers[-1]["positions"] = fit_sport_collar(asset, positions, layers[-1], top_faces, offset)
         add_shell("bottom", None, "secondary", face_mask=bottom_faces)
     elif preset in {"casual_tee_jeans", "hoodie_joggers", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y

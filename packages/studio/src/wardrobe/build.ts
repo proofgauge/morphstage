@@ -3,6 +3,7 @@ import type { GnmAsset } from '../gnm/load';
 import { linearBlendSkin } from '../gnm/lbs';
 import { businessTopFaces } from './businessSleeve';
 import { sportPatternFaces } from './sportPattern';
+import { fitSportCollar } from './sportCollar';
 import { buildChitonLower, CHITON_LOWER_SPEC } from './chitonLower';
 
 export type ModestyMode = 'classical' | 'youtube_safe';
@@ -537,6 +538,11 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     const sport = wardrobe.preset === 'sport_set' ? sportPatternFaces(asset, wardrobe.sleeve_length) : undefined;
     if (sport) {
       add(shell(() => false, asset.masks.skin, sport.top), 'top');
+      const top = layers[layers.length-1];
+      // Fitting requires an identity-matched bind; old packs keep their prior shell.
+      if(top?.name==='top'&&asset.jointMorphs&&Object.keys(asset.jointMorphs).length>0) {
+        top.positions=fitSportCollar(asset,rest,top,sport.top,offset);
+      }
     } else if (wardrobe.preset === 'business_suit') {
       add(shell(() => false, asset.masks.skin, businessTopFaces(asset, wardrobe.sleeve_length)), 'top');
     } else {

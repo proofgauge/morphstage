@@ -11,6 +11,15 @@ import numpy as np
 from .business_sleeve import DOMINANCE, _arm_progress
 
 
+def sport_neck_cut_mask(asset: dict) -> np.ndarray:
+    """The neutral neck/head exclusion, shared by cutting and fitting."""
+    names = asset["manifest"]["jointNames"]
+    ids = [names.index(name) for name in ("neck", "head", "left_eye", "right_eye")]
+    weights = np.asarray(asset["skin_weight"], dtype=np.float64)
+    neck = np.sum(np.where(np.isin(asset["skin_index"], ids), weights, 0.0), axis=1)
+    return np.asarray(asset["masks"]["head"], dtype=bool) | (neck >= DOMINANCE)
+
+
 def sport_pattern_faces(asset: dict, sleeve_length: float) -> tuple[np.ndarray, np.ndarray]:
     """Return face masks for the sport top/bottom on the fixed neutral mesh."""
     names = asset["manifest"]["jointNames"]
@@ -26,8 +35,7 @@ def sport_pattern_faces(asset: dict, sleeve_length: float) -> tuple[np.ndarray, 
         return np.sum(np.where(np.isin(skin_index, [names.index(name) for name in group]), weights, 0.0), axis=1)
 
     sleeve = float(np.clip(sleeve_length, 0.0, 1.0))
-    neck_head = weight_of({"neck", "head", "left_eye", "right_eye"})
-    top_allowed = skin & ~head & (neck_head < DOMINANCE)
+    top_allowed = skin & ~sport_neck_cut_mask(asset)
     sleeve_faces = np.zeros(len(tris), dtype=bool)
     upper_group: set[str] = set()
     for side in ("left", "right"):

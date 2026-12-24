@@ -4,6 +4,23 @@ import { progressFor } from './businessSleeve';
 const DOMINANCE = 0.5;
 type Vec = [number, number, number];
 
+/** The exact neutral neckline cut shared by source selection and collar fitting. */
+export function sportNeckCutMask(asset: GnmAsset): Uint8Array {
+  const names=asset.manifest.jointNames;
+  const neckIds=new Set(['neck','head','left_eye','right_eye'].map(name=>{
+    const index=names.indexOf(name);
+    if(index<0) throw new Error(`Missing sport pattern joint: ${name}`);
+    return index;
+  }));
+  const cut=new Uint8Array(asset.positions.length/3);
+  for(let i=0;i<cut.length;i++){
+    let weight=0;
+    for(let k=0;k<4;k++) if(neckIds.has(asset.skinIndex[4*i+k])) weight+=asset.skinWeight[4*i+k];
+    cut[i]=asset.masks.head[i]||weight>=DOMINANCE?1:0;
+  }
+  return cut;
+}
+
 /** Neutral source patterns for the sport tee and shorts, not clinical anatomy. */
 export function sportPatternFaces(asset: GnmAsset, sleeveLength: number): { top: Uint8Array; bottom: Uint8Array } {
   const names = asset.manifest.jointNames;
@@ -29,12 +46,12 @@ export function sportPatternFaces(asset: GnmAsset, sleeveLength: number): { top:
     return out;
   };
   const sleeve = Math.max(0, Math.min(1, sleeveLength));
-  const neckHead = weightOf(new Set(['neck','head','left_eye','right_eye']));
+  const neckCut = sportNeckCutMask(asset);
   const allowed = new Uint8Array(count);
   const sleeveFaces = new Uint8Array(asset.indices.length/3);
   const upperGroup = new Set<string>();
   for (let i=0; i<count; i+=1) {
-    allowed[i] = asset.masks.skin[i] && !asset.masks.head[i] && neckHead[i]<DOMINANCE ? 1 : 0;
+    allowed[i] = asset.masks.skin[i] && !neckCut[i] ? 1 : 0;
   }
   for (const side of ['left','right']) {
     const hand = new Set(names.filter(n=>n===`${side}_hand` || n.startsWith(`${side}_hand_`)));
