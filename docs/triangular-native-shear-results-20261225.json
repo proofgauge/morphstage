@@ -1,0 +1,153 @@
+{
+  "version": "Blender 4.3.2 CPU 1 thread offline; 65 s outer cap",
+  "conditions": [
+    {
+      "input": {
+        "shear_stiffness": 15,
+        "shear_max": 15,
+        "v": 441,
+        "f": 800,
+        "sample_diameter_m": 0.3,
+        "support_diameter_m": 0.18,
+        "nominal_area_m2": 0.07068583470577035,
+        "mesh_area_m2": 0.07061318615506045,
+        "mass_kg": 0.008551256843377819,
+        "vertex_requested_kg": 0.00001939060508702453,
+        "vertex_accepted_kg": 0.000019390605302760378,
+        "tributary_mass_ratio_range": [
+          0.673315575671181,
+          2.721088435374153
+        ],
+        "native_collision_distance_m": 0.0010000000474974513,
+        "no_duplicate_samples": true
+      },
+      "result": {
+        "status": "MATERIAL_OR_CONTACT_FAIL",
+        "frames": 2,
+        "records": [
+          {
+            "evaluated_position_sha256": "674f0ac37f1f4326379ce91200211174038e248fc3d62c0541010257cdef91ed",
+            "frame": 1,
+            "elapsed_s": 0.022895866000908427,
+            "edges": [
+              0.999999300828618,
+              1.000000536441802
+            ],
+            "face_areas": [
+              0.9999992633764653,
+              1.0000005474285554
+            ],
+            "total_area_ratio": 0.999999972018027,
+            "center_drift_mm": 7.487833486932716e-8,
+            "fixture_vertex_centroid_violations": 0,
+            "fixture_triangle_overlaps": 0,
+            "self_nonadjacent_overlaps": 0,
+            "rms_speed_mps": null,
+            "instantaneous_dc_512_pct": 99.84550404607057,
+            "instantaneous_dc_256_pct": 99.77119158790084
+          },
+          {
+            "evaluated_position_sha256": "6291d960d834db9abd04a6b8ec2f58d7ff4e664d61f0205f9faeb93c6397cd1e",
+            "frame": 2,
+            "elapsed_s": 1.2248502830007055,
+            "edges": [
+              0.9967841046648623,
+              1.020117247571948
+            ],
+            "face_areas": [
+              0.9889934400497001,
+              1.0243387862630167
+            ],
+            "total_area_ratio": 1.0021162447841312,
+            "center_drift_mm": 7.487833486932716e-8,
+            "fixture_vertex_centroid_violations": 0,
+            "fixture_triangle_overlaps": 0,
+            "self_nonadjacent_overlaps": 0,
+            "rms_speed_mps": 0.07663838564056893,
+            "instantaneous_dc_512_pct": 96.32768341594723,
+            "instantaneous_dc_256_pct": 96.39216040171213
+          }
+        ],
+        "measured_target_dc_pct": 39.8,
+        "accepted_drape_coefficient": null
+      }
+    },
+    {
+      "input": {
+        "shear_stiffness": 1000,
+        "shear_max": 1000,
+        "v": 441,
+        "f": 800,
+        "sample_diameter_m": 0.3,
+        "support_diameter_m": 0.18,
+        "nominal_area_m2": 0.07068583470577035,
+        "mesh_area_m2": 0.07061318615506045,
+        "mass_kg": 0.008551256843377819,
+        "vertex_requested_kg": 0.00001939060508702453,
+        "vertex_accepted_kg": 0.000019390605302760378,
+        "tributary_mass_ratio_range": [
+          0.673315575671181,
+          2.721088435374153
+        ],
+        "native_collision_distance_m": 0.0010000000474974513,
+        "no_duplicate_samples": true
+      },
+      "result": {
+        "status": "MATERIAL_OR_CONTACT_FAIL",
+        "frames": 2,
+        "records": [
+          {
+            "evaluated_position_sha256": "674f0ac37f1f4326379ce91200211174038e248fc3d62c0541010257cdef91ed",
+            "frame": 1,
+            "elapsed_s": 0.006884861999424174,
+            "edges": [
+              0.999999300828618,
+              1.000000536441802
+            ],
+            "face_areas": [
+              0.9999992633764653,
+              1.0000005474285554
+            ],
+            "total_area_ratio": 0.999999972018027,
+            "center_drift_mm": 7.487833486932716e-8,
+            "fixture_vertex_centroid_violations": 0,
+            "fixture_triangle_overlaps": 0,
+            "self_nonadjacent_overlaps": 0,
+            "rms_speed_mps": null,
+            "instantaneous_dc_512_pct": 99.84550404607057,
+            "instantaneous_dc_256_pct": 99.77119158790084
+          },
+          {
+            "evaluated_position_sha256": "6291d960d834db9abd04a6b8ec2f58d7ff4e664d61f0205f9faeb93c6397cd1e",
+            "frame": 2,
+            "elapsed_s": 0.33611188999930164,
+            "edges": [
+              0.9967841046648623,
+              1.020117247571948
+            ],
+            "face_areas": [
+              0.9889934400497001,
+              1.0243387862630167
+            ],
+            "total_area_ratio": 1.0021162447841312,
+            "center_drift_mm": 7.487833486932716e-8,
+            "fixture_vertex_centroid_violations": 0,
+            "fixture_triangle_overlaps": 0,
+            "self_nonadjacent_overlaps": 0,
+            "rms_speed_mps": 0.07663838564056893,
+            "instantaneous_dc_512_pct": 96.32768341594723,
+            "instantaneous_dc_256_pct": 96.39216040171213
+          }
+        ],
+        "measured_target_dc_pct": 39.8,
+        "accepted_drape_coefficient": null
+      }
+    }
+  ],
+  "matched": {
+    "recorded_frames_equal": true,
+    "accepted_material": false,
+    "reason": "source-semantic negative control; no material fit"
+  },
+  "physical_calibration": false
+}
