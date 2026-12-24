@@ -6,6 +6,8 @@ from typing import Any
 
 from .meshgen import MORPH_DEFAULTS, MORPH_NAMES, OUTFITS, SPEC, normalize_morphs
 from .paths import SCHEMA_PATH
+from .groom_controls import resolve_hair_controls, validate_hair_render
+from .facial_controls import FIELDS as FACIAL_FIELDS, resolve_facial_controls, validate_facial_render
 
 LIGHTING = set(SPEC["lighting_presets"])
 CLIPS = set(SPEC["clips"])
@@ -92,6 +94,11 @@ def validate_scene_dict(data: dict) -> dict:
         raise SceneError("Unknown render format")
     if not camera.get("move"):
         raise SceneError("camera.move must contain at least one keyframe")
+    try:
+        validate_hair_render(resolve_hair_controls(character),render)
+        validate_facial_render(resolve_facial_controls(character),render)
+    except ValueError as exc:
+        raise SceneError(str(exc)) from exc
 
     data = dict(data)
     data["character"] = dict(character)
@@ -102,8 +109,19 @@ def validate_scene_dict(data: dict) -> dict:
         for item in data["characters"]:
             member = dict(character)
             member.update(item)
+            if item.get("hair_detail") == "legacy" and "hair_length_m" not in item:
+                member.pop("hair_length_m", None)
             member["morphs"] = normalize_morphs({**morphs, **(item.get("morphs") or {})})
             member["resolved_skin"] = resolve_skin_hex(member.get("skin", skin), member.get("skin_hex"))
+            try:
+                validate_hair_render(resolve_hair_controls(member),render)
+                validate_facial_render(resolve_facial_controls(member),render)
+            except ValueError as exc:
+                raise SceneError(str(exc)) from exc
+            # Keep facial authored overrides, so later primary edits re-inherit.
+            for field in FACIAL_FIELDS:
+                if field not in item:
+                    member.pop(field, None)
             resolved.append(member)
         data["characters"] = resolved
     return data

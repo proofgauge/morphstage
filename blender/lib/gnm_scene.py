@@ -5,6 +5,11 @@ from pathlib import Path
 import numpy as np
 
 from .character import cast_members, evaluate_character
+from .groom_controls import native_strand_count, nominal_hair_length
+from .hair_strands import prepare_scalp_binding, make_native_hair_object, update_native_hair_object, set_native_hair_color
+from .hair_rest_comb import build_scalp_rest_comb
+from .facial_controls import REGIONS as FACE_REGIONS
+from .facial_runtime import FacialRuntime
 from .looks import LOOKS, canonical_look
 from .materials import hex_to_rgb, photoreal_skin_material, principled, srgb_linear, update_photoreal_skin_material
 from .skin_reflectance import bind_skin_attributes
@@ -18,7 +23,7 @@ def _clear_scene() -> None:
 
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
-    for block in (bpy.data.meshes, bpy.data.materials, bpy.data.cameras, bpy.data.lights, bpy.data.curves):
+    for block in (bpy.data.meshes, getattr(bpy.data, "hair_curves", ()), bpy.data.materials, bpy.data.cameras, bpy.data.lights, bpy.data.curves):
         for item in list(block):
             block.remove(item)
 
@@ -177,9 +182,170 @@ class GnmScene:
         self.objects = {}
         self.look = "photoreal"
         self.cast = []
+        self._root = None
+        self._hair_modes = {}
+        self._hair_bindings = {}
+        self._hair_colors = {}
+        self.hair_diagnostics = {}
+        self._facial_runtime = FacialRuntime()
 
     def _prefix(self, member_id: str, name: str) -> str:
         return name if member_id == "hero" and len(self.cast) <= 1 else f"{member_id}_{name}"
+
+    def _drop_scalp(self, key: str) -> None:
+        import bpy
+
+        obj = self.objects.get(key)
+        mode = self._hair_modes.get(key, "legacy")
+        if obj is not None:
+            data = obj.data
+            materials = list(data.materials)
+            bpy.data.objects.remove(obj, do_unlink=True)
+            if data.users == 0:
+                if mode == "native_strands":
+                    bpy.data.hair_curves.remove(data)
+                else:
+                    bpy.data.meshes.remove(data)
+            for material in materials:
+                if material is not None and material.users == 0:
+                    bpy.data.materials.remove(material)
+            self.objects.pop(key, None)
+        self._hair_modes.pop(key, None)
+        self._hair_bindings.pop(key, None)
+        self._hair_colors.pop(key, None)
+        self.hair_diagnostics.pop(key, None)
+
+    def _install_scalp(self, key, obj, mode, color, binding=None):
+        # Build replacement before dropping the old owned object; on failure
+        # the renderer raises rather than recording/saving a stale success.
+        if self._root is not None:
+            obj.parent = self._root
+            obj.pass_index = 1
+        self._drop_scalp(key)
+        self.objects[key] = obj
+        self._hair_modes[key] = mode
+        self._hair_colors[key] = color
+        if binding is not None:
+            self._hair_bindings[key] = binding
+
+    def _sync_scalp(self, evaluated):
+        member_id = evaluated.get("id") or "hero"
+        key = self._prefix(member_id, "hair")
+        controls = evaluated.get("hair_controls") or {"detail":"legacy","present":True,"density":1.,"length_m":None}
+        hidden = self.look in {"ecorche","sculpture_marble","sculpture_bronze"}
+        obj = self.objects.get(key)
+        mode = self._hair_modes.get(key, "legacy")
+        if hidden or not controls["present"]:
+            if obj is not None:
+                self._drop_scalp(key)
+            self.hair_diagnostics[key] = {"detail":controls["detail"],"native_strands":0,"visible":False}
+            return
+        color = (evaluated.get("colors") or {}).get("hair")
+        authored_color = evaluated.get("hair_authored_color", color)
+        if controls["detail"] == "legacy":
+            if not len(evaluated["hair"]):
+                if obj is not None:
+                    self._drop_scalp(key)
+                self.hair_diagnostics[key] = {"detail":"legacy","native_strands":0,"visible":False}
+                return
+            if obj is None or mode != "legacy":
+                wet = evaluated.get("wet_hair") or {}
+                mat = principled(f"MS_Hair_{member_id}", color, float(wet.get("roughness", .48)), .04, 0., float(wet.get("clearcoat",0.)))
+                obj = _make_mesh(f"MS_Hair_{member_id}", evaluated["hair"], evaluated["hair_indices"], mat)
+                self._install_scalp(key,obj,"legacy",authored_color)
+            else:
+                _update_evaluated_surface(obj,evaluated["hair"],evaluated["hair_indices"])
+                # Existing legacy material behaviour is unchanged except an
+                # explicitly edited authored color must not leave stale hair.
+                if color is not None and authored_color != self._hair_colors.get(key,authored_color):
+                    bsdf = obj.data.materials[0].node_tree.nodes.get("Principled BSDF")
+                    bsdf.inputs["Base Color"].default_value = (*hex_to_rgb(color),1.)
+                    self._hair_colors[key]=authored_color
+            self.hair_diagnostics[key] = {"detail":"legacy","native_strands":0,"visible":True,
+                                          "card_count":len(evaluated["hair"])//4}
+            return
+        asset = evaluated["asset"]
+        wanted = native_strand_count(controls)
+        binding = self._hair_bindings.get(key)
+        rebuild = (obj is None or mode != "native_strands" or binding is None
+                   or binding.source_positions_id != id(asset["positions"])
+                   or len(binding.strand_ids) != wanted)
+        if rebuild:
+            binding = prepare_scalp_binding(asset, controls["density"])
+        result = build_scalp_rest_comb(
+            asset, evaluated["rest"], evaluated["body"], style=evaluated["hair_style"],
+            length_m=controls["length_m"], binding=binding, wind=evaluated["wind_force"],
+        )
+        if (result.guide_inside_count or result.child_radius_gap_failures
+                or result.guide_arc_min_ratio < .90 or result.guide_arc_max_ratio > 1.18):
+            raise ValueError(
+                "Experimental native scalp failed its local head-contact control-point check "
+                f"({result.guide_inside_count} guide points, {result.child_radius_gap_failures} native radius-gap failures; "
+                f"guide arc ratios {result.guide_arc_min_ratio:.3f}–{result.guide_arc_max_ratio:.3f}). "
+                "No stale or fallback hair is rendered; choose legacy detail explicitly or revise the groom."
+            )
+        if rebuild:
+            obj = make_native_hair_object(f"MS_NativeHair_{member_id}",result.bundle,color)
+            self._install_scalp(key,obj,"native_strands",authored_color,binding)
+        else:
+            update_native_hair_object(obj,result.bundle)
+            set_native_hair_color(obj,color)
+        actual = len(obj.data.curves)
+        if actual != wanted:
+            raise ValueError("Native hair curve count differs from requested groom")
+        self.hair_diagnostics[key] = {
+            "detail":"native_strands","visible":True,"native_strands":actual,
+            "native_control_points":len(obj.data.points),"nominal_length_m":nominal_hair_length(controls,evaluated["hair_style"]),
+            "near_head_controls":result.child_near_count,
+            "local_radius_gap_failures":result.child_radius_gap_failures,
+            "guide_repaired_points":result.guide_repaired_points,
+            "guide_arc_ratio":[result.guide_arc_min_ratio,result.guide_arc_max_ratio],
+            "head_contact_checked":"local nearest-vertex normal control-point proxy only",
+        }
+
+    @property
+    def facial_diagnostics(self):
+        return self._facial_runtime.diagnostics
+
+    def _face_keys(self, member_id):
+        return {r:self._prefix(member_id, "facial_"+r) for r in FACE_REGIONS}
+
+    def _drop_legacy_beard(self, key):
+        obj = self.objects.pop(key, None)
+        if obj is None:
+            return
+        import bpy
+        data = obj.data
+        materials = list(data.materials)
+        bpy.data.objects.remove(obj,do_unlink=True)
+        if data.users == 0:
+            bpy.data.meshes.remove(data)
+        for mat in materials:
+            if mat is not None and mat.users == 0:
+                bpy.data.materials.remove(mat)
+
+    def _sync_face(self, evaluated):
+        member_id = evaluated.get("id") or "hero"
+        hidden = self.look in {"ecorche","sculpture_marble","sculpture_bronze"}
+        key = self._prefix(member_id,"beard")
+        controls = evaluated.get("facial_controls") or {"detail":"legacy"}
+        if controls["detail"] == "native_strands" or hidden:
+            self._drop_legacy_beard(key)
+        else:
+            beard = self.objects.get(key)
+            if not len(evaluated["beard"]):
+                self._drop_legacy_beard(key)
+            elif beard is None:
+                wet = evaluated.get("wet_hair") or {}
+                mat = principled(f"MS_Beard_{member_id}", evaluated["colors"]["beard"],float(wet.get("roughness",.55)),.03,0.,float(wet.get("clearcoat",0.)))
+                obj = _make_mesh(f"MS_Beard_{member_id}",evaluated["beard"],evaluated["beard_indices"],mat)
+                self.objects[key]=obj
+                if self._root is not None:
+                    obj.parent=self._root
+                    obj.pass_index=1
+            else:
+                _update_evaluated_surface(beard,evaluated["beard"],evaluated["beard_indices"])
+        self._facial_runtime.sync(evaluated,keys=self._face_keys(member_id),objects=self.objects,root=self._root,hidden=hidden)
 
     def _build_member(self, evaluated: dict) -> None:
         asset = evaluated["asset"]
@@ -256,12 +422,8 @@ class GnmScene:
         self.objects[self._prefix(member_id, "teeth")] = _make_mesh(f"MS_Teeth_{tag}", body, _part_indices(asset, "teeth"), teeth_mat)
         self.objects[self._prefix(member_id, "tongue")] = _make_mesh(f"MS_Tongue_{tag}", body, _part_indices(asset, "tongue"), tongue_mat)
 
-        if evaluated["hair"].shape[0] and not hide_clothes:
-            hair_mat = principled(f"MS_Hair_{tag}", colors["hair"], float(wet_hair.get("roughness", 0.48)), 0.04, 0.0, float(wet_hair.get("clearcoat", 0.0)))
-            self.objects[self._prefix(member_id, "hair")] = _make_mesh(f"MS_Hair_{tag}", evaluated["hair"], evaluated["hair_indices"], hair_mat)
-        if evaluated["beard"].shape[0] and not hide_clothes:
-            beard_mat = principled(f"MS_Beard_{tag}", colors["beard"], float(wet_hair.get("roughness", 0.55)), 0.03, 0.0, float(wet_hair.get("clearcoat", 0.0)))
-            self.objects[self._prefix(member_id, "beard")] = _make_mesh(f"MS_Beard_{tag}", evaluated["beard"], evaluated["beard_indices"], beard_mat)
+        self._sync_scalp(evaluated)
+        self._sync_face(evaluated)
 
         if not hide_clothes:
             for layer in evaluated["layers"]:
@@ -290,6 +452,12 @@ class GnmScene:
 
         _clear_scene()
         self.objects = {}
+        self._root = None
+        self._hair_modes = {}
+        self._hair_bindings = {}
+        self._hair_colors = {}
+        self.hair_diagnostics = {}
+        self._facial_runtime = FacialRuntime()
         self.look = canonical_look(scene.get("look") or scene.get("character", {}).get("look") or scene.get("render", {}).get("look") or "photoreal")
         if self.look not in LOOKS:
             self.look = "photoreal"
@@ -309,6 +477,7 @@ class GnmScene:
 
         root = bpy.data.objects.new("morphstage_character", None)
         bpy.context.collection.objects.link(root)
+        self._root = root
         for obj in self.objects.values():
             obj.parent = root
             obj.pass_index = 1
@@ -316,6 +485,12 @@ class GnmScene:
 
     def update(self, scene: dict, time: float) -> None:
         self.cast = cast_members(scene)
+        active = {self._prefix(m.get("id") or "hero","hair") for m in self.cast}
+        for key in list(self._hair_modes):
+            if key not in active:
+                self._drop_scalp(key)
+        active_faces = {k for member in self.cast for k in self._face_keys(member.get("id") or "hero").values()}
+        self._facial_runtime.prune(active_faces,self.objects)
         first = None
         for member in self.cast:
             evaluated = evaluate_character(scene, time, member)
@@ -332,12 +507,8 @@ class GnmScene:
                             obj.data.materials[0], evaluated["colors"]["skin"],
                             float((evaluated.get("weather") or {}).get("wetness", 0.0)),
                         )
-            hair = self.objects.get(self._prefix(member_id, "hair"))
-            if hair is not None:
-                _update_evaluated_surface(hair, evaluated["hair"], evaluated["hair_indices"])
-            beard = self.objects.get(self._prefix(member_id, "beard"))
-            if beard is not None:
-                _update_evaluated_surface(beard, evaluated["beard"], evaluated["beard_indices"])
+            self._sync_scalp(evaluated)
+            self._sync_face(evaluated)
             for layer in evaluated["layers"]:
                 obj = self.objects.get(self._prefix(member_id, layer["name"]))
                 if obj is not None:

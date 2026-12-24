@@ -11,6 +11,7 @@ import { lookHeight } from '../motion/orient';
 import { lookBackground, lookNeedsOverlay, stylizeImage } from '../looks/stylize';
 import { canonicalLook } from '../humanoid/morphs';
 import { focalToFov, sampleCamera, type CameraKey, type SceneDocument } from '../contract/scene';
+import { facialControlFields, inheritFacialFields, resolveFacialControls } from '../contract/facialControls';
 import { kelvinHex, PRESET_LIGHTING, sunPosition, type LightingState } from '../lighting/rig';
 import type { WardrobeState } from '../wardrobe/build';
 import type { WeatherState, WindState } from '../weather/fx';
@@ -352,8 +353,15 @@ export function StudioScene(props: StudioSceneProps) {
                 playing={props.playing}
                 time={props.time}
                 look={props.look}
-                hair={index === 0 ? props.hair : member.hair ?? 'short_textured'}
-                hairColor={index === 0 ? props.hairColor : member.hair_color ?? '#1b1410'}
+                hair={member.hair ?? props.hair}
+                hairColor={member.hair_color ?? props.hairColor}
+                hairDensity={member.hair_density ?? props.hairDensity}
+                hairPresent={member.hair_present ?? props.hairPresent}
+                hairDetail={member.hair_detail ?? props.hairDetail}
+                hairLengthM={member.hair_length_m ?? (member.hair_detail==='legacy'?undefined:props.hairLengthM)}
+                onHairPreviewCount={index===0?props.onHairPreviewCount:undefined}
+                facialControls={resolveFacialControls(inheritFacialFields(props.facialControls?facialControlFields(props.facialControls):{},member))}
+                onFacialPreviewReport={index===0?props.onFacialPreviewReport:undefined}
                 beard={index === 0 ? props.beard : member.beard ?? 'none'}
                 beardColor={index === 0 ? props.beardColor : member.beard_color ?? '#1b1410'}
                 eyeColor={index === 0 ? props.eyeColor : member.eye_color ?? '#3d5c4a'}
@@ -382,6 +390,13 @@ export function StudioScene(props: StudioSceneProps) {
             look={props.look}
             hair={props.hair}
             hairColor={props.hairColor}
+            hairDensity={props.hairDensity}
+            hairPresent={props.hairPresent}
+            hairDetail={props.hairDetail}
+            hairLengthM={props.hairLengthM}
+            onHairPreviewCount={props.onHairPreviewCount}
+            facialControls={props.facialControls}
+            onFacialPreviewReport={props.onFacialPreviewReport}
             beard={props.beard}
             beardColor={props.beardColor}
             eyeColor={props.eyeColor}

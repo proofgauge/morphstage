@@ -1,0 +1,83 @@
+{
+  "root_weight_min": 0.75,
+  "root_spacing_m": 0.008,
+  "density_floor": 0.45,
+  "temple_drop_fraction": 0.24,
+  "front_rise_fraction": 0.43,
+  "rear_raise_fraction": 0.173,
+  "rear_span_fraction": 0.673,
+  "ear_width_fraction": 0.95,
+  "ear_rise_fraction": 0.145,
+  "rings": 4,
+  "sides": 3,
+  "root_radius_m": [
+    0.00215,
+    0.00375
+  ],
+  "tip_radius_fraction": 0.065,
+  "styles": {
+    "short_textured": {
+      "cap_lift": 0.0012,
+      "length": [
+        0.022,
+        0.048
+      ],
+      "lift": [
+        0.0015,
+        0.0045
+      ],
+      "bend": 0.012,
+      "front_length_scale": 0.85
+    },
+    "medium_layered": {
+      "cap_lift": 0.0022,
+      "length": [
+        0.038,
+        0.074
+      ],
+      "lift": [
+        0.003,
+        0.007
+      ],
+      "bend": 0.018,
+      "front_length_scale": 0.75
+    },
+    "ponytail_bob": {
+      "cap_lift": 0.003,
+      "length": [
+        0.05,
+        0.105
+      ],
+      "lift": [
+        0.005,
+        0.011
+      ],
+      "bend": 0.025,
+      "front_length_scale": 0.6
+    }
+  },
+  "normal_radius_ratio": 0.38,
+  "root_embed_m": 0.00025,
+  "surface": {
+    "roughness": [
+      0.72,
+      0.48
+    ],
+    "specular": [
+      0.24,
+      0.38
+    ],
+    "coat": [
+      0,
+      0.28
+    ],
+    "coat_roughness": 0.32
+  },
+  "native": {
+    "detail": "native_strands",
+    "count": 120000,
+    "points_per_strand": 8,
+    "length_min_m": 0.01,
+    "length_max_m": 0.3
+  }
+}

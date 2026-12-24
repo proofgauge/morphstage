@@ -1,0 +1,10 @@
+{
+  "default_color": "#1b1410",
+  "default_density": 1,
+  "default_present": false,
+  "regions": {
+    "brows": {"minimum": 0.003, "maximum": 0.012, "length": 0.006, "densityCm2": 100, "radius": [0.000025, 0.000045]},
+    "jaw": {"minimum": 0.0005, "maximum": 0.1, "length": 0.016, "densityCm2": 65.6, "radius": [0.000035, 0.00006]},
+    "mustache": {"minimum": 0.0005, "maximum": 0.04, "length": 0.012, "densityCm2": 85, "radius": [0.000035, 0.00006]}
+  }
+}
