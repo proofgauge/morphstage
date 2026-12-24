@@ -354,6 +354,7 @@ export function StudioScene(props: StudioSceneProps) {
                 look={props.look}
                 hair={index === 0 ? props.hair : member.hair ?? 'short_textured'}
                 hairColor={index === 0 ? props.hairColor : member.hair_color ?? '#1b1410'}
+                hairDensity={index === 0 ? props.hairDensity : member.hair_density ?? 1}
                 beard={index === 0 ? props.beard : member.beard ?? 'none'}
                 beardColor={index === 0 ? props.beardColor : member.beard_color ?? '#1b1410'}
                 eyeColor={index === 0 ? props.eyeColor : member.eye_color ?? '#3d5c4a'}
@@ -382,6 +383,7 @@ export function StudioScene(props: StudioSceneProps) {
             look={props.look}
             hair={props.hair}
             hairColor={props.hairColor}
+            hairDensity={props.hairDensity}
             beard={props.beard}
             beardColor={props.beardColor}
             eyeColor={props.eyeColor}

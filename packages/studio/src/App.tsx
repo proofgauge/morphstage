@@ -722,6 +722,7 @@ export default function App() {
               look={scene.look ?? 'photoreal'}
               hair={scene.character.hair ?? 'short_textured'}
               hairColor={scene.character.hair_color ?? '#1b1410'}
+              hairDensity={scene.character.hair_density ?? 1}
               beard={scene.character.beard ?? 'none'}
               beardColor={scene.character.beard_color ?? '#1b1410'}
               eyeColor={scene.character.eye_color ?? '#3d5c4a'}

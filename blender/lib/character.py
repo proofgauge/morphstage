@@ -7,7 +7,8 @@ from .lbs import linear_blend_skin, recompute_normals, skin_normals
 from .motion import evaluate_animation, solve_pose
 from .orient import apply_orient_and_plant, orient_points
 from .collide import couple_shell_wind, resolve_garment_collisions
-from .wardrobe import build_beard, build_hair, build_wardrobe, plant_staff, resolve_wardrobe, skin_layer
+from .wardrobe import build_beard, build_wardrobe, plant_staff, resolve_wardrobe, skin_layer
+from .hair_groom import apply_groom_wind, build_hair_groom
 from .weather import darken_hex, rain_streaks, resolve_weather, wet_surface, wind_damp_factor
 from .wind import apply_wind_to_cards, apply_wind_to_garment, body_velocity, resolve_wind, wind_vector
 
@@ -108,7 +109,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
 
     hair_style = character.get("hair", "short_textured")
     hair_density = float(character.get("hair_density", 1.0))
-    hv, hi, hs = build_hair(rest, asset["normals"], asset["masks"]["head"], hair_style, hair_density)
+    hv, hi, hs, hair_tip = build_hair_groom(asset, rest, hair_style, hair_density)
     beard_style = character.get("beard", "none")
     beard_density = float(character.get("beard_density", 0.7))
     bv, bi, bs = build_beard(rest, asset["normals"], asset["masks"], beard_style, beard_density)
@@ -121,7 +122,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
         return linear_blend_skin(verts, asset["joint_bind"], skin_i, skin_w, joints, rots)
 
     placement = character.get("placement")
-    hair = apply_wind_to_cards(skin_cards(hv, hs), force, time, wind["turbulence"], 1.0) if hv.shape[0] else hv
+    hair = apply_groom_wind(skin_cards(hv, hs), force, time, wind["turbulence"], hair_tip) if hv.shape[0] else hv
     beard = apply_wind_to_cards(skin_cards(bv, bs), force * 0.45, time, wind["turbulence"], 0.55) if bv.shape[0] else bv
     evaluated = apply_orient_and_plant(
         {

@@ -1,0 +1,59 @@
+{
+  "root_weight_min": 0.75,
+  "root_spacing_m": 0.008,
+  "density_floor": 0.45,
+  "temple_drop_fraction": 0.24,
+  "front_rise_fraction": 0.43,
+  "rear_raise_fraction": 0.173,
+  "rear_span_fraction": 0.673,
+  "ear_width_fraction": 0.95,
+  "ear_rise_fraction": 0.145,
+  "rings": 4,
+  "sides": 3,
+  "root_radius_m": [
+    0.0007,
+    0.00145
+  ],
+  "tip_radius_fraction": 0.08,
+  "styles": {
+    "short_textured": {
+      "cap_lift": 0.0025,
+      "length": [
+        0.012,
+        0.034
+      ],
+      "lift": [
+        0.0035,
+        0.007
+      ],
+      "bend": 0.1,
+      "front_length_scale": 0.86
+    },
+    "medium_layered": {
+      "cap_lift": 0.004,
+      "length": [
+        0.032,
+        0.066
+      ],
+      "lift": [
+        0.006,
+        0.012
+      ],
+      "bend": 0.13,
+      "front_length_scale": 0.72
+    },
+    "ponytail_bob": {
+      "cap_lift": 0.005,
+      "length": [
+        0.05,
+        0.105
+      ],
+      "lift": [
+        0.008,
+        0.017
+      ],
+      "bend": 0.16,
+      "front_length_scale": 0.55
+    }
+  }
+}

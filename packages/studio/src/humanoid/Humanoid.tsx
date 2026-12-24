@@ -7,8 +7,9 @@ import { applyAnatomy, applyRom, correctiveWeights, evaluateAnimation, poseToLoc
 import { applyLife, type LifeState } from '../motion/life';
 import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient';
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
-import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
-import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
+import { applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
+import { buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
+import { applyGroomWind, buildHairGroom } from '../wardrobe/hairGroom';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
 
@@ -23,6 +24,7 @@ export interface HumanoidProps {
   look: LookId | string;
   hair: string;
   hairColor: string;
+  hairDensity?: number;
   beard: string;
   beardColor: string;
   eyeColor: string;
@@ -254,7 +256,7 @@ export function Humanoid(props: HumanoidProps) {
     }
     if (!parts.garments.parent) group.current?.add(parts.garments);
 
-    const hair = buildHairCards(rest, asset.normals, asset.masks.head, props.hair);
+    const hair = buildHairGroom(asset, rest, props.hair, props.hairDensity ?? 1);
     if (hair.positions.length && !hideClothes) {
       const skinIndex = new Uint16Array(hair.sources.length * 4);
       const skinWeight = new Float32Array(hair.sources.length * 4);
@@ -265,7 +267,7 @@ export function Humanoid(props: HumanoidProps) {
         }
       });
       let posed = linearBlendSkin(hair.positions, asset.jointBind, skinIndex, skinWeight, fk.joints, fk.rotations);
-      posed = applyWindCards(posed, wetForce, t, wind.turbulence);
+      posed = applyGroomWind(posed, wetForce, t, wind.turbulence, hair.tip);
       posed = shiftXYZ(shiftY(orient(posed), dy), plant);
       parts.hair.geometry.dispose();
       parts.hair.geometry = geometryFrom(posed, hair.indices);
