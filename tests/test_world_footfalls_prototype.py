@@ -1,6 +1,7 @@
 """Shared-world footfall event contract; never substitutes for actual body gates."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -21,6 +22,17 @@ TOL=1e-8
 def build(case):
     route=RouteTrajectory(case["waypoints"],{**FIXTURE["route_settings"],**case.get("route_settings",{})})
     return route,WorldFootfallPlan(route,{**FIXTURE["foot_settings"],**case.get("foot_settings",{})})
+
+
+def quantized(value):
+    """Sorted primitive record at 0.1 micrometre/radian/second precision."""
+    if isinstance(value,bool) or value is None or isinstance(value,str):
+        return value
+    if isinstance(value,(int,float)):
+        return math.floor(value*1e7+.5)
+    if isinstance(value,dict):
+        return {key:quantized(value[key]) for key in sorted(value)}
+    return [quantized(x) for x in value]
 
 
 def close(actual,expected,tol=TOL):
@@ -144,6 +156,9 @@ def test_planned_feet_are_exact_world_anchors_and_legal_intervals(case):
         t=k/6
         # Shared ticks are exactly the same real time, not accumulated deltas.
         assert plan.at(t)==plan.at((4*k)/24)==plan.at((5*k)/30)==plan.at((10*k)/60)
+    parity={"record":record,"samples":[plan.at(route.duration_s*i/100) for i in range(101)]}
+    digest=hashlib.sha256(json.dumps(quantized(parity),sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    print("FOOTFALL_PARITY",case["id"],len(plan.events),digest)
     record["events"][0]["target"]["yaw_rad"]+=100
     assert plan.record()["events"][0]["target"]["yaw_rad"]!=record["events"][0]["target"]["yaw_rad"]
 
