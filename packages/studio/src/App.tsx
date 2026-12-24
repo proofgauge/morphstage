@@ -35,6 +35,7 @@ import {
 import { DEFAULT_GAIT, DEFAULT_POSTURE, type GaitState, type PostureState } from './motion/engine';
 import { StudioScene } from './scene/StudioScene';
 import { resolveWardrobe, type WardrobeState } from './wardrobe/build';
+import { RoutePlanningPreview } from './scene/RoutePlanningPreview';
 import athleticWalk from '../../../presets/athletic_walk.json';
 import businessPortrait from '../../../presets/business_portrait.json';
 import dramaticTrench from '../../../presets/dramatic_trench.json';
@@ -1289,6 +1290,7 @@ export default function App() {
               }
             />
           </label>
+          <RoutePlanningPreview />
           <p className="hint">同じ JSON がスタジオと Blender レンダラを駆動します。教会美術は顔料・金地・鉛線・漆喰の画法に合わせています。</p>
         </aside>
       </div>
