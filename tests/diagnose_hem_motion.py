@@ -23,7 +23,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "blender"))
 
-from lib import character, collide, plant  # noqa: E402
+from lib import character, collide, plant, wardrobe  # noqa: E402
 from lib.scene import load_scene  # noqa: E402
 
 OFFICIAL_DIGEST = "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353"
@@ -225,6 +225,9 @@ def test_observe_current_real_hem_motion(monkeypatch, capsys):
 
     with monkeypatch.context() as patch:
         # Isolate the actual runtime's sampled state for this experiment.
+        # Reproduce the legacy source-shell baseline; the actual independent
+        # lower cloth has no corresponding leg source IDs and needs its own solver diagnostic.
+        patch.setattr(wardrobe, "CHITON_LOWER_EXPERIMENT", False)
         patch.setattr(character, "_WIND_STATE", {})
         patch.setattr(plant, "_STATE", {})
         frames = [_sample(scene, t, patch) for t in times]
@@ -247,7 +250,7 @@ def test_observe_current_real_hem_motion(monkeypatch, capsys):
 
     report = {
         "status": "observation_only_no_acceptance_claim",
-        "fixture": "official GNM Body 4.0; Greek chiton, youtube_safe, walk, fixed placement, wind input zero",
+        "fixture": "official GNM Body 4.0; legacy Greek source-shell baseline, youtube_safe, walk, fixed placement, wind input zero",
         "sample_fps": fps, "seek_target_s": t,
         "stable_source_count": int(common.size), "left_knee_source_count": int(knee_ids.size),
         "left_hem_source_count": int(hem_ids.size), "left_hem_bind_y_m": hem_bind_y,

@@ -1,6 +1,8 @@
 import { PRESET_DEFAULTS, WARDROBE_DEFAULTS, METALS, HEM_TRIM_EXCLUDED_PRESETS } from '../humanoid/morphs';
 import type { GnmAsset } from '../gnm/load';
 import { linearBlendSkin } from '../gnm/lbs';
+import { businessTopFaces } from './businessSleeve';
+import { buildChitonLower, CHITON_LOWER_SPEC } from './chitonLower';
 
 export type ModestyMode = 'classical' | 'youtube_safe';
 
@@ -237,6 +239,7 @@ function extractShell(
   skinWeight: Float32Array,
   normals?: Float32Array,
   minNormalY?: number,
+  selectedFaces?: Uint8Array,
 ): GarmentLayer | null {
   const used = new Map<number, number>();
   const faces: number[] = [];
@@ -248,7 +251,7 @@ function extractShell(
     const cx = (positions[a * 3] + positions[b * 3] + positions[c * 3]) / 3;
     const cy = (positions[a * 3 + 1] + positions[b * 3 + 1] + positions[c * 3 + 1]) / 3;
     const cz = (positions[a * 3 + 2] + positions[b * 3 + 2] + positions[c * 3 + 2]) / 3;
-    if (!pred(cx, cy, cz)) continue;
+    if (selectedFaces ? !selectedFaces[i / 3] : !pred(cx, cy, cz)) continue;
     if (minNormalY != null && normals) {
       const nx = (normals[a * 3] + normals[b * 3] + normals[c * 3]) / 3;
       const ny = (normals[a * 3 + 1] + normals[b * 3 + 1] + normals[c * 3 + 1]) / 3;
@@ -457,8 +460,8 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     if (!layer) return;
     layers.push({ ...layer, name, colorKey, material, positions: applyFolds(layer.positions, wardrobe.drape) });
   };
-  const shell = (pred: (x: number, y: number, z: number) => boolean, sourceMask = asset.masks.skin) =>
-    extractShell(rest, asset.indices, sourceMask, pred, offset, asset.skinIndex, asset.skinWeight, asset.normals);
+  const shell = (pred: (x: number, y: number, z: number) => boolean, sourceMask = asset.masks.skin, selectedFaces?: Uint8Array) =>
+    extractShell(rest, asset.indices, sourceMask, pred, offset, asset.skinIndex, asset.skinWeight, asset.normals, undefined, selectedFaces);
 
   if ((UNCLAD_PRESETS as readonly string[]).includes(wardrobe.preset)) {
     return layers;
@@ -480,7 +483,18 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
     }
     if (preset === 'greek_chiton' || preset === 'roman_tunica') {
       const top = preset === 'greek_chiton' ? 1.47 : 1.455;
-      add(shell((x, y, z) => y > hemY && y < top && Math.abs(x) < 0.24 && !(y > 1.455 && Math.abs(x) < 0.07 && z > -0.01)), preset === 'greek_chiton' ? 'chiton' : 'tunica');
+      const independent = preset === 'greek_chiton';
+      const bottom = independent ? hipY - CHITON_LOWER_SPEC.upper_overlap_m : hemY;
+      add(shell((x, y, z) => y > bottom && y < top && Math.abs(x) < 0.24 && !(y > 1.455 && Math.abs(x) < 0.07 && z > -0.01)), preset === 'greek_chiton' ? 'chiton' : 'tunica');
+      if (independent) {
+        // The independent lower mesh has its own coherent folds already.
+        // Bypass add() so the old free-form fold pass is not applied twice.
+        layers.push(buildChitonLower({
+          bindPositions: asset.positions, morphedPositions: rest, skinMask: asset.masks.skin,
+          skinIndex: asset.skinIndex, skinWeight: asset.skinWeight, jointBind: asset.jointBind,
+          jointNames: names,
+        }, hemY, wardrobe.drape, offset));
+      }
     }
     if (preset === 'deity_drape') {
       add(
@@ -519,13 +533,17 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
       add(ring(0, hipY, 0.01, 0.165 + wardrobe.drape * 0.03, 0.125, Math.max(hemY, 0.08), Math.max(hemY, 0.08) + 0.018, 28, 1, hips, wardrobe.drape * 0.4), 'hem_trim', 'trim', 'metal');
     }
   } else {
-    const sleeveY = 1.05 + (1 - wardrobe.sleeve_length) * 0.28;
-    add(
-      shell(
-        (x, y, z) => y > (wardrobe.preset === 'overcoat' || wardrobe.preset === 'trench_coat' ? hemY : 1.02) && y < 1.50 && !(y > 1.455 && Math.abs(x) < 0.072 && z > -0.01) && (Math.abs(x) < 0.27 || y > sleeveY),
-      ),
-      'top',
-    );
+    if (wardrobe.preset === 'business_suit') {
+      add(shell(() => false, asset.masks.skin, businessTopFaces(asset, wardrobe.sleeve_length)), 'top');
+    } else {
+      const sleeveY = 1.05 + (1 - wardrobe.sleeve_length) * 0.28;
+      add(
+        shell(
+          (x, y, z) => y > (wardrobe.preset === 'overcoat' || wardrobe.preset === 'trench_coat' ? hemY : 1.02) && y < 1.50 && !(y > 1.455 && Math.abs(x) < 0.072 && z > -0.01) && (Math.abs(x) < 0.27 || y > sleeveY),
+        ),
+        'top',
+      );
+    }
     if (wardrobe.preset === 'skirt_blouse') {
       add(shell((_x, y) => y > hemY && y < 1.02), 'skirt', 'secondary');
     } else {

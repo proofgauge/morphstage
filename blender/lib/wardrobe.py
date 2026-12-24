@@ -7,6 +7,9 @@ from pathlib import Path
 
 import numpy as np
 
+from .business_sleeve import business_top_faces
+from .chiton_lower import SPEC as CHITON_LOWER_SPEC, build_chiton_lower
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WARDROBE_SPEC = json.loads((REPO_ROOT / "schema" / "wardrobe.json").read_text(encoding="utf-8"))
 
@@ -20,6 +23,9 @@ UNCLAD_PRESETS = tuple(WARDROBE_SPEC.get("unclad_presets", ("none", "anatomical_
 CLASSICAL_DRAPES = tuple(WARDROBE_SPEC.get("classical_drapes", ()))
 HEM_TRIM_EXCLUDED_PRESETS = frozenset(WARDROBE_SPEC["hem_trim_excluded_presets"])
 MODESTY_MODES = tuple(WARDROBE_SPEC.get("modesty_modes", ("classical", "youtube_safe")))
+# Experimental scope is Greek chiton only; the old shell is available to the
+# matched diagnostic, not a new public wardrobe API.
+CHITON_LOWER_EXPERIMENT = True
 
 
 def resolve_modesty_mode(character: dict, wardrobe: dict | None = None) -> str:
@@ -196,10 +202,12 @@ def _layer(name, positions, indices, skin_index, skin_weight, material, color_ke
     }
 
 
-def _extract_shell(positions, indices, skin_mask, pred, offset, skin_index, skin_weight, normals=None, min_normal_y=None):
+def _extract_shell(positions, indices, skin_mask, pred, offset, skin_index, skin_weight, normals=None, min_normal_y=None, face_mask=None):
     tris = indices.reshape(-1, 3)
-    centroids = positions[tris].mean(axis=1)
-    sel = skin_mask[tris].all(axis=1) & pred(centroids)
+    if face_mask is None:
+        centroids = positions[tris].mean(axis=1)
+        face_mask = pred(centroids)
+    sel = skin_mask[tris].all(axis=1) & face_mask
     if min_normal_y is not None and normals is not None:
         face_normals = normals[tris].mean(axis=1)
         lengths = np.maximum(np.linalg.norm(face_normals, axis=1), 1e-6)
@@ -462,9 +470,9 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
     l_wrist = bind[names.index("left_hand")]
     r_wrist = bind[names.index("right_hand")]
 
-    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True, source_mask=None):
+    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True, source_mask=None, face_mask=None):
         admitted_skin = skin if source_mask is None else source_mask
-        extracted = _extract_shell(positions, indices, admitted_skin, pred, offset, skin_index, skin_weight, normals)
+        extracted = _extract_shell(positions, indices, admitted_skin, pred, offset, skin_index, skin_weight, normals, face_mask=face_mask)
         if extracted is None:
             return
         cloth, idx, si, sw, sources = extracted
@@ -484,7 +492,9 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
     elif preset in {"casual_tee_jeans", "hoodie_joggers", "sport_set", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y
         neck_top = 1.505 if preset in {"hoodie_joggers", "overcoat", "trench_coat"} else 1.488
-        if preset != "trousers":
+        if preset == "business_suit":
+            add_shell("top", None, face_mask=business_top_faces(asset, sleeve))
+        elif preset != "trousers":
             add_shell(
                 "top",
                 lambda p, tb=top_bottom, nt=neck_top: (p[:, 1] > tb)
@@ -552,13 +562,20 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
             layers.append(_layer("venus_wrap", wrap, widx, wsi, wsw, "fabric", "primary", fabric))
         if preset in {"greek_chiton", "roman_tunica"}:
             top = 1.47 if preset == "greek_chiton" else 1.455
+            independent = preset == "greek_chiton" and CHITON_LOWER_EXPERIMENT
+            bottom = hip_y - CHITON_LOWER_SPEC["upper_overlap_m"] if independent else hem_y
             add_shell(
                 "chiton" if preset == "greek_chiton" else "tunica",
-                lambda p, tb=hem_y, nt=top: (p[:, 1] > tb)
+                lambda p, tb=bottom, nt=top: (p[:, 1] > tb)
                 & (p[:, 1] < nt)
                 & (np.abs(p[:, 0]) < 0.24)
                 & ~((p[:, 1] > 1.455) & (np.abs(p[:, 0]) < 0.07) & (p[:, 2] > -0.01)),
             )
+            if independent:
+                cloth, idx, si, sw = build_chiton_lower(asset, positions, hem_y, drape, offset)
+                # The lower panel's own coherent folds are already present.
+                # No body sources or independent left/right leg weights.
+                layers.append(_layer("chiton_lower", cloth, idx, si, sw, "fabric", "primary", fabric))
         if preset == "deity_drape":
             # One-shoulder deity drape: left shoulder covered, right shoulder and arm left bare.
             add_shell(

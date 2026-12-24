@@ -1,0 +1,19 @@
+{
+  "segments": 40,
+  "stacks": 12,
+  "top_overlap_m": 0.04,
+  "upper_overlap_m": 0.035,
+  "minimum_band_m": 0.055,
+  "spacing_band_factor": 0.65,
+  "hip_bind_halfspan_m": 0.14,
+  "knee_bind_halfspan_m": 0.14,
+  "lower_weight_min": 0.5,
+  "overlap_ease_m": 0.021,
+  "hem_extra_ease_m": 0.034,
+  "gather_end": 0.35,
+  "pleat_count": 9,
+  "waist_fold_m": 0.004,
+  "hem_fold_m": 0.018,
+  "hem_drop_m": 0.008,
+  "top_spine_share": 0.35
+}
