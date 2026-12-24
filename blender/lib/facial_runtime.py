@@ -6,6 +6,21 @@ from .facial_controls import REGIONS, facial_active
 from .facial_groom import (prepare_facial_binding, build_facial_strands,
                            eyebrow_eye_surface_check, oral_surface_centerline_check)
 from .hair_strands import make_native_hair_object, update_native_hair_object, set_native_hair_color
+from .facial_position_refresh_research import attach_position_refresh
+
+
+def _release_facial_object(obj, refresh=None):
+    import bpy
+    data=obj.data
+    materials=list(data.materials)
+    bpy.data.objects.remove(obj,do_unlink=True)
+    if refresh is not None and refresh.users==0:
+        bpy.data.node_groups.remove(refresh)
+    if data.users==0:
+        bpy.data.hair_curves.remove(data)
+    for mat in materials:
+        if mat is not None and mat.users==0:
+            bpy.data.materials.remove(mat)
 
 
 class FacialRuntime:
@@ -20,16 +35,12 @@ class FacialRuntime:
             return
         obj = objects.pop(key, None)
         if obj is None:
+            import bpy
+            refresh=state["position_refresh"]
+            if refresh.users==0:
+                bpy.data.node_groups.remove(refresh)
             return
-        import bpy
-        data = obj.data
-        materials = list(data.materials)
-        bpy.data.objects.remove(obj, do_unlink=True)
-        if data.users == 0:
-            bpy.data.hair_curves.remove(data)
-        for mat in materials:
-            if mat is not None and mat.users == 0:
-                bpy.data.materials.remove(mat)
+        _release_facial_object(obj,state["position_refresh"])
 
     def prune(self, active, objects):
         for key in list(self.states):
@@ -84,15 +95,26 @@ class FacialRuntime:
                 value,binding,bundle,rebuild,contact = plan
                 if rebuild:
                     obj = make_native_hair_object('MS_NativeFacial_'+key,bundle,value['color'])
+                    try:
+                        refresh = attach_position_refresh(obj)
+                    except Exception:
+                        _release_facial_object(obj)
+                        raise
                     self.drop(key,objects)
                     objects[key] = obj
                     if root is not None:
                         obj.parent = root
                         obj.pass_index = 1
-                    self.states[key] = {'source_asset':asset,'density':value['density'],'binding':binding}
+                    self.states[key] = {'source_asset':asset,'density':value['density'],'binding':binding,
+                                        'position_refresh':refresh}
                 else:
                     obj = objects[key]
+                    refresh=self.states[key]['position_refresh']
+                    if (len(obj.modifiers)!=1 or obj.modifiers[0].node_group!=refresh
+                            or not obj.modifiers[0].show_viewport or not obj.modifiers[0].show_render):
+                        raise ValueError("Native facial evaluated-position refresh is missing")
                     update_native_hair_object(obj,bundle)
+                    obj.update_tag(refresh={'DATA'})
                     set_native_hair_color(obj,value['color'])
                 count = len(obj.data.curves)
                 if count != bundle.strand_count:
