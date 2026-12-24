@@ -417,6 +417,27 @@ def _cloak_wrap(top, hem, drape, bind, names, silk=False):
     return verts, np.asarray(faces, dtype=np.uint32), si, sw
 
 
+def _business_bottom_skin_mask(asset: dict) -> np.ndarray:
+    """Keep upper-limb-supported skin out of the business trouser shell.
+
+    The previous Y-only cut also caught hands at thigh height.  Use all four
+    source skin weights, not world X or just the highest individual joint.
+    A sum of 0.5 or greater is upper-limb dominated or tied.  This threshold
+    is a provisional rig classification, verified against real source data.
+    """
+    upper_ids = [
+        i for i, name in enumerate(asset["manifest"]["jointNames"])
+        if any(
+            name in {f"{side}_shoulder", f"{side}_arm", f"{side}_elbow", f"{side}_hand"}
+            or name.startswith(f"{side}_hand_")
+            for side in ("left", "right")
+        )
+    ]
+    upper = np.isin(asset["skin_index"], upper_ids)
+    weight = np.sum(np.where(upper, asset["skin_weight"], 0.0), axis=1, dtype=np.float64)
+    return np.asarray(asset["masks"]["skin"], dtype=bool) & (weight < 0.5)
+
+
 def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[dict]:
     names = asset["manifest"]["jointNames"]
     bind = asset["joint_bind"]
@@ -441,8 +462,9 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
     l_wrist = bind[names.index("left_hand")]
     r_wrist = bind[names.index("right_hand")]
 
-    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True):
-        extracted = _extract_shell(positions, indices, skin, pred, offset, skin_index, skin_weight, normals)
+    def add_shell(name, pred, color_key="primary", mat="fabric", fold=True, source_mask=None):
+        admitted_skin = skin if source_mask is None else source_mask
+        extracted = _extract_shell(positions, indices, admitted_skin, pred, offset, skin_index, skin_weight, normals)
         if extracted is None:
             return
         cloth, idx, si, sw, sources = extracted
@@ -480,7 +502,11 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict) -> list[d
             pant_hem = 0.10 if hem > 0.7 else (0.48 if hem > 0.4 else 0.62)
             if preset == "sport_set":
                 pant_hem = 0.58
-            add_shell("bottom", lambda p, ph=pant_hem: (p[:, 1] > ph) & (p[:, 1] < 1.04), "secondary")
+            bottom_skin = _business_bottom_skin_mask(asset) if preset == "business_suit" else None
+            add_shell(
+                "bottom", lambda p, ph=pant_hem: (p[:, 1] > ph) & (p[:, 1] < 1.04),
+                "secondary", source_mask=bottom_skin,
+            )
         if preset in {"business_suit", "trench_coat", "overcoat"}:
             add_shell("lapel", lambda p: (p[:, 1] > 1.18) & (p[:, 1] < 1.42) & (np.abs(p[:, 0]) < 0.08) & (p[:, 2] > 0.04), "trim")
         if preset in {"trench_coat", "overcoat"}:
