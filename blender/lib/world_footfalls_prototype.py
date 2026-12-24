@@ -217,9 +217,10 @@ class WorldFootfallPlan:
         c = self.settings
         interval = touch - previous_time
         swing = min(c["max_swing_s"], interval * c["swing_fraction"], interval - c["double_support_s"])
-        if swing < c["min_swing_s"] - EPS:
-            raise FootfallPlanError("Insufficient time for swing and double support")
         lift = touch - swing
+        if (not all(math.isfinite(x) for x in (interval,swing,lift)) or swing<=0
+                or swing < c["min_swing_s"]-EPS or not previous_time<lift<touch):
+            raise FootfallPlanError("Insufficient time for swing and double support")
         target = self._reference(side, touch, s)
         old, other = feet[side], feet[_other(side)]
         if _xz_distance(old.position, target.position) > c["max_swing_reach_m"] + EPS:
@@ -238,11 +239,14 @@ class WorldFootfallPlan:
     def _move_block(self, job, feet, lead, remaining):
         c = self.settings
         length = job["s1"] - job["s0"]
-        lo = max(1, math.ceil(length / c["max_step_m"] - EPS))
-        hi = min(remaining, math.floor(length / c["min_step_m"] + EPS))
+        counts = (length/c["max_step_m"], length/c["min_step_m"], length/c["preferred_step_m"])
+        if not all(math.isfinite(value) for value in counts):
+            raise FootfallPlanError("Non-finite bounded step count")
+        lo = max(1, math.ceil(counts[0]-EPS))
+        hi = min(remaining, math.floor(counts[1]+EPS))
         if lo > hi:
             raise FootfallPlanError("Stop-to-stop distance cannot fit bounded steps")
-        preferred = math.floor(length / c["preferred_step_m"] + .5)
+        preferred = math.floor(counts[2]+.5)
         candidates = sorted(range(lo, hi + 1), key=lambda n: (abs(n - preferred), n))[:MAX_TRIALS]
         first_error = None
         for n in candidates:
@@ -263,7 +267,10 @@ class WorldFootfallPlan:
     def _pivot(self, job, feet, side, remaining):
         # Alternating short pivot steps follow actual stationary heading
         # quantiles. Two-step yaw change has its own configured bound.
-        count = max(2, 2 * math.ceil(abs(job["delta"]) / self.settings["pivot_yaw_rad"]))
+        turns = abs(job["delta"])/self.settings["pivot_yaw_rad"]
+        if not math.isfinite(turns) or turns>remaining:
+            raise FootfallPlanError("Pivot budget exceeded")
+        count = max(2,2*math.ceil(turns))
         if count > remaining:
             raise FootfallPlanError("Pivot budget exceeded")
         previous, trial = job["t0"], []
