@@ -9,10 +9,26 @@ export interface HairControls {
 }
 
 export interface HairControlFields {
+  hair?: string;
+  hair_color?: string;
   hair_detail?: HairDetail;
   hair_present?: boolean;
   hair_density?: number;
   hair_length_m?: number;
+}
+
+/** Preserve member-authored scalp overrides instead of freezing inherited
+ * values after parse/export. An explicit legacy member drops native length. */
+export function inheritHairFields(primary: HairControlFields, member: HairControlFields): HairControlFields {
+  return {
+    hair: member.hair===undefined?primary.hair:member.hair,
+    hair_color: member.hair_color===undefined?primary.hair_color:member.hair_color,
+    hair_density: member.hair_density===undefined?primary.hair_density:member.hair_density,
+    hair_present: member.hair_present===undefined?primary.hair_present:member.hair_present,
+    hair_detail: member.hair_detail===undefined?primary.hair_detail:member.hair_detail,
+    hair_length_m: member.hair_detail==='legacy'&&member.hair_length_m===undefined
+      ? undefined : member.hair_length_m===undefined?primary.hair_length_m:member.hair_length_m,
+  };
 }
 
 export function resolveHairControls(ch: HairControlFields): HairControls {

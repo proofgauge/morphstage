@@ -19,7 +19,7 @@ import { DEFAULT_LIFE, type LifeState } from '../motion/life';
 import type { GuideId } from '../scene/CompositionGuide';
 import type { WardrobeState } from '../wardrobe/build';
 import type { WeatherState, WindState } from '../weather/fx';
-import { resolveHairControls, validateHairRender, type HairDetail } from './hairControls';
+import { inheritHairFields, resolveHairControls, validateHairRender, type HairDetail } from './hairControls';
 import { inheritFacialFields, resolveFacialControls, validateFacialRender, type FacialControlFields } from './facialControls';
 
 export interface CameraKey {
@@ -214,17 +214,15 @@ export function parseScene(raw: unknown): SceneDocument {
   const groomRender={engine:render.engine==='eevee'?'eevee':'cycles',format:render.format??'mp4'};
   validateHairRender(resolveHairControls(character),groomRender);
   validateFacialRender(resolveFacialControls(character),groomRender);
+  if(data.characters!==undefined&&(!Array.isArray(data.characters)||data.characters.length<1||data.characters.length>8
+      ||data.characters.some(member=>member===null||typeof member!=='object'||Array.isArray(member))))
+    throw new Error('characters must be an array of 1–8 objects');
   const parsedCast=data.characters?.map(member=>{
     // New optional hair controls inherit the primary actor just as offline.
     // Explicit legacy mode removes an inherited native-only length.
     const merged={...DEFAULT_SCENE.character,...member,
       ...inheritFacialFields(character,member),
-      hair:member.hair??character.hair,
-      hair_color:member.hair_color??character.hair_color,
-      hair_density:member.hair_density??character.hair_density,
-      hair_present:member.hair_present??character.hair_present,
-      hair_detail:member.hair_detail??character.hair_detail,
-      hair_length_m:member.hair_detail==='legacy'&&member.hair_length_m===undefined?undefined:member.hair_length_m??character.hair_length_m,
+      ...inheritHairFields(character,member),
       morphs:normalizeMorphs(member.morphs)};
     // Do not hide malformed explicit values by using nullish inheritance.
     for(const key of ['hair_density','hair_present','hair_detail','hair_length_m'] as const)
@@ -233,7 +231,7 @@ export function parseScene(raw: unknown): SceneDocument {
     validateFacialRender(resolveFacialControls(merged),groomRender);
     // Keep optional cast fields authored rather than baking inherited facial
     // values into the saved member; primary edits can still be inherited.
-    return {...merged,...inheritFacialFields({},member)};
+    return {...merged,...inheritFacialFields({},member),...inheritHairFields({},member)};
   });
   return {
     schema: 'morphstage.scene.v1',

@@ -76,3 +76,38 @@ actual validation. Do not weaken the gate to claim successful movement.
 No new dependency, official raw source/asset, workflow change or publication
 is included. The optional semantic facial-mask exporter/loader extension is
 an independent candidate, not a requirement for scalp-only controls.
+
+### Re-inheritance and bounded cast validation
+
+The optional scalp fields in an authored cast member remain authored,
+rather than freezing primary defaults into the exported member. At
+each actual cast resolution, a missing style/color/density/presence/
+detail/length inherits the current primary actor. An explicit legacy
+member never accidentally inherits native-only length; explicitly
+authored native lengths and visibility overrides remain intact. The
+first shown actor controls display the effective settings while the
+Studio passes primary defaults separately to other members. Subsequent
+primary changes thus reach all non-overridden members. The v1 schema's
+cast bound (1–8 objects when provided) is checked before parsing and
+again before Python renderer cast materialization. This does not claim
+that many dense native actors are inexpensive.
+
+Root independent rebase integrates accepted PR19 and PR20 on main
+c3a9c06 and retains source/discrete semantics of the earlier PR18.
+All 3 overlapping files reviewed; only a TypeScript import conflict,
+both imports retained, accepted route and fabric logic preserved.
+Formal targeted on the rebased parent before the inheritance correction:
+72 Python tests, 62 Studio tests, typecheck passed; interrupted build
+was rerun separately. After the authored-field and schema-bound fix:
+17 Python tests, 8 Studio tests, full typecheck passed. Explicit repeated
+parse/primary edit/native-to-legacy/visibility override/max8 regression
+now checks both authored JSON and effective render controls. No changes
+to hair shape, physics, native count, existing gate limits, or external
+dependency. Existing native full-motion limitations remain, including
+true contact checks distinct from local runtime proxy. This is a draft
+candidate, not an accepted full-motion hair system.
+
+Root rerun production build passed: Vite 656 modules, JS 1502.15 kB
+(uncompressed), 436.16 kB gzip; existing large-chunk warning remains.
+The new candidate also includes the current main's approved raw-asset
+ignore rules (PR21), not an archive of generated data.

@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from .gnm_io import apply_morphs, load_gnm_asset
+from .scene import validate_cast_members
 from .groom_controls import resolve_hair_controls, validate_hair_render
 from .facial_controls import REGIONS, facial_active, resolve_facial_controls, validate_facial_render
 from .lbs import linear_blend_skin, recompute_normals, skin_normals
@@ -39,7 +40,7 @@ def _xform(points: np.ndarray, placement: dict | None) -> np.ndarray:
 
 
 def cast_members(scene: dict) -> list[dict]:
-    extras = scene.get("characters")
+    extras = validate_cast_members(scene)
     if extras:
         members = []
         base = scene.get("character") or {}

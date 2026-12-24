@@ -16,6 +16,7 @@ from .skin_reflectance import bind_skin_attributes
 from .eye_materials import eye_material_indices
 from .stage import STAGE_LOOK, resolve_stage
 from .wardrobe import FABRICS
+from .fabric_reflectance import TEXTILES, configure_textile_bsdf
 
 
 def _clear_scene() -> None:
@@ -104,6 +105,18 @@ def _update_evaluated_surface(obj, positions: np.ndarray, indices: np.ndarray) -
     obj.data = replacement
     if mesh.users == 0:
         bpy.data.meshes.remove(mesh)
+
+
+def _configure_textile_material(mat, evaluated: dict, layer: dict) -> None:
+    """Keep wetness updates on the existing material, with authored colors."""
+    wardrobe = evaluated["wardrobe"]
+    key = layer["color_key"]
+    authored_key = {"accessory": "accessory_color", "leather": "leather_color"}.get(key, key)
+    authored_color = wardrobe.get(authored_key, wardrobe["primary"])
+    bsdf = next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    configure_textile_bsdf(bsdf, authored_color, key in {"primary", "secondary"},
+                           layer["fabric"], FABRICS[layer["fabric"]],
+                           float((evaluated.get("weather") or {}).get("wetness", 0.0)))
 
 
 def _fabric_material(name: str, color: str, fabric: str):
@@ -434,6 +447,9 @@ class GnmScene:
                     mat = principled(f"MS_{layer_name}", color, 0.28, 0.9)
                 elif layer["material"] == "leather":
                     mat = principled(f"MS_{layer_name}", colors["leather"], 0.42, 0.08)
+                elif self.look == "photoreal" and layer["fabric"] in TEXTILES:
+                    mat = principled(f"MS_{layer_name}", color, float(FABRICS[layer["fabric"]]["roughness"]))
+                    _configure_textile_material(mat, evaluated, layer)
                 else:
                     spec = FABRICS.get(layer["fabric"], FABRICS["cotton"])
                     marble = layer["fabric"] == "marble"
@@ -513,6 +529,8 @@ class GnmScene:
                 obj = self.objects.get(self._prefix(member_id, layer["name"]))
                 if obj is not None:
                     _update_evaluated_surface(obj, layer["posed"], layer["indices"])
+                    if self.look == "photoreal" and layer["material"] == "fabric" and layer["fabric"] in TEXTILES:
+                        _configure_textile_material(obj.data.materials[0], evaluated, layer)
         rain_pos, _rain_idx = (first or {}).get("rain") or (None, None)
         if "rain" in self.objects and rain_pos is not None and rain_pos.shape[0] > 0:
             cards, _idx = _rain_cards(rain_pos)

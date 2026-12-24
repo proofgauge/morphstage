@@ -1,7 +1,7 @@
 import { Canvas } from '@react-three/fiber';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DEFAULT_SCENE, parseScene, sampleMorphs, sceneSkinHex, type SceneDocument } from './contract/scene';
-import { resolveHairControls, nativeStrandCount, nativeRenderAllowed, presetHairLength, HAIR_LENGTH_MIN_M, HAIR_LENGTH_MAX_M, type HairDetail } from './contract/hairControls';
+import { inheritHairFields, resolveHairControls, nativeStrandCount, nativeRenderAllowed, presetHairLength, HAIR_LENGTH_MIN_M, HAIR_LENGTH_MAX_M, type HairDetail } from './contract/hairControls';
 import type { HairPreviewCount, FacialPreviewReport } from './humanoid/Humanoid';
 import { FACIAL_REGIONS, FACIAL_PROFILES, facialControlPatch, facialPreviewKey, inheritFacialFields, resolveFacialControls, type FacialControlFields, type FacialRegion, type FacialRegionControl } from './contract/facialControls';
 import { hasFacialPreviewPack } from './wardrobe/facialPreview';
@@ -39,6 +39,7 @@ import {
 import { DEFAULT_GAIT, DEFAULT_POSTURE, type GaitState, type PostureState } from './motion/engine';
 import { StudioScene } from './scene/StudioScene';
 import { resolveWardrobe, type WardrobeState } from './wardrobe/build';
+import { RoutePlanningPreview } from './scene/RoutePlanningPreview';
 import athleticWalk from '../../../presets/athletic_walk.json';
 import businessPortrait from '../../../presets/business_portrait.json';
 import dramaticTrench from '../../../presets/dramatic_trench.json';
@@ -265,7 +266,8 @@ export default function App() {
   };
 
   const scalpControls=resolveHairControls(scene.character);
-  const shownScalpControls=resolveHairControls(scene.characters?.[0]??scene.character);
+  const shownHairFields=inheritHairFields(scene.character,scene.characters?.[0]??{});
+  const shownScalpControls=resolveHairControls(shownHairFields);
   const updateScalp=(patch:Partial<SceneDocument['character']>)=>{
     setScene(prev=>({...prev,character:{...prev.character,...patch},
       characters:prev.characters?.map((member,i)=>i===0?{...member,...patch}:member)}));
@@ -660,11 +662,11 @@ export default function App() {
           <h2>Hair & face / 髪・顔</h2>
           <label className="field">
             <span>Scalp hair visible / 髪の表示</span>
-            <input type="checkbox" checked={scalpControls.present} onChange={event=>updateScalp({hair_present:event.target.checked})} />
+            <input type="checkbox" checked={shownScalpControls.present} onChange={event=>updateScalp({hair_present:event.target.checked})} />
           </label>
           <label className="field">
             Hair detail / 髪の詳細度
-            <select value={scalpControls.detail} onChange={event=>{
+            <select value={shownScalpControls.detail} onChange={event=>{
               const detail=event.target.value as HairDetail;
               updateScalp(detail==='legacy'?{hair_detail:detail,hair_length_m:undefined}:{hair_detail:detail});
             }}>
@@ -673,18 +675,18 @@ export default function App() {
             </select>
           </label>
           <label className="field">
-            <span>Hair density / 密度: {Math.round(scalpControls.density*100)}%</span>
-            <input type="range" min="0" max="1" step=".01" value={scalpControls.density} disabled={!scalpControls.present}
+            <span>Hair density / 密度: {Math.round(shownScalpControls.density*100)}%</span>
+            <input type="range" min="0" max="1" step=".01" value={shownScalpControls.density} disabled={!shownScalpControls.present}
               onChange={event=>updateScalp({hair_density:Number(event.target.value)})} />
           </label>
           <label className="field">
-            <span>Native nominal length / 長さ: {Math.round((scalpControls.lengthM??presetHairLength(scene.character.hair??'short_textured'))*1000)} mm</span>
+            <span>Native nominal length / 長さ: {Math.round((shownScalpControls.lengthM??presetHairLength(shownHairFields.hair??'short_textured'))*1000)} mm</span>
             <input type="range" min={HAIR_LENGTH_MIN_M} max={HAIR_LENGTH_MAX_M} step=".001"
-              value={scalpControls.lengthM??presetHairLength(scene.character.hair??'short_textured')}
-              disabled={!scalpControls.present||scalpControls.detail!=='native_strands'}
+              value={shownScalpControls.lengthM??presetHairLength(shownHairFields.hair??'short_textured')}
+              disabled={!shownScalpControls.present||shownScalpControls.detail!=='native_strands'}
               onChange={event=>updateScalp({hair_length_m:Number(event.target.value)})} />
           </label>
-          <button type="button" disabled={scalpControls.lengthM===undefined} onClick={()=>updateScalp({hair_length_m:undefined})}>Use preset hair length</button>
+          <button type="button" disabled={shownScalpControls.lengthM===undefined} onClick={()=>updateScalp({hair_length_m:undefined})}>Use preset hair length</button>
           <p className="hint">
             First shown character: {shownScalpControls.present?
               hairPreviewCount?`${hairPreviewCount.count.toLocaleString()} ${hairPreviewCount.kind==='groom_clumps'?'preview clumps':hairPreviewCount.kind==='legacy_cards'?'legacy cards':'visible hair items'}`:'preview not measured yet':'hair hidden'}.
@@ -695,7 +697,7 @@ export default function App() {
           <label className="field">
             Hair
             <select
-              value={scene.character.hair ?? 'short_textured'}
+              value={shownHairFields.hair ?? 'short_textured'}
               onChange={(event) => updateScalp({hair:event.target.value})}
             >
               {HAIR_STYLES.map((style) => (
@@ -724,7 +726,7 @@ export default function App() {
               Hair
               <input
                 type="color"
-                value={scene.character.hair_color ?? '#1b1410'}
+                value={shownHairFields.hair_color ?? '#1b1410'}
                 onChange={(event) => updateScalp({hair_color:event.target.value})}
               />
             </label>
@@ -1401,6 +1403,7 @@ export default function App() {
               }
             />
           </label>
+          <RoutePlanningPreview />
           <p className="hint">同じ JSON がスタジオと Blender レンダラを駆動します。教会美術は顔料・金地・鉛線・漆喰の画法に合わせています。</p>
         </aside>
       </div>

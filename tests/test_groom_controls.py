@@ -13,6 +13,7 @@ sys.path.insert(0,str(ROOT/"blender"))
 from lib.groom_controls import resolve_hair_controls,validate_hair_render,native_strand_count
 from lib.scene import validate_scene_dict, default_scene
 from lib import gnm_scene
+from lib.character import cast_members
 
 
 def test_legacy_defaults_and_explicit_native_count_presence():
@@ -41,10 +42,37 @@ def test_primary_cast_native_override_and_legacy_length_absence():
     d["character"].update(hair_detail="native_strands",hair_length_m=.10,hair_density=.5)
     d["characters"]=[{"id":"native"},{"id":"legacy","hair_detail":"legacy"},{"id":"absent","hair_present":False}]
     parsed=validate_scene_dict(d)
-    assert parsed["characters"][0]["hair_length_m"]==.10
+    # Inherited optional controls remain absent in saved members.
+    assert "hair_length_m" not in parsed["characters"][0]
+    assert "hair_detail" not in parsed["characters"][0]
     assert "hair_length_m" not in parsed["characters"][1]
     assert not parsed["characters"][2]["hair_present"]
-    assert native_strand_count(resolve_hair_controls(parsed["characters"][0]))==60000
+    resolved=cast_members(parsed)
+    assert resolved[0]["hair_length_m"]==.10
+    assert "hair_length_m" not in resolved[1]
+    assert native_strand_count(resolve_hair_controls(resolved[0]))==60000
+    parsed["character"].update(hair_length_m=.12,hair_density=.8,hair_present=False)
+    checked_again=validate_scene_dict(parsed)
+    resolved=cast_members(checked_again)
+    assert resolved[0]["hair_length_m"]==.12 and resolved[0]["hair_density"]==.8
+    assert not resolved[0]["hair_present"]
+    assert "hair_length_m" not in resolved[1] and resolved[1]["hair_detail"]=="legacy"
+    assert resolved[2]["hair_present"] is False
+    # A real explicit override still takes precedence.
+    checked_again["characters"][0]["hair_present"]=True
+    checked_again["characters"][0]["hair_length_m"]=.08
+    assert resolve_hair_controls(cast_members(checked_again)[0])["length_m"]==.08
+    assert native_strand_count(resolve_hair_controls(cast_members(checked_again)[0]))==96000
+
+def test_cast_schema_bound_and_object_shape():
+    for invalid in (None, [], [{}]*9, {}, [None]):
+        d=default_scene();d["characters"]=invalid
+        with pytest.raises(ValueError,match="1–8 objects"):
+            validate_scene_dict(d)
+        with pytest.raises(ValueError,match="1–8 objects"):
+            cast_members(d)
+    d=default_scene();d["characters"]=[{"id":str(i)} for i in range(8)]
+    assert len(cast_members(validate_scene_dict(d)))==8
 
 
 def test_native_groom_update_rebuild_density_and_remove(monkeypatch):

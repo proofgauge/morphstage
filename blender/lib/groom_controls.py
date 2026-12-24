@@ -4,6 +4,8 @@ from __future__ import annotations
 import math
 from .hair_groom import SPEC
 
+SCALP_FIELDS = ("hair", "hair_color", "hair_density", "hair_present", "hair_detail", "hair_length_m")
+
 
 def resolve_hair_controls(character: dict) -> dict:
     detail=character.get("hair_detail","legacy")

@@ -6,7 +6,7 @@ from typing import Any
 
 from .meshgen import MORPH_DEFAULTS, MORPH_NAMES, OUTFITS, SPEC, normalize_morphs
 from .paths import SCHEMA_PATH
-from .groom_controls import resolve_hair_controls, validate_hair_render
+from .groom_controls import SCALP_FIELDS, resolve_hair_controls, validate_hair_render
 from .facial_controls import FIELDS as FACIAL_FIELDS, resolve_facial_controls, validate_facial_render
 
 LIGHTING = set(SPEC["lighting_presets"])
@@ -37,9 +37,20 @@ def resolve_skin_hex(skin: str, custom: str | None = None) -> str:
     return SKIN_HEX["medium"]
 
 
+def validate_cast_members(data: dict) -> list[dict]:
+    """Enforce the existing v1 schema's bounded optional cast."""
+    if "characters" not in data:
+        return []
+    items = data["characters"]
+    if not isinstance(items, list) or not 1 <= len(items) <= 8 or any(not isinstance(item, dict) for item in items):
+        raise SceneError("characters must be an array of 1–8 objects")
+    return items
+
+
 def validate_scene_dict(data: dict) -> dict:
     if data.get("schema") != "morphstage.scene.v1":
         raise SceneError("schema must be morphstage.scene.v1")
+    cast_items = validate_cast_members(data)
     character = _require(data, "character")
     camera = _require(data, "camera")
     lighting = _require(data, "lighting")
@@ -104,9 +115,9 @@ def validate_scene_dict(data: dict) -> dict:
     data["character"] = dict(character)
     data["character"]["morphs"] = morphs
     data["character"]["resolved_skin"] = resolve_skin_hex(skin, character.get("skin_hex"))
-    if data.get("characters"):
+    if cast_items:
         resolved = []
-        for item in data["characters"]:
+        for item in cast_items:
             member = dict(character)
             member.update(item)
             if item.get("hair_detail") == "legacy" and "hair_length_m" not in item:
@@ -118,8 +129,10 @@ def validate_scene_dict(data: dict) -> dict:
                 validate_facial_render(resolve_facial_controls(member),render)
             except ValueError as exc:
                 raise SceneError(str(exc)) from exc
-            # Keep facial authored overrides, so later primary edits re-inherit.
-            for field in FACIAL_FIELDS:
+            # Keep authored optional groom overrides; inherited fields are
+            # resolved in cast_members at evaluation rather than saved as
+            # stale overrides after a primary edit.
+            for field in (*FACIAL_FIELDS, *SCALP_FIELDS):
                 if field not in item:
                     member.pop(field, None)
             resolved.append(member)
