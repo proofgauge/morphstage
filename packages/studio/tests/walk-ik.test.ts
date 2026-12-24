@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../tests/fixtures/walk_ik.json';
-import { footGeometry, planFoot, solveTwoBone, solveWalk, type V3 } from '../src/motion/walkIK';
+import { footGeometry, planFoot, solveTwoBone, solveWalk, type V3, type Side } from '../src/motion/walkIK';
+import { solveWeightedContacts } from '../src/motion/walkIKContact';
 
 const v = (a:number[]):V3 => [a[0],a[1],a[2]];
 const close = (a:V3,b:V3) => a.forEach((x,i)=>expect(x).toBeCloseTo(b[i],8));
@@ -59,5 +60,30 @@ describe('shared deterministic walk IK synthetic geometry',()=>{
       const after=planFoot(legs.left,period*(u+1e-5),'left');
       expect(distance(before.ankle,after.ankle)).toBeLessThan(1e-4);
     }
+  });
+});
+
+
+describe('weighted contact callback',()=>{
+  it('converges with source correspondence and does not carry state',()=>{
+    const sides:Side[]=['left','right'];
+    const order = ['heel','forefoot','toe'] as const;
+    const offsets:V3[]=[[.003,-.002,0],[0,-.0005,0],[-.002,-.001,0]];
+    const plus=(a:V3,b:V3):V3=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+    const refs = Object.fromEntries(sides.map(s=>[s,[legs[s].heel,legs[s].forefoot,legs[s].toeTip].map((p,i)=>plus(p,offsets[i]))])) as Record<Side,V3[]>;
+    const evaluate:Parameters<typeof solveWeightedContacts>[3]=(_root,solved)=>Object.fromEntries(sides.map(s=>[s,order.map((key,i)=>plus(solved[s].landmarks[key],offsets[i]))])) as Record<Side,V3[]>;
+    for(const phase of [0,.05,.25,.55,.60,.8,1]){
+      const p=solveWeightedContacts(legs,period*phase,refs,evaluate);
+      expect(p.residualM).toBeLessThanOrEqual(1e-6);
+      for(const side of sides){
+        expect(Math.min(...p.posed[side].map(v=>v[1]))).toBeGreaterThanOrEqual(floor-1e-6);
+        const c=p.contacts[side];
+        if(c.mode) expect(distance(c.actual,c.target!)).toBeLessThanOrEqual(1e-6);
+      }
+    }
+    const first=solveWeightedContacts(legs,.8,refs,evaluate);
+    solveWeightedContacts(legs,3,refs,evaluate);
+    expect(solveWeightedContacts(legs,.8,refs,evaluate)).toEqual(first);
+    expect(()=>solveWeightedContacts(legs,.25,refs,()=>refs)).toThrow(/did not converge|Unreachable/);
   });
 });
