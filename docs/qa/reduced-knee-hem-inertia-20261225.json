@@ -1,0 +1,567 @@
+{
+  "actual_chiton": "HOLD: unknown material, pins, exact body contact, true between-frame motion and pre-existing invalid mesh",
+  "coarse": {
+    "common_suffix_start_hem_mm": 212.5144357126989,
+    "common_suffix_start_state_q_and_velocity": [
+      [
+        0.16273608883585072,
+        0.4909133845323908
+      ],
+      [
+        -1.3075324454592703,
+        4.064164612793317
+      ]
+    ],
+    "final_hem_mm": -129.24183957645576,
+    "final_state": [
+      [
+        -0.0022144378348856034,
+        -0.4723698001846414
+      ],
+      [
+        -0.4573697165889187,
+        -2.175779515283401
+      ]
+    ],
+    "first_contact_seconds": 0.009704023940838675,
+    "first_detectable_hem_seconds": 0.010416666666666666,
+    "hem_peak_at_record_boundary": false,
+    "hem_peak_seconds_and_mm": [
+      0.5026041666666666,
+      217.88931407497515
+    ],
+    "impact_count": 13,
+    "input_frame_hem_and_knee_shift_mm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.9804189547013287,
+        39.845578417056736
+      ],
+      [
+        7.038583686418853,
+        86.51058864226083
+      ],
+      [
+        19.281856503731902,
+        122.69940839828236
+      ],
+      [
+        36.76304848031919,
+        148.52434029841245
+      ],
+      [
+        58.45687659006317,
+        164.54292287167428
+      ],
+      [
+        83.73221664818864,
+        170.98691115192202
+      ],
+      [
+        112.07640177006093,
+        167.7808658021722
+      ],
+      [
+        142.40938852829908,
+        154.98433568258955
+      ],
+      [
+        172.1238833984759,
+        133.75318088611536
+      ],
+      [
+        196.84143270787,
+        107.35333993374516
+      ],
+      [
+        212.5144357126989,
+        80.31154678942823
+      ]
+    ],
+    "max_area_abs_log_ratio": 7.771561172376099e-16,
+    "max_edge_abs_log_ratio": 7.771561172376099e-16,
+    "max_hem_z_mm": 217.88931407497515,
+    "max_impulse_work_balance_error": 1.089623183347932e-17,
+    "min_hem_z_mm": -129.24183957645576,
+    "minimum_exact_support_gap_mm": 8.000001,
+    "mode": "driven",
+    "segment_end_records": 384,
+    "substeps_per_input_frame": 16,
+    "total_positive_generalized_impulse": 0.020068491504699255
+  },
+  "decision": "REDUCED CAUSAL FIXTURE PASS",
+  "declared_fixture": {
+    "box_depth_m": "1/50",
+    "box_x_m": [
+      "-1/50",
+      "1/50"
+    ],
+    "box_y_m": [
+      "21/50",
+      "11/25"
+    ],
+    "damping_Nms": [
+      0.002,
+      0.001
+    ],
+    "gap_m": "1/125",
+    "gravity_m_s2": 9.81,
+    "hold_suffix_frames": 12,
+    "initial_front_m": "-9/500",
+    "masses_kg": [
+      0.03,
+      0.02
+    ],
+    "numerical_buffer_m": "1/1000000000",
+    "panel_lengths_m": [
+      "1/2",
+      "3/10"
+    ],
+    "substeps": [
+      16,
+      32
+    ],
+    "width_m": "3/50"
+  },
+  "fine": {
+    "common_suffix_start_hem_mm": 212.55676406353123,
+    "common_suffix_start_state_q_and_velocity": [
+      [
+        0.1633424728232957,
+        0.48976595970133335
+      ],
+      [
+        -1.3122140931623554,
+        4.069790567789568
+      ]
+    ],
+    "final_hem_mm": -129.477337963032,
+    "final_state": [
+      [
+        -0.0024537705866573764,
+        -0.47289226027842
+      ],
+      [
+        -0.45282575882326953,
+        -2.179594121192809
+      ]
+    ],
+    "first_contact_seconds": 0.009704023940838675,
+    "first_detectable_hem_seconds": 0.010416666666666666,
+    "hem_peak_at_record_boundary": false,
+    "hem_peak_seconds_and_mm": [
+      0.5026041666666666,
+      217.95639349888347
+    ],
+    "impact_count": 25,
+    "input_frame_hem_and_knee_shift_mm": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.9588984657720248,
+        39.845578417056736
+      ],
+      [
+        7.0032463992204805,
+        86.61472382515687
+      ],
+      [
+        19.253784128768658,
+        122.90026657718559
+      ],
+      [
+        36.749376294354086,
+        148.8131125217659
+      ],
+      [
+        58.444911600547975,
+        164.90876786882316
+      ],
+      [
+        83.69817191462744,
+        171.41717218018607
+      ],
+      [
+        112.0032731070756,
+        168.2605646679806
+      ],
+      [
+        142.3063874510352,
+        155.49017270942002
+      ],
+      [
+        172.0343765168596,
+        134.24282015231827
+      ],
+      [
+        196.8151795333471,
+        107.7681691995632
+      ],
+      [
+        212.55676406353123,
+        80.6030392771373
+      ]
+    ],
+    "max_area_abs_log_ratio": 5.551115123125785e-16,
+    "max_edge_abs_log_ratio": 5.551115123125785e-16,
+    "max_hem_z_mm": 217.95639349888347,
+    "max_impulse_work_balance_error": 8.84980023291293e-18,
+    "min_hem_z_mm": -129.477337963032,
+    "minimum_exact_support_gap_mm": 8.000001,
+    "mode": "driven",
+    "segment_end_records": 764,
+    "substeps_per_input_frame": 32,
+    "total_positive_generalized_impulse": 0.0200933131740255
+  },
+  "hem_peak_after_input_peak_seconds": [
+    0.29427083333333326,
+    0.29427083333333326
+  ],
+  "knee_sagittal_mm": [
+    "9402759/100000",
+    "1369651/10000",
+    "166479/1000",
+    "539907/3125",
+    "18469367/100000",
+    "19103857/100000",
+    "1117729/6250",
+    "15997329/100000",
+    "7685461/50000",
+    "1374309/10000",
+    "11142267/100000",
+    "419743/5000"
+  ],
+  "negative_controls": [
+    {
+      "common_suffix_start_hem_mm": 0.0,
+      "common_suffix_start_state_q_and_velocity": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "final_hem_mm": 0.0,
+      "final_state": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "first_contact_seconds": null,
+      "first_detectable_hem_seconds": null,
+      "hem_peak_at_record_boundary": true,
+      "hem_peak_seconds_and_mm": [
+        0.0,
+        0.0
+      ],
+      "impact_count": 0,
+      "input_frame_hem_and_knee_shift_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "max_area_abs_log_ratio": 0.0,
+      "max_edge_abs_log_ratio": 0.0,
+      "max_hem_z_mm": 0.0,
+      "max_impulse_work_balance_error": 0.0,
+      "min_hem_z_mm": 0.0,
+      "minimum_exact_support_gap_mm": null,
+      "mode": "no_knee",
+      "segment_end_records": 369,
+      "substeps_per_input_frame": 16,
+      "total_positive_generalized_impulse": 0
+    },
+    {
+      "common_suffix_start_hem_mm": 0.0,
+      "common_suffix_start_state_q_and_velocity": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "final_hem_mm": 0.0,
+      "final_state": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "first_contact_seconds": null,
+      "first_detectable_hem_seconds": null,
+      "hem_peak_at_record_boundary": true,
+      "hem_peak_seconds_and_mm": [
+        0.0,
+        0.0
+      ],
+      "impact_count": 0,
+      "input_frame_hem_and_knee_shift_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "max_area_abs_log_ratio": 0.0,
+      "max_edge_abs_log_ratio": 0.0,
+      "max_hem_z_mm": 0.0,
+      "max_impulse_work_balance_error": 0.0,
+      "min_hem_z_mm": 0.0,
+      "minimum_exact_support_gap_mm": 18.0,
+      "mode": "held_initial",
+      "segment_end_records": 369,
+      "substeps_per_input_frame": 16,
+      "total_positive_generalized_impulse": 0
+    },
+    {
+      "common_suffix_start_hem_mm": 0.0,
+      "common_suffix_start_state_q_and_velocity": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "final_hem_mm": 0.0,
+      "final_state": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "first_contact_seconds": null,
+      "first_detectable_hem_seconds": null,
+      "hem_peak_at_record_boundary": true,
+      "hem_peak_seconds_and_mm": [
+        0.0,
+        0.0
+      ],
+      "impact_count": 0,
+      "input_frame_hem_and_knee_shift_mm": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "max_area_abs_log_ratio": 0.0,
+      "max_edge_abs_log_ratio": 0.0,
+      "max_hem_z_mm": 0.0,
+      "max_impulse_work_balance_error": 0.0,
+      "min_hem_z_mm": 0.0,
+      "minimum_exact_support_gap_mm": 28.07899,
+      "mode": "held_final",
+      "segment_end_records": 369,
+      "substeps_per_input_frame": 16,
+      "total_positive_generalized_impulse": 0
+    }
+  ],
+  "observed_window_knee_peak_frame": 13,
+  "old_hem_sagittal_mm": [
+    "233249/1250",
+    "18278453/100000",
+    "9660431/50000",
+    "20570063/100000",
+    "19646383/100000",
+    "488671/2500",
+    "5354637/25000",
+    "10842197/50000",
+    "20467041/100000",
+    "19580849/100000",
+    "4781797/25000",
+    "19209737/100000"
+  ],
+  "old_incoming_below8_counts": [
+    0,
+    165,
+    321,
+    259,
+    278,
+    0,
+    272,
+    0,
+    13,
+    0,
+    0,
+    0
+  ],
+  "old_marker_peak_difference_seconds": "1/12",
+  "old_marker_peak_frame_in_same_window": 15,
+  "refinement_check_consistent": true,
+  "refinement_peak_amplitude_difference_mm": 0.067079423908325,
+  "refinement_peak_time_difference_seconds": 0.0,
+  "seconds": 1.4877171779990022,
+  "source": "ea376 existing computed right kneecap + old hem side markers; mm; not measured human fabric",
+  "source_frame_ids": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ]
+}
