@@ -105,7 +105,7 @@ def patch_from_residuals(current,items,radius=.0025):
  for item in items:
   chosen=nearest_skin_edge(current,item,0)
   eids=tuple(sorted(chosen["eids"]));d=np.array(chosen["world"])
-  if not np.all(support[list(eids)]) or not np.isfinite(chosen["distance_px"]) or d[1]>0:
+  if not np.all(support[list(eids)]) or not np.isfinite(chosen["distance_px"]) or d[1]>0 or np.linalg.norm(d)>.00025:
    skipped+=1;continue
   ln=np.linalg.norm(d)
   if ln>1e-12:
@@ -141,6 +141,9 @@ for iteration in range(5):
  items=all_residuals(g);cnt=count_all(items)
  print('CLOSURE_ITER',ns["args"].actor,iteration,'counts',cnt.tolist(),'max correction mm',np.max(np.linalg.norm(g-initial,axis=1))*1000,flush=True)
  if not items:break
+ if len(items)>128:
+  print('CLOSURE_SCOPE_HOLD',len(items),'residual samples exceed local micro-margin scope; recompute underlying gaze/pose',flush=True)
+  break
  patch,skip,seeds=patch_from_residuals(g,items)
  print('CLOSURE_SEEDS',iteration,'skip',skip,'seed edges',len(seeds),'max requested mm',np.max(np.linalg.norm(patch,axis=1))*1000,'affected',int(np.any(patch!=0,axis=1).sum()),flush=True)
  accepted=False
