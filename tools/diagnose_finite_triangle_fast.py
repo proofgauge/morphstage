@@ -6,8 +6,9 @@ Near-degenerate, near-boundary, shared, or uncertain rows deliberately
 fall back to the original scalar implementation. Not runtime/physics.
 """
 from __future__ import annotations
-import argparse,time,json
+import argparse,time,json,math
 from collections import Counter
+from numbers import Real
 import numpy as np
 import diagnose_finite_triangle_contact as F
 
@@ -18,21 +19,76 @@ DISPATCH_REL=1e-8
 DISPATCH_GAP=1e-7
 MIN_SHAPE=1e-4
 
+def _real_scalar(value,name):
+    if not isinstance(value,Real) or isinstance(value,(bool,np.bool_)):
+        raise ValueError(f"{name} must be a finite real scalar")
+    try:value=float(value)
+    except (TypeError,ValueError,OverflowError) as exc:
+        raise ValueError(f"{name} must be a finite real scalar") from exc
+    if not math.isfinite(value):raise ValueError(f"{name} must be a finite real scalar")
+    return value
+
+def _margin(value):
+    value=_real_scalar(value,"clearance")
+    if value<0:raise ValueError("nonnegative finite clearance required")
+    return value
+
+def _raw_numeric(value,name):
+    """No mask, lossy complex/object/text or mixed bool coercion.
+    Ordinary real arrays and concrete nested real lists/tuples remain valid.
+    """
+    def inspect(item,depth):
+        if type(item) is np.ndarray:
+            if item.dtype.kind not in "fiu":raise ValueError(f"{name} requires real numeric data")
+        elif type(item) in (list,tuple) and depth<3:
+            for v in item:inspect(v,depth+1)
+        elif isinstance(item,(int,float,np.integer,np.floating)) and not isinstance(item,(bool,np.bool_)):
+            return
+        else:raise ValueError(f"{name} requires unmasked real numeric data")
+    inspect(value,0)
+    try:a=np.asarray(value)
+    except (TypeError,ValueError,OverflowError) as exc:
+        raise ValueError(f"{name} requires a regular numeric array") from exc
+    if a.dtype.kind not in "fiu":raise ValueError(f"{name} requires real numeric data")
+    return a
+
+def _coordinates(value,name,ndim,shape):
+    a=_raw_numeric(value,name)
+    if a.ndim!=ndim or a.shape[1:]!=shape:
+        raise ValueError(f"{name} has invalid coordinate shape")
+    lim=np.finfo(np.float64).max
+    if not np.isfinite(a).all() or np.any(a>lim) or np.any(a< -lim):
+        raise ValueError(f"{name} requires finite float64-representable coordinates")
+    return a.astype(np.float64,copy=False)
+
+def _mesh(points,faces):
+    p=_coordinates(points,"points",2,(3,))
+    t=_raw_numeric(faces,"faces")
+    # Original reference still checks index shape/range and keeps degenerates.
+    return F.mesh(p,t)
+
+def _bool_mode(value):
+    if type(value) is not bool:raise ValueError("same_mesh must be bool")
+    return value
+
 def sweep(A,B,clearance,selected=None,same_mesh=False):
-    A=np.asarray(A,dtype=float);B=np.asarray(B,dtype=float)
-    if A.ndim!=3 or A.shape[1:]!=(3,3) or B.ndim!=3 or B.shape[1:]!=(3,3) or not np.isfinite(A).all() or not np.isfinite(B).all():raise ValueError("finite triangle arrays required")
-    if not np.isfinite(clearance) or clearance<0:raise ValueError("nonnegative finite margin")
+    A=_coordinates(A,"A",3,(3,3));B=_coordinates(B,"B",3,(3,3))
+    clearance=_margin(clearance);same_mesh=_bool_mode(same_mesh)
     if same_mesh and not np.array_equal(A,B):raise ValueError("self diagnostic needs same geometry")
     n=len(A)
-    selected=np.arange(n,dtype=np.int64) if selected is None else np.asarray(selected)
+    selected=np.arange(n,dtype=np.int64) if selected is None else _raw_numeric(selected,"selected")
     if selected.ndim!=1 or selected.dtype.kind not in "iu" or (len(selected) and (selected.min()<0 or selected.max()>=n)):raise ValueError("invalid selected IDs")
     selected=np.unique(selected.astype(np.int64))
     if not len(selected) or not len(B):return []
-    a0=np.nextafter(A[selected].min(1)-clearance,-np.inf)
-    a1=np.nextafter(A[selected].max(1)+clearance,np.inf)
+    # Infinite limits from outward rounding at float64's extremes are
+    # conservative boxes, not omitted candidates. Avoid overflow warnings.
+    with np.errstate(over="ignore"):
+        a0=np.nextafter(A[selected].min(1)-clearance,-np.inf)
+        a1=np.nextafter(A[selected].max(1)+clearance,np.inf)
     b0,b1=B.min(1),B.max(1)
-    # Choose largest actual obstacle extent; only performance changes.
-    axis=int(np.argmax(b1.max(0)-b0.min(0)))
+    # Half-extents avoid opposite-sign finite extreme subtraction overflow;
+    # the axis choice affects performance only, not the inclusive XYZ filter.
+    axis=int(np.argmax(.5*b1.max(0)-.5*b0.min(0)))
     ao=np.argsort(a0[:,axis],kind="stable");bo=np.argsort(b0[:,axis],kind="stable");hi=np.argsort(b1[:,axis],kind="stable")
     enter=leave=0;active=set();out=set()
     for k in ao:
@@ -106,27 +162,52 @@ def directed(A,B,n,nb,n2,eps):
                      (abs(k-eps)<=DISPATCH_REL)|(abs(k-(1-eps))<=DISPATCH_REL))
     return strict,risk
 
+def _partition(A,B,clearance,shared,risk):
+    """Return known fallback rows directly and evaluate only remaining rows."""
+    rows=[None]*len(A)
+    bad=np.flatnonzero(risk);good=np.flatnonzero(~risk)
+    for i in bad:rows[i]=F.classify(A[i],B[i],clearance,int(shared[i]))
+    fallback=len(bad)
+    if len(good):
+        regular,n=_batched_regular(A[good],B[good],clearance,shared[good])
+        for i,r in zip(good,regular,strict=True):rows[i]=r
+        fallback+=n
+    return rows,fallback
+
 def batched(A,B,clearance,shared):
     """Batch only regular unrelated rows. Return reference rows for
     uncertain situations; no tolerance is widened in their decisions."""
-    A=np.asarray(A,dtype=float);B=np.asarray(B,dtype=float);shared=np.asarray(shared,dtype=int)
-    if len(A)!=len(B) or len(A)!=len(shared):raise ValueError("pair arrays mismatch")
+    A=_coordinates(A,"A",3,(3,3));B=_coordinates(B,"B",3,(3,3))
+    clearance=_margin(clearance)
+    shared=_raw_numeric(shared,"shared")
+    if (len(A)!=len(B) or shared.shape!=(len(A),) or shared.dtype.kind not in "iu"
+            or np.any(shared<0) or np.any(shared>3)):
+        raise ValueError("pair arrays or shared vertex counts invalid")
+    shared=shared.astype(np.int64,copy=False)
     if not len(A):return [],0
+    # The reference returns coordinate_precision_unresolved before any
+    # translation/norm. Do not evaluate these or shared rows in float64
+    # vector arithmetic first. spacing(maxfloat)==inf remains conservative.
+    with np.errstate(over="ignore"):
+        risk=(shared!=0)|(np.spacing(np.maximum(abs(A).max((1,2)),abs(B).max((1,2))))>F.GEOM_EPS)
+    if risk.any():return _partition(A,B,clearance,shared,risk)
+    return _batched_regular(A,B,clearance,shared)
+
+def _batched_regular(A,B,clearance,shared):
     rawA=A;rawB=B
-    finite=np.isfinite(A).all((1,2))&np.isfinite(B).all((1,2))
-    if not finite.all():raise ValueError("finite triangle arrays required")
-    risk=(shared!=0)|(np.spacing(np.maximum(abs(A).max((1,2)),abs(B).max((1,2))))>F.GEOM_EPS)
     shift=A[:,0].copy();A=A-shift[:,None];B=B-shift[:,None]
     la=norm(edge_vectors(A));lb=norm(edge_vectors(B))
     S=np.maximum(la.max(1),lb.max(1))
-    risk|=(~np.isfinite(S))|(S<=F.GEOM_EPS)
-    safe=np.where(risk,1.,S);A=A/safe[:,None,None];B=B/safe[:,None,None]
+    risk=(~np.isfinite(S))|(S<=F.GEOM_EPS)
+    if risk.any():return _partition(rawA,rawB,clearance,shared,risk)
+    safe=S;A=A/safe[:,None,None];B=B/safe[:,None,None]
     eps=F.GEOM_EPS/safe;sa=la.max(1)/safe;sb=lb.max(1)/safe
     na=np.cross(A[:,1]-A[:,0],A[:,2]-A[:,0]);nb=np.cross(B[:,1]-B[:,0],B[:,2]-B[:,0])
     n2a=dot(na,na);n2b=dot(nb,nb);ma=np.sqrt(n2a);mb=np.sqrt(n2b)
     # F's degeneracy threshold and a stricter *dispatch* conditioning
     # requirement for the regular path, protecting narrow triangles.
     risk|=(ma<=np.maximum(eps,MIN_SHAPE*sa)*sa)|(mb<=np.maximum(eps,MIN_SHAPE*sb)*sb)
+    if risk.any():return _partition(rawA,rawB,clearance,shared,risk)
     an=np.divide(na,ma[:,None],out=np.zeros_like(na),where=ma[:,None]>0)
     bn=np.divide(nb,mb[:,None],out=np.zeros_like(nb),where=mb[:,None]>0)
     s1,r1=directed(A,B,bn,nb,n2b,eps);s2,r2=directed(B,A,an,na,n2a,eps)
@@ -160,7 +241,8 @@ def batched(A,B,clearance,shared):
     return rows,fallback
 
 def audit(points,faces,other_points,other_faces,clearance,selected=None,same_mesh=False):
-    P,T=F.mesh(points,faces);Q,U=F.mesh(other_points,other_faces)
+    clearance=_margin(clearance);same_mesh=_bool_mode(same_mesh)
+    P,T=_mesh(points,faces);Q,U=_mesh(other_points,other_faces)
     if same_mesh and not (np.array_equal(P,Q) and np.array_equal(T,U)):raise ValueError("same_mesh means same index space")
     A=P[T];B=Q[U];radius=clearance+F.DISTANCE_BAND+F.GEOM_EPS
     start=time.perf_counter();keys=sweep(A,B,radius,selected,same_mesh);bp=time.perf_counter()-start
@@ -178,17 +260,22 @@ def audit(points,faces,other_points,other_faces,clearance,selected=None,same_mes
         physical_pass=False)
 
 def parity(old,new):
-    assert set(old)==set(new),"pair identity mismatch"
+    # Verification must not silently pass NaN, or vanish under python -O.
+    if set(old)!=set(new):raise AssertionError("pair identity mismatch")
     m=0.;bad=[]
-    fields=set(("contact","clearance","strict_witnesses","boundary_witnesses","shared","topology"))
+    fields=("contact","clearance","strict_witnesses","boundary_witnesses","shared","topology")
     for key,r in old.items():
         s=new[key]
         if any(r[f]!=s[f] for f in fields):bad.append(key)
         a,b=r["distance_m"],s["distance_m"]
-        if a is None or b is None:assert a is None and b is None
-        else:m=max(m,abs(a-b))
-    assert not bad,("decision or primitive witness mismatch",bad[:10])
-    assert m<=1e-12,("float64 distance disagreement m",m)
+        if a is None or b is None:
+            if not (a is None and b is None):raise AssertionError(("distance availability mismatch",key))
+        else:
+            try:a=_margin(a);b=_margin(b)
+            except ValueError as exc:raise AssertionError(("invalid diagnostic distance",key)) from exc
+            m=max(m,abs(a-b))
+    if bad:raise AssertionError(("decision or primitive witness mismatch",bad[:10]))
+    if m>1e-12:raise AssertionError(("float64 distance disagreement m",m))
     return dict(pair_identity=True,all_discrete_decisions_and_witness_counts_exact=True,max_abs_distance_delta_m=m,compared_pairs=len(old))
 
 def controls():

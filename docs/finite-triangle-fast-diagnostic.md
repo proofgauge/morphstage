@@ -56,6 +56,11 @@ No speed guarantee for adversarial scenes or whole models.
 The standalone controls (including the appended stress-only test)
 exit 0; actual benchmark has the identical core executable functions.
 
+A subsequent [input and fallback hardening](finite-triangle-fast-hardening.md)
+retains these original measurements and adds exact, bit-for-bit fast-to-fast
+readback of all four actual queries, including the wide region. It does not
+repeat the expensive scalar-wide benchmark or claim that the clothing passes.
+
 ## Genuine raised sports sleeve fixture
 
 Use the exact fixed prior 1d97152 C/B/D 135° right-arm athletic

@@ -1,0 +1,187 @@
+{
+  "parent": "56b3915cc022c47caa7444e12b67a330bfa008a6",
+  "reference": "472ebf799e23ee16650483d12b50cc8cc5303e50",
+  "controls": {
+    "prior_negative_groups_fail": 3,
+    "invalid_input_rejected_warning_free": 70,
+    "invalid_parity_rejected": 19,
+    "optimized_python_rejection": true,
+    "early_fallback": {
+      "pairs": 10,
+      "exact_decisions": true,
+      "max_distance_delta_m": 0,
+      "scalar_fallback": 9,
+      "strict_errstate_no_warning": true,
+      "extreme_boxes_identity": true
+    },
+    "broadphase": {
+      "scenes": 400,
+      "missing": 0
+    },
+    "independent_stress": {
+      "pairs": 640,
+      "exact_discrete": true,
+      "max_abs_distance_delta_m": 9.71445146547012e-17,
+      "scalar_fallback": 361
+    },
+    "prior_controls": {
+      "regular_pairs": 340,
+      "adverse_pairs": 9,
+      "stress_pairs": 1000,
+      "fallback": [
+        1,
+        8,
+        750
+      ],
+      "discrete_exact": true,
+      "max_distance_delta_m": 1.1102230246251565e-16
+    }
+  },
+  "actual_fixture": {
+    "weights_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+    "corrective_sha256": "3cf75840ac7c0e52a9cd3843dab18d85bf152b7c4d7f8b45f4eca5d371757f8a",
+    "material_rows": 1101,
+    "wide_faces": 2264,
+    "small_faces": 6,
+    "skin_faces": 63496,
+    "top_faces": 14674,
+    "legacy_gates": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "prep_wall_s": 32.08812689499973,
+    "prep_cpu_s": 30.453175182,
+    "old_wide_scalar_not_repeated": true,
+    "physical_pass": false
+  },
+  "actual_queries": [
+    {
+      "query": "small_pre_body",
+      "count": 323,
+      "identity": true,
+      "exact_discrete": true,
+      "bitwise_distance_diff_count": 0,
+      "contacts": {
+        "separated": 311,
+        "strict_interior_cross": 12
+      },
+      "clearance": {
+        "diagnostic_separated": 211,
+        "deficit": 112
+      },
+      "fallback_old_new": [
+        0,
+        0
+      ],
+      "cpu_s_old_new": [
+        0.071319656,
+        0.089586897
+      ],
+      "wall_s_old_new": [
+        0.071322983,
+        0.089591203
+      ],
+      "strict_witnesses": 24,
+      "boundary_witnesses": 0
+    },
+    {
+      "query": "small_final_body",
+      "count": 517,
+      "identity": true,
+      "exact_discrete": true,
+      "bitwise_distance_diff_count": 0,
+      "contacts": {
+        "separated": 489,
+        "strict_interior_cross": 28
+      },
+      "clearance": {
+        "diagnostic_separated": 343,
+        "deficit": 174
+      },
+      "fallback_old_new": [
+        0,
+        0
+      ],
+      "cpu_s_old_new": [
+        0.103464042,
+        0.105074518
+      ],
+      "wall_s_old_new": [
+        0.103469077,
+        0.105158719
+      ],
+      "strict_witnesses": 56,
+      "boundary_witnesses": 0
+    },
+    {
+      "query": "small_final_self",
+      "count": 239,
+      "identity": true,
+      "exact_discrete": true,
+      "bitwise_distance_diff_count": 0,
+      "contacts": {
+        "separated": 172,
+        "boundary_contact_or_near": 63,
+        "strict_interior_cross": 4
+      },
+      "clearance": {
+        "diagnostic_separated": 172,
+        "unresolved_contact": 67
+      },
+      "topology": {
+        "unrelated": 176,
+        "shared_vertex_unresolved": 48,
+        "shared_edge_expected_contact": 15
+      },
+      "fallback_old_new": [
+        63,
+        63
+      ],
+      "cpu_s_old_new": [
+        0.168069045,
+        0.199144567
+      ],
+      "wall_s_old_new": [
+        0.168587528,
+        0.199264642
+      ],
+      "strict_witnesses": 8,
+      "boundary_witnesses": 312
+    },
+    {
+      "query": "wide_final_body",
+      "count": 27738,
+      "identity": true,
+      "exact_discrete": true,
+      "bitwise_distance_diff_count": 0,
+      "contacts": {
+        "separated": 27458,
+        "strict_interior_cross": 280
+      },
+      "clearance": {
+        "diagnostic_separated": 24120,
+        "deficit": 3579,
+        "threshold_band": 39
+      },
+      "fallback_old_new": [
+        0,
+        0
+      ],
+      "cpu_s_old_new": [
+        2.279031155,
+        5.456751496
+      ],
+      "wall_s_old_new": [
+        2.31532886,
+        5.545335187
+      ],
+      "strict_witnesses": 560,
+      "boundary_witnesses": 0
+    }
+  ],
+  "total_actual_pairs": 28817,
+  "total_actual_wall_s": 41.026262613,
+  "total_actual_cpu_s": 39.265632611,
+  "physical_pass": false,
+  "source_geometry_saved": false
+}
