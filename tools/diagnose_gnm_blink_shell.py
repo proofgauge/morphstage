@@ -231,42 +231,47 @@ for side in (1,-1):
  ids=ids[movable[ids]]
  directions,radial_lengths=normrows(base[ids].astype(np.float64)-ctr);old=radial_lengths-shell(directions)
  contacts.append((ctr,shell,ids,np.minimum(old,0.)))
-def constrain_contacts(g):
- moved=0;maxcorr=0.
+def constrain_contacts(g,continuous=False,dirty=None,return_ids=False):
+ moved=0;maxcorr=0.;moved_ids=[]
  for ctr,shell,ids,floor in contacts:
+  if dirty is not None:
+   select=dirty[ids];ids=ids[select];floor=floor[select]
+  if not len(ids):continue
   # The source ocular shell itself is invariant during this diagnostic.
   v=g[ids].astype(np.float64)-ctr;n,r=normrows(v);surf=shell(n);rr=surf+floor
   bad=r<rr
   if np.any(bad):
-   push=rr[bad]-r[bad]+.000005;g[ids[bad]]+=n[bad]*push[:,None];moved+=int(bad.sum());maxcorr=max(maxcorr,float(push.max()))
+   deficit=rr[bad]-r[bad];push=deficit+(np.minimum(.000005,.1*deficit) if continuous else .000005);g[ids[bad]]+=n[bad]*push[:,None];moved+=int(bad.sum());maxcorr=max(maxcorr,float(push.max()));moved_ids.append(ids[bad])
+ if return_ids:return moved,maxcorr,np.concatenate(moved_ids) if moved_ids else np.empty(0,dtype=int)
  return moved,maxcorr
-def project_edges(g):
+def project_edges(g,continuous=False,return_ids=False):
  q=g[ee[:,1]]-g[ee[:,0]];r=np.linalg.norm(q,axis=1);ratio=r/base_l
- bad=np.flatnonzero((ratio<.295)|(ratio>1.85))
- if not len(bad):return 0
+ low=.30 if continuous else .295; high=1.85
+ bad=np.flatnonzero((ratio<low)|(ratio>high))
+ if not len(bad):return (0,np.empty(0,dtype=int)) if return_ids else 0
  idx=ee[bad];can=movable[idx].astype(np.float64);den=can.sum(1);good=den>0;idx=idx[good];bad=bad[good];can=can[good];den=den[good]
  q=q[bad];r=r[bad];unit=q/np.maximum(r[:,None],1e-12)
- want=np.clip(ratio[bad],.32,1.83)*base_l[bad];change=(want-r)[:,None]*unit
+ want=np.clip(ratio[bad],low if continuous else .32,high if continuous else 1.83)*base_l[bad];change=(want-r)[:,None]*unit
  d=np.zeros_like(g);n=np.zeros((len(g),1))
  np.add.at(d,idx[:,0],-change*(can[:,0]/den)[:,None]);np.add.at(d,idx[:,1],change*(can[:,1]/den)[:,None])
  np.add.at(n,idx[:,0],can[:,0:1]);np.add.at(n,idx[:,1],can[:,1:2])
  g+=.95*d/np.maximum(n,1)
- return len(bad)
-def project_areas(g):
+ return (len(bad),np.flatnonzero(n[:,0]>0)) if return_ids else len(bad)
+def project_areas(g,continuous=False,return_ids=False):
  u=g[ff[:,1]]-g[ff[:,0]];v=g[ff[:,2]]-g[ff[:,0]];nn=np.cross(u,v);ar=np.linalg.norm(nn,axis=1);ratio=ar/base_area
  bad=np.flatnonzero((ratio<.19)|(ratio>2.8))
- if not len(bad):return 0
+ if not len(bad):return (0,np.empty(0,dtype=int)) if return_ids else 0
  idx=ff[bad];can=movable[idx].astype(np.float64);nunit=nn[bad]/np.maximum(ar[bad,None],1e-12)
  gb=np.cross(v[bad],nunit);gc=np.cross(nunit,u[bad]);ga=-gb-gc;grad=np.stack([ga,gb,gc],axis=1)
  denom=np.sum(np.sum(grad*grad,axis=2)*can,axis=1)
- want=np.clip(ratio[bad],.22,2.75)*base_area[bad]
+ want=np.clip(ratio[bad],.19 if continuous else .22,2.8 if continuous else 2.75)*base_area[bad]
  multiplier=(want-ar[bad])/np.maximum(denom,1e-18)
  moves=grad*multiplier[:,None,None]*can[:,:,None]
  d=np.zeros_like(g);n=np.zeros((len(g),1))
  for k in (0,1,2):
   np.add.at(d,idx[:,k],moves[:,k]);np.add.at(n,idx[:,k],can[:,k:k+1])
  g+=.85*d/np.maximum(n,1)
- return len(bad)
+ return (len(bad),np.flatnonzero(n[:,0]>0)) if return_ids else len(bad)
 preview_base = base.copy()
 preview_deltas = {}
 for w in args.phase:
@@ -289,3 +294,4 @@ for w in args.phase:
  print('PBD projection',projected_aperture(a,gg,15.,reference=base),'cornea 15',exposed_cornea(gg,base,15.),'cornea front',exposed_cornea(gg,base,0.),'cornea -15',exposed_cornea(gg,base,-15.),'outer',front_surface_contact(gg,base,1),front_surface_contact(gg,base,-1),flush=True)
 
 print("RAY_INDEX_STATS",RAY_INDEX_STATS,flush=True)
+
