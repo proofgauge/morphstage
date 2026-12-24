@@ -29,6 +29,12 @@ HOLD_SHA256 = "b06a93b3b3f885f13792e27bcd63c3e3a6697e75e9ce21683ad8d9fa79540576"
 HOLD_FRAMES = 3824
 HOLD_CHANNELS = 90
 HOLD_DT = .008333
+HOLD_REFERENCES = {
+    # id: exact first-party LFS size, SHA-256, parsed frame count at HOLD_DT
+    "002": (3_113_381, "4b8c308a98816e31fca3b735d1c027b15e318b355d48d547dcc8e0c0762cbc9f", 3900),
+    "004": (HOLD_BYTES, HOLD_SHA256, HOLD_FRAMES),
+    "007": (3_053_134, "a9313b4f054054dfbd2779da404b63ec3ede4b305394521b6cedd1a059043df4", 3816),
+}
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.:-]{0,127}\Z")
 _NUM = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z")
 _INT = re.compile(r"[0-9]{1,9}\Z")
@@ -205,14 +211,25 @@ def parse_bvh_native(raw: bytes) -> BvhClip:
     return BvhClip(joints, values, dt, len(raw), hashlib.sha256(raw).hexdigest())
 
 
-def parse_hold_reference(raw: bytes) -> BvhClip:
-    """Only the approved original, full-scale, unmirrored HUMAN clip."""
-    if (type(raw) is not bytes or len(raw) != HOLD_BYTES
-            or hashlib.sha256(raw).hexdigest() != HOLD_SHA256):
+def reference_id_for_clip(clip: BvhClip) -> str:
+    for reference, (size,digest,frames) in HOLD_REFERENCES.items():
+        if (clip.original_bytes == size and clip.sha256 == digest
+                and clip.frame_count == frames and clip.channel_count == HOLD_CHANNELS
+                and clip.frame_time_s == HOLD_DT):
+            return reference
+    raise BvhIntakeError("clip is not a pinned HOLD reference")
+
+
+def parse_hold_reference(raw: bytes, reference_id: str = "004") -> BvhClip:
+    """Only the three explicitly approved original, full-scale HUMAN clips."""
+    if type(reference_id) is not str or reference_id not in HOLD_REFERENCES:
+        raise BvhIntakeError("unknown HOLD reference id")
+    size,digest,frames = HOLD_REFERENCES[reference_id]
+    if (type(raw) is not bytes or len(raw) != size or hashlib.sha256(raw).hexdigest() != digest):
         raise BvhIntakeError("HOLD reference size/hash mismatch")
     clip = parse_bvh_native(raw)
     names = {joint.name: i for i, joint in enumerate(clip.joints)}
-    if (clip.frame_count != HOLD_FRAMES or clip.channel_count != HOLD_CHANNELS
+    if (clip.frame_count != frames or clip.channel_count != HOLD_CHANNELS
             or clip.frame_time_s != HOLD_DT or len(clip.joints) != 29
             or sum(len(j.end_offsets) for j in clip.joints) != 11
             or clip.joints[0].name != "Z_UP_WORLD_ORIGIN"
