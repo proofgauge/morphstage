@@ -1,7 +1,9 @@
 """Continuous geometric reach-derived root height for one authored step.
 
-No source capture or measured COM. The original route XZ, world footfall
-references, clock, ankle goals, and knee ROM are unchanged. Continuity and
+No source capture or measured COM. The default original route XZ, world
+footfall references, clock, ankle goals and knee ROM are unchanged. One
+explicit independent lateral-transfer option retains path Z/time/goals,
+changes pelvis X relative to that path, and uses new conservative X bounds. Continuity and
 geometric reach can be certified for the prescribed analytic targets;
 other joint ROM, actual weighted contact and jerk still require sampling.
 """
@@ -73,7 +75,7 @@ def lower_soft_min(upper):
     return out
 
 
-def derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,*,floor,lift):
+def derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,*,floor,lift,lateral_transfer=False):
     """One prespecified height curve and conservative all-time reach proof.
 
     The exact authored route is +Z and both neutral feet remain flat.
@@ -100,6 +102,13 @@ def derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,*,floor,l
     if any(not np.array_equal(goals[s],expected[s]) for s in ("left","right")):
         raise RetargetError("unchanged analytic ankle goals required for continuous proof")
     root=np.array([route.at(float(t))["position"] for t in times],dtype=np.float64)
+    if type(lateral_transfer) is not bool:
+        raise ValueError("explicit lateral-transfer research flag required")
+    root_x_range=(0.,0.)
+    if lateral_transfer:
+        from .authored_lateral_transfer import lateral_offset
+        root[:,0]+=lateral_offset(route,plan,times)
+        root_x_range=(-.1,0.)
     specs={}; global_upper_floor=[];global_lower_ceiling=[]
     bounds=np.empty((len(times),2,2),dtype=np.float64)
     for col,s in enumerate(("left","right")):
@@ -111,7 +120,7 @@ def derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,*,floor,l
             raise RetargetError("invalid unchanged ankle path")
         for i in range(len(times)):
             bounds[i,col]=height_interval(root[i,[0,2]],g[i],off,limits)
-        # For all analytic t: route X=0, Z in [0,.25].
+        # For all analytic t: root X in root_x_range, Z in [0,.25].
         # The fixed horizontal swing quintic maps [0,1] -> [0,1]
         # monotonically; vertical bump is in [0,lift]. Right stance
         # reference is constant. Each horizontal coordinate is bounded;
@@ -120,7 +129,8 @@ def derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,*,floor,l
         ax=.1 if s=="left" else -.1
         zmax=.25 if s=="left" else 0.
         ay0=floor+ao[1];ay1=ay0+(lift if s=="left" else 0.)
-        xmin=xmax=off[0]-(ax+ao[0])
+        xmin=root_x_range[0]+off[0]-(ax+ao[0])
+        xmax=root_x_range[1]+off[0]-(ax+ao[0])
         zmin=off[2]-(zmax+ao[2]);zmax_delta=.25+off[2]-ao[2]
         hmax=math.hypot(max(abs(xmin),abs(xmax)),max(abs(zmin),abs(zmax_delta)))
         if hmax>=limits[1]:
@@ -137,7 +147,7 @@ def derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,*,floor,l
     # Smooth lower approximation: min(highs)-tau*ln2-reserve <= y <=
     # min(highs)-reserve. The lower limit of y is globally above every
     # interval's lower reach limit. All square roots are strictly positive
-    # in the upper cap. Given route C1 and swing C2, height is C1.
+    # in the upper cap. Given route C1, optional lateral DOF C2, and swing C2, height is C1.
     y_floor=min(global_upper_floor)-SOFTMIN_M*math.log(2.)-RESERVE_M
     lo_ceiling=max(global_lower_ceiling)
     if not np.isfinite([y_floor,lo_ceiling]).all() or y_floor<=lo_ceiling:

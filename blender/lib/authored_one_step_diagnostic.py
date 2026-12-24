@@ -1,8 +1,10 @@
 """One authored, low-speed, stop-to-step-to-stop bridge to actual GNM.
 
 No captured data, no actor wiring, no production animation acceptance.
-Flat neutral toe/foot orientations only. The planner's time, XZ root path
-and immutable world references are unchanged. Existing rated-leg IK and
+Flat neutral toe/foot orientations only. The default planner's time, XZ
+root path and immutable world references are unchanged. The explicit HOLD
+lateral-transfer research option changes only pelvis X relative to the
+route, and recomputes constrained height; the route station and goals stay. Existing rated-leg IK and
 weighted-foot gates decide the bounded kinematic result.
 """
 from __future__ import annotations
@@ -111,9 +113,10 @@ def _range(x):
 
 def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=False,
                                zero_twist_branch=False, selection_observer=None,
-                               visual_observer=None, visual_ticks=()):
+                               visual_observer=None, visual_ticks=(), lateral_transfer=False):
     if (type(reachable_height) is not bool or type(zero_twist_branch) is not bool or
-            (zero_twist_branch and not reachable_height)):
+            (zero_twist_branch and not reachable_height) or type(lateral_transfer) is not bool or
+            (lateral_transfer and not (reachable_height and zero_twist_branch))):
         raise ValueError('declare the original height or one fixed analytic twist branch')
     if selection_observer is not None and not callable(selection_observer):
         raise ValueError('invalid selection observer')
@@ -145,13 +148,17 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
         refs[s]=material_reference(positions[masks[s]],f)
     goals,contacts,supports=_targets(plan,times,refs)
     roots=np.array([route.at(float(t))["position"] for t in times])
+    route_roots=roots.copy()
+    if lateral_transfer:
+        from .authored_lateral_transfer import lateral_offset
+        roots[:,0]+=lateral_offset(route,plan,times)
     floor_bind=float(np.mean([positions[masks[s],1].min() for s in SIDES]))
     rom=asset["rig"]["rom"]
     height_evidence=None
     if reachable_height:
         from .authored_root_height import derive_reachable_height
         roots[:,1],height_evidence=derive_reachable_height(route,plan,times,bind,tn,tf,refs,goals,rom,
-                                                        floor=FLOOR,lift=LIFT)
+                                                        floor=FLOOR,lift=LIFT,lateral_transfer=lateral_transfer)
     else:
         roots[:,1]=bind[tn["hips"],1]+FLOOR-floor_bind-ROOT_LOWERING
     I=np.eye(3); pelvis=np.repeat(I[None],len(times),axis=0)
@@ -165,7 +172,7 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
         "route_duration_s":route.duration_s,"route_distance_m":route.distance_m,
         "actual_event":plan.record()["events"][0],
         "support_samples":{s:supports.count(s) for s in ("double","left","right")},
-        "planner_unchanged":True,"route_root_xz_exact":True,
+        "planner_unchanged":True,"route_root_xz_exact":not lateral_transfer,
         "root_y_m":float(roots[0,1]),"authored_root_lowering_m":None if reachable_height else ROOT_LOWERING,
         "reachable_height_research":reachable_height,"reachable_height_evidence":height_evidence,
         "fixed_zero_twist_research":zero_twist_branch,
@@ -176,6 +183,13 @@ def diagnose_authored_one_step(asset, *, sample_observer=None, reachable_height=
         "root_acceleration_discontinuity":True,
         "swing_lift_m":LIFT,"upper_body_neutral":True,
         "toe_ROM_unknown_neutral_only":True,"sides":{}}
+    if lateral_transfer:
+        report.update(lateral_transfer_research=True,route_root_z_exact=bool(np.array_equal(roots[:,2],route_roots[:,2])),
+                      pelvis_route_relative_X_range_m=_range(roots[:,0]-route_roots[:,0]),
+                      pelvis_route_relative_X_endpoints_m=[float(roots[0,0]-route_roots[0,0]),float(roots[-1,0]-route_roots[-1,0])],
+                      pelvis_route_relative_X_speed_peak_m_s=_derivative(roots[:,[0]],1),
+                      pelvis_route_relative_X_jerk_peak_m_s3=_derivative(roots[:,[0]],3),
+                      pelvis_route_offset_is_not_path_transformation=True)
     for s in SIDES:
         h,k,f=[bind[tn[s+"_"+j]] for j in ("leg","knee","foot")]
         lists=[];cache={};fail_reach=[];fail_rom=[];root_counts=[];grid_counts=[];zero_reject=[]

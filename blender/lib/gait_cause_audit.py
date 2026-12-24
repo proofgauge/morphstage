@@ -259,7 +259,7 @@ def _local_rotation_dynamics(rotations,dt):
             "not_joint_torque_or_acceptance_gate":True}
 
 
-def _authored_body(asset, *, reachable_height=False, zero_twist_branch=False, selection_observer=None):
+def _authored_body(asset, *, reachable_height=False, zero_twist_branch=False, selection_observer=None, lateral_transfer=False):
     route,plan,t=one_step_plan()
     tn={v:i for i,v in enumerate(asset["rig"]["jointNames"])}
     rest=apply_morphs(asset,{})
@@ -288,7 +288,8 @@ def _authored_body(asset, *, reachable_height=False, zero_twist_branch=False, se
             if sam["feet"][s]["state"]=="stance":patch.extend(feet[s][ids][:,[0,2]])
         points.append(np.asarray(patch,dtype=np.float64).reshape(-1,2))
     diag=diagnose_authored_one_step(asset,sample_observer=observe,reachable_height=reachable_height,
-                                    zero_twist_branch=zero_twist_branch,selection_observer=selection_observer)
+                                    zero_twist_branch=zero_twist_branch,selection_observer=selection_observer,
+                                    lateral_transfer=lateral_transfer)
     if len(Rs)!=241:
         if reachable_height:
             return None,None,None,None,diag
