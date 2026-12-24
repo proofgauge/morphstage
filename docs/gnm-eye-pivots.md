@@ -54,11 +54,18 @@ The real Studio loader and Python produced identical f32 bind bytes for all
 eight profiles. The Blender-side character entry point preserved the athletic
 actor's rest geometry, hair, beard, and two garment layers at (5,3).
 
+For a manually specified gaze in a normal render, disable automatic saccades
+(`animation.life.saccade: false`). By default the animation life pass
+overrides both eye yaw/flex values after joint overrides. The audit verifies
+that its requested eye angles actually reach FK and that both pupil directions
+move (>7° acceptance floor; observed 11.18–11.30° across the eight profiles).
+A motionless eye cannot pass just because its center is stable.
+
 The two-second motion check samples 49 frames each for athletic/tall × walk/run,
 with the neck and head turning and both eyes scanning. All 196 sampled frames
 kept nonocular vertices and joints identical. After removing head translation
 and ocular rotation, change of the fitted center offset from its initial local
-value was at most **0.000030 mm** (numerical stability of rigid skinning, not a
+value was at most **0.000026 mm** (numerical stability of rigid skinning, not a
 human biological measurement). The actual legacy exporter and opt-in exporter
 preserved all six existing pack files / data, except for the 480-byte data +
 3-byte alignment and the corresponding manifest descriptor.

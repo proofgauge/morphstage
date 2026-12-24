@@ -58,7 +58,17 @@ def center(points):
 
 def posed_body(asset, state, animation, time):
     pose = evaluate_animation(animation, time)
-    joints, rotations, _, extras = solve_pose(asset, pose)
+    for name in ("left_eye", "right_eye"):
+        wanted = animation["pose"][name]
+        require(pose.joint(name).yaw == wanted["yaw"] and pose.joint(name).flex == wanted["flex"],
+                f"{name} scripted gaze was overwritten before posing")
+    joints, rotations, local, extras = solve_pose(asset, pose)
+    for name in ("left_eye", "right_eye"):
+        i = asset["manifest"]["jointNames"].index(name)
+        wanted = animation["pose"][name]
+        expected = np.deg2rad([wanted["flex"], wanted["yaw"]]).astype(np.float32)
+        require(np.allclose(local[i, :2], expected, atol=1e-7, rtol=0),
+                f"{name} actual FK angles differ from requested gaze")
     body = linear_blend_skin(apply_morphs(asset, state, extras), asset["joint_bind"],
                              asset["skin_index"], asset["skin_weight"], joints, rotations)
     return body, joints, rotations
@@ -111,6 +121,8 @@ def main():
     nonocular = ~(new["masks"]["eye"] | new["masks"]["cornea"])
     tris = new["parts"]["cornea"].reshape(-1, 3)
     sides = [np.unique(tris[(new["positions"][tris, 0] * s > 0).all(1)]) for s in (1, -1)]
+    pupils = [np.flatnonzero(new["masks"]["pupil"] & (new["positions"][:, 0] * s > 0)) for s in (1, -1)]
+    require(all(len(vertices) for vertices in pupils), "Need both official pupil groups")
     scene = load_scene(ROOT / "presets/athletic_walk.json")
     ch = scene["character"]
     w = ch["morphs"]
@@ -120,15 +132,18 @@ def main():
         "highmuscle": {**w, "muscle": 1}, "slouch1": {**w, "posture_slouch": 1},
         "face65": {**w, "face_depth": .65, "brow_depth": .65, "nose_projection": .65},
     }
-    anim = {**scene["animation"], "clip": "idle", "posture": ch.get("posture"), "gait": ch.get("gait")}
+    # Animation life is applied after joint overrides. Disable the automatic
+    # saccade so the requested fixed / animated audit angles reach the rig.
+    anim = {**scene["animation"], "clip": "idle", "posture": ch.get("posture"), "gait": ch.get("gait"),
+            "life": {**scene["animation"].get("life", {}), "saccade": False}}
     expected = {}
     for label, state in profiles.items():
         actor = actor_eye_asset(new, state)
         expected[label] = hashlib.sha256(actor["joint_bind"].tobytes()).hexdigest()
         require(np.array_equal(actor["joint_bind"][other], base["joint_bind"][other]), "Nonocular bind changed")
 
-        reference = None
-        offset = travel = 0.
+        reference = pupil_ref = None
+        offset = travel = excursion = 0.
         for yaw, flex in GAZE:
             fixed = {**anim, "pose": {name: {"yaw": yaw, "flex": flex} for name in ("left_eye", "right_eye")}}
             oldbody, oldj, _ = posed_body(base, state, fixed, 0.)
@@ -136,11 +151,18 @@ def main():
             require(np.array_equal(oldbody[nonocular], body[nonocular])
                     and np.array_equal(oldj[other], joints[other]), "Changed nonocular geometry")
             centres = np.array([center(body[vertices]) for vertices in sides])
+            direction = np.array([body[vertices].mean(axis=0, dtype=np.float64) for vertices in pupils]) - centres
+            direction /= np.linalg.norm(direction, axis=1, keepdims=True)
             if reference is None:
                 reference = centres
+                pupil_ref = direction
+            angle = np.rad2deg(np.arccos(np.clip(np.sum(direction * pupil_ref, axis=1), -1, 1)))
+            excursion = max(excursion, float(np.min(angle)))
             offset = max(offset, float(np.linalg.norm(centres - joints[ids], axis=1).max()) * 1000)
             travel = max(travel, float(np.linalg.norm(centres - reference, axis=1).max()) * 1000)
-        print(f"{label}: fitted-center to pivot <= {offset:.4f} mm; gaze travel <= {travel:.4f} mm")
+        print(f"{label}: pivot offset <= {offset:.4f} mm; center travel <= {travel:.4f} mm; "
+              f"both pupils turned >= {excursion:.2f} degrees")
+        require(excursion > 7.0, "A stable center is insufficient: both eyes must actually look away")
         require(offset < .4 and travel < .09, f"Ocular centre gate failed: {label}")
     if args.motion:
         moving_pivot_check(base, new, profiles, anim, ids, sides, nonocular, other)
