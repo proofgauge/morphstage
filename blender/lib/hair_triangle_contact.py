@@ -118,68 +118,56 @@ def _push_pair(delta,k,u,normal,depth):
 
 
 def inspect_strand(surface,points,radii,root_normal,*,capsule=True):
+    """Count contacts without allocating normal/push vectors on clear rows."""
     counts=Counts()
-    delta=np.zeros_like(points,dtype=np.float64)
     distance=np.full(len(points),SEARCH_M)
     minimum=float("inf")
-    # Root touches its own source surface by design. Root shaft emergence
-    # direction is nevertheless outward, and the remainder ray is checked.
     emergence=float(np.dot(points[1]-points[0],root_normal))
     if emergence< -1e-7:
         counts.root_departure+=1
-        delta[1]+=root_normal*(-emergence+max(float(radii[0])*.25,.00002))
+    # Keep identical actual BVH, float32 Vector conversion, gap and ray
+    # comparisons. Generic test surfaces use the same public API.
+    if isinstance(surface,TriangleSurface):
+        def gap_at(p):
+            point=surface.Vector(p)
+            co,n,_f,distance=surface.tree.find_nearest(point,SEARCH_M)
+            return (float("inf"),SEARCH_M) if co is None else (float((point-co).dot(n)),float(distance))
+        def ray_hit(p,q,length,is_root):
+            if length<=1e-8:return False
+            direction=(q-p)/length
+            eps=min(ROOT_RAY_EPS_M if is_root else 1e-7,length*.01)
+            co,_n,_f,_d=surface.tree.ray_cast(surface.Vector(p+direction*eps),surface.Vector(direction),length-eps)
+            return co is not None
+    else:
+        def gap_at(p):
+            _n,g,d=surface.gap(p)
+            return g,d
+        def ray_hit(p,q,length,is_root):
+            n,_u,_l=surface.segment(p,q,is_root)
+            return n is not None
     for k in range(1,len(points)):
-        n,gap,d=surface.gap(points[k])
-        distance[k]=d
-        if n is None:
-            continue
+        gap,d=gap_at(points[k]);distance[k]=d
         minimum=min(minimum,gap)
         if gap<float(radii[k]):
             counts.controls+=1
-            delta[k]+=_limit(n*(float(radii[k])+MARGIN_M-gap))
     for k in range(len(points)-1):
         p,q=points[k],points[k+1]
         length=float(np.linalg.norm(q-p))
         max_radius=float(max(radii[k],radii[k+1]))
-        # Distance-to-surface is 1-Lipschitz; endpoints very far from the
-        # surface can rule out a nearby capsule/segment entirely.
         if k>0 and min(distance[k],distance[k+1])>length*.5+max_radius:
             continue
-        n,u,_=surface.segment(p,q,k==0)
-        if n is not None:
-            if k==0:
-                counts.root_segments+=1
-            else:
-                counts.other_segments+=1
-            radius=float((1.-u)*radii[k]+u*radii[k+1])
-            # Crossings need clearance beyond the hit plane; a bounded
-            # geometric push, followed by actual ray rechecking.
-            _push_pair(delta,k,u,n,max(.00045,radius+MARGIN_M))
-            if k==0:
-                delta[1]+=_limit(root_normal*.0003)
+        if ray_hit(p,q,length,k==0):
+            if k==0:counts.root_segments+=1
+            else:counts.other_segments+=1
         if capsule:
             for u in (.25,.5,.75):
-                # A root shaft is intentionally anchored in the skin within
-                # two root radii. Do not exempt millimetre-scale re-entry.
                 if k==0 and u*length<=2.*float(radii[0]):
                     continue
-                point=p+(q-p)*u
-                n,gap,_d=surface.gap(point)
+                gap,_d=gap_at(p+(q-p)*u)
                 radius=float((1.-u)*radii[k]+u*radii[k+1])
-                if n is not None and gap<radius:
+                if gap<radius:
                     counts.radius_samples+=1
-                    _push_pair(delta,k,u,n,radius+MARGIN_M-gap)
-    return counts,delta,minimum
-
-
-def _smooth_delta(delta):
-    """Small neighbouring displacement avoids introducing an isolated kink."""
-    out=delta.copy()
-    out[2:]+=.20*delta[1:-1]
-    out[1:-1]+=.20*delta[2:]
-    out[0]=0.
-    n=np.linalg.norm(out,axis=1)
-    return out*np.minimum(1.,MAX_STEP_M/np.maximum(n,1e-12))[:,None]
+    return counts,None,minimum
 
 
 def _arc(p):
