@@ -218,3 +218,34 @@ a claim based on a source bone's name.
   rights is not a usable clip. Previous NO-GO and all original main
   output remain untouched.
 
+## Follow-up: official links confirmed, download still blocked
+
+At 2026-12-24 17:34 UTC, the official CMU site's indexed [walking
+category](https://mocap.cs.cmu.edu/search.php?maincat=3&subcat=2) was
+navigated to [subject 35 trial 6](https://mocap.cs.cmu.edu/search.php?subjectnumber=35&trinum=6).
+That official record explicitly identifies **walk, 120 Hz** and supplies
+both of the following links; their names are no longer inferred:
+
+- [Subject-specific skeleton](https://mocap.cs.cmu.edu/subjects/35/35.asf)
+- [Measured trial channel table](https://mocap.cs.cmu.edu/subjects/35/35_06.amc)
+
+The official indexed database home also confirms its research/product-use
+permission, no direct data resale, acknowledgment request, distinct calibrated
+skeleton per subject, possible noisy toes/hands, and synthetic convenience
+finger/thumb joints that are not measured. See
+[official terms and notes](https://mocap.cs.cmu.edu/). No external script or
+conversion was used.
+
+With authorization for at most 2 MB per original file, bounded HTTPS HEAD
+requests from the managed Cloud environment were issued for these two exact
+links, in addition to the prior trial-page HEAD. All ended with HTTP/2 503,
+a 91-byte plain-text error, not a successful source response (the preceding
+HTTP 200 is a connection-level response, not the requested source file).
+Web document retrieval likewise could not open either download. The 91
+bytes are not the ASF/AMC size. No file contents, source header, source
+size, frame count, bone/DOF names, source SHA-256 or actual joint values
+could be verified. No file was saved; no retarget/math was run.
+Do not substitute another site's mirror or bypass HTTPS/network policy.
+The condition for the next source intake remains successful access to the
+same official files, original file size within the approved bound, actual
+ASCII validation, exact byte hashes and source kinematic checks.
