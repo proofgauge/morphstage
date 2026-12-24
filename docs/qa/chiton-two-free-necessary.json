@@ -1,0 +1,321 @@
+{
+  "parent": "cd1459011d51fc69da57e6b8304fcea12ac58c66",
+  "scope": "Actual old fixed-reference Greek chiton athletic ordered frame 2; exactly two free vertices 307+308, all others fixed. Boundary and magnitude-space necessary relaxation only.",
+  "disposition": "HOLD; boundary necessary condition and outer magnitude relaxation nonempty, actual feasible 3D placement unproved. No new solver or proposed geometry.",
+  "records": [
+    {
+      "phase": "oracles",
+      "positive_full_gap_mm": 24.999999999999996,
+      "negative_edge_interior_hit": 1,
+      "mirrored_same_edges_orientation_rejected": true,
+      "finite_distance_box_rejected": true
+    },
+    {
+      "phase": "two_vertex_boundary_oracles",
+      "closed_fixed_edges": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "positive_all_fixed_edges_clear": true,
+      "negative_strict_crossing_edges": 2,
+      "minimum_release": [
+        [
+          2
+        ]
+      ],
+      "all_minimal_release": [
+        [
+          2
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "phase": "finite_intersection_barycentric_oracles",
+      "one_vertex_required_mm": 31.959999996,
+      "insufficient_20mm_bound_empty": true,
+      "two_vertex_max_required_mm": 15.979999998000004
+    },
+    {
+      "phase": "actual_old_replay",
+      "old_body_deficits": 212,
+      "old_body_crossings": 80,
+      "material_reference_sha": "320886b44f1bc62507e8bb21da10e9e1319a26a85e3b90d56ffbe1faf6a1fda9",
+      "free_material_ids": [
+        307,
+        308
+      ],
+      "incident_faces": [
+        533,
+        534,
+        535,
+        536,
+        537,
+        612,
+        613,
+        614,
+        615,
+        616
+      ],
+      "fixed_boundary_ids": [
+        267,
+        268,
+        269,
+        306,
+        309,
+        346,
+        347,
+        348
+      ],
+      "fixed_edges": [
+        [
+          267,
+          268
+        ],
+        [
+          267,
+          306
+        ],
+        [
+          268,
+          269
+        ],
+        [
+          269,
+          309
+        ],
+        [
+          306,
+          346
+        ],
+        [
+          309,
+          348
+        ],
+        [
+          346,
+          347
+        ],
+        [
+          347,
+          348
+        ]
+      ],
+      "patch_edge_count": 19,
+      "faces_with_two_free": 2,
+      "prior_obstructing_edges_now_moving": true,
+      "old_material_and_body_path_exact_previous_witness": true,
+      "body_triangle_count": 63496,
+      "target_only": true
+    },
+    {
+      "phase": "all_fixed_edges_exact_finite_body",
+      "edges": [
+        {
+          "edge": [
+            267,
+            268
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            267,
+            306
+          ],
+          "near_pairs": 47,
+          "below": 0,
+          "strict_crossings": 0,
+          "strict_crossing_witnesses": [],
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            268,
+            269
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            269,
+            309
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            306,
+            346
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            309,
+            348
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            346,
+            347
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        },
+        {
+          "edge": [
+            347,
+            348
+          ],
+          "near_pairs": 0,
+          "below": 0,
+          "strict_crossings": 0,
+          "min_if_near_mm": 8,
+          "body_face": null
+        }
+      ],
+      "clearance_mm": 8,
+      "numeric_margin_mm": 0.01,
+      "deficient_fixed_edges": 0,
+      "strict_crossings": 0,
+      "all_fixed_edges_clear": true
+    },
+    {
+      "phase": "fixed_material_and_orientation_necessary",
+      "affected_material_edges": 11,
+      "affected_faces": 10,
+      "faces_with_two_free": 2,
+      "global_edge_max_log_limit": 1.4665141357446871,
+      "global_edge_p95_log_limit": 0.009710231460179115,
+      "incidence_needed_below_global_p95": 0,
+      "global_double_area_max_log_limit": 2.392006206760983,
+      "global_double_area_p95_log_limit": 0.0074123108798969176,
+      "face_count_needed_below_global_p95": 0,
+      "old_center_pair_inside_max_material_and_positive_orientation": true,
+      "free_vertex_axis_box_widths_mm": {
+        "307": [
+          536.368354412883,
+          395.12510523495024,
+          548.6762329965527
+        ],
+        "308": [
+          433.1136877208718,
+          330.70375452271105,
+          434.584462454628
+        ]
+      },
+      "one_free_orientation_halfspaces": 8,
+      "two_free_bilinear_orientation_bounds": 2,
+      "all_orientation_upper_bounds_nonnegative": true,
+      "all_area_necessary_intervals_overlap": true,
+      "orientation_box_widths_mm": {
+        "307": [
+          429.3212509582185,
+          257.0446060367436,
+          548.6762329965527
+        ],
+        "308": [
+          375.3758774529392,
+          330.70375452271105,
+          428.6806754595117
+        ]
+      },
+      "shared_edge": [
+        307,
+        308
+      ],
+      "shared_edge_required_length_interval_mm": [
+        15.788298914745576,
+        296.57417688625947
+      ],
+      "shared_edge_box_distance_interval_mm": [
+        0,
+        882.4416758100186
+      ],
+      "shared_edge_necessary_intervals_overlap": true,
+      "orientation_reference_old_normal": true,
+      "material_bounds_global_not_fabric_physics": true
+    },
+    {
+      "phase": "finite_body_crossing_magnitude_necessity",
+      "crossed_pairs_in_local_patch": 80,
+      "exact_intersection_witnesses": 160,
+      "strongest_single_free_lower_mm": {
+        "307": 0,
+        "308": 14.578115779692027
+      },
+      "worst_intersection": {
+        "cloth_face": 614,
+        "body_face": 14741,
+        "kind": "body_edge",
+        "free_weights": [
+          0.06988087809451549,
+          0.466493213142164
+        ],
+        "free_weight_sum": 0.5363740912366795,
+        "reconstruction_error_mm": 6.206335383118183e-14,
+        "required_max_vertex_motion_mm": 14.896319621960052
+      },
+      "global_max_displacement_lower_mm": 14.896319621960052,
+      "relaxed_material_upper_displacement_mm": [
+        418.8287334293343,
+        281.5324820480235
+      ],
+      "relaxed_shared_magnitude_difference_upper_mm": 564.4921955968663,
+      "magnitude_only_intersection": {
+        "nonempty": true,
+        "at_least_max_displacement_mm": 14.896319620095678,
+        "individual_lower_mm": [
+          0,
+          14.578115777867481
+        ],
+        "magnitude_polygon_vertex_count": 14
+      },
+      "note": "Magnitude-only outer relaxation; no directions, true non-crossing mesh, physically admissible material, or positive orientation of a new point is proved"
+    },
+    {
+      "phase": "decision",
+      "result": "MAGNITUDE_NECESSITY_ONLY_PASSED_UNRESOLVED",
+      "old_material_edge_bounds_necessary_only": true,
+      "free_triangle_orientation_and_finite_body_not_proved": true,
+      "other_layers6_and_source_shell14_remain_requirements": true,
+      "full_cloth_solver_or_new_displacements": false
+    }
+  ]
+}
