@@ -11,6 +11,40 @@ def hex_to_rgb(value: str) -> tuple[float, float, float]:
     return (r, g, b)
 
 
+# Weyrich et al. (2006), forehead/cheek mean effective transport
+# coefficients in mm^-1, Section 5.2/Table 1. Their inverse is a diffuse
+# mean free path; use its wavelength-dependent scale as a Blender artist
+# approximation, not a direct fit of Random Walk to a measured subject.
+SKIN_TRANSPORT_MM_INV = (0.5508, 0.9791, 1.5497)
+SKIN_SCATTER_LENGTH_M = tuple(0.001 / value for value in SKIN_TRANSPORT_MM_INV)
+SKIN_SSS_SCALE_M = SKIN_SCATTER_LENGTH_M[0]
+SKIN_SSS_RADIUS = tuple(value / SKIN_SSS_SCALE_M for value in SKIN_SCATTER_LENGTH_M)
+
+
+def srgb_linear(color: tuple[float, float, float]) -> tuple[float, float, float]:
+    """sRGB controls into scene-linear channels, as in THREE.Color(hex)."""
+    return tuple(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055)**2.4 for c in color)
+
+
+def configure_photoreal_skin_bsdf(bsdf, color: str) -> None:
+    """Change color space and scattering distance only.
+
+    Existing skin roughness, SSS weight, wetness coat, and IOR are not
+    retuned here. This callable is deliberately testable without bpy.
+    """
+    bsdf.inputs["Base Color"].default_value = (*srgb_linear(hex_to_rgb(color)), 1.0)
+    radius = bsdf.inputs.get("Subsurface Radius")
+    if radius is None:
+        raise RuntimeError("Blender does not expose skin subsurface scattering radius")
+    scale = bsdf.inputs.get("Subsurface Scale")
+    if scale is None:
+        # Older Principled versions express radius directly in scene units.
+        radius.default_value = SKIN_SCATTER_LENGTH_M
+    else:
+        radius.default_value = SKIN_SSS_RADIUS
+        scale.default_value = SKIN_SSS_SCALE_M
+
+
 def principled(name: str, color: str, roughness: float, metalness: float = 0.0, subsurface: float = 0.0, clearcoat: float = 0.0):
     import bpy
 
@@ -41,6 +75,13 @@ def principled(name: str, color: str, roughness: float, metalness: float = 0.0, 
         if "Coat Roughness" in bsdf.inputs:
             bsdf.inputs["Coat Roughness"].default_value = 0.08
     links.new(bsdf.outputs["BSDF"], output.inputs["Surface"])
+    return mat
+
+
+def photoreal_skin_material(name: str, color: str, roughness: float, clearcoat: float):
+    mat = principled(name, color, roughness, 0.0, 0.18, clearcoat)
+    bsdf = next(node for node in mat.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
+    configure_photoreal_skin_bsdf(bsdf, color)
     return mat
 
 
