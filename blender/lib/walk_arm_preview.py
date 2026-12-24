@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from contextlib import nullcontext
 from unittest.mock import patch
 
 import numpy as np
@@ -85,7 +86,7 @@ def correct_walk_arms(asset, time, joints, rotations, local, *, splay_deg=8.):
     return p, r, results
 
 
-def evaluate_arm_only_preview(scene, time=0., character=None, *, splay_deg=8.):
+def evaluate_arm_only_preview(scene, time=0., character=None, *, splay_deg=8., shoulder_corrective=False):
     member = character or scene["character"]
     animation = scene.get("animation") or {}
     if scene.get("characters") or animation.get("clip") not in {"walk", "walk_cycle"} or any(
@@ -118,10 +119,24 @@ def evaluate_arm_only_preview(scene, time=0., character=None, *, splay_deg=8.):
         for side, suffix in (("left", "l"), ("right", "r")):
             correctives[f"raise_arm_{suffix}"] = 0.
             correctives[f"flex_elbow_{suffix}"] = report[side]["elbow_flex_deg"] / 140.
-        captured.update(report=report)
+        captured.update(report=report, asset=asset, joints=corrected_joints, rotations=corrected_rotations)
         return corrected_joints, corrected_rotations, local, correctives
 
-    with patch.object(character_module, "solve_pose", arm_solve):
+    if shoulder_corrective:
+        from .walk_shoulder_corrective import shoulder_corrective_context
+        context = shoulder_corrective_context(captured)
+    else:
+        context = nullcontext()
+    with patch.object(character_module, "solve_pose", arm_solve), context:
         result = character_module.evaluate_character(scene, time, member)
+    if shoulder_corrective:
+        hips = captured["asset"]["manifest"]["jointNames"].index("hips")
+        translation = result["joints"][hips]-captured["joints"][hips]
+        expected = captured["body_predicted"]+translation
+        error = float(np.linalg.norm(result["body"]-expected,axis=1).max())
+        if error > 1e-6 or not math.isfinite(error):
+            raise ValueError(f"Rendered body differs from shared shoulder corrective: {error:.9g} m")
+        captured["shoulder_report"]["full_body_match_m"] = error
+        result["shoulder_comparison"] = captured["shoulder_report"]
     result["arm_comparison"] = captured["report"]
     return result
