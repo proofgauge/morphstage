@@ -157,7 +157,26 @@ def _guide_paths(binding, rest, posed, style, length_m, wind):
     flow = np.stack((.22+(rand-.5)*.08,
                      .78*f-.98*rear-.15*(1.-f-rear),
                      -1.+.87*rear), axis=1)
+    # Research-only artistic single crown whorl, not a claimed individual
+    # follicle map. Source-space compact support; no root/radius/length edit.
+    neutral=np.asarray(binding.cap,dtype=np.int64)
+    # Neutral-ish morphed scalp local extent sets an artistic crown seed.
+    # The source seed is the nearby upper crown guide, not a world-axis point.
+    y_top=float(r[:,1].max())
+    upper=r[:,1]>=y_top-0.027
+    centroid=r[upper].mean(axis=0)
+    desired_center=centroid+np.array([0.012,0.,-0.014])
+    seed=np.argmin(np.linalg.norm(r[upper]-desired_center,axis=1))
+    center=r[np.flatnonzero(upper)[seed]]
+    delta=r-center
+    radial=np.linalg.norm(delta[:,[0,2]],axis=1)
+    az=np.stack((-delta[:,2],np.zeros(len(r)),delta[:,0]),axis=1)
+    az=_unit(az-rn*(az*rn).sum(axis=1,keepdims=True),ru)
+    # Gradual artistic transition; zero at the singular center and far crown.
+    blend=.82*_smooth(radial/.011)*(1.-_smooth((radial-.032)/.040))*_smooth((r[:,1]-(y_top-.09))/.065)
     rt = _unit(flow - rn*(flow*rn).sum(axis=1, keepdims=True), ru)
+    # Blend only the projected direction; do not alter any other parameter.
+    rt=_unit(rt*(1.-blend[:,None])+az*blend[:,None],rt)
     # Transfer brush direction in the morphed scalp frame, not world axes.
     tangent = pu*(rt*ru).sum(axis=1, keepdims=True) + pv*(rt*rv).sum(axis=1, keepdims=True)
     tangent = _unit(tangent, pu)
