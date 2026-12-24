@@ -59,7 +59,7 @@ the Body release as a preview with 352 identity and 383 expression components.
 Morphstage's exported four-weight runtime rig uses 64 control joints, not the
 official model's complete 88-joint procedural deformation rig. The initial
 official model has no trained pose correctives; Morphstage's locally authored
-morph and corrective fields must not be called trained Google correctives.
+morph and corrective fields must not be called trained Google correctives. Jaw, smile and blink use the difference between the raw GNM expression evaluation and the same raw neutral identity, not the proportion-warped Morphstage mesh. This prevents an unrelated neutral proportion change from leaking into expression weights. The offline regression uses independent numeric samples; the separate real-pack test requires head-side activity and bounds leakage below the head in the lower-region vertices. The gate does not establish that these PCA coefficient combinations produce anatomically accurate or natural expressions.
 
 The official package's [dependency manifest](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/pyproject.toml)
 also installs TensorFlow, SciPy, OpenCV and notebook-related dependencies.
@@ -100,7 +100,7 @@ ordinary tests or Studio startup.
    path is not used here. Set the official source revision on PYTHONPATH or
    install it in the preparation environment before invoking the exporter.
 4. From the isolated Morphstage checkout, run
-   `python tools/export_gnm.py --weights /path/to/gnm_body.npz --out assets/gnm`. The exporter evaluates the
+   `python tools/export_gnm.py --weights /path/to/gnm_body.npz --license-file /path/to/GNM/LICENSE --out assets/gnm`. The exporter evaluates the
    real model, constructs local morph and anatomical channels, writes the
    runtime files, and copies the results to `packages/studio/public/gnm/`.
    This modifies both pack directories: do not point this procedure at an
@@ -126,9 +126,15 @@ ordinary tests or Studio startup.
 6. Before distribution, preserve Google's copyright/attribution, a copy
    of the complete Apache 2.0 license, any applicable upstream notices, and
    a clear statement of Morphstage modifications/export. The checkout's
-   short `LICENSE.GNM.txt` is currently an attribution/link, not the
-   complete license; the repository NOTICE should not imply that the binary
-   pack has already been vendored. Include the verified source and NPZ
+   short `LICENSE.GNM.txt` is an attribution/link, not the
+   complete license. Supply the unchanged LICENSE from the pinned official
+   checkout (12,823 bytes; Git blob `4a7b3523e1405d867e2fc65e3d58c3346b565236`).
+   It includes the third-party MIT notice for Salvador Medina's tongue meshes.
+   The exporter verifies and copies those exact bytes; on checkout with
+   automatic line-ending conversion, obtain the original Git blob locally.
+   The bake copies that companion license and the project NOTICE. Omission
+   yields only an attribution reminder in the generated pack, not proof of
+   distribution readiness. Include the verified source and NPZ
    digest and the generated file digests in the recovery record. Keep
    Morphstage code's MIT license distinct.
 

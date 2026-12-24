@@ -18,6 +18,11 @@ from pathlib import Path
 
 import numpy as np
 
+if __package__:
+    from .gnm_license import LICENSE_NAME, license_metadata, select_export_license
+else:
+    from gnm_license import LICENSE_NAME, license_metadata, select_export_license
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "gnm"
 STUDIO_DIR = ROOT / "packages" / "studio" / "public" / "gnm"
@@ -485,7 +490,10 @@ def landmark_relief(positions: np.ndarray, normals: np.ndarray, anatomy: dict[st
     return delta.astype(np.float32)
 
 
-def build_pose_correctives(positions: np.ndarray, normals: np.ndarray, anatomy: dict[str, np.ndarray], model) -> dict[str, np.ndarray]:
+def build_pose_correctives(
+    positions: np.ndarray, normals: np.ndarray, anatomy: dict[str, np.ndarray], model,
+    *, raw_neutral: np.ndarray | None = None,
+) -> dict[str, np.ndarray]:
     n = positions.shape[0]
     out = {name: np.zeros((n, 3), dtype=np.float32) for name in POSE_CORRECTIVES}
     left = positions[:, 0] > 0.02
@@ -502,9 +510,11 @@ def build_pose_correctives(positions: np.ndarray, normals: np.ndarray, anatomy: 
     out["raise_arm_r"] = bulge(anatomy["deltoid"] * right, 0.008) + bulge(anatomy["trapezius"] * right, 0.005)
     compress = (anatomy["rectus"] + anatomy["oblique"] + anatomy["fat"] * 0.6).clip(0, 1)
     out["crouch_compress"] = (-compress * 0.012)[:, None] * normals
-    # Expression correctives from real GNM expression bases.
+    # Expression correctives are measured entirely in the GNM model's
+    # neutral identity space. Subtracting the warped runtime basis instead
+    # would add the inverse proportion warp even at unrelated body vertices.
     eidx = _expression_index(model)
-    base = positions
+    base = _eval(model) if raw_neutral is None else raw_neutral
     smile = np.zeros(model.expression_dim, dtype=np.float32)
     smile[eidx["lower_face_region_000"]] = 2.2
     smile[eidx["lower_face_region_001"]] = 1.4
@@ -628,7 +638,11 @@ def write_glb(path: Path, positions, normals, uvs, indices, morphs: dict[str, np
     )
 
 
-def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
+def export(
+    out_dir: Path, weights: Path = DEFAULT_WEIGHTS, *, license_file: Path | None = None,
+) -> None:
+    # Verify an explicitly supplied license before model evaluation or writes.
+    license_bytes = select_export_license(license_file)
     model = _load_gnm(weights)
     out_dir.mkdir(parents=True, exist_ok=True)
     triangles = np.asarray(model.triangles, dtype=np.uint32).reshape(-1)
@@ -641,9 +655,9 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         zero[name] = 0.5
     base_ident, base_expr = morph_identity(model, "weight", 0.0)
     # Basis mesh: unidirectional morphs at 0, torso sliders at the classical mean.
-    basis = _eval(model, identity=np.zeros(model.identity_dim, np.float32), expression=base_expr)
+    raw_neutral = _eval(model, identity=np.zeros(model.identity_dim, np.float32), expression=base_expr)
     joint_map = {str(n): np.asarray(model.template_joint_positions[i], dtype=np.float32) for i, n in enumerate(model.joint_names)}
-    basis = apply_proportion_warp(basis, zero, joint_map)
+    basis = apply_proportion_warp(raw_neutral, zero, joint_map)
     normals = _compute_normals(basis, triangles)
     anatomy = classify_anatomy(model, basis, normals)
 
@@ -678,7 +692,7 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         if mag < 0.05:
             raise SystemExit(f"Morph {name} is too weak; refusing to export a dead control")
 
-    correctives = build_pose_correctives(basis, normals, anatomy, model)
+    correctives = build_pose_correctives(basis, normals, anatomy, model, raw_neutral=raw_neutral)
 
     arrays = {
         "positions": basis.astype(np.float32),
@@ -730,6 +744,8 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         "source": "google/GNM Body v4",
         "sourceWeightsSha256": BODY_V4_SHA256,
         "license": "Apache-2.0",
+        **license_metadata(license_bytes),
+        "derivedBy": "morphstage: exported GNM geometry, morphs, anatomy and rig metadata",
         "vertexCount": int(basis.shape[0]),
         "triangleCount": int(triangles.size // 3),
         "jointCount": int(model.num_joints),
@@ -788,16 +804,9 @@ def export(out_dir: Path, weights: Path = DEFAULT_WEIGHTS) -> None:
         },
     }
     (out_dir / "rig.json").write_text(json.dumps(rig, indent=2) + "\n", encoding="utf-8")
-    (out_dir / "LICENSE.GNM.txt").write_text(
-        "GNM Body mesh data exported from google/GNM.\n"
-        "Copyright Google LLC.\n"
-        "Licensed under the Apache License, Version 2.0.\n"
-        "https://github.com/google/GNM\n"
-        "https://www.apache.org/licenses/LICENSE-2.0\n"
-        "Before redistribution, include the complete upstream LICENSE, "
-        "including its third-party MIT notice.\n",
-        encoding="utf-8",
-    )
+    (out_dir / LICENSE_NAME).write_bytes(license_bytes)
+    if license_file is None:
+        print("Warning: only a GNM attribution reminder is included; not a distribution-ready license.")
     print(f"Wrote GNM assets to {out_dir}")
 
 
@@ -806,11 +815,13 @@ def main() -> None:
     parser.add_argument("--out", default=str(OUT_DIR))
     parser.add_argument("--weights", default=str(DEFAULT_WEIGHTS), type=Path,
                         help="Local official Body 4.0 NPZ; SHA-256 checked, no automatic download")
+    parser.add_argument("--license-file", type=Path, default=None,
+                        help="Exact LICENSE from the pinned official GNM source checkout")
     args = parser.parse_args()
     out = Path(args.out)
-    export(out, args.weights)
+    export(out, args.weights, license_file=args.license_file)
     STUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", "LICENSE.GNM.txt"):
+    for name in ("body.bin", "body.json", "parts.bin", "rig.json", "gnm_body.glb", LICENSE_NAME):
         shutil.copy2(out / name, STUDIO_DIR / name)
     print(f"Copied studio assets to {STUDIO_DIR}")
 

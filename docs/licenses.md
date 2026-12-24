@@ -22,12 +22,19 @@ It does **not** download weights automatically. Use only a trusted compatible
 official GNM installation; the hash identifies weights, not the installed Python
 code. No released body binaries are manufactured when weights are absent.
 
-The generated `LICENSE.GNM.txt` is an attribution reminder, not the complete
-license. Before distributing derivative meshes or runtime files, include the
-complete [upstream LICENSE](https://github.com/google/GNM/blob/main/LICENSE),
-including its MIT notice for the third-party tongue component, and preserve
-applicable upstream notices. The checked-in metadata alone is not a complete
-runtime pack. The Blender and studio loaders reject missing or inconsistent
+Supply the exact [upstream LICENSE](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)
+from the pinned official source checkout using `--license-file /path/to/GNM/LICENSE`.
+The exporter verifies its 12,823-byte Git blob identity
+(`4a7b3523e1405d867e2fc65e3d58c3346b565236`) and copies the unmodified bytes
+to both runtime packs, including the third-party MIT notice for Salvador
+Medina's tongue component. Preserve the original LF bytes, not a line-ending
+converted checkout. No extra license download is performed. The bake command
+copies the companion file and this project's NOTICE beside the exported GLBs.
+If the argument is omitted, the generated file is only an attribution
+reminder; the manifest and bake diagnostic identify it as such, and it
+must not be treated as a distribution-ready license. Preserve all applicable
+notices and separately review the intended use before redistribution.
+The checked-in metadata alone is not a complete runtime pack. The Blender and studio loaders reject missing or inconsistent
 runtime files; re-export verified official weights instead of substituting
 synthetic character assets.
 

@@ -13,6 +13,11 @@ import json
 import shutil
 from pathlib import Path
 
+if __package__:
+    from .gnm_license import LICENSE_NAME, is_official_license, license_metadata, read_bundled_license
+else:
+    from gnm_license import LICENSE_NAME, is_official_license, license_metadata, read_bundled_license
+
 ROOT = Path(__file__).resolve().parents[1]
 GNM_GLB = ROOT / "assets" / "gnm" / "gnm_body.glb"
 
@@ -24,15 +29,24 @@ def _reject_smpl(path: Path) -> None:
 
 
 def bake_gnm(out_dir: Path) -> None:
-    out_dir.mkdir(parents=True, exist_ok=True)
     if not GNM_GLB.exists():
         raise SystemExit(f"Missing GNM export: {GNM_GLB}. Run tools/export_gnm.py first.")
+    # Validate/read the companion file before touching any baked outputs.
+    license_bytes = read_bundled_license(GNM_GLB.parent / LICENSE_NAME)
+    out_dir.mkdir(parents=True, exist_ok=True)
     shutil.copy2(GNM_GLB, out_dir / "gnm_body.glb")
     shutil.copy2(GNM_GLB, out_dir / "human_base.glb")
+    (out_dir / LICENSE_NAME).write_bytes(license_bytes)
+    shutil.copy2(ROOT / "NOTICE", out_dir / "NOTICE")
+    if not is_official_license(license_bytes):
+        print("Warning: baked GNM pack has only an attribution reminder; include the full official LICENSE before redistribution.")
     manifest = {
         "generator": "morphstage bake_assets",
         "license": "Apache-2.0",
         "source": "google/GNM Body v4",
+        **license_metadata(license_bytes),
+        "noticeFile": "NOTICE",
+        "derivedBy": "morphstage: baked exported GNM geometry",
         "morphs": json.loads((ROOT / "schema" / "morphs.json").read_text(encoding="utf-8"))["morphs"],
         "outfits": json.loads((ROOT / "schema" / "morphs.json").read_text(encoding="utf-8"))["outfits"],
     }

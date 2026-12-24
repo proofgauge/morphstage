@@ -311,12 +311,14 @@ class SurfaceHash:
         best = -1
         best_d = radius * radius
         for ring in range(max_ring + 1):
-            for dx in range(-ring, ring + 1):
-                for dy in range(-ring, ring + 1):
-                    for dz in range(-ring, ring + 1):
-                        if ring and max(abs(dx), abs(dy), abs(dz)) != ring:
+            # Cell offsets must not be overwritten by point-to-query deltas
+            # when scanning a populated bucket; the remaining ring is still live.
+            for ox in range(-ring, ring + 1):
+                for oy in range(-ring, ring + 1):
+                    for oz in range(-ring, ring + 1):
+                        if ring and max(abs(ox), abs(oy), abs(oz)) != ring:
                             continue
-                        ids = self.buckets.get((cx + dx, cy + dy, cz + dz))
+                        ids = self.buckets.get((cx + ox, cy + oy, cz + oz))
                         if not ids:
                             continue
                         for index in ids:
@@ -698,6 +700,34 @@ def _inner_samples(inner: np.ndarray, inner_indices: np.ndarray | None) -> np.nd
     return np.concatenate([np.asarray(inner, dtype=np.float32), centers.astype(np.float32)], axis=0)
 
 
+class _SampleBounds:
+    """Exact box-query broad phase with a sorted one-axis index."""
+
+    def __init__(self, samples: np.ndarray):
+        self.samples = samples
+        self.order = None
+        self.coords = None
+        self.axis = 0
+        if samples.shape[0] >= 128 and np.isfinite(samples).all():
+            self.axis = int(np.argmax(np.ptp(samples.astype(np.float64), axis=0)))
+            coords = samples[:, self.axis].astype(np.float64, copy=False)
+            self.order = np.argsort(coords, kind="stable")
+            self.coords = coords[self.order]
+
+    def within(self, low: np.ndarray, high: np.ndarray) -> np.ndarray:
+        # Retain the former exact inequality and ascending input index order.
+        if self.order is None or not np.isfinite(low).all() or not np.isfinite(high).all():
+            return np.flatnonzero(np.all((self.samples >= low) & (self.samples <= high), axis=1))
+        start = int(np.searchsorted(self.coords, float(low[self.axis]), side="left"))
+        stop = int(np.searchsorted(self.coords, float(high[self.axis]), side="right"))
+        if stop - start >= self.samples.shape[0] * 0.8:
+            return np.flatnonzero(np.all((self.samples >= low) & (self.samples <= high), axis=1))
+        candidates = self.order[start:stop]
+        points = self.samples[candidates]
+        keep = np.all((points >= low) & (points <= high), axis=1)
+        return np.sort(candidates[keep])
+
+
 def _covering_contacts(
     samples: np.ndarray,
     outer: np.ndarray,
@@ -713,16 +743,16 @@ def _covering_contacts(
     best_signed = np.zeros(samples.shape[0], dtype=np.float32)
     if samples.shape[0] == 0 or tris.shape[0] == 0:
         return best_t, best_signed, best_d
+    sample_bounds = _SampleBounds(samples)
     cents = (outer[tris[:, 0]] + outer[tris[:, 1]] + outer[tris[:, 2]]) / 3.0
     away = np.stack([_spine_away(cent, spine, surface) for cent in cents])
     for tri_index, (ia, ib, ic) in enumerate(tris):
         a, b, c = outer[int(ia)], outer[int(ib)], outer[int(ic)]
         low = np.minimum(np.minimum(a, b), c) - reach
         high = np.maximum(np.maximum(a, b), c) + reach
-        near = np.all((samples >= low) & (samples <= high), axis=1)
-        if not np.any(near):
+        chosen = sample_bounds.within(low, high)
+        if chosen.size == 0:
             continue
-        chosen = np.flatnonzero(near)
         closest, corner = _closest_points(samples[chosen], a, b, c)
         delta = samples[chosen] - closest
         dist = np.linalg.norm(delta, axis=1)
