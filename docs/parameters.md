@@ -109,6 +109,7 @@ Natural night and low-key scenes use:
 - optional `character.pose`: per-joint `{ flex, yaw, roll }` in degrees, clamped to the anatomical ROM
 - `fps`, `duration`. Animatic preview uses 4, 8, or 12 fps; full playback is 24, 30, or 60. CLI: `--fps 8 --final-fps 24`
 - walk and run plant the stance foot: heel strike, foot roll, toe-off, pelvis bob, lateral weight shift, and counter-rotating arms
+  - Blender and Studio select the stance-side vertices from the undeformed GNM bind positions (+X left), then compute the lowest sole contact and horizontal anchor from the posed positions. A missing stance candidate gives no planting correction. This is a vertex-based planting heuristic, not measured biomechanical validation; the independent synthetic point tests do not require or replace the real GNM body asset.
 - optional `morph_keys[]`, `sequence[]`, `pose_keys[]`, `motion_source` (BVH)
 - optional `audio` WAV/MP3 path and `lip_sync`
 - optional `life`: `blink`, `saccade`, `breath`
