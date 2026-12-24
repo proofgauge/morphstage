@@ -109,7 +109,9 @@ def _range(x):
     return [float(np.min(x)),float(np.max(x))]
 
 
-def diagnose_authored_one_step(asset):
+def diagnose_authored_one_step(asset, *, sample_observer=None):
+    if sample_observer is not None and not callable(sample_observer):
+        raise ValueError('invalid optional in-process sample observer')
     manifest=asset["manifest"]
     if (manifest.get("sourceWeightsSha256")!=SOURCE_WEIGHTS or
             (manifest.get("vertexCount"),manifest.get("triangleCount"),manifest.get("jointCount"))!=(37105,74000,64)):
@@ -209,6 +211,9 @@ def diagnose_authored_one_step(asset):
         sk=linear_blend_skin(rest,asset["joint_bind"],asset["skin_index"][ids],
                     asset["skin_weight"][ids],wp.astype(np.float32),wr.astype(np.float32))
         if not np.isfinite(sk).all():raise RetargetError("nonfinite actual weighted foot")
+        if sample_observer is not None:
+            sample_observer(i,float(times[i]),wp.copy(),wr.copy(),
+                            {s:sk[lm[s]].copy() for s in SIDES})
         for s in SIDES:
             f=tn[s+"_foot"]
             p=sk[lm[s]]
