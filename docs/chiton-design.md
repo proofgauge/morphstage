@@ -61,7 +61,8 @@ materials, accessories and modesty controls.
 5. Maintain the existing `youtube_safe` additional fold layer and
    coverage. Its current equal collision rank means separation from the
    new cloth is not automatic; explicitly verify it instead of removing
-   the layer. Keep belt/sandals and hem trim; check the trim follows the
+   the layer. Keep belt/sandals. The current Greek preset omits its detached
+   hem ring; only reintroduce a new attached trim if it follows the
    new hem rather than floating inside or outside it.
 
 ## Acceptance before integration

@@ -90,3 +90,5 @@ diagnostic a permanent default regression without a separate decision.
 The contact sheet uses the existing two-metre vertical projection aperture
 in every panel. An extreme raised hand may be clipped; the numeric source
 and joint observations use all vertices, independent of the preview crop.
+
+Use distinct new output paths for JSON and PNG. Existing destinations are refused rather than overwritten.
