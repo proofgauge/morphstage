@@ -203,8 +203,8 @@ def test_authentic_gnm_dressed_geometry_diagnostic(capsys):
     with capsys.disabled():
         print(
             "MORPHSTAGE_BUSINESS_HEM "
-            f"left={extents[0][0]:.4f}->{extents[0][1]:.4f} "
-            f"right={extents[1][0]:.4f}->{extents[1][1]:.4f} "
+            f"x_negative={extents[0][0]:.4f}->{extents[0][1]:.4f} "
+            f"x_positive={extents[1][0]:.4f}->{extents[1][1]:.4f} "
             f"source_vertices={counts[0]}->{counts[1]} min_source_gap={min_gap:.6f}"
         )
         print("MORPHSTAGE_DRESSED_MESH_DIAGNOSTIC_PNG " + encoded)
