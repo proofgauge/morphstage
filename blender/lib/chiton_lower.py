@@ -35,7 +35,7 @@ def build_chiton_lower(asset: dict, positions: np.ndarray, hem_y: float, drape: 
     if morphed.shape != bind.shape:
         raise ValueError("Chiton profile needs corresponding bind and morphed vertices")
     ids = [names.index(name) for name in LOWER_JOINTS if name in names]
-    lower_weight = (asset["skin_weight"] * np.isin(asset["skin_index"], ids)).sum(axis=1)
+    lower_weight = (np.asarray(asset["skin_weight"], dtype=np.float64) * np.isin(asset["skin_index"], ids)).sum(axis=1)
     eligible = np.asarray(asset["masks"]["skin"], dtype=bool) & (lower_weight >= SPEC["lower_weight_min"])
     if not np.any(eligible):
         raise ValueError("Chiton profile has no lower-body skin samples")
