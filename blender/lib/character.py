@@ -62,7 +62,7 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     animation["gait"] = character.get("gait")
     animation["pose"] = character.get("pose")
     pose = evaluate_animation(animation, time, motion_root=_repo_root())
-    joints, rots, _local, correctives = solve_pose(asset, pose)
+    joints, rots, _local, correctives = solve_pose(asset, pose, overrides=animation.get("pose"))
     rest = apply_morphs(asset, morphs, correctives)
     body = linear_blend_skin(rest, asset["joint_bind"], asset["skin_index"], asset["skin_weight"], joints, rots)
     normals = recompute_normals(body, asset["indices"])
