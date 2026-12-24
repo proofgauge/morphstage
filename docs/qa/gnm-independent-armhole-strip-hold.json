@@ -1,0 +1,199 @@
+{
+  "parent": "d06bf094c6d2310c1d8cb120f73b42ce083129da",
+  "fixture_parent": "1d9715286ccc6c89738317504c4fd61198ae0312",
+  "controls": [
+    {
+      "phase": "controls",
+      "closed_prism_loop_mm": 400,
+      "offset_min_circumference_mm": 450.2654824574367,
+      "width_bound_mm": [
+        116,
+        116
+      ],
+      "open_strip_rejected": true,
+      "selfcross_rejected": true,
+      "restricted_impossibility_positive": true
+    },
+    {
+      "phase": "seam_controls",
+      "split_area_conserved": true,
+      "two_material_components": true,
+      "closed_geodesic_contour": true,
+      "same_dimension_uniform_strip_positive": true,
+      "far_endpoint_necessary_rejection": true
+    }
+  ],
+  "material_chart": {
+    "phase": "material_chart",
+    "candidate_reach_mm": 106.57636434539548,
+    "top_old_faces": 14674,
+    "split_faces": 14840,
+    "cut_ring_nodes": 83,
+    "proximal_faces": 11226,
+    "distal_faces": 3614,
+    "cut_area_conservation_max_m2": {
+      "rest": 1.5043305143236374e-18,
+      "lower": 2.087089182034596e-18,
+      "raised": 1.8431436932253575e-18
+    },
+    "other_boundary_edges": 229,
+    "closest_other_boundary_graph_distance_mm": 206.57506204758133,
+    "graph_path_length_check_mm": 206.57506204758133,
+    "nearest_existing_boundary_material_vertex": 6203,
+    "closest_path_indices": [
+      7548,
+      5281,
+      5282,
+      5284,
+      5286,
+      5288,
+      5160,
+      5155,
+      5832,
+      5880,
+      5921,
+      7143,
+      7142,
+      7141,
+      7140,
+      7139,
+      7138,
+      6019,
+      6020,
+      6206,
+      6205,
+      6204,
+      6203
+    ],
+    "strict_level_boundary_edge_hits": 0,
+    "contour_summary": {
+      "plane_numeric_hits": 0,
+      "duplicate_segments": 0,
+      "nonmanifold_components": 0,
+      "crossed_material_faces": 109,
+      "closed": 1,
+      "open": 0
+    },
+    "inside_collar_extra_boundary": false,
+    "lower_legacy": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "raised_legacy": {
+      "body": "PASS",
+      "layer": "PASS"
+    },
+    "unchanged_geometry": true
+  },
+  "result": {
+    "phase": "armhole_chart_result",
+    "ours_developed_length_mm": 106.57636434539548,
+    "distal_fixed_loop": {
+      "rest": {
+        "length_mm": 518.161583677384,
+        "nodes": 83
+      },
+      "lower": {
+        "length_mm": 518.1616025236906,
+        "nodes": 83
+      },
+      "raised": {
+        "length_mm": 518.1615182734128,
+        "nodes": 83
+      }
+    },
+    "proximal_attachment_contours": [
+      {
+        "closed": true,
+        "nodes": 109,
+        "material_metrics": {
+          "rest": {
+            "length_mm": 709.3684271475364,
+            "nodes": 109
+          },
+          "lower": {
+            "length_mm": 741.0505382842874,
+            "nodes": 109
+          },
+          "raised": {
+            "length_mm": 771.1722987786487,
+            "nodes": 109
+          }
+        }
+      }
+    ],
+    "prerequisite_single_seam": true,
+    "source_material_only": true,
+    "no_cloth_surface_copied": true,
+    "no_mesh_candidate_generated": true,
+    "uniform_strip_necessary_conditions": {
+      "pattern": {
+        "developed_reach_mm": 106.57636434539548,
+        "distal_hem_perimeter_mm": 518.1615836773841,
+        "bodice_attachment_perimeter_mm": 709.3684271475363,
+        "flat_sector_angle_rad": 1.7940829999650216,
+        "flat_sector_nonoverlap_necessary": true,
+        "rectangular_limit": false,
+        "inner_radius_mm": 288.8169519958031,
+        "outer_radius_mm": 395.39331634119856,
+        "ours_uniform_strip_not_real_pattern": true
+      },
+      "poses": {
+        "lower": {
+          "correspondences": 191,
+          "max_required_chord_mm": 103.47583886762695,
+          "max_uniform_length_shortage_mm": 0,
+          "chord_shortage_count": 0,
+          "worst_chord_parameter": 0.30527183896531906,
+          "any_correspondence_sampled_vertex_reach_lower_bound_mm": 103.16236381141525,
+          "any_correspondence_proven_shortage_mm": 0,
+          "any_correspondence_uniform_reach_impossible": false,
+          "distal_perimeter_mm": 518.1616025236906,
+          "bodice_seam_perimeter_mm": 741.0505382842873,
+          "distal_max_abs_material_segment_change_mm": 0.00006920376714736332,
+          "bodice_max_abs_material_segment_change_mm": 4.958344407533944,
+          "distal_material_segments_outside_numeric_band": 0,
+          "bodice_material_segments_outside_numeric_band": 102,
+          "bodice_seam_perimeter_change_percent": 4.466242071718485,
+          "bodice_segment_ratio_min": 0.7464542665153611,
+          "bodice_segment_ratio_max": 1.4974398957246473,
+          "fixed_boundary_or_reach_model_impossible": true
+        },
+        "raised": {
+          "correspondences": 191,
+          "max_required_chord_mm": 253.4209007779773,
+          "max_uniform_length_shortage_mm": 146.84453643258183,
+          "chord_shortage_count": 142,
+          "worst_chord_parameter": 0.6555291982713171,
+          "any_correspondence_sampled_vertex_reach_lower_bound_mm": 224.49231388091584,
+          "any_correspondence_proven_shortage_mm": 117.91594953552037,
+          "any_correspondence_uniform_reach_impossible": true,
+          "distal_perimeter_mm": 518.1615182734126,
+          "bodice_seam_perimeter_mm": 771.1722987786487,
+          "distal_max_abs_material_segment_change_mm": 0.00004797905935136765,
+          "bodice_max_abs_material_segment_change_mm": 16.578416620134977,
+          "distal_material_segments_outside_numeric_band": 0,
+          "bodice_material_segments_outside_numeric_band": 103,
+          "bodice_seam_perimeter_change_percent": 8.712520781286216,
+          "bodice_segment_ratio_min": 0.4909682592751111,
+          "bodice_segment_ratio_max": 3.8663615314581246,
+          "fixed_boundary_or_reach_model_impossible": true
+        }
+      },
+      "fixed_uniform_strip_impossible": true,
+      "proof_local_and_conditional": true,
+      "not_a_global_cloth_impossibility": true,
+      "no_pattern_geometry_assembled_if_prerequisite_fails": true
+    },
+    "decision": "HOLD_INSUFFICIENT_INDEPENDENT_ARMHOLE_PREREQUISITES"
+  },
+  "actual_numeric_exit": 0,
+  "actual_visual_exit": 0,
+  "visual": {
+    "sha256": "cbe403dd033c9e59fdcb8195c9fb7e0a9c8a2e38303a0a2e02fb00171c1cfecd",
+    "width": 1000,
+    "height": 667
+  },
+  "no_new_cloth_geometry": true,
+  "decision": "HOLD restricted one fixed independent uniform strip prerequisites disproved"
+}
