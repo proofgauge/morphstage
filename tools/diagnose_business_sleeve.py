@@ -369,7 +369,8 @@ def write_contact_sheet(cases, path):
         meshes = _meshes(cases[clip]["evaluated"])
         rows.append(np.concatenate([_project(meshes, yaw) for yaw in (0, 45)], axis=1))
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(_png(np.concatenate(rows, axis=0)))
+    with path.open("xb") as stream:
+        stream.write(_png(np.concatenate(rows, axis=0)))
 
 
 def main():
@@ -380,6 +381,11 @@ def main():
     args = parser.parse_args()
     if not math.isfinite(args.time) or args.time < 0:
         parser.error("time must be finite and nonnegative")
+    outputs = [path for path in (args.json, args.png) if path is not None]
+    if len({path.resolve() for path in outputs}) != len(outputs):
+        parser.error("JSON and PNG outputs must be distinct")
+    if any(path.exists() or path.is_symlink() for path in outputs):
+        parser.error("refusing to overwrite an existing output")
     cases = {clip: evaluate_case(clip, args.time) for clip in CLIPS}
     report = summarize(cases, args.time)
     if args.png:
@@ -387,7 +393,8 @@ def main():
     encoded = json.dumps(report, indent=2, allow_nan=False)
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
-        args.json.write_text(encoded + "\n", encoding="utf-8")
+        with args.json.open("x", encoding="utf-8") as stream:
+            stream.write(encoded + "\n")
     print(encoded)
 
 
