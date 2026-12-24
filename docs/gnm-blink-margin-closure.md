@@ -80,8 +80,11 @@ Athletic, official symmetric decoder sample 138 scale 1.0:
   geometry passes, max step unchanged .182802mm, second difference
   .078251 -> .078265mm. Rounded peak all three resolutions returned
   zero in all six view/side combinations.
-- The multiresolution simultaneous-input version is intended to
-  reverify this result without relying on grid coincidence.
+- The simultaneous three-grid input was then executed: 11 residual
+  samples, same four edges, 52 vertices and exact .07678280667mm maximum
+  local movement. All 18 counts became zero on the first step, complete
+  depth and cached depth sample lists agreed. Rounded geometry remained
+  valid; the guarded dense rerun is separate.
 
 Tall, official sample 104 scale 1.25:
 - Ten original 3072 residuals had upper exterior edges about
@@ -97,6 +100,15 @@ Tall, official sample 104 scale 1.25:
 - The earlier dense check exposed two **pre-margin** phases .5333/.55
   with rounded radial deficit up to 1.0706e-7m, exceeding the existing
   1e-7m tolerance. No threshold relaxation is allowed.
+- With the subsequent numeric rounding guard, the simultaneous-grid
+  patch was rerun: 61/61 strict actual float32 geometry passed. Only the
+  two earlier excess-deficit phases required correction, one contact
+  vertex each, maximum .34745 micrometre outward movement. Max rounded
+  radial deficit 2.57504e-8m, source non-eye exact, all strict/sensitive
+  pair/edge/area/local normal gates passed. Max step .181177mm and
+  second difference .0992375mm both unchanged from the earlier
+  self-contact path. Peak rounded 768/1536/3072 each all six counts
+  zero. The sampled 1536 aperture series is independently checked.
 
 The margin correction is deterministically tapered with a cubic smooth
 weight between .75 and 1 normalized phase on the earlier contact-safe
@@ -131,7 +143,7 @@ without all 61 rounded geometry sample gates, the 768/1536/3072 peak
 counts all zero and a monotone sampled 1536 visible aperture series.
 Each requested phase is checked independently in actual numeric
 geometry; compare rendered mesh coordinates before asserting a rendered
-result. The initial evidence above was measured with read-only local
+result. The initial and guarded evidence above was measured with read-only local
 official packs and exact underlying index/geometry functions,
 instrumented to avoid repeated legacy display/benchmark work. Exact
 final wrapper checkout and dynamic tests are not implied.
