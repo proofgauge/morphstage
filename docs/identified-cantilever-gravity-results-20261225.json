@@ -1,0 +1,319 @@
+{
+  "status": "three pure-bend modes converged; fourth not obtained; full disk HOLD",
+  "reference": "Rudolf-De Raeve-Vasile 2026 FB1 physical data only",
+  "benchmark": "n32/n64 inextensible strip gravity and surface fit; original no tuning",
+  "results": [
+    {
+      "case": "fixed_60mm",
+      "direction": "warp",
+      "B_Nm": 0.00020142,
+      "records": [
+        {
+          "n": 32,
+          "lambda_dimensionless": 3.733796461126005,
+          "span_mm": 60,
+          "newton_iter": 4,
+          "energy_evals": 9,
+          "free_angle_gradient_inf": 4.624772786954168e-15,
+          "energy_J": -0.00005460291603996763,
+          "bending_J": 0.000047978000166766165,
+          "gravity_J": -0.00010258091620673385,
+          "tip_run_mm": 54.08791537560196,
+          "tip_drop_mm": 24.234695523251848,
+          "chord_angle_deg": 24.13529924173942,
+          "tip_tangent_deg": 31.928512549799855,
+          "root_angle_deg": 0,
+          "vertical_support_reaction_N": 0.010445295600000001,
+          "support_moment_Nm": 0.00029151471863820855,
+          "root_gradient_moment_Nm": 0.0002915147186382086,
+          "rotation_fd_moment_relative_error": 1.59010769332625e-11,
+          "free_angle_fd_gradient_abs_error": 2.775237331609226e-11,
+          "surface": {
+            "vertices": 924,
+            "triangles": 1728,
+            "area_m2": 0.0030000000000000005,
+            "mass_kg": 0.00106476,
+            "edge_ratio": [
+              0.9999999999999973,
+              1.0000000000000022
+            ],
+            "face_area_ratio": [
+              0.9999999999999964,
+              1.0000000000000033
+            ],
+            "total_area_ratio": 0.9999999999999996,
+            "clamp_drift_m": 0,
+            "unexpected_halfspace_contact": 0,
+            "self_nonadjacent_overlap": 0,
+            "geometry_pass": true,
+            "surface_fit_bend_J": 0.00004740607775026467,
+            "surface_gravity_J": -0.00010258091620673363
+          },
+          "surface_bend_rel_discrepancy": 0.011920513871223436,
+          "surface_grav_rel_discrepancy": 2.113847706917503e-15
+        },
+        {
+          "n": 64,
+          "lambda_dimensionless": 3.733796461126005,
+          "span_mm": 60,
+          "newton_iter": 4,
+          "energy_evals": 9,
+          "free_angle_gradient_inf": 1.0104981087999398e-14,
+          "energy_J": -0.00005460245034311373,
+          "bending_J": 0.000047976960643721366,
+          "gravity_J": -0.00010257941098683505,
+          "tip_run_mm": 54.08814366630436,
+          "tip_drop_mm": 24.234400514784426,
+          "chord_angle_deg": 24.134948747500484,
+          "tip_tangent_deg": 31.91626165051222,
+          "root_angle_deg": 0,
+          "vertical_support_reaction_N": 0.010445295600000001,
+          "support_moment_Nm": 0.0002915100960958978,
+          "root_gradient_moment_Nm": 0.0002915100960958979,
+          "rotation_fd_moment_relative_error": 1.1936224778345486e-11,
+          "free_angle_fd_gradient_abs_error": 3.230055112268815e-15,
+          "surface": {
+            "vertices": 3510,
+            "triangles": 6784,
+            "area_m2": 0.003000000000000003,
+            "mass_kg": 0.001064760000000001,
+            "edge_ratio": [
+              0.9999999999999961,
+              1.0000000000000062
+            ],
+            "face_area_ratio": [
+              0.9999999999999944,
+              1.0000000000000078
+            ],
+            "total_area_ratio": 0.999999999999999,
+            "clamp_drift_m": 0,
+            "unexpected_halfspace_contact": 0,
+            "self_nonadjacent_overlap": 0,
+            "geometry_pass": true,
+            "surface_fit_bend_J": 0.000047832092185475364,
+            "surface_gravity_J": -0.00010257941098683432
+          },
+          "surface_bend_rel_discrepancy": 0.003019542219895926,
+          "surface_grav_rel_discrepancy": 7.134340696513053e-15
+        }
+      ],
+      "drop_refinement_relative": 0.000012173128328131586,
+      "chord_refinement_deg": 0.0003504942389369603,
+      "FAST_protocol_chord_error_deg": null,
+      "FAST_nominal_reference_inside_half_deg": null,
+      "pure_bend_equilibrium_converges": true
+    },
+    {
+      "case": "fixed_60mm",
+      "direction": "weft",
+      "B_Nm": 0.00028555,
+      "records": [
+        {
+          "n": 32,
+          "lambda_dimensionless": 2.633728885309053,
+          "span_mm": 60,
+          "newton_iter": 3,
+          "energy_evals": 7,
+          "free_angle_gradient_inf": 6.823093132157787e-11,
+          "energy_J": -0.000039782315360266655,
+          "bending_J": 0.0000370697217084554,
+          "gravity_J": -0.00007685203706872206,
+          "tip_run_mm": 56.72513870969313,
+          "tip_drop_mm": 18.264033808549144,
+          "chord_angle_deg": 17.847221606503346,
+          "tip_tangent_deg": 23.701186966310026,
+          "root_angle_deg": 0,
+          "vertical_support_reaction_N": 0.010445295600000001,
+          "support_moment_Nm": 0.0003013194028608491,
+          "root_gradient_moment_Nm": 0.00030131940315384373,
+          "rotation_fd_moment_relative_error": 1.7935679905670183e-11,
+          "free_angle_fd_gradient_abs_error": 2.6148468806885816e-11,
+          "surface": {
+            "vertices": 924,
+            "triangles": 1728,
+            "area_m2": 0.0030000000000000005,
+            "mass_kg": 0.00106476,
+            "edge_ratio": [
+              0.9999999999999978,
+              1.0000000000000036
+            ],
+            "face_area_ratio": [
+              0.9999999999999971,
+              1.0000000000000044
+            ],
+            "total_area_ratio": 0.9999999999999999,
+            "clamp_drift_m": 0,
+            "unexpected_halfspace_contact": 0,
+            "self_nonadjacent_overlap": 0,
+            "geometry_pass": true,
+            "surface_fit_bend_J": 0.00003663193778558725,
+            "surface_gravity_J": -0.00007685203706872197
+          },
+          "surface_bend_rel_discrepancy": 0.01180974398219705,
+          "surface_grav_rel_discrepancy": 1.2344199804053308e-15
+        },
+        {
+          "n": 64,
+          "lambda_dimensionless": 2.633728885309053,
+          "span_mm": 60,
+          "newton_iter": 3,
+          "energy_evals": 7,
+          "free_angle_gradient_inf": 3.4228004111569454e-11,
+          "energy_J": -0.00003978211271069542,
+          "bending_J": 0.00003706921320961223,
+          "gravity_J": -0.00007685132592030762,
+          "tip_run_mm": 56.72521332320584,
+          "tip_drop_mm": 18.263890319726222,
+          "chord_angle_deg": 17.847068301706127,
+          "tip_tangent_deg": 23.69226247365107,
+          "root_angle_deg": 0,
+          "vertical_support_reaction_N": 0.010445295600000001,
+          "support_moment_Nm": 0.0003013167003905884,
+          "root_gradient_moment_Nm": 0.0003013167006840985,
+          "rotation_fd_moment_relative_error": 1.4946623929073825e-11,
+          "free_angle_fd_gradient_abs_error": 7.624503459147114e-12,
+          "surface": {
+            "vertices": 3510,
+            "triangles": 6784,
+            "area_m2": 0.003000000000000003,
+            "mass_kg": 0.001064760000000001,
+            "edge_ratio": [
+              0.9999999999999962,
+              1.0000000000000093
+            ],
+            "face_area_ratio": [
+              0.9999999999999946,
+              1.000000000000011
+            ],
+            "total_area_ratio": 0.9999999999999994,
+            "clamp_drift_m": 0,
+            "unexpected_halfspace_contact": 0,
+            "self_nonadjacent_overlap": 0,
+            "geometry_pass": true,
+            "surface_fit_bend_J": 0.00003695649886236814,
+            "surface_gravity_J": -0.0000768513259203082
+          },
+          "surface_bend_rel_discrepancy": 0.003040645794307415,
+          "surface_grav_rel_discrepancy": 7.582935762426023e-15
+        }
+      ],
+      "drop_refinement_relative": 0.000007856421628106175,
+      "chord_refinement_deg": 0.00015330479721953338,
+      "FAST_protocol_chord_error_deg": null,
+      "FAST_nominal_reference_inside_half_deg": null,
+      "pure_bend_equilibrium_converges": true
+    },
+    {
+      "case": "FAST_formula_inverse",
+      "direction": "warp",
+      "B_Nm": 0.00020142,
+      "records": [
+        {
+          "n": 32,
+          "lambda_dimensionless": 8.000000000000005,
+          "span_mm": 77.35072098947768,
+          "newton_iter": 4,
+          "energy_evals": 9,
+          "free_angle_gradient_inf": 4.433967776273917e-11,
+          "energy_J": -0.00016532056204341685,
+          "bending_J": 0.00011221856846096193,
+          "gravity_J": -0.0002775391305043787,
+          "tip_run_mm": 56.032391996161834,
+          "tip_drop_mm": 49.55416406634372,
+          "chord_angle_deg": 41.48903769444003,
+          "tip_tangent_deg": 53.89384836484679,
+          "root_angle_deg": 0,
+          "vertical_support_reaction_N": 0.013465852426803648,
+          "support_moment_Nm": 0.00041686747836534,
+          "root_gradient_moment_Nm": 0.00041686747847169685,
+          "rotation_fd_moment_relative_error": 1.7000466763082856e-11,
+          "free_angle_fd_gradient_abs_error": 6.698248206093993e-11,
+          "surface": {
+            "vertices": 726,
+            "triangles": 1344,
+            "area_m2": 0.0038675360494738846,
+            "mass_kg": 0.0013726658946792711,
+            "edge_ratio": [
+              0.9999999999999962,
+              1.000000000000003
+            ],
+            "face_area_ratio": [
+              0.9999999999999951,
+              1.0000000000000033
+            ],
+            "total_area_ratio": 0.9999999999999997,
+            "clamp_drift_m": 0,
+            "unexpected_halfspace_contact": 0,
+            "self_nonadjacent_overlap": 0,
+            "geometry_pass": true,
+            "surface_fit_bend_J": 0.00011074716250045568,
+            "surface_gravity_J": -0.0002775391305043789
+          },
+          "surface_bend_rel_discrepancy": 0.01311196516482129,
+          "surface_grav_rel_discrepancy": 5.859725998898734e-16
+        },
+        {
+          "n": 64,
+          "lambda_dimensionless": 8.000000000000005,
+          "span_mm": 77.35072098947768,
+          "newton_iter": 4,
+          "energy_evals": 9,
+          "free_angle_gradient_inf": 2.2284400019723094e-11,
+          "energy_J": -0.00016531768979436405,
+          "bending_J": 0.00011221543394237664,
+          "gravity_J": -0.00027753312373674064,
+          "tip_run_mm": 56.03418037942039,
+          "tip_drop_mm": 49.5534755203513,
+          "chord_angle_deg": 41.487735143105546,
+          "tip_tangent_deg": 53.87220878222511,
+          "root_angle_deg": 0,
+          "vertical_support_reaction_N": 0.013465852426803648,
+          "support_moment_Nm": 0.0004168488389906412,
+          "root_gradient_moment_Nm": 0.0004168488390973997,
+          "rotation_fd_moment_relative_error": 2.8813952670280085e-11,
+          "free_angle_fd_gradient_abs_error": 2.2129503091106173e-11,
+          "surface": {
+            "vertices": 2730,
+            "triangles": 5248,
+            "area_m2": 0.0038675360494738863,
+            "mass_kg": 0.0013726658946792718,
+            "edge_ratio": [
+              0.9999999999999941,
+              1.00000000000001
+            ],
+            "face_area_ratio": [
+              0.9999999999999927,
+              1.0000000000000104
+            ],
+            "total_area_ratio": 0.9999999999999996,
+            "clamp_drift_m": 0,
+            "unexpected_halfspace_contact": 0,
+            "self_nonadjacent_overlap": 0,
+            "geometry_pass": true,
+            "surface_fit_bend_J": 0.00011187179207599904,
+            "surface_gravity_J": -0.0002775331237367448
+          },
+          "surface_bend_rel_discrepancy": 0.0030623404847684613,
+          "surface_grav_rel_discrepancy": 1.5040288913508893e-14
+        }
+      ],
+      "drop_refinement_relative": 0.000013895009082502555,
+      "chord_refinement_deg": 0.001302551334482871,
+      "FAST_protocol_chord_error_deg": 0.012264856894454113,
+      "FAST_nominal_reference_inside_half_deg": true,
+      "pure_bend_equilibrium_converges": true
+    }
+  ],
+  "first_exit": 3,
+  "first_stop": "30 s internal wall check before fourth condition; no fourth result",
+  "optimization_attempts": [
+    {
+      "result": "implementation failed before case output, cached L matrix orientation mismatch corrected"
+    },
+    {
+      "result": "45 s external timeout, exit124, no valid case output; no adoption"
+    }
+  ],
+  "full_disk_equilibrium": false,
+  "wind_ran": false
+}
