@@ -332,6 +332,8 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
         bary=b.barycentric[start:stop]
         gtri=guides[tri]
         curve=np.einsum("ni,nipd->npd",bary,gtri,optimize=True)
+        # Research-only: keep direct barycentric root bits before divergent-guide arithmetic.
+        direct_roots=curve[:,0].copy()
         # Do not blend opposite paths around the head into a shortcut through
         # its interior. In a genuinely diverging root triangle, take the
         # dominant adjacent guide and a shrinking root-space offset instead.
@@ -349,7 +351,7 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
         w=s-i
         row=np.arange(stop-start)[:,None]
         points=curve[row,i]*(1.-w[:,:,None])+curve[row,i+1]*w[:,:,None]
-        points[:,0]=curve[:,0]
+        points[:,0]=direct_roots
         pts[start:stop]=points
     radii=(b.radius[:,None]*(1.-.86*u[None,:]**3)).astype(np.float32)
     if not np.isfinite(pts).all():
