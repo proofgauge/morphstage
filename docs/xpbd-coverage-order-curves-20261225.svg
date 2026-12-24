@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc"><title id="title">Coverage ordering on six exact replayed cloth states</title><desc id="desc">True source ray retention, classification of old spine proxy flags, actual view pixel occlusion and real contact projection by knee region. The old proxy flags do not directly correspond to physical intersections or visible skin exposure; actual source ray coverage also worsens in the new wind candidate.</desc><rect width="1200" height="900" fill="#f7f9fb"/><g font-family="Arial,sans-serif" fill="#263645"><text x="38" y="38" font-size="27" font-weight="bold">Real cloth coverage: proxy vs triangle order</text><text x="38" y="65" font-size="14" fill="#536172">Six identical-state diagnostic checkpoints · fixed source IDs · old proxy unchanged · actual body / cloth intersections all 0</text><text x="38" y="90" font-size="13" fill="#536172">Initial old proxy covered 21,611 body samples; actual target-cloth-first rays confirm 8,388 normal and 5,581 source-radial samples.</text>
+<rect x="28" y="107" width="568" height="355" rx="12" fill="#fff" stroke="#dce3eb"/><text x="46" y="133" font-size="18" font-weight="bold">A. True body-source ray retention (%)</text><text x="46" y="154" font-size="12" fill="#536172">Normal / source-radial rays; fixed baseline-confirmed sets.</text>
+<rect x="376.5" y="182" width="194.5" height="232" fill="#e8f3ee"/>
+<line x1="182" x2="182" y1="182" y2="414" stroke="#dce3eb" /><text x="182" y="431" font-size="11" text-anchor="middle" fill="#536172">90</text>
+<line x1="259.8" x2="259.8" y1="182" y2="414" stroke="#dce3eb" /><text x="259.8" y="431" font-size="11" text-anchor="middle" fill="#536172">92</text>
+<line x1="337.6" x2="337.6" y1="182" y2="414" stroke="#dce3eb" /><text x="337.6" y="431" font-size="11" text-anchor="middle" fill="#536172">94</text>
+<line x1="376.5" x2="376.5" y1="182" y2="414" stroke="#ad4929" stroke-width='1.7' stroke-dasharray='5 3'/><text x="376.5" y="431" font-size="11" text-anchor="middle" fill="#536172">95</text>
+<line x1="415.4" x2="415.4" y1="182" y2="414" stroke="#dce3eb" /><text x="415.4" y="431" font-size="11" text-anchor="middle" fill="#536172">96</text>
+<line x1="493.2" x2="493.2" y1="182" y2="414" stroke="#dce3eb" /><text x="493.2" y="431" font-size="11" text-anchor="middle" fill="#536172">98</text>
+<line x1="571" x2="571" y1="182" y2="414" stroke="#dce3eb" /><text x="571" y="431" font-size="11" text-anchor="middle" fill="#536172">100</text>
+<text x="173" y="203" text-anchor="end" font-size="11">old zero .75</text><line x1="182" x2="558.4785407725319" y1="195" y2="195" stroke="#087f72" stroke-width="5"/><circle cx="558.4785407725319" cy="195" r="4" fill="#087f72"/><line x1="182" x2="571" y1="204" y2="204" stroke="#2868ad" stroke-width="3.5"/><circle cx="571" cy="204" r="3.5" fill="#2868ad"/><text x="545" y="189" text-anchor="end" font-size="10" fill="#087f72">99.68</text>
+<text x="173" y="243" text-anchor="end" font-size="11">old wind .75</text><line x1="182" x2="355.35264663805424" y1="235" y2="235" stroke="#087f72" stroke-width="5"/><circle cx="355.35264663805424" cy="235" r="4" fill="#ad4929"/><line x1="182" x2="540.3316609926537" y1="244" y2="244" stroke="#2868ad" stroke-width="3.5"/><circle cx="540.3316609926537" cy="244" r="3.5" fill="#2868ad"/><text x="348.35264663805424" y="229" text-anchor="end" font-size="10" fill="#ad4929">94.46</text>
+<text x="173" y="283" text-anchor="end" font-size="11">old wind 1.0</text><line x1="182" x2="505.1463996185027" y1="275" y2="275" stroke="#087f72" stroke-width="5"/><circle cx="505.1463996185027" cy="275" r="4" fill="#087f72"/><line x1="182" x2="556.3628382010389" y1="284" y2="284" stroke="#2868ad" stroke-width="3.5"/><circle cx="556.3628382010389" cy="284" r="3.5" fill="#2868ad"/><text x="498.1463996185027" y="269" text-anchor="end" font-size="10" fill="#087f72">98.31</text>
+<text x="173" y="323" text-anchor="end" font-size="11">metric zero .75</text><line x1="182" x2="544.1020505484026" y1="315" y2="315" stroke="#087f72" stroke-width="5"/><circle cx="544.1020505484026" cy="315" r="4" fill="#087f72"/><line x1="182" x2="571" y1="324" y2="324" stroke="#2868ad" stroke-width="3.5"/><circle cx="571" cy="324" r="3.5" fill="#2868ad"/><text x="537.1020505484026" y="309" text-anchor="end" font-size="10" fill="#087f72">99.31</text>
+<text x="173" y="363" text-anchor="end" font-size="11">metric wind .75</text><line x1="182" x2="264.9198855507869" y1="355" y2="355" stroke="#087f72" stroke-width="5"/><circle cx="264.9198855507869" cy="355" r="4" fill="#ad4929"/><line x1="182" x2="553.5748073821895" y1="364" y2="364" stroke="#2868ad" stroke-width="3.5"/><circle cx="553.5748073821895" cy="364" r="3.5" fill="#2868ad"/><text x="257.9198855507869" y="349" text-anchor="end" font-size="10" fill="#ad4929">92.13</text>
+<text x="173" y="403" text-anchor="end" font-size="11">metric wind 1.0</text><line x1="182" x2="423.52503576537873" y1="395" y2="395" stroke="#087f72" stroke-width="5"/><circle cx="423.52503576537873" cy="395" r="4" fill="#087f72"/><line x1="182" x2="568.2119691811506" y1="404" y2="404" stroke="#2868ad" stroke-width="3.5"/><circle cx="568.2119691811506" cy="404" r="3.5" fill="#2868ad"/><text x="416.52503576537873" y="389" text-anchor="end" font-size="10" fill="#087f72">96.21</text>
+<text x="46" y="452" font-size="11" fill="#536172">Green = skin-normal; blue = radial. 95% is the reference bar, not a gate change.</text>
+<rect x="608" y="107" width="564" height="355" rx="12" fill="#fff" stroke="#dce3eb"/><text x="626" y="133" font-size="18" font-weight="bold">B. What the old flags actually point to</text><text x="626" y="154" font-size="12" fill="#536172">Normal-ray target, blocker, or no hit within existing reach.</text>
+<text x="746" y="199" font-size="11" text-anchor="end">old zero .75</text>
+<text x="760" y="199" font-size="11" font-weight="bold">0</text>
+<text x="746" y="236.6" font-size="11" text-anchor="end">old wind .75</text>
+<rect x="754" y="224.6" width="61.01030303030302" height="16" fill="#d16b3d"/>
+<rect x="815.010303030303" y="224.6" width="17.789696969696934" height="16" fill="#1c9980"/>
+<rect x="832.8" y="224.6" width="3.82060606060611" height="16" fill="#8d9ba5"/>
+<rect x="836.6206060606061" y="224.6" width="37.25090909090909" height="16" fill="#3776bf"/>
+<text x="879.8715151515152" y="236.6" font-size="11" font-weight="bold">1004</text>
+<text x="746" y="274.2" font-size="11" text-anchor="end">old wind 1.0</text>
+<rect x="754" y="262.2" width="25.43090909090904" height="16" fill="#d16b3d"/>
+<rect x="779.430909090909" y="262.2" width="37.25090909090909" height="16" fill="#1c9980"/>
+<rect x="816.6818181818181" y="262.2" width="1.3133333333333894" height="16" fill="#8d9ba5"/>
+<rect x="817.9951515151515" y="262.2" width="14.207878787878826" height="16" fill="#3776bf"/>
+<text x="838.2030303030303" y="274.2" font-size="11" font-weight="bold">655</text>
+<text x="746" y="311.8" font-size="11" text-anchor="end">metric zero .75</text>
+<rect x="754" y="299.8" width="1.3133333333333894" height="16" fill="#d16b3d"/>
+<rect x="755.3133333333334" y="299.8" width="2.2684848484848317" height="16" fill="#3776bf"/>
+<text x="763.5818181818182" y="311.8" font-size="11" font-weight="bold">30</text>
+<text x="746" y="349.4" font-size="11" text-anchor="end">metric wind .75</text>
+<rect x="754" y="337.4" width="161.30121212121207" height="16" fill="#d16b3d"/>
+<rect x="915.3012121212121" y="337.4" width="82.74000000000001" height="16" fill="#1c9980"/>
+<rect x="998.0412121212121" y="337.4" width="7.044242424242384" height="16" fill="#8d9ba5"/>
+<rect x="1005.0854545454546" y="337.4" width="113.42424242424238" height="16" fill="#3776bf"/>
+<text x="1123" y="349.4" font-size="11" font-weight="bold">3053</text>
+<text x="746" y="387" font-size="11" text-anchor="end">metric wind 1.0</text>
+<rect x="754" y="375" width="139.69090909090914" height="16" fill="#d16b3d"/>
+<rect x="893.6909090909091" y="375" width="78.0836363636364" height="16" fill="#1c9980"/>
+<rect x="971.7745454545454" y="375" width="2.5072727272727207" height="16" fill="#8d9ba5"/>
+<rect x="974.2818181818182" y="375" width="109.60363636363638" height="16" fill="#3776bf"/>
+<text x="1089.8854545454546" y="387" font-size="11" font-weight="bold">2763</text>
+<rect x="626" y="426" width="11" height="11" fill="#d16b3d"/><text x="642" y="436" font-size="11">no hit</text>
+<rect x="758" y="426" width="11" height="11" fill="#1c9980"/><text x="774" y="436" font-size="11">cloth first</text>
+<rect x="890" y="426" width="11" height="11" fill="#8d9ba5"/><text x="906" y="436" font-size="11">body blocked</text>
+<rect x="1022" y="426" width="11" height="11" fill="#3776bf"/><text x="1038" y="436" font-size="11">other garment</text>
+<text x="626" y="453" font-size="11" fill="#536172">A proxy flag is not necessarily visible skin or a geometric intersection.</text>
+<rect x="28" y="476" width="568" height="345" rx="12" fill="#fff" stroke="#dce3eb"/><text x="46" y="502" font-size="18" font-weight="bold">C. Actual visible-body pixel losses</text><text x="46" y="523" font-size="12" fill="#536172">Five fixed orthographic depth views; sums count view-pixels.</text>
+<text x="173" y="568" font-size="11" text-anchor="end">old zero .75</text><rect x="182" y="556" width="1" height="16" rx="3" fill="#ce5c68"/><text x="189" y="568" font-size="11" font-weight="bold">0</text>
+<text x="173" y="608.6" font-size="11" text-anchor="end">old wind .75</text><rect x="182" y="596.6" width="336.9473684210527" height="16" rx="3" fill="#ce5c68"/><text x="525.9473684210527" y="608.6" font-size="11" font-weight="bold">33</text>
+<text x="173" y="649.2" font-size="11" text-anchor="end">old wind 1.0</text><rect x="182" y="637.2" width="132.73684210526312" height="16" rx="3" fill="#ce5c68"/><text x="321.7368421052631" y="649.2" font-size="11" font-weight="bold">13</text>
+<text x="173" y="689.8" font-size="11" text-anchor="end">metric zero .75</text><rect x="182" y="677.8" width="1" height="16" rx="3" fill="#ce5c68"/><text x="189" y="689.8" font-size="11" font-weight="bold">0</text>
+<text x="173" y="730.4" font-size="11" text-anchor="end">metric wind .75</text><rect x="182" y="718.4" width="326.7368421052632" height="16" rx="3" fill="#ce5c68"/><text x="515.7368421052631" y="730.4" font-size="11" font-weight="bold">32</text>
+<text x="173" y="771" font-size="11" text-anchor="end">metric wind 1.0</text><rect x="182" y="759" width="173.57894736842104" height="16" rx="3" fill="#ce5c68"/><text x="362.57894736842104" y="771" font-size="11" font-weight="bold">17</text>
+<text x="46" y="812" font-size="11" fill="#536172">5,714 baseline-covered view-pixels; zero-control old/new both lose 0.</text>
+<rect x="608" y="476" width="564" height="345" rx="12" fill="#fff" stroke="#dce3eb"/><text x="626" y="502" font-size="18" font-weight="bold">D. Actual skin-contact projections</text><text x="626" y="523" font-size="12" fill="#536172">Count of active body BVH projections (cumulative).</text>
+<text x="746" y="568" font-size="11" text-anchor="end">old zero .75</text>
+<text x="761" y="568" font-size="11" font-weight="bold">0</text>
+<text x="746" y="606" font-size="11" text-anchor="end">old wind .75</text>
+<rect x="754" y="594" width="77.81399999999996" height="16" fill="#3776bf"/>
+<rect x="831.814" y="594" width="9.169999999999959" height="16" fill="#1c9980"/>
+<text x="847.984" y="606" font-size="11" font-weight="bold">664</text>
+<text x="746" y="644" font-size="11" text-anchor="end">old wind 1.0</text>
+<rect x="754" y="632" width="90.65200000000004" height="16" fill="#3776bf"/>
+<rect x="844.652" y="632" width="34.846000000000004" height="16" fill="#1c9980"/>
+<text x="886.498" y="644" font-size="11" font-weight="bold">958</text>
+<text x="746" y="682" font-size="11" text-anchor="end">metric zero .75</text>
+<text x="761" y="682" font-size="11" font-weight="bold">0</text>
+<text x="746" y="720" font-size="11" text-anchor="end">metric wind .75</text>
+<rect x="754" y="708" width="168.07299999999998" height="16" fill="#3776bf"/>
+<rect x="922.073" y="708" width="42.44399999999996" height="16" fill="#1c9980"/>
+<text x="971.517" y="720" font-size="11" font-weight="bold">1607</text>
+<text x="746" y="758" font-size="11" text-anchor="end">metric wind 1.0</text>
+<rect x="754" y="746" width="298.15599999999995" height="16" fill="#3776bf"/>
+<rect x="1052.156" y="746" width="61.831999999999994" height="16" fill="#1c9980"/>
+<text x="1119" y="758" font-size="11" font-weight="bold">2748</text>
+<rect x="626" y="795" width="11" height="11" fill="#3776bf"/><text x="642" y="804" font-size="11">right knee/shin</text><rect x="778" y="795" width="11" height="11" fill="#1c9980"/><text x="794" y="804" font-size="11">left knee/shin</text>
+<text x="38" y="852" font-size="15" font-weight="bold" fill="#9c345c">NO-GO: metric candidate loses confirmed normal-ray coverage at .75 s; old proxy over/under-flags and cannot alone certify physical cover.</text><text x="38" y="878" font-size="12" fill="#536172">Do not weaken legacy garment-pair gates; actual source-ray, view-depth and fixed material/contact acceptance must be satisfied together.</text></g></svg>
