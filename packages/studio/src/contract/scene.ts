@@ -19,6 +19,7 @@ import { DEFAULT_LIFE, type LifeState } from '../motion/life';
 import type { GuideId } from '../scene/CompositionGuide';
 import type { WardrobeState } from '../wardrobe/build';
 import type { WeatherState, WindState } from '../weather/fx';
+import { resolveHairControls, validateHairRender, type HairDetail } from './hairControls';
 
 export interface CameraKey {
   t: number;
@@ -53,6 +54,9 @@ export interface SceneDocument {
     hair?: string;
     hair_color?: string;
     hair_density?: number;
+    hair_present?: boolean;
+    hair_detail?: HairDetail;
+    hair_length_m?: number;
     beard?: string;
     beard_color?: string;
     beard_density?: number;
@@ -206,6 +210,25 @@ export function parseScene(raw: unknown): SceneDocument {
   const preset = isLighting(lighting.preset) ? lighting.preset : DEFAULT_SCENE.lighting.preset;
   const clip = isClip(animation.clip) ? animation.clip : DEFAULT_SCENE.animation.clip;
   const look = canonicalLook(data.look ?? character.look ?? render.look);
+  const groomRender={engine:render.engine==='eevee'?'eevee':'cycles',format:render.format??'mp4'};
+  validateHairRender(resolveHairControls(character),groomRender);
+  const parsedCast=data.characters?.map(member=>{
+    // New optional hair controls inherit the primary actor just as offline.
+    // Explicit legacy mode removes an inherited native-only length.
+    const merged={...DEFAULT_SCENE.character,...member,
+      hair:member.hair??character.hair,
+      hair_color:member.hair_color??character.hair_color,
+      hair_density:member.hair_density??character.hair_density,
+      hair_present:member.hair_present??character.hair_present,
+      hair_detail:member.hair_detail??character.hair_detail,
+      hair_length_m:member.hair_detail==='legacy'&&member.hair_length_m===undefined?undefined:member.hair_length_m??character.hair_length_m,
+      morphs:normalizeMorphs(member.morphs)};
+    // Do not hide malformed explicit values by using nullish inheritance.
+    for(const key of ['hair_density','hair_present','hair_detail','hair_length_m'] as const)
+      if(Object.prototype.hasOwnProperty.call(member,key)&&member[key]===null) throw new Error(key+' cannot be null');
+    validateHairRender(resolveHairControls(merged),groomRender);
+    return merged;
+  });
   return {
     schema: 'morphstage.scene.v1',
     name: typeof data.name === 'string' ? data.name : undefined,
@@ -220,6 +243,9 @@ export function parseScene(raw: unknown): SceneDocument {
       hair: character.hair ?? 'short_textured',
       hair_color: character.hair_color ?? '#1b1410',
       hair_density: character.hair_density ?? 1,
+      hair_present: character.hair_present,
+      hair_detail: character.hair_detail,
+      hair_length_m: character.hair_length_m,
       beard: character.beard ?? 'none',
       beard_color: character.beard_color ?? character.hair_color ?? '#1b1410',
       beard_density: character.beard_density ?? 0.7,
@@ -274,11 +300,7 @@ export function parseScene(raw: unknown): SceneDocument {
       light_wrap: data.stage?.light_wrap ?? 0.35,
     },
     composition: data.composition ?? { guide: 'none', visible: false },
-    characters: data.characters?.map((member) => ({
-      ...DEFAULT_SCENE.character,
-      ...member,
-      morphs: normalizeMorphs(member.morphs),
-    })),
+    characters: parsedCast,
   };
 }
 

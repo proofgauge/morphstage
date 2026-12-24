@@ -86,6 +86,21 @@
         "hair_density": {
           "$ref": "#/$defs/unitInterval"
         },
+        "hair_present": {
+          "type": "boolean",
+          "description": "Explicit scalp hair on/off; existing density floor is retained when on."
+        },
+        "hair_detail": {
+          "type": "string",
+          "enum": ["legacy", "native_strands"],
+          "description": "Native strands are an experimental offline Cycles detail mode."
+        },
+        "hair_length_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.30,
+          "description": "Optional native-strands nominal scalp length in metres."
+        },
         "beard": {
           "type": "string",
           "enum": [
@@ -940,6 +955,21 @@
         },
         "hair_density": {
           "$ref": "#/$defs/unitInterval"
+        },
+        "hair_present": {
+          "type": "boolean",
+          "description": "Explicit scalp hair on/off; existing density floor is retained when on."
+        },
+        "hair_detail": {
+          "type": "string",
+          "enum": ["legacy", "native_strands"],
+          "description": "Native strands are an experimental offline Cycles detail mode."
+        },
+        "hair_length_m": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 0.30,
+          "description": "Optional native-strands nominal scalp length in metres."
         },
         "beard": {
           "type": "string",

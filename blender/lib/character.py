@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 
 from .gnm_io import apply_morphs, load_gnm_asset
+from .groom_controls import resolve_hair_controls, validate_hair_render
 from .lbs import linear_blend_skin, recompute_normals, skin_normals
 from .motion import evaluate_animation, solve_pose
 from .orient import apply_orient_and_plant, orient_points
@@ -44,6 +45,8 @@ def cast_members(scene: dict) -> list[dict]:
         for index, item in enumerate(extras):
             merged = dict(base)
             merged.update(item)
+            if item.get("hair_detail") == "legacy" and "hair_length_m" not in item:
+                merged.pop("hair_length_m", None)
             merged["morphs"] = {**(base.get("morphs") or {}), **(item.get("morphs") or {})}
             merged.setdefault("id", item.get("id") or f"cast_{index}")
             members.append(merged)
@@ -56,6 +59,8 @@ def cast_members(scene: dict) -> list[dict]:
 def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = None) -> dict:
     asset = get_asset()
     character = character or scene["character"]
+    hair_controls = resolve_hair_controls(character)
+    validate_hair_render(hair_controls, scene.get("render") or {})
     morphs = character["morphs"]
     animation = dict(scene.get("animation") or {})
     animation["posture"] = character.get("posture")
@@ -107,8 +112,14 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
     layers = couple_shell_wind(layers)
 
     hair_style = character.get("hair", "short_textured")
-    hair_density = float(character.get("hair_density", 1.0))
-    hv, hi, hs = build_hair(rest, asset["normals"], asset["masks"]["head"], hair_style, hair_density)
+    if hair_controls["present"] and hair_controls["detail"] == "legacy":
+        hv, hi, hs = build_hair(rest, asset["normals"], asset["masks"]["head"], hair_style, hair_controls["density"])
+    else:
+        # Native hair is generated from the *final* posed body in GnmScene.
+        # Do not keep legacy-card hair, or let a preview mesh move the actor.
+        hv = np.empty((0,3), dtype=np.float32)
+        hi = np.empty(0, dtype=np.uint32)
+        hs = np.empty(0, dtype=np.int32)
     beard_style = character.get("beard", "none")
     beard_density = float(character.get("beard_density", 0.7))
     bv, bi, bs = build_beard(rest, asset["normals"], asset["masks"], beard_style, beard_density)
@@ -168,6 +179,9 @@ def evaluate_character(scene: dict, time: float = 0.0, character: dict | None = 
         "layers": layers,
         "hair": hair,
         "hair_indices": hi,
+        "hair_controls": hair_controls,
+        "hair_style": hair_style,
+        "hair_authored_color": character.get("hair_color", "#1b1410"),
         "beard": beard,
         "beard_indices": bi,
         "id": key,
