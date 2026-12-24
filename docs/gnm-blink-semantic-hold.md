@@ -21,7 +21,7 @@ The official body eye_sockets subset has 608 vertices and 1132 skin
 triangles with **two closed 40-vertex boundary rings**, one on each eye
 (each ring's two paths have 20/22 vertices, shared canthi). Full skin
 is closed; the subregion's actual boundary, not a guessed full-skin
-hole, permits lid-margin measurements. Canthus pairs in the fixed
+hole, permits a reproducible inner socket-boundary gap proxy, not a direct measurement of exposed eyelid contact. Canthus pairs in the fixed
 topology are 19899/20390 and 26555/27041. Athletic idle center aperture
 along the source margin was ~8.04/8.10mm before head recovery and
 ~8.07/8.13mm afterward. These are model geometry measurements, neither
@@ -39,7 +39,7 @@ It uses fixed seed 63019, 96 genuine WINK_LEFT and WINK_RIGHT expression
 samples; extracts each corresponding 100-component eye region only,
 tests independently paired and symmetrized samples and a median, and
 rejects parameters outside official typical ±3. The 12 nearest
-actual lid-margin closure candidates are evaluated using exact source
+source socket-boundary closure candidates are evaluated using exact source
 skin mesh and the fixed 15° camera depth aperture, excluding the
 corneal shader only for diagnostics. This is a semantic prior, not
 evidence that a voluntary wink is a spontaneous blink.
@@ -89,6 +89,16 @@ universal fixed human values. Adult palpebral aperture measurements
 also differ across populations and gaze: PMIDs 18349663, 17041316,
 36869978. Preserve individual source identity rather than enforcing one
 eye slit size.
+
+A subsequent actual ray/triangle check explains why the ring is only a proxy:
+all 40 points per eye in the source socket ring are already inside the actual
+posed cornea shell by about .88–1.86mm when open. Semantic prior 104
+in mid-close (.5) deepens radial overlap by up to .926mm; 11/14 ring points
+move at least .2mm further within the respective shells. The absolute gap
+is not exposed eyelid contact because the official inner socket is intentionally
+embedded. It remains a relative warning, not a claim of clinical penetration.
+Do not use zero iris pixels or this inner ring alone as proof of physically
+correct lid wrapping. Measure the visible outer skin/cornea contour separately.
 
 Before adoption, verify actual upper/lower lid paths at fixed canthi,
 skin/globe separation with the authentic cornea (no moving globe or
