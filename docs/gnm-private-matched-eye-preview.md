@@ -110,3 +110,33 @@ Gate:
 
 The helper source is syntax checked; raw private output writing and
 archival readback must occur on the authorized local computer.
+
+## Actual read-only helper verification
+
+The exact original helper and all four diagnostic dependency sources
+were read back from `5a2c98288ba0359cadfb2b3b7155274ff4437475`
+and executed in memory against the existing official source and actual
+calibrated fixture, using `--check-only`. Exit status 0,
+`PRIVATE_MATCHED_EYE_EXPORT status=passed`. No filesystem output was
+created. The later Git-discovery/output-readback changes preserve the
+collection/geometry code and were separately syntax- and path-guard
+checked as recorded above.
+
+Actual evidence:
+- 61 sampled dense margin gate True; legacy-to-matched nonocular
+  exact zero; closed-to-matched nonmovable and ocular exact zero;
+  delta outside movable skin exact zero.
+- Actual source ocular 1542 vertices, movable skin 3652.
+- Matched open and actual rounded matched closed: strict pair 0,
+  determinant sensitivity pair 0, shape violations all 0, radial
+  violations 0 and maximum radial deficit 0m.
+- Closed edge ratios .2994473136–1.8502539615, face area ratios
+  .1899437526–1.6676213834. These are within the earlier unchanged gates.
+- Independent complete depth procedure on actual exported rounded
+  closure: zero samples at each of three resolutions and all six
+  view/side combinations (18/18).
+- Only the summary above, not raw coordinates, was emitted.
+
+The private NPZ actual creation/readback result must be verified by
+the authorized writable local renderer process; this diagnostic
+check-only run is not a claim it has already written a file.
