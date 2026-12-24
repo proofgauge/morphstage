@@ -163,7 +163,7 @@ export function Humanoid(props: HumanoidProps) {
     pose = applyRom(pose, asset.rig.rom);
     const extras = correctiveWeights(pose);
     const rest = applyMorphs(asset, props.morphs, extras);
-    const local = poseToLocal(pose, asset.manifest.jointNames);
+    const local = poseToLocal(pose, asset.manifest.jointNames, asset.jointBind, asset.boneOrient);
     const fk = forwardKinematics(asset.jointBind, asset.jointParent, local, pose.root);
     const hips = Math.max(0, asset.manifest.jointNames.indexOf('hips'));
     const pivot: [number, number, number] = [fk.joints[hips * 3], fk.joints[hips * 3 + 1], fk.joints[hips * 3 + 2]];

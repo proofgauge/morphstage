@@ -133,6 +133,13 @@ Natural night and low-key scenes use:
 - `clip`: `idle`, `stand`, `turntable`, `walk_cycle`, `walk`, `run`, `crouch`, `kneel`, `sit`, `talk`, `reach`, `turn`, `walk_cane`, `limp`, `sleep_supine`, `sleep_side`, `sleep_curl`, `wake_up`, `pray`, `pray_gassho`, `pray_gassho_sit`, `pray_orans`, `pray_prostrate`, `none`
 - aliases: `sleep` / `lie_down`, `get_up`, `gassho`, `orans`, `prostrate`
 - optional `character.pose`: per-joint `{ flex, yaw, roll }` in degrees, clamped to the anatomical ROM
+  - Experimental elbow-only bone-frame correction: positive elbow flex
+    rotates around the official GNM elbow +Y axis, transformed into the
+    runtime's world-aligned local frame. The template is already bent
+    about 17.2 degrees, so the flex increment is capped at total 150
+    degrees. Other joint mappings and the existing elbow yaw/roll
+    meanings are unchanged. This branch requires new garment and body
+    contact validation before acceptance.
 - `fps`, `duration`. Animatic preview uses 4, 8, or 12 fps; full playback is 24, 30, or 60. CLI: `--fps 8 --final-fps 24`
   Studio playback advances from elapsed wall-clock time and samples the selected FPS;
   changing the display refresh rate or preview FPS does not change playback speed.

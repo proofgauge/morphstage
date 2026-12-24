@@ -28,6 +28,7 @@ export interface GnmAsset {
   skinWeight: Float32Array;
   jointBind: Float32Array;
   jointParent: Int16Array;
+  boneOrient?: Float32Array;
   morphs: Record<string, Float32Array>;
   correctives: Record<string, Float32Array>;
   anatomy: Record<string, Float32Array>;
@@ -139,6 +140,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
   const skinWeight = f32(body, manifest.chunks.skinWeight, [v, 4]);
   const jointBind = f32(body, manifest.chunks.jointBind, [j, 3]);
   const jointParent = i16(body, manifest.chunks.jointParent, [j]);
+  const boneOrient = f32(body, manifest.chunks.boneOrient, [j, 3, 3]);
   if (
     indices.some((index) => index >= v) || skinIndex.some((index) => index >= j)
     || jointParent.some((parent, index) => index === 0 ? parent !== -1 : parent < 0 || parent >= index)
@@ -192,6 +194,7 @@ async function loadGnmAssetUncached(): Promise<GnmAsset> {
     skinWeight,
     jointBind,
     jointParent,
+    boneOrient,
     morphs,
     correctives,
     anatomy,

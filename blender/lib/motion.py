@@ -834,13 +834,53 @@ def sample_sequence(sequence: list[dict], time: float, gait: dict | None = None)
     return current
 
 
-def pose_to_local_eulers(pose: BodyPose, joint_names: list[str]) -> np.ndarray:
+def elbow_hinge_euler(bind, orientations, names, name, flex, legacy_roll):
+    """Official bone-frame +Y is the measured left/right elbow bending plane.
+
+    Body poses are world-aligned Euler rotations; convert the bone axis to
+    world-aligned space with the published B basis and only then compose it.
+    Flex is relative to the already slightly-flexed neutral mesh. A total
+    flexion of 150 degrees remains the upper bound, not neutral plus 150.
+    """
+    from .lbs import axis_angle_matrix, euler_xyz_matrix
+
+    side = name.split("_")[0]
+    arm, elbow, hand = (names.index(f"{side}_{part}") for part in ("arm", "elbow", "hand"))
+    u = np.asarray(bind[elbow] - bind[arm], dtype=np.float64)
+    v = np.asarray(bind[hand] - bind[elbow], dtype=np.float64)
+    axis = np.asarray(orientations[elbow, :, 1], dtype=np.float64)
+    lengths = [np.linalg.norm(x) for x in (u, v, axis)]
+    if min(lengths) < 1e-8 or not np.isfinite(lengths).all():
+        raise ValueError("Invalid elbow bone frame")
+    u, v, axis = (u / lengths[0], v / lengths[1], axis / lengths[2])
+    normal = np.cross(u, v)
+    if np.linalg.norm(normal) < 1e-8 or float(normal @ axis / np.linalg.norm(normal)) < .99:
+        raise ValueError("Official elbow bending axis does not match the bind geometry")
+    neutral = math.acos(float(np.clip(u @ v, -1., 1.)))
+    angle = min(max(0., _deg(flex)), max(0., _deg(150.) - neutral))
+    rot = euler_xyz_matrix(0., 0., legacy_roll) @ axis_angle_matrix(*(axis * angle))
+    ry = math.asin(float(np.clip(-rot[2, 0], -1., 1.)))
+    if abs(math.cos(ry)) > 1e-6:
+        return math.atan2(float(rot[2, 1]), float(rot[2, 2])), ry, math.atan2(float(rot[1, 0]), float(rot[0, 0]))
+    return math.atan2(float(-rot[1, 2]), float(rot[1, 1])), ry, 0.
+
+
+def pose_to_local_eulers(
+    pose: BodyPose, joint_names: list[str], joint_bind: np.ndarray | None = None,
+    bone_orient: np.ndarray | None = None,
+) -> np.ndarray:
     local = np.zeros((len(joint_names), 3), dtype=np.float32)
     index = {name: i for i, name in enumerate(joint_names)}
     for name, joint in pose.joints.items():
         if name not in index:
             continue
         sx, sy, sz = SIGN.get(name, (1.0, 1.0, 1.0))
+        if (name in ("left_elbow", "right_elbow") and joint.flex > 0
+                and joint_bind is not None and bone_orient is not None):
+            local[index[name]] = elbow_hinge_euler(
+                joint_bind, bone_orient, joint_names, name, joint.flex, _deg(joint.roll) * sz,
+            )
+            continue
         local[index[name]] = (
             _deg(joint.flex) * sx,
             _deg(joint.yaw) * sy,
@@ -915,7 +955,7 @@ def solve_pose(asset: dict, pose: BodyPose) -> tuple[np.ndarray, np.ndarray, np.
     pose = apply_scapulohumeral(pose, rig["scapulohumeral"]["onset_deg"], rig["scapulohumeral"]["ratio"])
     pose = apply_rom(pose, rig["rom"])
     names = asset["manifest"]["jointNames"]
-    local = pose_to_local_eulers(pose, names)
+    local = pose_to_local_eulers(pose, names, asset["joint_bind"], asset.get("bone_orient"))
     from .lbs import forward_kinematics
 
     joints, rots = forward_kinematics(asset["joint_bind"], asset["joint_parent"], local, pose.root)

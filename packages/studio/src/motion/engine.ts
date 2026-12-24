@@ -627,13 +627,55 @@ export function applyAnatomy(pose: BodyPose): BodyPose {
   return pose;
 }
 
-export function poseToLocal(pose: BodyPose, jointNames: string[]): Float32Array {
+/** Official elbow bone frame +Y, converted to world-aligned Rz*Ry*Rx. */
+export function elbowHingeEuler(
+  bind: Float32Array, orientations: Float32Array, names: string[], name: string,
+  flex: number, legacyRoll: number,
+): [number, number, number] {
+  const side = name.split('_')[0];
+  const [arm, elbow, hand] = ['arm', 'elbow', 'hand'].map(part => names.indexOf(side + '_' + part));
+  const sub = (end: number, start: number) => [0, 1, 2].map(k => bind[end * 3 + k] - bind[start * 3 + k]);
+  const u = sub(elbow, arm), v = sub(hand, elbow);
+  const axis = [1, 4, 7].map(k => orientations[elbow * 9 + k]);
+  const unit = (a: number[]) => {
+    const d = Math.hypot(...a);
+    if (!Number.isFinite(d) || d < 1e-8) throw Error('Invalid elbow bone frame');
+    return a.map(x => x / d);
+  };
+  const U = unit(u), V = unit(v), A = unit(axis);
+  const dot = (a: number[], b: number[]) => a.reduce((s, x, i) => s + x * b[i], 0);
+  const normal = unit([U[1]*V[2]-U[2]*V[1], U[2]*V[0]-U[0]*V[2], U[0]*V[1]-U[1]*V[0]]);
+  if (dot(normal, A) < 0.99) throw Error('Official elbow bending axis does not match the bind geometry');
+  const neutral = Math.acos(Math.max(-1, Math.min(1, dot(U,V))));
+  const angle = Math.min(Math.max(0, flex * Math.PI / 180), Math.max(0, 150 * Math.PI / 180 - neutral));
+  const [x,y,z] = A;
+  const c = Math.cos(angle), s = Math.sin(angle), t = 1 - c;
+  const a = [
+    t*x*x+c,t*x*y-s*z,t*x*z+s*y,
+    t*x*y+s*z,t*y*y+c,t*y*z-s*x,
+    t*x*z-s*y,t*y*z+s*x,t*z*z+c,
+  ];
+  const cr = Math.cos(legacyRoll), sr = Math.sin(legacyRoll);
+  const m = [cr*a[0]-sr*a[3],cr*a[1]-sr*a[4],cr*a[2]-sr*a[5],
+    sr*a[0]+cr*a[3],sr*a[1]+cr*a[4],sr*a[2]+cr*a[5],a[6],a[7],a[8]];
+  const ry = Math.asin(Math.max(-1,Math.min(1,-m[6])));
+  if (Math.abs(Math.cos(ry)) > 1e-6) return [Math.atan2(m[7],m[8]),ry,Math.atan2(m[3],m[0])];
+  return [Math.atan2(-m[5],m[4]),ry,0];
+}
+
+export function poseToLocal(
+  pose: BodyPose, jointNames: string[], jointBind?: Float32Array, boneOrient?: Float32Array,
+): Float32Array {
   const local = new Float32Array(jointNames.length * 3);
   const index = new Map(jointNames.map((name, i) => [name, i]));
   for (const [name, j] of Object.entries(pose.joints)) {
     const i = index.get(name);
     if (i === undefined) continue;
     const sign = SIGN[name] ?? [1, 1, 1];
+    if ((name === 'left_elbow' || name === 'right_elbow') && j.flex > 0 && jointBind && boneOrient) {
+      local.set(elbowHingeEuler(jointBind, boneOrient, jointNames, name, j.flex, j.roll * Math.PI / 180 * sign[2]), i * 3);
+      continue;
+    }
     local[i * 3] = (j.flex * Math.PI) / 180 * sign[0];
     local[i * 3 + 1] = (j.yaw * Math.PI) / 180 * sign[1];
     local[i * 3 + 2] = (j.roll * Math.PI) / 180 * sign[2];
