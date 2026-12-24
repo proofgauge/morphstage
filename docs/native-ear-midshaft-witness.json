@@ -1,0 +1,283 @@
+{
+  "pool_id": 610,
+  "spans": [
+    3
+  ],
+  "witness_n": 22,
+  "exact_continuous": [
+    {
+      "link": 44,
+      "source_interval": 4,
+      "tag": "collision",
+      "s_mm": 34.79167734549136,
+      "exact_nearest_face": 20986,
+      "nearest_feature": [
+        "face"
+      ],
+      "exact_nearest_clearance_um": -35.227020519083275,
+      "analytic_span_gap_um": -35.22702051908328
+    },
+    {
+      "link": 45,
+      "source_interval": 4,
+      "tag": "collision",
+      "s_mm": 34.8182531534575,
+      "exact_nearest_face": 20986,
+      "nearest_feature": [
+        "face"
+      ],
+      "exact_nearest_clearance_um": -18.472378703122367,
+      "analytic_span_gap_um": -18.472378703122363
+    },
+    {
+      "link": 47,
+      "source_interval": 4,
+      "tag": "collision",
+      "s_mm": 35.49479137874508,
+      "exact_nearest_face": 20985,
+      "nearest_feature": [
+        "face"
+      ],
+      "exact_nearest_clearance_um": -26.832251436872777,
+      "analytic_span_gap_um": -26.832251436872777
+    },
+    {
+      "link": 48,
+      "source_interval": 4,
+      "tag": "collision",
+      "s_mm": 35.51559366502129,
+      "exact_nearest_face": 20985,
+      "nearest_feature": [
+        "face"
+      ],
+      "exact_nearest_clearance_um": -35.05956276527444,
+      "analytic_span_gap_um": -35.05956276527449
+    }
+  ],
+  "witnesses": [
+    {
+      "link": 44,
+      "kind": "continuous_collision",
+      "arc_mm": 34.79167734549136,
+      "projected_gap_um": 0.0015642281914196587,
+      "needed_um": 36.32802051908329,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.6813469280449712
+    },
+    {
+      "link": 44,
+      "kind": "actual_center_intersection",
+      "arc_mm": 34.791677345491365,
+      "projected_gap_um": 0.0015642281914196587,
+      "needed_um": 36.326456290903664,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.6813469280449712
+    },
+    {
+      "link": 44,
+      "kind": "projected_true_facet",
+      "arc_mm": 34.75178675600041,
+      "projected_gap_um": 25.145950814930984,
+      "needed_um": 11.189248643569387,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.6675868837531579
+    },
+    {
+      "link": 44,
+      "kind": "projected_true_facet",
+      "arc_mm": 34.8182531534575,
+      "projected_gap_um": -16.733175016270252,
+      "needed_um": 53.056412800452904,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.6905141100638723
+    },
+    {
+      "link": 45,
+      "kind": "continuous_collision",
+      "arc_mm": 34.8182531534575,
+      "projected_gap_um": -16.733175016270252,
+      "needed_um": 53.056412800452904,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.6905141100638723
+    },
+    {
+      "link": 45,
+      "kind": "projected_true_facet",
+      "arc_mm": 34.87777930390292,
+      "projected_gap_um": -47.50510095163918,
+      "needed_um": 83.81600598766579,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.710358684097516
+    },
+    {
+      "link": 45,
+      "kind": "projected_true_facet",
+      "arc_mm": 34.93730545434834,
+      "projected_gap_um": -78.17370124030276,
+      "needed_um": 114.47227352817333,
+      "normal_alignment": 0.8878038557964074,
+      "native_cardinal_gain": 0.7302032581311597
+    },
+    {
+      "link": 45,
+      "kind": "projected_true_facet",
+      "arc_mm": 34.99683160479376,
+      "projected_gap_um": -89.52009011409245,
+      "needed_um": 125.80632965380697,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.8372913938077888
+    },
+    {
+      "link": 45,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.05635775523919,
+      "projected_gap_um": -90.23586972034536,
+      "needed_um": 126.50977651190384,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.8594442357194771
+    },
+    {
+      "link": 46,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.1120390758481,
+      "projected_gap_um": -83.07276857522083,
+      "needed_um": 119.33369414890092,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.8768654026597368
+    },
+    {
+      "link": 46,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.16772039645702,
+      "projected_gap_um": -75.82484522572486,
+      "needed_um": 112.07278958152654,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.8942865695999964
+    },
+    {
+      "link": 46,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.223401717065926,
+      "projected_gap_um": -68.58017968625063,
+      "needed_um": 104.8151428241739,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.9117077365402563
+    },
+    {
+      "link": 46,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.279083037674845,
+      "projected_gap_um": -61.24844821897568,
+      "needed_um": 97.47043013902055,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.9291289034805159
+    },
+    {
+      "link": 47,
+      "kind": "continuous_collision",
+      "arc_mm": 35.49479137874508,
+      "projected_gap_um": -8.255832312897837,
+      "needed_um": 44.42222227879154,
+      "normal_alignment": 0.945711106537785,
+      "native_cardinal_gain": 0.9301134407181514
+    },
+    {
+      "link": 47,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.333010122942405,
+      "projected_gap_um": -49.54822315994534,
+      "needed_um": 85.75630709145241,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.9405279386389573
+    },
+    {
+      "link": 47,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.38693720820996,
+      "projected_gap_um": -37.89369884543703,
+      "needed_um": 74.08788478840631,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.9519269737973989
+    },
+    {
+      "link": 47,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.44086429347752,
+      "projected_gap_um": -26.11191075629904,
+      "needed_um": 62.29219871073053,
+      "normal_alignment": 0.9910708303792168,
+      "native_cardinal_gain": 0.9633260089558403
+    },
+    {
+      "link": 47,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.49479137874508,
+      "projected_gap_um": -8.255832312897837,
+      "needed_um": 44.42222227879154,
+      "normal_alignment": 0.945711106537785,
+      "native_cardinal_gain": 0.9301134407181514
+    },
+    {
+      "link": 48,
+      "kind": "continuous_collision",
+      "arc_mm": 35.51559366502129,
+      "projected_gap_um": -0.0025827209260143036,
+      "needed_um": 36.163145486256795,
+      "normal_alignment": 0.945711106537785,
+      "native_cardinal_gain": 0.9316189455575961
+    },
+    {
+      "link": 48,
+      "kind": "actual_center_intersection",
+      "arc_mm": 35.51559366502129,
+      "projected_gap_um": -0.0025827209260143036,
+      "needed_um": 36.1631454862568,
+      "normal_alignment": 0.945711106537785,
+      "native_cardinal_gain": 0.9316189455575961
+    },
+    {
+      "link": 48,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.54867149608505,
+      "projected_gap_um": 13.075898777969996,
+      "needed_um": 23.07539812334778,
+      "normal_alignment": 0.945711106537785,
+      "native_cardinal_gain": 0.9340128571730597
+    },
+    {
+      "link": 48,
+      "kind": "projected_true_facet",
+      "arc_mm": 35.60255161342503,
+      "projected_gap_um": 34.39026204432594,
+      "needed_um": 1.7459417924159206,
+      "normal_alignment": 0.945711106537785,
+      "native_cardinal_gain": 0.9379122736279681
+    }
+  ],
+  "native_cardinal_support_original_intervals": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "basis_range": [
+    -0.07407407407407407,
+    1
+  ],
+  "before_radius": [
+    80,
+    0,
+    4
+  ],
+  "before_old": [
+    4,
+    2,
+    16,
+    4,
+    0
+  ],
+  "root_HOLD": true,
+  "strict_HOLD": true,
+  "source_root_status": "source_inside_then_out",
+  "predicted_amplitude_mm": 0.1567676838653762
+}
