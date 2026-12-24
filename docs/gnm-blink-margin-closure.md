@@ -84,7 +84,12 @@ Athletic, official symmetric decoder sample 138 scale 1.0:
   samples, same four edges, 52 vertices and exact .07678280667mm maximum
   local movement. All 18 counts became zero on the first step, complete
   depth and cached depth sample lists agreed. Rounded geometry remained
-  valid; the guarded dense rerun is separate.
+  valid. The guarded dense rerun then reproduced all 61/61 rounded
+  geometry gates and all 18 peak sample counts zero. No rounding guard
+  activation was needed; max radial 2.36189e-8m. Motion max step
+  .182802mm unchanged, second difference .078251 -> .0782645mm. All six
+  view/side aperture columns at 1536 across nine normalized phases were
+  monotonically decreasing.
 
 Tall, official sample 104 scale 1.25:
 - Ten original 3072 residuals had upper exterior edges about
@@ -108,7 +113,8 @@ Tall, official sample 104 scale 1.25:
   pair/edge/area/local normal gates passed. Max step .181177mm and
   second difference .0992375mm both unchanged from the earlier
   self-contact path. Peak rounded 768/1536/3072 each all six counts
-  zero. The sampled 1536 aperture series is independently checked.
+  zero. All six view/side columns in the nine-phase 1536 aperture
+  series decreased monotonically.
 
 The margin correction is deterministically tapered with a cubic smooth
 weight between .75 and 1 normalized phase on the earlier contact-safe
@@ -118,6 +124,30 @@ vertex radially outward by the measured deficit plus two local float32
 ULP norms; the original floating-point, shape and contact gates are
 rechecked. This is a numerical output correction, not a larger allowed
 penetration or a physical tissue assumption.
+
+## Fixed gaze negative result and micro-margin scope
+
+A separate athletic test set the existing bilateral eye joints to yaw
++5 degrees and flex +3 degrees before solve_pose. The realized local
+rotation was [0.0523599, 0.08726646, 0] radians per eye. It recomputed
+the source pose, radial shells and all 17 keys. Those keys passed the
+sampled strict self-cross/shape/contact tests, but the underlying
+posed closure was visibly wrong: at the 768 equivalent peak the six
+view/side cornea counts were 537, 520, 589, 535, 603, 519. At 3072
+they were 8536, 8217, 9500, 8642, 9657, 8330. The old arc projection
+also needed up to 2.898mm local radial/shape correction. This is not a
+small margin opening and the geometric-only sample pass cannot
+authorize closure. The trial was stopped before applying the margin
+patch.
+
+The micro-margin diagnostic now explicitly refuses more than 128
+residual samples across its three grids or any individual estimated
+edge movement over .25mm; this limits the local solver's scope, not
+a weakening of the zero-residual or geometry acceptance gates. The
+verified two default fixtures (11/14 initial residual samples and
+.077/.135mm maximum applied movement) lie within those bounds. A
+separate pose-space arc experiment is needed for rotated gaze.
+No general gaze or motion claim is made.
 
 ## Reproduce / gate
 
