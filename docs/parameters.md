@@ -144,6 +144,15 @@ Natural night and low-key scenes use:
 - optional `morph_keys[]`, `sequence[]`, `pose_keys[]`, `motion_source` (BVH)
 - optional `audio` WAV/MP3 path and `lip_sync`
 - optional `life`: `blink`, `saccade`, `breath`
+  - Explicit `character.pose.left_eye` / `right_eye` yaw or flex overrides
+    take priority over automatic saccades for that eye and that axis
+    (including a value of zero). Removing an axis returns it to automatic
+    control when saccades are enabled. Roll, breathing, blinking, pose-key
+    interpolation and the saccades-off / sleeping behavior are unchanged.
+    Blender's pose-key sampling without a static override retains its
+    existing life-pass behavior; Studio does not yet preview pose keys.
+    For example, `{"left_eye":{"yaw":5},"right_eye":{"flex":3}}` sets these
+    two axes and leaves the other two automated.
 
 ## stage, cast, composition
 

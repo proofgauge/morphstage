@@ -153,7 +153,11 @@ def blink_amount(t: float, period: float = 3.4) -> float:
     return max(0.0, 1.0 - _ease(opened))
 
 
-def apply_life(pose: BodyPose, time: float, life: dict | None = None, jaw: float | None = None) -> BodyPose:
+def apply_life(
+    pose: BodyPose, time: float, life: dict | None = None, jaw: float | None = None,
+    *, joint_overrides: dict | None = None,
+) -> BodyPose:
+    """Add automatic life without overwriting already-applied explicit eye axes."""
     flags = {"blink": True, "saccade": True, "breath": True}
     if life:
         flags.update({k: bool(v) for k, v in life.items() if k in flags})
@@ -171,10 +175,15 @@ def apply_life(pose: BodyPose, time: float, life: dict | None = None, jaw: float
     if flags["saccade"] and not sleeping:
         glance = math.sin(time * 0.37) * 0.55 + math.sin(time * 1.13) * 0.25
         nod = math.sin(time * 0.29 + 1.2) * 0.2
-        pose.joint("left_eye").yaw = glance * 6.0
-        pose.joint("right_eye").yaw = glance * 6.0
-        pose.joint("left_eye").flex = nod * 4.0
-        pose.joint("right_eye").flex = nod * 4.0
+        # Overrides have already been evaluated. Presence of the individual
+        # axis matters: an explicit zero is intentional, not an auto request.
+        for name in ("left_eye", "right_eye"):
+            authored = (joint_overrides or {}).get(name, {})
+            joint = pose.joint(name)
+            if "yaw" not in authored:
+                joint.yaw = glance * 6.0
+            if "flex" not in authored:
+                joint.flex = nod * 4.0
     if jaw is not None:
         pose.expression["jaw_open"] = _clamp(float(jaw), 0.0, 1.0)
     return pose
@@ -1093,6 +1102,10 @@ def evaluate_animation(scene_anim: dict, time: float, motion_root: Path | None =
     if pose is None:
         pose = evaluate_clip(scene_anim.get("clip", "idle"), time, scene_anim.get("gait"))
     pose = apply_posture(pose, scene_anim.get("posture"))
-    pose = apply_joint_overrides(pose, scene_anim.get("pose"))
+    overrides = scene_anim.get("pose")
+    pose = apply_joint_overrides(pose, overrides)
     jaw = scene_anim.get("jaw_open")
-    return apply_life(pose, time, scene_anim.get("life"), None if jaw is None else float(jaw))
+    return apply_life(
+        pose, time, scene_anim.get("life"), None if jaw is None else float(jaw),
+        joint_overrides=overrides,
+    )

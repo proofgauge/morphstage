@@ -1,4 +1,4 @@
-import type { BodyPose } from './engine';
+import type { BodyPose, JointOverrides } from './engine';
 
 export interface LifeState {
   blink: boolean;
@@ -24,7 +24,10 @@ export function blinkAmount(time: number, period = 3.4): number {
   return Math.max(0, 1 - open * open * (3 - 2 * open));
 }
 
-export function applyLife(pose: BodyPose, time: number, life: Partial<LifeState> | undefined, jaw?: number): BodyPose {
+export function applyLife(
+  pose: BodyPose, time: number, life: Partial<LifeState> | undefined,
+  jaw?: number, jointOverrides?: JointOverrides,
+): BodyPose {
   const flags = { ...DEFAULT_LIFE, ...(life ?? {}) };
   const sleeping = pose.support === 'lie' || pose.support === 'sleep';
   if (flags.breath && !sleeping) {
@@ -42,10 +45,13 @@ export function applyLife(pose: BodyPose, time: number, life: Partial<LifeState>
   if (flags.saccade && !sleeping) {
     const glance = Math.sin(time * 0.37) * 0.55 + Math.sin(time * 1.13) * 0.25;
     const nod = Math.sin(time * 0.29 + 1.2) * 0.2;
-    joint(pose, 'left_eye').yaw = glance * 6;
-    joint(pose, 'right_eye').yaw = glance * 6;
-    joint(pose, 'left_eye').flex = nod * 4;
-    joint(pose, 'right_eye').flex = nod * 4;
+    // The explicit overrides are already applied to pose. Keep each
+    // authored eye axis (zero included) and automate only the missing axis.
+    for (const name of ['left_eye', 'right_eye']) {
+      const authored = jointOverrides?.[name];
+      if (typeof authored?.yaw !== 'number') joint(pose, name).yaw = glance * 6;
+      if (typeof authored?.flex !== 'number') joint(pose, name).flex = nod * 4;
+    }
   }
   if (typeof jaw === 'number') {
     pose.expression.jaw_open = Math.max(0, Math.min(1, jaw));
