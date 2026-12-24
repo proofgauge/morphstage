@@ -1,11 +1,11 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import fixture from '../../../tests/fixtures/route_preview_v1.json';
 import defaultScene from '../../../presets/studio_turntable.json';
 import { buildRoutePreview, defaultRoutePreview, MAX_TEXT_BYTES, normalizeRoutePreview,
   parseRoutePreviewText, RoutePreviewError } from '../src/motion/routePreview';
-import { RoutePlanningPreview, RoutePreviewMap } from '../src/scene/RoutePlanningPreview';
+import { RoutePlanningPreview, RoutePreviewMap, RoutePreviewResult } from '../src/scene/RoutePlanningPreview';
 
 function quantized(value: unknown): unknown {
   if (typeof value === 'number') return Math.floor(value*1e7+.5);
@@ -103,6 +103,16 @@ describe('bounded route preview contract, not actor locomotion', () => {
     const map=renderToStaticMarkup(createElement(RoutePreviewMap,{result:rejected,time:0}));
     expect(count(map,'corridor')).toBe(1);
     expect(count(map,'touchdown-anchor')).toBe(0);expect(count(map,'current-anchor')).toBe(0);
+  });
+  it('a collapsed result does not sample the route, pose, anchors or SVG geometry', () => {
+    const result = buildRoutePreview(fixture.base);
+    const probes = [vi.spyOn(result.route, 'at'), vi.spyOn(result.route, 'atDistance'),
+      vi.spyOn(result.plan!, 'at'), vi.spyOn(result.plan!, 'record')];
+    const props = { result, time: .25, setTime: () => {} };
+    expect(renderToStaticMarkup(createElement(RoutePreviewResult, { ...props, open: false }))).toBe('');
+    for (const probe of probes) expect(probe).not.toHaveBeenCalled();
+    expect(renderToStaticMarkup(createElement(RoutePreviewResult, { ...props, open: true }))).toContain('<svg');
+    for (const probe of probes) expect(probe).toHaveBeenCalled();
   });
   it('closed idle UI renders truthful labels and no precomputed plan',()=>{
     const markup=renderToStaticMarkup(createElement(RoutePlanningPreview));
