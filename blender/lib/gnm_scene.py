@@ -271,10 +271,12 @@ class GnmScene:
             asset, evaluated["rest"], evaluated["body"], style=evaluated["hair_style"],
             length_m=controls["length_m"], binding=binding, wind=evaluated["wind_force"],
         )
-        if result.guide_inside_count or result.child_radius_gap_failures:
+        if (result.guide_inside_count or result.child_radius_gap_failures
+                or result.guide_arc_min_ratio < .90 or result.guide_arc_max_ratio > 1.18):
             raise ValueError(
                 "Experimental native scalp failed its local head-contact control-point check "
-                f"({result.guide_inside_count} guide points, {result.child_radius_gap_failures} native radius-gap failures). "
+                f"({result.guide_inside_count} guide points, {result.child_radius_gap_failures} native radius-gap failures; "
+                f"guide arc ratios {result.guide_arc_min_ratio:.3f}–{result.guide_arc_max_ratio:.3f}). "
                 "No stale or fallback hair is rendered; choose legacy detail explicitly or revise the groom."
             )
         if rebuild:
@@ -291,6 +293,8 @@ class GnmScene:
             "native_control_points":len(obj.data.points),"nominal_length_m":nominal_hair_length(controls,evaluated["hair_style"]),
             "near_head_controls":result.child_near_count,
             "local_radius_gap_failures":result.child_radius_gap_failures,
+            "guide_repaired_points":result.guide_repaired_points,
+            "guide_arc_ratio":[result.guide_arc_min_ratio,result.guide_arc_max_ratio],
             "head_contact_checked":"local nearest-vertex normal control-point proxy only",
         }
 

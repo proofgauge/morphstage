@@ -62,7 +62,7 @@ def test_native_groom_update_rebuild_density_and_remove(monkeypatch):
         return SimpleNamespace(strand_ids=np.empty(count),source_positions_id=id(a["positions"]))
     def comb(a,rest,body,**kwargs):
         b=kwargs["binding"];calls.append(("comb",len(b.strand_ids),kwargs["length_m"]))
-        return SimpleNamespace(bundle=b,guide_inside_count=0,child_radius_gap_failures=0,child_near_count=10)
+        return SimpleNamespace(bundle=b,guide_inside_count=0,child_radius_gap_failures=0,child_near_count=10,guide_arc_min_ratio=1.,guide_arc_max_ratio=1.,guide_repaired_points=0)
     def make(name,b,color):
         n=len(b.strand_ids);calls.append(("make",n))
         return SimpleNamespace(data=SimpleNamespace(curves=range(n),points=range(n*8)))
@@ -89,7 +89,7 @@ def test_native_groom_update_rebuild_density_and_remove(monkeypatch):
     assert ("drop",54000) in calls and builder.hair_diagnostics["hair"]["native_strands"]==60000
     run(.5,.10,False)
     assert "hair" not in builder.objects and builder.hair_diagnostics["hair"]["native_strands"]==0
-    monkeypatch.setattr(gnm_scene,"build_scalp_rest_comb",lambda *a,**kw:SimpleNamespace(guide_inside_count=1,child_radius_gap_failures=0))
+    monkeypatch.setattr(gnm_scene,"build_scalp_rest_comb",lambda *a,**kw:SimpleNamespace(guide_inside_count=1,child_radius_gap_failures=0,guide_arc_min_ratio=1.,guide_arc_max_ratio=1.))
     with pytest.raises(ValueError,match="control-point check"):
         run(.5,.10)
     assert "hair" not in builder.objects

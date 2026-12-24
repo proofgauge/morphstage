@@ -70,3 +70,75 @@ def test_real_comb_keeps_roots_count_length_and_bounded_head_gap():
     assert medians[0]<medians[1]<medians[2]
     with pytest.raises(ValueError,match="Invalid rest-comb body"):
         build_scalp_rest_comb(a,rest,rest*np.nan,binding=b)
+
+
+def _closest_actual_triangle_signed(point, triangles):
+    """Independent exact nearest triangle/edge point, oriented local sign."""
+    v0=triangles[:,0]
+    ab=triangles[:,1]-v0
+    ac=triangles[:,2]-v0
+    raw=np.cross(ab,ac)
+    n2=np.sum(raw*raw,axis=1)
+    assert np.all(n2>1e-20)
+    n=raw/np.sqrt(n2)[:,None]
+    delta=point-v0
+    projected=delta-raw*(np.sum(delta*raw,axis=1)/n2)[:,None]
+    aa=np.sum(ab*ab,axis=1);bb=np.sum(ac*ac,axis=1);cc=np.sum(ab*ac,axis=1)
+    da=np.sum(projected*ab,axis=1);dc=np.sum(projected*ac,axis=1)
+    den=aa*bb-cc*cc
+    u=(da*bb-dc*cc)/den;v=(dc*aa-da*cc)/den
+    inside=(u>=0)&(v>=0)&(u+v<=1)
+    closest=v0+projected
+    d2=np.sum((point-closest)**2,axis=1);d2[~inside]=np.inf
+    for x,y in ((triangles[:,0],triangles[:,1]),(triangles[:,1],triangles[:,2]),(triangles[:,2],triangles[:,0])):
+        edge=y-x
+        s=np.clip(np.sum((point-x)*edge,axis=1)/np.sum(edge*edge,axis=1),0.,1.)
+        cand=x+s[:,None]*edge
+        ds=np.sum((point-cand)**2,axis=1)
+        pick=ds<d2
+        d2[pick]=ds[pick]
+        closest[pick]=cand[pick]
+    i=np.argmin(d2)
+    return float(np.dot(point-closest[i],n[i]))
+
+
+def test_actual_athletic_walk_contact_repair_and_native_frame_roots():
+    from lib.character import evaluate_character
+    from lib.scene import load_scene
+    from lib.hair_rest_comb import _rest_guides
+    scene=load_scene(ROOT/"presets"/"athletic_walk.json")
+    scene["render"].update(engine="cycles",device="CPU",format="png_seq")
+    scene["character"].update(hair_detail="native_strands",hair_present=True)
+    binding=None
+    last_roots=None
+    for time,length,density in ((0.,.035,1.),(.125,.04,1.),(.25,.04,.5)):
+        scene["character"].update(hair_length_m=length,hair_density=density)
+        e=evaluate_character(scene,time)
+        a=e["asset"]
+        if binding is None or density!=1.:
+            binding=prepare_scalp_binding(a,density)
+        comb=build_scalp_rest_comb(a,e["rest"],e["body"],binding=binding,length_m=length,wind=e["wind_force"])
+        p=comb.bundle.positions
+        expected=np.einsum("ni,nid->nd",binding.barycentric,e["body"][binding.cap[binding.faces[binding.root_faces]]])
+        assert np.max(np.linalg.norm(p[:,0]-expected,axis=1))<5e-7
+        assert comb.guide_inside_count==0
+        assert comb.child_radius_gap_failures==0
+        assert .90<=comb.guide_arc_min_ratio<=comb.guide_arc_max_ratio<=1.18
+        if last_roots is not None:
+            assert not np.array_equal(last_roots[:len(p)],p[:,0])
+        last_roots=p[:,0].copy()
+        if time==0:
+            # The initial failed candidate had real negative triangle gaps
+            # near the medial frontal hairline. Check exact actual triangles
+            # independently at whatever rows need contact repair in this pose.
+            field=HeadSurface(a,e["body"],binding.cap)
+            uncorrected,_lengths=_rest_guides(a,binding,e["rest"],e["body"],
+                                               "short_textured",length,e["wind_force"],field)
+            original=field.query(uncorrected[:,1:].reshape(-1,3))
+            bad=np.flatnonzero(original.near&(original.signed<0.))
+            mask=a["masks"]["skin"]&a["masks"]["head"]
+            f=a["indices"].reshape(-1,3);f=f[mask[f].all(axis=1)]
+            faces=e["body"][f].astype(np.float64)
+            repaired=comb.guide_paths[:,1:].reshape(-1,3)
+            for index in bad:
+                assert _closest_actual_triangle_signed(repaired[index].astype(np.float64),faces)>0.

@@ -54,7 +54,10 @@ check** even with zero wind: 11 guide points on five frontal hairline roots,
 worst local signed gap −3.573 mm. All 377,953 nearby native child control
 points passed the local radius-gap criterion, minimum +0.0860 mm, but that
 does not validate the intermediate guide curves. The integration deliberately
-aborted rather than rendering stale or fallback hair. Real arbitrary poses,
+aborted rather than rendering stale or fallback hair. The subsequent isolated
+[guide contact and control update repair](native-scalp-contact-repair.md)
+has an actual four-step Blender control lifecycle proof for the fixed
+athletic walk and retains the strict local gate. Real arbitrary poses,
 actual triangle/finite-segment contact, self/body/cloth collision and dynamic
 fixed-clock hair remain unaccepted. The numerical proxy is a local
 nearest-vertex normal test, not an exact physical collision solver. This

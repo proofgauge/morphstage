@@ -184,6 +184,99 @@ def _rest_guides(asset, binding, rest, posed, style, length_m, wind, field):
     return path,lengths
 
 
+
+
+def _resample_repaired(path, length):
+    """Trim/redistribute along the repaired polyline, not through its chords."""
+    d=np.linalg.norm(np.diff(path,axis=1),axis=2)
+    cumulative=np.c_[np.zeros(len(path)),np.cumsum(d,axis=1)]
+    # Never invent an extra segment if a correction shortened the path.
+    stop=np.minimum(cumulative[:,-1],length)
+    q=np.linspace(0.,1.,path.shape[1])[None,:]*stop[:,None]
+    i=np.minimum(np.sum(cumulative[:,None,:]<=q[:,:,None],axis=2)-1,path.shape[1]-2)
+    i=np.maximum(i,0)
+    rows=np.arange(len(path))[:,None]
+    lo=cumulative[rows,i];hi=cumulative[rows,i+1]
+    t=np.divide(q-lo,hi-lo,out=np.zeros_like(q),where=(hi-lo)>1e-10)
+    result=path[rows,i]*(1.-t[:,:,None])+path[rows,i+1]*t[:,:,None]
+    result[:,0]=path[:,0]
+    return result.astype(np.float32)
+
+
+def _repair_guide_paths(field, paths, lengths, binding):
+    """Rare contact repair with distributed local offsets and exact root pin.
+
+    A fixed step may be unable to clear a steep adjacent scalp facet even
+    though the prior step was outside. Move only offending guides, smooth
+    their contact correction into adjacent nodes, then sample along the
+    repaired arc to the original nominal length. Recheck, never lower the
+    local gap criterion.
+    """
+    out=paths.copy()
+    steps=out.shape[1]-1
+    long=_smooth((lengths-.035)/.065)
+    target=(.0018+.0022*long)*(.8+.4*_random(binding.cap,0x6E624EB7))
+    repaired=np.zeros((len(out),steps),bool)
+    for _ in range(5):
+        h=field.query(out[:,1:].reshape(-1,3))
+        bad=np.flatnonzero(h.near&(h.signed<0.))
+        if not len(bad):
+            break
+        guide=bad//steps
+        row=bad%steps+1
+        repaired[guide,row-1]=True
+        distance=np.minimum(lengths[guide],lengths[guide]*row/steps)
+        goal=np.minimum(target[guide],distance*.40)
+        correction=h.normal[bad]*(goal-h.signed[bad])[:,None]
+        # No arbitrary long displacement to disguise a bad scalp. If local
+        # repair cannot work within a modest bound, the renderer gate fails.
+        norm=np.linalg.norm(correction,axis=1)
+        correction*=np.minimum(1.,.008/np.maximum(norm,1e-9))[:,None]
+        ids=np.unique(guide)
+        remap=np.full(len(out),-1,dtype=np.int32);remap[ids]=np.arange(len(ids))
+        delta=np.zeros((len(ids),steps+1,3),np.float64)
+        weights=np.zeros((len(ids),steps+1),np.float64)
+        for offset,w in ((-2,.22),(-1,.55),(0,1.),(1,.55),(2,.22)):
+            j=row+offset
+            valid=(j>0)&(j<=steps)
+            np.add.at(delta,(remap[guide[valid]],j[valid]),correction[valid]*w)
+            np.add.at(weights,(remap[guide[valid]],j[valid]),w)
+        patch=out[ids].astype(np.float64)+delta/np.maximum(1.,weights[:,:,None])
+        patch[:,0]=out[ids,0]
+        out[ids]=_resample_repaired(patch,lengths[ids])
+    # Chord resampling can shorten a sharply repaired guide. Restore only
+    # a short affected distal tail along its own last tangent, not by
+    # scaling the rooted path through the head. The final contact pass below
+    # also checks this extension; the renderer retains its arc-ratio guard.
+    actual=np.linalg.norm(np.diff(out,axis=1),axis=2).sum(axis=1)
+    short=actual<.92*lengths
+    if np.any(short):
+        tangent=_unit(out[short,-1]-out[short,-2],
+                      _unit(out[short,-1]-out[short,0],np.array([0.,-1.,0.])))
+        more=np.minimum(.008,.96*lengths[short]-actual[short])
+        out[short,-1]+=tangent*more[:,None]
+        out[short,-2]+=tangent*(.35*more)[:,None]
+        repaired[short,-2:]=True
+    # Last rare high-curvature points may be reintroduced by the arc
+    # resampling itself. Correct their local gap directly without another
+    # whole-path resampling, retaining the original pinned root. The
+    # resulting arc lengths are measured and exposed below.
+    for _ in range(5):
+        h=field.query(out[:,1:].reshape(-1,3))
+        bad=np.flatnonzero(h.near&(h.signed<0.))
+        if not len(bad):
+            break
+        guide=bad//steps
+        row=bad%steps+1
+        repaired[guide,row-1]=True
+        goal=np.minimum(target[guide],lengths[guide]*row/steps*.40)
+        correction=h.normal[bad]*(goal-h.signed[bad])[:,None]
+        norm=np.linalg.norm(correction,axis=1)
+        correction*=np.minimum(1.,.008/np.maximum(norm,1e-9))[:,None]
+        out[guide,row]+=correction
+    return out,int(np.count_nonzero(repaired))
+
+
 @dataclass(frozen=True)
 class RestCombResult:
     bundle: StrandBundle
@@ -200,6 +293,9 @@ class RestCombResult:
     child_min_signed_m: float | None
     child_projected_points: int
     child_radius_gap_failures: int
+    guide_repaired_points: int
+    guide_arc_min_ratio: float
+    guide_arc_max_ratio: float
 
 
 def _gaps(field,points):
@@ -224,6 +320,7 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
         raise ValueError("Invalid rest-comb body")
     field=HeadSurface(asset,posed,b.cap)
     guides,lengths=_rest_guides(asset,b,rest,posed,style,length_m,wind,field)
+    guides,guide_repaired_points=_repair_guide_paths(field,guides,lengths,b)
     n=len(b.strand_ids)
     steps=guides.shape[1]-1
     pts=np.empty((n,POINTS_PER_STRAND,3),np.float32)
@@ -291,4 +388,6 @@ def build_scalp_rest_comb(asset,rest,posed,*,style="short_textured",length_m=Non
     bundle=StrandBundle(pts,radii,b,len(b.cap))
     gd=_gaps(field,guides[:,1:])
     sd=_gaps(field,pts[:min(2048,len(pts)),1:])
-    return RestCombResult(bundle,guides,lengths,*gd,*sd,total_near,total_inner,min_gap,projected,radius_failures)
+    return RestCombResult(bundle,guides,lengths,*gd,*sd,total_near,total_inner,min_gap,projected,radius_failures,guide_repaired_points,
+                          float(np.min(np.linalg.norm(np.diff(guides,axis=1),axis=2).sum(axis=1)/lengths)),
+                          float(np.max(np.linalg.norm(np.diff(guides,axis=1),axis=2).sum(axis=1)/lengths)))
