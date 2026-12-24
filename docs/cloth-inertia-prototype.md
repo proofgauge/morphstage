@@ -98,9 +98,34 @@ zero, peak hem response 0.15637/0.13343m, and final/peak magnitude
 0.0980/0.0808. All other existing numeric gates passed in that exploration.
 No lag result was forced by directly moving the hem.
 
-Python mirrors the same constraint equations and ordering. The focused
-existing Python/Studio tests and byte-identical seek/replay gate remain
-mandatory on this exact code. The actual GNM integration, self-collision,
+Exact-source follow-up on the saved candidate `b7c17fff26223ceaacc42b38b2c229c0cc0686a4`
+used the clean repository checkout with Python 3.12.16 / NumPy 2.3.5 and
+Node 24.24.0. Pytest/Vitest were unavailable in that read-only environment;
+independent numeric harnesses imported the saved Python module directly and
+read/transformed the saved TypeScript module with the saved JSON. They
+reproduced every original pulse assertion without changing the spec.
+
+| Pulse | Py first contact / response peak | Py/TS lag | Py peak response | Py sampled min gap / max stretch | Py final magnitude |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 48 | 73 / 100 | 16 | .1563695304748106 m | 0 / 1.017590793315767 | .015322922248987897 m |
+| 72 | 79 / 107 | 11 | .13342863987432177 m | 0 / 1.0111652149637635 | .01078758412755173 m |
+
+Py/TS metrics agreed to about 1e-15 in these two cases. Precontact/control
+difference and pin error were zero; finite/nondegenerate/decay gates passed.
+Both direct harnesses passed byte-identical 24/30/60, forward seek, backward
+replay, repeated-time copy and invalid-tick checks. A separate Python oracle
+isolated a free three-point constraint, deflected its midpoint 10mm, and
+compared the actual correction to the analytic `(+delta, -2delta, +delta)`
+update with denominator `6 + alpha` (absolute tolerance 1e-14); it passed.
+Observed Python pulse-plus-control metric runs took approximately 26.44s and
+29.62s on that environment; this is not a production CPU benchmark.
+
+The exact measured Python blob was `e7be5cc0548cdfb2860e8a33c6ab02743ab56fc3`,
+TypeScript blob `75de41af4531aeb78b5fb3c4dcac5430d52385b5`, and unchanged
+candidate JSON blob `156e34613b502afe6f372849ac2054f4d47db5cb`. These direct
+checks are **limited synthetic numerical evidence**, not a pytest, Vitest,
+typecheck, real GNM or production-motion pass. The existing formal tests and
+full CI acceptance still remain mandatory. The actual GNM integration, self-collision,
 material calibration, visual quality, real-body motion and runtime budget
 are still open. Do not adopt a failed gate or extrapolate the synthetic
 pulse lag to an actual chiton.
