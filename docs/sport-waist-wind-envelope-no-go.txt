@@ -1,0 +1,46 @@
+TRACE {"tag": "preset", "wind": {"direction_deg": 40.0, "strength": 0.0, "gust": 0.25, "turbulence": 0.2}, "wind_force": [0.0, 0.0, 0.0], "body_exact": true, "stages": {"wind_before": {"top": {"posed": {"max_coord_mm": 13.949677467346191, "max_norm_mm": 14.385451316833496, "changed_rows": 3806}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}, "skinned": {"max_coord_mm": 13.972118377685547, "max_norm_mm": 13.999621391296387, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}, "skinned": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}, "wind_after": {"top": {"posed": {"max_coord_mm": 13.949677467346191, "max_norm_mm": 14.385451316833496, "changed_rows": 3806}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.3120303153991699, "max_norm_mm": 0.4192836880683899, "changed_rows": 236}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}, "collision_before": {"top": {"posed": {"max_coord_mm": 13.949677467346191, "max_norm_mm": 14.385451316833496, "changed_rows": 3806}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.3120303153991699, "max_norm_mm": 0.4192836880683899, "changed_rows": 236}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}, "collision_after": {"top": {"posed": {"max_coord_mm": 12.044668197631836, "max_norm_mm": 12.068078994750977, "changed_rows": 3806}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.3120303153991699, "max_norm_mm": 0.4192836880683899, "changed_rows": 236}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}}, "shared": 236, "old_contract": {"exact_shared": true, "exact_nonshared": true}, "new_contract": {"exact_shared": true, "exact_nonshared": true}, "bottom_final_nonshared_exact": true, "topology": {"top": {"indices": true, "sources": true, "skin_index": true, "skin_weight": true}, "bottom": {"indices": true, "sources": true, "skin_index": true, "skin_weight": true}}, "old_new_legacy_gates": "PASS"}
+TRACE {"tag": "zero_wind", "wind": {"direction_deg": 40.0, "strength": 0.0, "gust": 0.0, "turbulence": 0.0}, "wind_force": [0.0, 0.0, 0.0], "body_exact": true, "stages": {"wind_before": {"top": {"posed": {"max_coord_mm": 13.972118377685547, "max_norm_mm": 13.999621391296387, "changed_rows": 426}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}, "skinned": {"max_coord_mm": 13.972118377685547, "max_norm_mm": 13.999621391296387, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}, "skinned": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}, "wind_after": {"top": {"posed": {"max_coord_mm": 13.972118377685547, "max_norm_mm": 13.999621391296387, "changed_rows": 426}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}, "collision_before": {"top": {"posed": {"max_coord_mm": 13.972118377685547, "max_norm_mm": 13.999621391296387, "changed_rows": 426}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}, "collision_after": {"top": {"posed": {"max_coord_mm": 12.103080749511719, "max_norm_mm": 12.12460994720459, "changed_rows": 403}, "positions": {"max_coord_mm": 13.929859161376953, "max_norm_mm": 14.000032424926758, "changed_rows": 426}}, "bottom": {"posed": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}, "positions": {"max_coord_mm": 0.0, "max_norm_mm": 0.0, "changed_rows": 0}}}}, "shared": 236, "old_contract": {"exact_shared": true, "exact_nonshared": true}, "new_contract": {"exact_shared": true, "exact_nonshared": true}, "bottom_final_nonshared_exact": true, "topology": {"top": {"indices": true, "sources": true, "skin_index": true, "skin_weight": true}, "bottom": {"indices": true, "sources": true, "skin_index": true, "skin_weight": true}}, "old_new_legacy_gates": "PASS"}
+
+MATERIAL_REFERENCE exact_non_eased=3695
+CHANGED_FACES {"top": 838, "bottom": 462}
+PAIR {"scope": "top/self", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "top/body", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "bottom/self", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "bottom/body", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "interlayer", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+SURFACE {"layer": "top", "face_reversed": 0, "front_old": 0, "front_new": 0}
+SURFACE {"layer": "bottom", "face_reversed": 0, "front_old": 0, "front_new": 0}
+CLEAR {"scope": "top/body", "samples": 2660, "near": 0, "far_certified": 2660, "old_deficit": 0, "new_deficit": 0, "introduced_deficit": 0, "introduced_inside": 0, "old_inside": 0, "new_inside": 0, "missing": 0, "old_min_mm": null, "new_min_mm": null}
+CLEAR {"scope": "bottom/body", "samples": 1526, "near": 0, "far_certified": 1526, "old_deficit": 0, "new_deficit": 0, "introduced_deficit": 0, "introduced_inside": 0, "old_inside": 0, "new_inside": 0, "missing": 0, "old_min_mm": null, "new_min_mm": null}
+CLEAR {"scope": "top\u2192bottom", "samples": 2660, "near": 2, "far_certified": 2658, "old_deficit": 0, "new_deficit": 0, "introduced_deficit": 0, "introduced_inside": 0, "old_inside": 0, "new_inside": 0, "missing": 0, "old_min_mm": 10.972771778096853, "new_min_mm": 16.329084342640947}
+CLEAR {"scope": "bottom\u2192top", "samples": 1526, "near": 209, "far_certified": 1317, "old_deficit": 0, "new_deficit": 0, "introduced_deficit": 0, "introduced_inside": 10, "old_inside": 164, "new_inside": 172, "missing": 0, "old_min_mm": 8.913318353763055, "new_min_mm": 10.85225404651618}
+
+MATERIAL_REFERENCE exact_non_eased=3695
+CHANGED_FACES {"top": 838, "bottom": 462}
+PAIR {"scope": "top/self", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "top/body", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "bottom/self", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "bottom/body", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+PAIR {"scope": "interlayer", "old": 0, "new": 0, "introduced": 0, "removed": 0, "examples": []}
+
+SURFACE {"layer": "top", "face_reversed": 0, "front_old": 0, "front_new": 0}
+SURFACE {"layer": "bottom", "face_reversed": 0, "front_old": 0, "front_new": 0}
+CLEAR {"scope": "top/body", "samples": 2660, "near": 56, "far_certified": 2604, "old_deficit": 50, "new_deficit": 49, "introduced_deficit": 5, "introduced_inside": 0, "old_inside": 0, "new_inside": 0, "missing": 0, "old_min_mm": 5.5045461205589605, "new_min_mm": 5.5534093930328154}
+CLEAR {"scope": "bottom/body", "samples": 1526, "near": 121, "far_certified": 1405, "old_deficit": 106, "new_deficit": 111, "introduced_deficit": 13, "introduced_inside": 0, "old_inside": 0, "new_inside": 0, "missing": 0, "old_min_mm": 5.555724732138801, "new_min_mm": 5.547025931684665}
+CLEAR {"scope": "top\u2192bottom", "samples": 2660, "near": 110, "far_certified": 2550, "old_deficit": 0, "new_deficit": 0, "introduced_deficit": 0, "introduced_inside": 0, "old_inside": 0, "new_inside": 0, "missing": 0, "old_min_mm": 9.02883716177827, "new_min_mm": 13.725442040069167}
+CLEAR {"scope": "bottom\u2192top", "samples": 1526, "near": 250, "far_certified": 1276, "old_deficit": 0, "new_deficit": 0, "introduced_deficit": 0, "introduced_inside": 6, "old_inside": 199, "new_inside": 197, "missing": 0, "old_min_mm": 8.911784529131523, "new_min_mm": 9.423432455022523}
+
+ZERO_WIND_EXACT neutral walk
+ZERO_WIND_EXACT default walk
+ZERO_WIND_EXACT athletic walk
+
+ZERO_WIND_EXACT tall_feminine walk
+ZERO_WIND_EXACT weight_only_heavy walk
+ZERO_WIND_EXACT belly_only_low_weight walk
+ZERO_WIND_EXACT athletic pray_orans
+ZERO_WIND_EXACT tall_feminine pray_orans
+
+PASS test_reference_y_bounds_reconstruct_original_material_in_pose
+PASS test_official_default_turbulence_preserves_unmodified_wind_and_coupling
+
+FULL_TSC 5.9.3 roots 46 diagnostics 0

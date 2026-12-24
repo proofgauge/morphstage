@@ -65,17 +65,19 @@ export function applyWindCards(positions: Float32Array, force: [number, number, 
   return out;
 }
 
-export function applyWindGarment(positions: Float32Array, force: [number, number, number], time: number, turbulence: number, damp: number): Float32Array {
+export function applyWindGarment(positions: Float32Array, force: [number, number, number], time: number, turbulence: number, damp: number, referenceYBounds?: [number, number]): Float32Array {
   const out = positions.slice();
   let ymin = Infinity;
   let ymax = -Infinity;
-  for (let i = 1; i < out.length; i += 3) {
+  if (referenceYBounds) [ymin,ymax] = referenceYBounds;
+  else for (let i = 1; i < out.length; i += 3) {
     ymin = Math.min(ymin, out[i]);
     ymax = Math.max(ymax, out[i]);
   }
   const span = Math.max(1e-4, ymax - ymin);
   for (let i = 0; i < out.length / 3; i += 1) {
-    const freedom = ((ymax - out[i * 3 + 1]) / span) ** 1.15;
+    const relative = (ymax - out[i * 3 + 1]) / span;
+    const freedom = (referenceYBounds ? Math.max(0,Math.min(1,relative)) : relative) ** 1.15;
     const ripple = Math.sin(out[i * 3] * 8 + time * 4.4) * turbulence;
     const w = freedom * damp;
     out[i * 3] += force[0] * 0.07 * w + ripple * 0.01 * w;

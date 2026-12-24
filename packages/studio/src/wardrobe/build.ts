@@ -48,6 +48,7 @@ export interface GarmentLayer {
   skinIndex: Uint16Array;
   skinWeight: Float32Array;
   sources?: Int32Array;
+  windReference?: { rows: Int32Array; positions: Float32Array };
   colorKey: 'primary' | 'secondary' | 'trim' | 'accessory' | 'leather';
   material: 'fabric' | 'metal' | 'leather';
 }
@@ -561,7 +562,18 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
       if (asset.jointMorphs && Object.keys(asset.jointMorphs).length > 0) {
         const top = layers.find(layer => layer.name === 'top');
         const bottom = layers.find(layer => layer.name === 'bottom');
-        if (top && bottom) top.positions = fitSportWaistEase(asset, rest, top, bottom);
+        if (top && bottom) {
+          const original = top.positions;
+          top.positions = fitSportWaistEase(asset, rest, top, bottom);
+          const rows: number[] = [], reference: number[] = [];
+          for (let i = 0; i < original.length / 3; i++) {
+            const k = i * 3;
+            if (original[k] === top.positions[k] && original[k+1] === top.positions[k+1] && original[k+2] === top.positions[k+2]) continue;
+            rows.push(i);
+            reference.push(original[k], original[k+1], original[k+2]);
+          }
+          if (rows.length) top.windReference = { rows: Int32Array.from(rows), positions: Float32Array.from(reference) };
+        }
       }
     } else if (wardrobe.preset === 'skirt_blouse') {
       add(shell((_x, y) => y > hemY && y < 1.02), 'skirt', 'secondary');
@@ -650,6 +662,27 @@ export function buildWardrobe(asset: GnmAsset, rest: Float32Array, wardrobe: War
 
 export function skinLayer(layer: GarmentLayer, asset: GnmAsset, joints: Float32Array, rotations: Float32Array[], bind = asset.jointBind): Float32Array {
   return linearBlendSkin(layer.positions, bind, layer.skinIndex, layer.skinWeight, joints, rotations);
+}
+
+/** Preserve the free-edge normalization across local waist-ease edits. */
+export function materialWindYBounds(layer: GarmentLayer, skinned: Float32Array, joints: Float32Array, rotations: Float32Array[], bind: Float32Array): [number, number] | undefined {
+  const ref = layer.windReference;
+  if (!ref) return undefined;
+  const si = new Uint16Array(ref.rows.length * 4), sw = new Float32Array(ref.rows.length * 4);
+  for (let i = 0; i < ref.rows.length; i++) {
+    const k = ref.rows[i] * 4;
+    si.set(layer.skinIndex.subarray(k,k+4),i*4);
+    sw.set(layer.skinWeight.subarray(k,k+4),i*4);
+  }
+  const original = linearBlendSkin(ref.positions, bind, si, sw, joints, rotations);
+  // Rows are sorted by construction. Only changed material is re-skinned.
+  let lo = Infinity, hi = -Infinity, refRow = 0;
+  for (let i = 0; i < skinned.length / 3; i++) {
+    const y = refRow < ref.rows.length && ref.rows[refRow] === i
+      ? original[(refRow++)*3+1] : skinned[i*3+1];
+    lo = Math.min(lo,y); hi = Math.max(hi,y);
+  }
+  return [lo,hi];
 }
 
 export function plantStaff(bind: Float32Array, posed: Float32Array, hand: [number, number, number]): Float32Array {

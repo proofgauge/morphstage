@@ -92,15 +92,21 @@ def apply_wind_to_garment(
     turbulence: float,
     layer_name: str,
     hem_bias: float = 1.0,
+    reference_y_bounds: tuple[float, float] | None = None,
 ) -> np.ndarray:
     if positions.shape[0] == 0:
         return positions
     out = positions.copy()
     y = out[:, 1]
-    y_min, y_max = float(y.min()), float(y.max())
+    y_min, y_max = reference_y_bounds if reference_y_bounds is not None else (float(y.min()), float(y.max()))
     span = max(1e-4, y_max - y_min)
     # Free edges move more: hems and sleeve ends sit lower or farther from the torso.
-    freedom = ((y_max - y) / span) ** 1.15
+    relative = (y_max - y) / span
+    # A fitted edge may leave its authored envelope. Clamp only the optional
+    # reference path; ordinary legacy garment wind is numerically unchanged.
+    if reference_y_bounds is not None:
+        relative = np.clip(relative, 0.0, 1.0)
+    freedom = relative ** 1.15
     radial = np.linalg.norm(out[:, [0, 2]], axis=1)
     sleeve = np.clip((radial - 0.16) / 0.22, 0.0, 1.0)
     weight = np.clip(freedom * 0.75 + sleeve * 0.55, 0.0, 1.0) * hem_bias

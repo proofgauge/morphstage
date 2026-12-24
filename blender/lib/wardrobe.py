@@ -508,7 +508,13 @@ def build_wardrobe(asset: dict, positions: np.ndarray, wardrobe: dict, *, bind_j
             top = next((layer for layer in layers if layer["name"] == "top"), None)
             bottom = next((layer for layer in layers if layer["name"] == "bottom"), None)
             if top is not None and bottom is not None:
+                original = top["positions"]
                 top["positions"], _ = fit_sport_waist_ease(asset, positions, top, bottom)
+                # Preserve the material free-edge envelope, without re-skinning
+                # the unchanged sleeve/collar or storing a second full shell.
+                rows = np.flatnonzero(np.any(original != top["positions"], axis=1))
+                if len(rows):
+                    top["wind_reference"] = {"rows": rows, "positions": original[rows].copy()}
     elif preset in {"casual_tee_jeans", "hoodie_joggers", "business_suit", "trench_coat", "overcoat", "skirt_blouse", "trousers"}:
         top_bottom = 1.02 if preset != "trench_coat" and preset != "overcoat" else hem_y
         neck_top = 1.505 if preset in {"hoodie_joggers", "overcoat", "trench_coat"} else 1.488
@@ -787,6 +793,26 @@ def skin_layer(layer: dict, bind, posed_joints, posed_rot) -> np.ndarray:
     from .lbs import linear_blend_skin
 
     return linear_blend_skin(layer["positions"], bind, layer["skin_index"], layer["skin_weight"], posed_joints, posed_rot)
+
+
+def material_wind_y_bounds(layer: dict, skinned: np.ndarray, bind, posed_joints, posed_rot) -> tuple[float, float] | None:
+    """Bounds of the same posed material before local waist ease.
+
+    Current vertices and ripple phase still use their fitted geometry. Only
+    the unmodified material's free-edge envelope drives wind normalization,
+    so a local hem change cannot silently alter distant sleeve motion.
+    """
+    reference = layer.get("wind_reference")
+    if reference is None:
+        return None
+    from .lbs import linear_blend_skin
+
+    rows = reference["rows"]
+    original = linear_blend_skin(reference["positions"], bind, layer["skin_index"][rows],
+                                 layer["skin_weight"][rows], posed_joints, posed_rot)
+    y = skinned[:, 1].copy()
+    y[rows] = original[:, 1]
+    return float(y.min()), float(y.max())
 
 
 def plant_staff(bind_positions: np.ndarray, posed: np.ndarray, hand: np.ndarray) -> np.ndarray:

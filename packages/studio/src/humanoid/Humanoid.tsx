@@ -8,7 +8,7 @@ import { applyLife, type LifeState } from '../motion/life';
 import { orientPoints, plantOffset, shiftY, shouldPlant } from '../motion/orient';
 import { plantLocomotion, shiftXYZ } from '../motion/plant';
 import { applyWindCards, applyWindGarment, darkenHex, rainLines, resolveWeather, resolveWind, windForce, type WeatherState, type WindState } from '../weather/fx';
-import { buildHairCards, buildWardrobe, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
+import { buildHairCards, buildWardrobe, materialWindYBounds, plantStaff, resolveWardrobe, skinLayer, type WardrobeState } from '../wardrobe/build';
 import { coupleShellWind, resolveGarmentCollisions } from '../wardrobe/collide';
 import { FABRIC_SPECS, canonicalLook, type LookId, type MorphState } from './morphs';
 
@@ -215,7 +215,8 @@ export function Humanoid(props: HumanoidProps) {
             layer.name === 'usekh' ||
             layer.name === 'necklace' ||
             layer.name.startsWith('glasses');
-          posed = applyWindGarment(posed, wetForce, t, wind.turbulence, rigid ? 0.05 : 1);
+          const materialBounds = materialWindYBounds(layer, skinned, fk.joints, fk.rotations, bind);
+          posed = applyWindGarment(posed, wetForce, t, wind.turbulence, rigid ? 0.05 : 1, materialBounds);
         }
         windLayers.push({ layer, skinned, posed });
       }
