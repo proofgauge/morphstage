@@ -9,36 +9,42 @@ contact/floor residual checks but did not pass all prior gait gates
 comparison). See [the retained evidence and limitations](walk-deterministic-ik.md).
 Do not distribute this as a finished animation feature.
 
-## Repeat the same side-view scene
+## Repeat the same side-view scene, with a fixed world camera
 
-Use the same verified official GNM runtime pack, the same tested Blender/bpy
-runtime, the same scene JSON, render engine, frame rate, camera, morphs,
-wardrobe, lighting and a **different output directory**. For an existing
-PNG-sequence scene, for example:
-
-```bash
-# Baseline (existing renderer; keep its existing output)
-blender -b -P blender/morphstage_render.py -- /path/to/scene.json --out /path/to/baseline
-
-# Comparison-only adapter
-MORPHSTAGE_PREVIEW_TOE_ROLL=48 blender -b -P blender/preview_weighted_walk.py -- /path/to/scene.json --out /path/to/ik-preview
-```
-
-With an already available standalone real bpy Python interpreter, the same
-scripts may be invoked using that interpreter instead of the Blender CLI:
+Use the same verified official GNM runtime pack, the same Blender/bpy runtime,
+the same scene JSON, render engine, frame rate, camera, morphs, wardrobe and
+lighting, and **different output directories**. Both modes of the same
+explicit entry point replace only the camera's ordinary tracking animation.
+Baseline otherwise uses the normal evaluator. For a matched 24 FPS scene:
 
 ```bash
-MORPHSTAGE_PREVIEW_TOE_ROLL=48 /path/to/python blender/preview_weighted_walk.py -- /path/to/scene.json --out /path/to/ik-preview
+MORPHSTAGE_PREVIEW_VARIANT=baseline blender -b -P blender/preview_weighted_walk.py -- /path/to/scene24.json --out /path/to/baseline-fixed
+MORPHSTAGE_PREVIEW_VARIANT=weighted MORPHSTAGE_PREVIEW_TOE_ROLL=48 blender -b -P blender/preview_weighted_walk.py -- /path/to/scene24.json --out /path/to/ik-fixed
 ```
+
+An already available standalone real bpy Python interpreter can invoke the
+same entry point:
+
+```bash
+MORPHSTAGE_PREVIEW_VARIANT=baseline /path/to/python blender/preview_weighted_walk.py -- /path/to/scene24.json --out /path/to/baseline-fixed
+MORPHSTAGE_PREVIEW_VARIANT=weighted MORPHSTAGE_PREVIEW_TOE_ROLL=48 /path/to/python blender/preview_weighted_walk.py -- /path/to/scene24.json --out /path/to/ik-fixed
+```
+
+The comparison camera uses the first authored orbit/elevation/distance and
+look height at time zero, and a single world Z target centered on the
+nominal clip's mid-duration travel. Set the same finite
+`MORPHSTAGE_PREVIEW_TARGET_Z` (in GNM world meters) on both invocations if
+the desired framing differs. Neither mode inserts camera, target or lens
+keyframes. The log `MORPHSTAGE_PREVIEW_FIXED_CAMERA` records identical
+world coordinates and lens for comparison. Ordinary renderer output uses
+its standard following camera and is not a fixed-world comparator.
+The matched scene should frame the entire path in both views, use a full
+2.16 s cycle or more, and 24/30/60 FPS as appropriate. Keep source PNGs and
+review at their real presentation rate, without retiming, interpolation,
+camera following or a trim designed to conceal motion defects.
 
 No additional model, dataset, audio, paid API, render dependency or download
-is required by this hook. Do not overwrite the baseline. Use the exact same
-existing scene for an initial comparison (including a low-frame-rate animatic
-if that is the baseline). A subsequent full-cycle review should create a
-matched scene for **both** variants with a fixed world camera, 2.16 s duration
-or more, and 24/30/60 FPS as needed. Keep source PNGs and review at their
-actual presentation rate; no speed change, frame smoothing, camera following
-or trim designed to conceal motion defects.
+is required. Do not overwrite the baseline or call this test a solved gait.
 
 Only one direct ordinary walk or walk_cycle with no authored pose/posture,
 limp, sequence or external motion, and no nonzero placement is supported.
