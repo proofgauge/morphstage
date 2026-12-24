@@ -92,12 +92,14 @@ export function planFoot(g: FootGeometry,time: number,side: Side,period=PERIOD,s
   return {phase,ankle,footRotation:shape.r,toeRotation:shape.tr,toeJoint:add(ankle,shape.toe),contact,target,
           landmarks:{heel:add(ankle,shape.points.heel),forefoot:add(ankle,shape.points.forefoot),toe:add(ankle,shape.points.toe)},footAngle:angle,toeRelativeAngle:toeAngle};
 }
-export function solveWalk(legs: Record<Side,FootGeometry>,time: number,period=PERIOD,step=STEP,floor=FLOOR,clearance=CLEARANCE) {
-  const sides: Side[]=['left','right'], plans={left:planFoot(legs.left,time,'left',period,step,floor,clearance),right:planFoot(legs.right,time,'right',period,step,floor,clearance)};
+export type FootPlan = ReturnType<typeof planFoot>;
+export function solveWalkTargets(legs:Record<Side,FootGeometry>,time:number,plans:Record<Side,FootPlan>,ankles:Record<Side,V3>,period=PERIOD,step=STEP) {
+  const sides: Side[]=['left','right'];
+  if (sides.some(s=>ankles[s].length!==3||!ankles[s].every(Number.isFinite))) throw new Error('Invalid adjusted ankle target');
   const phase=(time/period)%1,root:V3=[-.018*Math.sin(2*Math.PI*phase+Math.PI/6),0,2*step*time/period];
   let lower=-Infinity,upper=Infinity;
   for(const side of sides){
-    const g=legs[side],h=add(g.hip,root),ankle=plans[side].ankle,horizontal2=(h[0]-ankle[0])**2+(h[2]-ankle[2])**2;
+    const g=legs[side],h=add(g.hip,root),ankle=ankles[side],horizontal2=(h[0]-ankle[0])**2+(h[2]-ankle[2])**2;
     const [a,b]=g.lengths,maxD=a+b-.002,minD2=a*a+b*b+2*a*b*Math.cos(MAX_KNEE*Math.PI/180);
     if(horizontal2>maxD**2) throw new Error('Unreachable simultaneous contact: horizontal leg reach');
     lower=Math.max(lower,ankle[1]-h[1]+Math.sqrt(Math.max(0,minD2-horizontal2)));
@@ -106,8 +108,13 @@ export function solveWalk(legs: Record<Side,FootGeometry>,time: number,period=PE
   if(lower>upper) throw new Error('Unreachable simultaneous contact: incompatible hip-height interval');
   root[1]=clamp(-.015+.018*(.5-.5*Math.cos(4*Math.PI*phase)),lower,upper);
   function leg(side:Side){
-    const g=legs[side],p=plans[side],hip=add(g.hip,root),{knee,flex}=solveTwoBone(hip,p.ankle,...g.lengths);
-    return {...p,hip,knee,kneeFlex:flex,upperRotation:align(sub(g.knee,g.hip),sub(knee,hip)),lowerRotation:align(sub(g.ankle,g.knee),sub(p.ankle,knee))};
+    const g=legs[side],p=plans[side],hip=add(g.hip,root),ankle=ankles[side],{knee,flex}=solveTwoBone(hip,ankle,...g.lengths),shift=sub(ankle,p.ankle);
+    return {...p,ankle,toeJoint:add(p.toeJoint,shift),landmarks:{heel:add(p.landmarks.heel,shift),forefoot:add(p.landmarks.forefoot,shift),toe:add(p.landmarks.toe,shift)},hip,knee,kneeFlex:flex,upperRotation:align(sub(g.knee,g.hip),sub(knee,hip)),lowerRotation:align(sub(g.ankle,g.knee),sub(ankle,knee))};
   }
   return {root,legs:{left:leg('left'),right:leg('right')}};
+}
+
+export function solveWalk(legs:Record<Side,FootGeometry>,time:number,period=PERIOD,step=STEP,floor=FLOOR,clearance=CLEARANCE) {
+  const plans={left:planFoot(legs.left,time,'left',period,step,floor,clearance),right:planFoot(legs.right,time,'right',period,step,floor,clearance)};
+  return solveWalkTargets(legs,time,plans,{left:plans.left.ankle,right:plans.right.ankle},period,step);
 }
