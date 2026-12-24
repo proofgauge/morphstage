@@ -1,0 +1,2029 @@
+{
+  "format": "morphstage-planar-distributed-raw-dynamic-v1",
+  "fixture": "bd97aae1537e3a8d0f2148bd6bfaa051378fae8f",
+  "initialization": "ab926e5e11c3266f634c3a4d6f8b400fccc08aaa",
+  "scope": "same material distributed fold, unchanged prior metric-bend solver, fixed actual GNM pose, limited dynamic start",
+  "parameters": {
+    "dt_s": 0.008333333333333333,
+    "steps": 60,
+    "iterations": 8,
+    "authored_fps": 24,
+    "same_membrane_modulus_n_m": 500,
+    "same_metric_bend_rigidity_j": 0.00011968549358315485,
+    "flat_bend_rest_chord": 0.000001,
+    "free_vertices": 920,
+    "fixed_original_cut_supports": 40,
+    "material_area_m2": 1.1406468683483393,
+    "total_material_mass_kg": 0.20531643630270108,
+    "edge_constraints": 2688,
+    "bend_constraints": 1728,
+    "initial_fold_gradient_max_error": 0.0000034441086711467506,
+    "same_air_density": 1.225,
+    "same_normal_drag": 1,
+    "same_damping": 0.6,
+    "same_friction_proxy": 0.25,
+    "wind_max_mps": 2,
+    "wind_direction_deg": 40,
+    "wind_prefix_zero_through_s": 0.25,
+    "tested_through_s": 0.5
+  },
+  "static_replay": [
+    {
+      "label": "old_authentic_initial",
+      "old_proxy_pokes": 0,
+      "old_proxy_retention": 1,
+      "flag_regions": {},
+      "true_material_edge_ratio": [
+        0.9999982490186681,
+        0.9999992059540699,
+        0.9999999984603427,
+        1.0000008492027586,
+        1.0000019584759832
+      ],
+      "n_compressed": 0,
+      "n_extended": 0,
+      "true_face_area_ratio": [
+        0.9999979538375371,
+        0.9999988434334458,
+        1.0000000279066805,
+        1.0000012220372927,
+        1.0000026835165252
+      ],
+      "true_total_area_ratio": 1.0000000044214739,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "true_body_signed_nearest_min_mm": [
+        61.88342347741127,
+        61.28409504890442,
+        65.35674631595612
+      ],
+      "true_body_margin_below_8mm_counts_v_e_f": [
+        0,
+        0,
+        0
+      ],
+      "other_layer_sample_gap_below_6mm_counts": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "true_body_triangle_overlap": 0,
+      "nonadjacent_self_triangle_overlap": 0,
+      "actual_other_layer_triangle_overlap": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_support_error_mm": 0,
+      "hem_min_y": 0.13094013929367065,
+      "all_normal_source_retention": 1,
+      "all_normal_source_n_retained": 8388,
+      "all_normal_source_loss_regions": {},
+      "all_radial_source_retention": 1,
+      "views": {
+        "0": {
+          "prior": 1416,
+          "retained": 1416,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "90": {
+          "prior": 727,
+          "retained": 727,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "180": {
+          "prior": 1425,
+          "retained": 1425,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-90": {
+          "prior": 729,
+          "retained": 729,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-35": {
+          "prior": 1417,
+          "retained": 1417,
+          "newly_visible": 0,
+          "retention": 1
+        }
+      },
+      "gates": {
+        "unchanged_old_proxy_zero": true,
+        "unchanged_old_proxy_retention": true,
+        "unchanged_true_edge_limits": true,
+        "true_area_8percent": true,
+        "true_total_area_error_le_point1percent": true,
+        "unchanged_body_sample_and_all_triangle_contact": true,
+        "true_sampled_body_and_other_margin": true,
+        "exact_original_cut_supports": true,
+        "true_baseline_confirmed_normals": true,
+        "all_five_exact_views": true
+      },
+      "all_initial_gates_pass": true
+    },
+    {
+      "label": "new_distributed_same_rectangular_pattern",
+      "old_proxy_pokes": 0,
+      "old_proxy_retention": 0.9716810883346444,
+      "flag_regions": {},
+      "true_material_edge_ratio": [
+        0.998672399701103,
+        0.9990242531159266,
+        0.9999999511044119,
+        1.00116717838212,
+        1.0013866878023243
+      ],
+      "n_compressed": 0,
+      "n_extended": 0,
+      "true_face_area_ratio": [
+        0.9999867321820242,
+        0.9999908630494724,
+        0.9999955049303704,
+        0.9999999822160365,
+        1.0000006796885381
+      ],
+      "true_total_area_ratio": 0.9999952549913047,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "true_body_signed_nearest_min_mm": [
+        44.70377415418625,
+        44.34511438012123,
+        45.77699676156044
+      ],
+      "true_body_margin_below_8mm_counts_v_e_f": [
+        0,
+        0,
+        0
+      ],
+      "other_layer_sample_gap_below_6mm_counts": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "true_body_triangle_overlap": 0,
+      "nonadjacent_self_triangle_overlap": 0,
+      "actual_other_layer_triangle_overlap": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_support_error_mm": 0,
+      "hem_min_y": 0.13228999078273773,
+      "all_normal_source_retention": 0.9889127324749643,
+      "all_normal_source_n_retained": 8295,
+      "all_normal_source_loss_regions": {
+        "left_foot": 35,
+        "left_knee_shin": 7,
+        "left_thigh": 6,
+        "pelvis_torso": 4,
+        "right_foot": 21,
+        "right_knee_shin": 9,
+        "right_thigh": 11
+      },
+      "all_radial_source_retention": 1,
+      "views": {
+        "0": {
+          "prior": 1416,
+          "retained": 1416,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "90": {
+          "prior": 727,
+          "retained": 727,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "180": {
+          "prior": 1425,
+          "retained": 1425,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-90": {
+          "prior": 729,
+          "retained": 729,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-35": {
+          "prior": 1417,
+          "retained": 1417,
+          "newly_visible": 0,
+          "retention": 1
+        }
+      },
+      "gates": {
+        "unchanged_old_proxy_zero": true,
+        "unchanged_old_proxy_retention": true,
+        "unchanged_true_edge_limits": true,
+        "true_area_8percent": true,
+        "true_total_area_error_le_point1percent": true,
+        "unchanged_body_sample_and_all_triangle_contact": true,
+        "true_sampled_body_and_other_margin": true,
+        "exact_original_cut_supports": true,
+        "true_baseline_confirmed_normals": true,
+        "all_five_exact_views": true
+      },
+      "all_initial_gates_pass": true
+    }
+  ],
+  "early_material": [
+    {
+      "wind": false,
+      "edge_min": 0.8693851349524184,
+      "edge_max": 1.0069679578337796,
+      "compressed": 101,
+      "extended": 0,
+      "area_min": 0.8700053850347927,
+      "area_max": 1.0067696735403637,
+      "area_outside_8pct": 173,
+      "area_total_ratio": 0.98464376583747,
+      "fixed_support_max_mm": 0,
+      "step": 1,
+      "time_s": 0.008333333333333333,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8657171844078414,
+      "edge_max": 1.0148791332485745,
+      "compressed": 114,
+      "extended": 0,
+      "area_min": 0.8694629101129765,
+      "area_max": 1.0163580202533198,
+      "area_outside_8pct": 189,
+      "area_total_ratio": 0.9821522814386401,
+      "fixed_support_max_mm": 0,
+      "step": 2,
+      "time_s": 0.016666666666666666,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8655490941954036,
+      "edge_max": 1.0241438412883177,
+      "compressed": 62,
+      "extended": 0,
+      "area_min": 0.8738699492115896,
+      "area_max": 1.0276669417873006,
+      "area_outside_8pct": 70,
+      "area_total_ratio": 0.986498674618114,
+      "fixed_support_max_mm": 0,
+      "step": 3,
+      "time_s": 0.025,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8653616415635038,
+      "edge_max": 1.0342067161026425,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8775726253125674,
+      "area_max": 1.043260237771665,
+      "area_outside_8pct": 21,
+      "area_total_ratio": 0.9923828780200297,
+      "fixed_support_max_mm": 0,
+      "step": 4,
+      "time_s": 0.03333333333333333,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8653037616209008,
+      "edge_max": 1.0433734870177338,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8795438396854719,
+      "area_max": 1.0622453091500879,
+      "area_outside_8pct": 18,
+      "area_total_ratio": 0.997195742933684,
+      "fixed_support_max_mm": 0,
+      "step": 5,
+      "time_s": 0.041666666666666664,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8693851349524184,
+      "edge_max": 1.0069679578337796,
+      "compressed": 101,
+      "extended": 0,
+      "area_min": 0.8700053850347927,
+      "area_max": 1.0067696735403637,
+      "area_outside_8pct": 173,
+      "area_total_ratio": 0.98464376583747,
+      "fixed_support_max_mm": 0,
+      "step": 1,
+      "time_s": 0.008333333333333333,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8657171844078414,
+      "edge_max": 1.0148791332485745,
+      "compressed": 114,
+      "extended": 0,
+      "area_min": 0.8694629101129765,
+      "area_max": 1.0163580202533198,
+      "area_outside_8pct": 189,
+      "area_total_ratio": 0.9821522814386401,
+      "fixed_support_max_mm": 0,
+      "step": 2,
+      "time_s": 0.016666666666666666,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8655490941954036,
+      "edge_max": 1.0241438412883177,
+      "compressed": 62,
+      "extended": 0,
+      "area_min": 0.8738699492115896,
+      "area_max": 1.0276669417873006,
+      "area_outside_8pct": 70,
+      "area_total_ratio": 0.986498674618114,
+      "fixed_support_max_mm": 0,
+      "step": 3,
+      "time_s": 0.025,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8653616415635038,
+      "edge_max": 1.0342067161026425,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8775726253125674,
+      "area_max": 1.043260237771665,
+      "area_outside_8pct": 21,
+      "area_total_ratio": 0.9923828780200297,
+      "fixed_support_max_mm": 0,
+      "step": 4,
+      "time_s": 0.03333333333333333,
+      "wind_speed_mps": 0
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8653037616209008,
+      "edge_max": 1.0433734870177338,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8795438396854719,
+      "area_max": 1.0622453091500879,
+      "area_outside_8pct": 18,
+      "area_total_ratio": 0.997195742933684,
+      "fixed_support_max_mm": 0,
+      "step": 5,
+      "time_s": 0.041666666666666664,
+      "wind_speed_mps": 0
+    }
+  ],
+  "authored_frames": [
+    {
+      "wind": false,
+      "edge_min": 0.998672399701103,
+      "edge_max": 1.0013866878023243,
+      "compressed": 0,
+      "extended": 0,
+      "area_min": 0.9999867321820242,
+      "area_max": 1.0000006796885381,
+      "area_outside_8pct": 0,
+      "area_total_ratio": 0.9999952549913047,
+      "fixed_support_max_mm": 0,
+      "step": 0,
+      "time_s": 0,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.13228999078273773,
+      "hem_displacement_rms_mm": 0.000006612099397679294,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8653037616209008,
+      "edge_max": 1.0433734870177338,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8795438396854719,
+      "area_max": 1.0622453091500879,
+      "area_outside_8pct": 18,
+      "area_total_ratio": 0.997195742933684,
+      "fixed_support_max_mm": 0,
+      "step": 5,
+      "time_s": 0.041666666666666664,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.1266145408153534,
+      "hem_displacement_rms_mm": 7.980733713800222,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8643373917447713,
+      "edge_max": 1.0441086867598885,
+      "compressed": 21,
+      "extended": 0,
+      "area_min": 0.8767017046102797,
+      "area_max": 1.0708833500070418,
+      "area_outside_8pct": 20,
+      "area_total_ratio": 0.9992146804978669,
+      "fixed_support_max_mm": 0,
+      "step": 10,
+      "time_s": 0.08333333333333333,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12602224946022034,
+      "hem_displacement_rms_mm": 11.362707096685078,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8654378169597743,
+      "edge_max": 1.0452876547456054,
+      "compressed": 18,
+      "extended": 0,
+      "area_min": 0.8746500386631074,
+      "area_max": 1.0480348766557883,
+      "area_outside_8pct": 17,
+      "area_total_ratio": 1.0029617986496175,
+      "fixed_support_max_mm": 0,
+      "step": 15,
+      "time_s": 0.125,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12844981253147125,
+      "hem_displacement_rms_mm": 16.27640259315622,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.865561365756246,
+      "edge_max": 1.0365862197145095,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8771162734030062,
+      "area_max": 1.0546518653896786,
+      "area_outside_8pct": 22,
+      "area_total_ratio": 1.0045652169610368,
+      "fixed_support_max_mm": 0,
+      "step": 20,
+      "time_s": 0.16666666666666666,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.1255611926317215,
+      "hem_displacement_rms_mm": 19.925793486699227,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.865052286141189,
+      "edge_max": 1.0614822712165897,
+      "compressed": 25,
+      "extended": 0,
+      "area_min": 0.8765098917967814,
+      "area_max": 1.0765562048802622,
+      "area_outside_8pct": 32,
+      "area_total_ratio": 1.0035653051247546,
+      "fixed_support_max_mm": 0,
+      "step": 25,
+      "time_s": 0.20833333333333334,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12513159215450287,
+      "hem_displacement_rms_mm": 22.421781568436064,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8640432755873091,
+      "edge_max": 1.0700772353571086,
+      "compressed": 22,
+      "extended": 0,
+      "area_min": 0.8759266742054599,
+      "area_max": 1.079768701474244,
+      "area_outside_8pct": 22,
+      "area_total_ratio": 1.003537760915139,
+      "fixed_support_max_mm": 0,
+      "step": 30,
+      "time_s": 0.25,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12583976984024048,
+      "hem_displacement_rms_mm": 24.069269291411633,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.862400375866001,
+      "edge_max": 1.05861176359859,
+      "compressed": 22,
+      "extended": 0,
+      "area_min": 0.8762572916565962,
+      "area_max": 1.077943560109842,
+      "area_outside_8pct": 23,
+      "area_total_ratio": 1.002621600478972,
+      "fixed_support_max_mm": 0,
+      "step": 35,
+      "time_s": 0.2916666666666667,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12568490207195282,
+      "hem_displacement_rms_mm": 24.335387438485018,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8628207464219906,
+      "edge_max": 1.0404890711338308,
+      "compressed": 25,
+      "extended": 0,
+      "area_min": 0.8761412362544385,
+      "area_max": 1.0663815120176288,
+      "area_outside_8pct": 27,
+      "area_total_ratio": 1.0002131046951201,
+      "fixed_support_max_mm": 0,
+      "step": 40,
+      "time_s": 0.3333333333333333,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12589867413043976,
+      "hem_displacement_rms_mm": 23.563429002212423,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8637008379793826,
+      "edge_max": 1.0374270465044795,
+      "compressed": 23,
+      "extended": 0,
+      "area_min": 0.8762145185239033,
+      "area_max": 1.056320545430581,
+      "area_outside_8pct": 27,
+      "area_total_ratio": 0.999288438758389,
+      "fixed_support_max_mm": 0,
+      "step": 45,
+      "time_s": 0.375,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12638823688030243,
+      "hem_displacement_rms_mm": 22.73561585346256,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8644810500182066,
+      "edge_max": 1.040269697893045,
+      "compressed": 21,
+      "extended": 0,
+      "area_min": 0.8766964526831005,
+      "area_max": 1.0541656032897988,
+      "area_outside_8pct": 24,
+      "area_total_ratio": 0.9993277717386326,
+      "fixed_support_max_mm": 0,
+      "step": 50,
+      "time_s": 0.4166666666666667,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12689189612865448,
+      "hem_displacement_rms_mm": 22.498139140358358,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8653020576874738,
+      "edge_max": 1.0405099680301495,
+      "compressed": 22,
+      "extended": 0,
+      "area_min": 0.8768228104189673,
+      "area_max": 1.05412741710811,
+      "area_outside_8pct": 22,
+      "area_total_ratio": 0.9996878586136133,
+      "fixed_support_max_mm": 0,
+      "step": 55,
+      "time_s": 0.4583333333333333,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12740540504455566,
+      "hem_displacement_rms_mm": 22.901377370435107,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": false,
+      "edge_min": 0.8663821135151483,
+      "edge_max": 1.0397021557860735,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8763751142301839,
+      "area_max": 1.0544033017234153,
+      "area_outside_8pct": 21,
+      "area_total_ratio": 0.9996104481185669,
+      "fixed_support_max_mm": 0,
+      "step": 60,
+      "time_s": 0.5,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12781327962875366,
+      "hem_displacement_rms_mm": 23.165971241282367,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.998672399701103,
+      "edge_max": 1.0013866878023243,
+      "compressed": 0,
+      "extended": 0,
+      "area_min": 0.9999867321820242,
+      "area_max": 1.0000006796885381,
+      "area_outside_8pct": 0,
+      "area_total_ratio": 0.9999952549913047,
+      "fixed_support_max_mm": 0,
+      "step": 0,
+      "time_s": 0,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.13228999078273773,
+      "hem_displacement_rms_mm": 0.000006612099397679294,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8653037616209008,
+      "edge_max": 1.0433734870177338,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8795438396854719,
+      "area_max": 1.0622453091500879,
+      "area_outside_8pct": 18,
+      "area_total_ratio": 0.997195742933684,
+      "fixed_support_max_mm": 0,
+      "step": 5,
+      "time_s": 0.041666666666666664,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.1266145408153534,
+      "hem_displacement_rms_mm": 7.980733713800222,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8643373917447713,
+      "edge_max": 1.0441086867598885,
+      "compressed": 21,
+      "extended": 0,
+      "area_min": 0.8767017046102797,
+      "area_max": 1.0708833500070418,
+      "area_outside_8pct": 20,
+      "area_total_ratio": 0.9992146804978669,
+      "fixed_support_max_mm": 0,
+      "step": 10,
+      "time_s": 0.08333333333333333,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12602224946022034,
+      "hem_displacement_rms_mm": 11.362707096685078,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8654378169597743,
+      "edge_max": 1.0452876547456054,
+      "compressed": 18,
+      "extended": 0,
+      "area_min": 0.8746500386631074,
+      "area_max": 1.0480348766557883,
+      "area_outside_8pct": 17,
+      "area_total_ratio": 1.0029617986496175,
+      "fixed_support_max_mm": 0,
+      "step": 15,
+      "time_s": 0.125,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12844981253147125,
+      "hem_displacement_rms_mm": 16.27640259315622,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.865561365756246,
+      "edge_max": 1.0365862197145095,
+      "compressed": 20,
+      "extended": 0,
+      "area_min": 0.8771162734030062,
+      "area_max": 1.0546518653896786,
+      "area_outside_8pct": 22,
+      "area_total_ratio": 1.0045652169610368,
+      "fixed_support_max_mm": 0,
+      "step": 20,
+      "time_s": 0.16666666666666666,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.1255611926317215,
+      "hem_displacement_rms_mm": 19.925793486699227,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.865052286141189,
+      "edge_max": 1.0614822712165897,
+      "compressed": 25,
+      "extended": 0,
+      "area_min": 0.8765098917967814,
+      "area_max": 1.0765562048802622,
+      "area_outside_8pct": 32,
+      "area_total_ratio": 1.0035653051247546,
+      "fixed_support_max_mm": 0,
+      "step": 25,
+      "time_s": 0.20833333333333334,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12513159215450287,
+      "hem_displacement_rms_mm": 22.421781568436064,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8640432755873091,
+      "edge_max": 1.0700772353571086,
+      "compressed": 22,
+      "extended": 0,
+      "area_min": 0.8759266742054599,
+      "area_max": 1.079768701474244,
+      "area_outside_8pct": 22,
+      "area_total_ratio": 1.003537760915139,
+      "fixed_support_max_mm": 0,
+      "step": 30,
+      "time_s": 0.25,
+      "wind_speed_mps": 0,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12583976984024048,
+      "hem_displacement_rms_mm": 24.069269291411633,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8623911695472226,
+      "edge_max": 1.058182320809323,
+      "compressed": 22,
+      "extended": 0,
+      "area_min": 0.8762608244501024,
+      "area_max": 1.0782235189991667,
+      "area_outside_8pct": 23,
+      "area_total_ratio": 1.0026224860667254,
+      "fixed_support_max_mm": 0,
+      "step": 35,
+      "time_s": 0.2916666666666667,
+      "wind_speed_mps": 0.2666666666666666,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12568075954914093,
+      "hem_displacement_rms_mm": 24.335733524244933,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8627485140694187,
+      "edge_max": 1.0426668167091844,
+      "compressed": 25,
+      "extended": 0,
+      "area_min": 0.876132139665452,
+      "area_max": 1.0687677331074155,
+      "area_outside_8pct": 29,
+      "area_total_ratio": 1.000207655638426,
+      "fixed_support_max_mm": 0,
+      "step": 40,
+      "time_s": 0.3333333333333333,
+      "wind_speed_mps": 0.6000000000000001,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12585881352424622,
+      "hem_displacement_rms_mm": 23.596357988438616,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8633085075240579,
+      "edge_max": 1.03756292528495,
+      "compressed": 26,
+      "extended": 0,
+      "area_min": 0.8761285555763444,
+      "area_max": 1.0634947304055675,
+      "area_outside_8pct": 31,
+      "area_total_ratio": 0.9991461992656753,
+      "fixed_support_max_mm": 0,
+      "step": 45,
+      "time_s": 0.375,
+      "wind_speed_mps": 0.9333333333333331,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.1262688785791397,
+      "hem_displacement_rms_mm": 22.975921268171987,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8631853698068254,
+      "edge_max": 1.040177715954318,
+      "compressed": 29,
+      "extended": 0,
+      "area_min": 0.8753372158924878,
+      "area_max": 1.0673302752550393,
+      "area_outside_8pct": 30,
+      "area_total_ratio": 0.9990216510709767,
+      "fixed_support_max_mm": 0,
+      "step": 50,
+      "time_s": 0.4166666666666667,
+      "wind_speed_mps": 1.2666666666666666,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12659752368927002,
+      "hem_displacement_rms_mm": 23.64311635479594,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8617829103056793,
+      "edge_max": 1.0459751844339802,
+      "compressed": 34,
+      "extended": 0,
+      "area_min": 0.8626193702556791,
+      "area_max": 1.0755822970755016,
+      "area_outside_8pct": 44,
+      "area_total_ratio": 0.9996473307304946,
+      "fixed_support_max_mm": 0,
+      "step": 55,
+      "time_s": 0.4583333333333333,
+      "wind_speed_mps": 1.6,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12672483921051025,
+      "hem_displacement_rms_mm": 27.20111150499046,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    },
+    {
+      "wind": true,
+      "edge_min": 0.8597694924308282,
+      "edge_max": 1.0757163154727283,
+      "compressed": 50,
+      "extended": 0,
+      "area_min": 0.8601480220944437,
+      "area_max": 1.0894158998002332,
+      "area_outside_8pct": 78,
+      "area_total_ratio": 1.0020316921673653,
+      "fixed_support_max_mm": 0,
+      "step": 60,
+      "time_s": 0.5,
+      "wind_speed_mps": 1.9333333333333331,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "triangle_body_overlap": 0,
+      "triangle_self_overlap": 0,
+      "triangle_other_layer_overlaps": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "min_hem_y": 0.12675589323043823,
+      "hem_displacement_rms_mm": 35.36177363758732,
+      "cumulative_contact_projections": [
+        0,
+        0
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "new_flat_wind_False_step_30",
+      "old_proxy_pokes": 0,
+      "old_proxy_retention": 0.9911156355559668,
+      "flag_regions": {},
+      "true_material_edge_ratio": [
+        0.8640432755873091,
+        0.9849002700237839,
+        1.0015762015351737,
+        1.0187346434961562,
+        1.0700772353571086
+      ],
+      "n_compressed": 22,
+      "n_extended": 0,
+      "true_face_area_ratio": [
+        0.8759266742054599,
+        0.9672574066230685,
+        1.0038637356820885,
+        1.0253396588421337,
+        1.079768701474244
+      ],
+      "true_total_area_ratio": 1.003537760915139,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "true_body_signed_nearest_min_mm": [
+        53.756412118673325,
+        57.652607560157776,
+        60.31154841184616
+      ],
+      "true_body_margin_below_8mm_counts_v_e_f": [
+        0,
+        0,
+        0
+      ],
+      "other_layer_sample_gap_below_6mm_counts": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "true_body_triangle_overlap": 0,
+      "nonadjacent_self_triangle_overlap": 0,
+      "actual_other_layer_triangle_overlap": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_support_error_mm": 0,
+      "hem_min_y": 0.12583976984024048,
+      "all_normal_source_retention": 0.9952312827849309,
+      "all_normal_source_n_retained": 8348,
+      "all_normal_source_loss_regions": {
+        "left_foot": 4,
+        "left_knee_shin": 1,
+        "left_thigh": 13,
+        "pelvis_torso": 5,
+        "right_thigh": 17
+      },
+      "all_radial_source_retention": 0.9989249238487726,
+      "views": {
+        "0": {
+          "prior": 1416,
+          "retained": 1416,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "90": {
+          "prior": 727,
+          "retained": 727,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "180": {
+          "prior": 1425,
+          "retained": 1425,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-90": {
+          "prior": 729,
+          "retained": 729,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-35": {
+          "prior": 1417,
+          "retained": 1417,
+          "newly_visible": 0,
+          "retention": 1
+        }
+      },
+      "gates": {
+        "unchanged_old_proxy_zero": true,
+        "unchanged_old_proxy_retention": true,
+        "unchanged_true_edge_limits": false,
+        "true_area_8percent": false,
+        "true_total_area_error_le_point1percent": false,
+        "unchanged_body_sample_and_all_triangle_contact": true,
+        "true_sampled_body_and_other_margin": true,
+        "exact_original_cut_supports": true,
+        "true_baseline_confirmed_normals": true,
+        "all_five_exact_views": true
+      },
+      "all_initial_gates_pass": false,
+      "wind": false,
+      "step": 30
+    },
+    {
+      "label": "new_flat_wind_False_step_60",
+      "old_proxy_pokes": 0,
+      "old_proxy_retention": 0.9902827263893388,
+      "flag_regions": {},
+      "true_material_edge_ratio": [
+        0.8663821135151483,
+        0.9830849134445189,
+        1.0008974979873684,
+        1.0157106813891845,
+        1.0397021557860735
+      ],
+      "n_compressed": 20,
+      "n_extended": 0,
+      "true_face_area_ratio": [
+        0.8763751142301839,
+        0.9652608608580727,
+        1.0019406873479584,
+        1.015242993275411,
+        1.0544033017234153
+      ],
+      "true_total_area_ratio": 0.9996104481185669,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "true_body_signed_nearest_min_mm": [
+        53.77662554383278,
+        57.66328051686287,
+        60.423240065574646
+      ],
+      "true_body_margin_below_8mm_counts_v_e_f": [
+        0,
+        0,
+        0
+      ],
+      "other_layer_sample_gap_below_6mm_counts": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "true_body_triangle_overlap": 0,
+      "nonadjacent_self_triangle_overlap": 0,
+      "actual_other_layer_triangle_overlap": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_support_error_mm": 0,
+      "hem_min_y": 0.12781327962875366,
+      "all_normal_source_retention": 0.9938006676204101,
+      "all_normal_source_n_retained": 8336,
+      "all_normal_source_loss_regions": {
+        "left_foot": 9,
+        "left_thigh": 16,
+        "pelvis_torso": 4,
+        "right_foot": 5,
+        "right_thigh": 18
+      },
+      "all_radial_source_retention": 0.9987457444902347,
+      "views": {
+        "0": {
+          "prior": 1416,
+          "retained": 1416,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "90": {
+          "prior": 727,
+          "retained": 727,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "180": {
+          "prior": 1425,
+          "retained": 1420,
+          "newly_visible": 5,
+          "retention": 0.9964912280701754
+        },
+        "-90": {
+          "prior": 729,
+          "retained": 729,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-35": {
+          "prior": 1417,
+          "retained": 1417,
+          "newly_visible": 0,
+          "retention": 1
+        }
+      },
+      "gates": {
+        "unchanged_old_proxy_zero": true,
+        "unchanged_old_proxy_retention": true,
+        "unchanged_true_edge_limits": false,
+        "true_area_8percent": false,
+        "true_total_area_error_le_point1percent": true,
+        "unchanged_body_sample_and_all_triangle_contact": true,
+        "true_sampled_body_and_other_margin": true,
+        "exact_original_cut_supports": true,
+        "true_baseline_confirmed_normals": true,
+        "all_five_exact_views": true
+      },
+      "all_initial_gates_pass": false,
+      "wind": false,
+      "step": 60
+    },
+    {
+      "label": "new_flat_wind_True_step_60",
+      "old_proxy_pokes": 0,
+      "old_proxy_retention": 0.9910693628244875,
+      "flag_regions": {},
+      "true_material_edge_ratio": [
+        0.8597694924308282,
+        0.9728405957218006,
+        1.0015318621667637,
+        1.0264304566270712,
+        1.0757163154727283
+      ],
+      "n_compressed": 50,
+      "n_extended": 0,
+      "true_face_area_ratio": [
+        0.8601480220944437,
+        0.9245678086763095,
+        1.003044802319153,
+        1.0444731372611276,
+        1.0894158998002332
+      ],
+      "true_total_area_ratio": 1.0020316921673653,
+      "old_body_sample_v_e_f": [
+        [
+          0,
+          0.001
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "true_body_signed_nearest_min_mm": [
+        46.31558060646057,
+        47.18765988945961,
+        50.5705401301384
+      ],
+      "true_body_margin_below_8mm_counts_v_e_f": [
+        0,
+        0,
+        0
+      ],
+      "other_layer_sample_gap_below_6mm_counts": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "true_body_triangle_overlap": 0,
+      "nonadjacent_self_triangle_overlap": 0,
+      "actual_other_layer_triangle_overlap": {
+        "chiton": 0,
+        "chiton_fold": 0,
+        "belt": 0,
+        "sandals_l": 0,
+        "sandals_r": 0
+      },
+      "old_support_error_mm": 0,
+      "hem_min_y": 0.12675589323043823,
+      "all_normal_source_retention": 0.9704339532665713,
+      "all_normal_source_n_retained": 8140,
+      "all_normal_source_loss_regions": {
+        "left_foot": 12,
+        "left_thigh": 17,
+        "pelvis_torso": 6,
+        "right_foot": 11,
+        "right_knee_shin": 170,
+        "right_thigh": 32
+      },
+      "all_radial_source_retention": 0.9987457444902347,
+      "views": {
+        "0": {
+          "prior": 1416,
+          "retained": 1416,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "90": {
+          "prior": 727,
+          "retained": 727,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "180": {
+          "prior": 1425,
+          "retained": 1425,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-90": {
+          "prior": 729,
+          "retained": 729,
+          "newly_visible": 0,
+          "retention": 1
+        },
+        "-35": {
+          "prior": 1417,
+          "retained": 1417,
+          "newly_visible": 0,
+          "retention": 1
+        }
+      },
+      "gates": {
+        "unchanged_old_proxy_zero": true,
+        "unchanged_old_proxy_retention": true,
+        "unchanged_true_edge_limits": false,
+        "true_area_8percent": false,
+        "true_total_area_error_le_point1percent": false,
+        "unchanged_body_sample_and_all_triangle_contact": true,
+        "true_sampled_body_and_other_margin": true,
+        "exact_original_cut_supports": true,
+        "true_baseline_confirmed_normals": true,
+        "all_five_exact_views": true
+      },
+      "all_initial_gates_pass": false,
+      "wind": true,
+      "step": 60
+    }
+  ],
+  "arms": [
+    {
+      "wind": false,
+      "internal_states": 61,
+      "authored_frames": 13,
+      "first_failed_edge_step": 1,
+      "first_failed_extra_area_step": 1,
+      "first_failed_body_self_other_contact_frame_step": null,
+      "edge_min": 0.862400375866001,
+      "edge_max": 1.0721615910547664,
+      "internal_compressed_event_count": 1513,
+      "internal_extended_event_count": 0,
+      "true_area_min": 0.8694629101129765,
+      "true_area_max": 1.085569891646928,
+      "area_outside_event_count": 1741,
+      "max_total_area_error": 0.017847718561359915,
+      "support_max_mm": 0,
+      "final_contact_projections": [
+        0,
+        0
+      ],
+      "exact_body_BVH_queries": 5376,
+      "certified_body_BVH_skips": 2575104,
+      "elapsed_s": 140.33452720900095
+    },
+    {
+      "wind": true,
+      "internal_states": 61,
+      "authored_frames": 13,
+      "first_failed_edge_step": 1,
+      "first_failed_extra_area_step": 1,
+      "first_failed_body_self_other_contact_frame_step": null,
+      "edge_min": 0.8597491228954575,
+      "edge_max": 1.0757163154727283,
+      "internal_compressed_event_count": 1717,
+      "internal_extended_event_count": 0,
+      "true_area_min": 0.8596551287259566,
+      "true_area_max": 1.0894158998002332,
+      "area_outside_event_count": 2077,
+      "max_total_area_error": 0.017847718561359915,
+      "support_max_mm": 0,
+      "final_contact_projections": [
+        0,
+        0
+      ],
+      "exact_body_BVH_queries": 5376,
+      "certified_body_BVH_skips": 2575104,
+      "elapsed_s": 170.11896962399987
+    }
+  ],
+  "final": {
+    "static_initial_pass": true,
+    "all_internal_and_authored_gates_pass": false,
+    "all_three_full_checkpoint_gates_pass": false,
+    "causal": {
+      "shared_prefix_through_step_30_bit_exact": true,
+      "hem_mean_forward_wind_response_delta_mm": 23.78085308951433,
+      "hem_rms_pulse_minus_zero_mm": 26.147881690963843,
+      "all_free_vertices_rms_pulse_minus_zero_mm": 21.92930242337109,
+      "positive_mean_hem_wind_response": true,
+      "pulse_ramp_cause_only": true
+    },
+    "limited_start_response_all_gates_pass": false,
+    "not_tested": "full pulse hold/stop, movement, natural garment aesthetics, production or Studio parity"
+  },
+  "raster": {
+    "shape": [
+      600,
+      880,
+      3
+    ],
+    "sha256": "7f92077cf3dc8f07a368893a10628a35339f981fb174a6e37c2d88536a0a0a3e",
+    "rows": [
+      [
+        "zero_and_pulse",
+        30
+      ],
+      [
+        "zero",
+        60
+      ],
+      [
+        "pulse",
+        60
+      ]
+    ],
+    "views": [
+      0,
+      90,
+      -90,
+      180,
+      -35
+    ]
+  }
+}
