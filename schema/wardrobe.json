@@ -43,6 +43,7 @@
     "classical_cloak",
     "renaissance_drape"
   ],
+  "hem_trim_excluded_presets": ["greek_chiton"],
   "modesty_modes": ["classical", "youtube_safe"],
   "fabrics": {
     "linen": { "roughness": 0.78, "metalness": 0.0, "sheen": 0.12 },
