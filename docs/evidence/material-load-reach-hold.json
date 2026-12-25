@@ -1,0 +1,827 @@
+{
+  "phase": "result",
+  "decision": "HOLD_ONLY_NECESSARY_MATERIAL_FREEDOM",
+  "actual_source_and_pose_unchanged": true,
+  "all_native_proximal_material_points": 5876,
+  "anchor_count": 122,
+  "right_ring_nodes": 83,
+  "opposite_cuff_nodes": 39,
+  "mobile_count": 5754,
+  "rigid_hem_not_cloth_solver": true,
+  "poses": {
+    "lower": {
+      "fixed_anchor_pairs": 14884,
+      "fixed_anchor_violating_pairs": 0,
+      "fixed_anchor_max_positive_gap_mm": 0.00007976092297398707,
+      "fixed_anchor_metrics_and_contact": {
+        "right_distal_ring": {
+          "metric": {
+            "length_mm": 518.1616025236906,
+            "max_material_segment_error_mm": 0.00006920376714736332,
+            "segment_delta_outside_band": 0,
+            "min_edge_ratio": 0.9999943870976902,
+            "max_edge_ratio": 1.0000080307212578,
+            "seam_nodes": 83
+          },
+          "body": {
+            "segments": 83,
+            "broadphase_pairs": 46,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": 18.04444781959057,
+            "static_unsigned": true
+          },
+          "layer": {
+            "segments": 83,
+            "broadphase_pairs": 0,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": null,
+            "static_unsigned": true
+          }
+        },
+        "opposite_cuff": {
+          "metric": {
+            "length_mm": 319.5367175443898,
+            "max_material_segment_error_mm": 0.00010357719402651067,
+            "segment_delta_outside_band": 0,
+            "min_edge_ratio": 0.9999878210063845,
+            "max_edge_ratio": 1.0000081927191906,
+            "seam_nodes": 39
+          },
+          "body": {
+            "segments": 39,
+            "broadphase_pairs": 8,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": 18.56265530657269,
+            "static_unsigned": true
+          },
+          "layer": {
+            "segments": 39,
+            "broadphase_pairs": 0,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": null,
+            "static_unsigned": true
+          }
+        }
+      },
+      "mobile": {
+        "points": 5754,
+        "anchor_path_pairs": 701988,
+        "mandatory_points": 322,
+        "violating_pairs": 2187,
+        "minimum_relocation_max_mm": 11.628613147418449,
+        "worst_pair": [
+          0,
+          5423
+        ],
+        "worst_chord_mm": 150.52102455018752,
+        "path_budget_mm": 138.89241140276906,
+        "upward_required_points": 0,
+        "upward_required_max_mm": 0,
+        "downward_required_points": 0,
+        "downward_required_max_mm": 0,
+        "empty_axis_interval_points": 0,
+        "forced_components": [
+          210,
+          110,
+          2
+        ],
+        "forced_material_fraction": 0.05596107055961071,
+        "native_material_distance_bands_from_right_ring": [
+          {
+            "lower_mm": 0,
+            "upper_mm": 100,
+            "points": 438,
+            "mandatory": 58,
+            "max_relocation_mm": 9.113637047031748
+          },
+          {
+            "lower_mm": 100,
+            "upper_mm": 200,
+            "points": 506,
+            "mandatory": 175,
+            "max_relocation_mm": 11.628613147418449
+          },
+          {
+            "lower_mm": 200,
+            "upper_mm": 300,
+            "points": 562,
+            "mandatory": 85,
+            "max_relocation_mm": 11.127635057546437
+          },
+          {
+            "lower_mm": 300,
+            "upper_mm": 400,
+            "points": 542,
+            "mandatory": 4,
+            "max_relocation_mm": 3.4119883513993865
+          },
+          {
+            "lower_mm": 400,
+            "upper_mm": 600,
+            "points": 1338,
+            "mandatory": 0,
+            "max_relocation_mm": 0
+          },
+          {
+            "lower_mm": 600,
+            "upper_mm": 1000,
+            "points": 2284,
+            "mandatory": 0,
+            "max_relocation_mm": 0.00005391732392327764
+          },
+          {
+            "lower_mm": 1000,
+            "upper_mm": null,
+            "points": 84,
+            "mandatory": 0,
+            "max_relocation_mm": 0.0000871450115385447
+          }
+        ],
+        "native_path_witness_nodes": [
+          7468,
+          5279,
+          5280,
+          5283,
+          5285,
+          5288,
+          5156,
+          5158,
+          5858,
+          5881,
+          5898,
+          5940,
+          7404,
+          7167,
+          7165,
+          7166,
+          7239
+        ]
+      },
+      "regions": {
+        "neck": {
+          "points": 110,
+          "anchor_path_pairs": 13420,
+          "mandatory_points": 0,
+          "violating_pairs": 0,
+          "minimum_relocation_max_mm": 0,
+          "worst_pair": [
+            30,
+            34
+          ],
+          "worst_chord_mm": 232.1445914118523,
+          "path_budget_mm": 246.84606633588163,
+          "upward_required_points": 0,
+          "upward_required_max_mm": 0,
+          "downward_required_points": 0,
+          "downward_required_max_mm": 0,
+          "empty_axis_interval_points": 0,
+          "native_path_witness_nodes": [
+            7498,
+            5444,
+            5446,
+            5451,
+            5454,
+            5456,
+            5179,
+            5180,
+            5843,
+            5873,
+            5912,
+            7562,
+            6740,
+            6741,
+            6746,
+            6747,
+            6752,
+            6753,
+            5984,
+            5985,
+            6132,
+            6133,
+            6137,
+            6139
+          ]
+        },
+        "cap": {
+          "points": 109,
+          "anchor_path_pairs": 13298,
+          "mandatory_points": 41,
+          "violating_pairs": 274,
+          "minimum_relocation_max_mm": 10.253670825841166,
+          "worst_pair": [
+            0,
+            60
+          ],
+          "worst_chord_mm": 123.43349915816214,
+          "path_budget_mm": 113.17982833232097,
+          "upward_required_points": 0,
+          "upward_required_max_mm": 0,
+          "downward_required_points": 0,
+          "downward_required_max_mm": 0,
+          "empty_axis_interval_points": 0,
+          "native_path_witness_nodes": [
+            7468,
+            5279,
+            5280,
+            5283,
+            5285,
+            5288,
+            5156,
+            5158,
+            5858,
+            5881,
+            5898,
+            5940,
+            7404,
+            7167,
+            7165,
+            7611
+          ]
+        },
+        "hem": {
+          "points": 80,
+          "anchor_path_pairs": 9760,
+          "mandatory_points": 0,
+          "violating_pairs": 0,
+          "minimum_relocation_max_mm": 0,
+          "worst_pair": [
+            80,
+            33
+          ],
+          "worst_chord_mm": 594.7187931962583,
+          "path_budget_mm": 618.8121152386788,
+          "upward_required_points": 0,
+          "upward_required_max_mm": 0,
+          "downward_required_points": 0,
+          "downward_required_max_mm": 0,
+          "empty_axis_interval_points": 0,
+          "native_path_witness_nodes": [
+            7548,
+            5281,
+            5553,
+            5552,
+            5754,
+            5479,
+            5202,
+            5204,
+            5829,
+            5893,
+            5934,
+            7409,
+            7185,
+            7186,
+            7189,
+            7193,
+            6541,
+            6536,
+            6538,
+            6584,
+            6822,
+            6826,
+            6827,
+            6920,
+            6665,
+            6664,
+            6666,
+            6867,
+            7366,
+            7076,
+            7078,
+            7080,
+            7083,
+            7087,
+            7090,
+            6978,
+            3244
+          ],
+          "neutral_hem_landmark_lower_bounds": {
+            "right": {
+              "vertex": 6882,
+              "mandatory_relocation_mm": 0,
+              "mandatory_upward_mm": 0,
+              "mandatory_downward_mm": 0
+            },
+            "left": {
+              "vertex": 3118,
+              "mandatory_relocation_mm": 0,
+              "mandatory_upward_mm": 0,
+              "mandatory_downward_mm": 0
+            },
+            "front": {
+              "vertex": 3246,
+              "mandatory_relocation_mm": 0,
+              "mandatory_upward_mm": 0,
+              "mandatory_downward_mm": 0
+            },
+            "back": {
+              "vertex": 3245,
+              "mandatory_relocation_mm": 0,
+              "mandatory_upward_mm": 0,
+              "mandatory_downward_mm": 0
+            }
+          }
+        }
+      },
+      "legacy_gates": {
+        "body": "PASS",
+        "layer": "PASS"
+      },
+      "single_vertical_hem_mode": {
+        "interval_mm": [
+          -29.17626625427766,
+          747.0332521825695
+        ],
+        "lower_witness": [
+          82,
+          53
+        ],
+        "upper_witness": [
+          44,
+          40
+        ],
+        "possible": true,
+        "translation_mm": 0,
+        "max_path_violation_mm": 0,
+        "numeric_rigid_projection_roundoff": 4.132150621671826e-8,
+        "material_metric": {
+          "length_mm": 1781.4078499137133,
+          "max_material_segment_error_mm": 1.4224732503009818e-13,
+          "segment_delta_outside_band": 0,
+          "min_edge_ratio": 0.9999999999999943,
+          "max_edge_ratio": 1.0000000000000064,
+          "seam_nodes": 80
+        },
+        "body_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 336,
+          "strict_pairs": 0,
+          "deficit_pairs": 14,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 3,
+          "minimum_subset_gap_mm": 7.059755984588486,
+          "static_unsigned": true
+        },
+        "layer_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 593,
+          "strict_pairs": 2,
+          "deficit_pairs": 111,
+          "segments_with_crossings": 2,
+          "segments_with_deficits": 21,
+          "minimum_subset_gap_mm": 0,
+          "static_unsigned": true
+        },
+        "old_hem_metric": {
+          "length_mm": 1873.9940721691023,
+          "max_material_segment_error_mm": 2.8492298581505975,
+          "segment_delta_outside_band": 79,
+          "min_edge_ratio": 0.9894950919086766,
+          "max_edge_ratio": 1.097228842534267,
+          "seam_nodes": 80
+        },
+        "old_hem_body_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 8,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": 32.14146295576429,
+          "static_unsigned": true
+        },
+        "old_hem_layer_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 409,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": 12.310819605420816,
+          "static_unsigned": true
+        },
+        "boundary_finite_candidate_pass": false
+      }
+    },
+    "raised": {
+      "fixed_anchor_pairs": 14884,
+      "fixed_anchor_violating_pairs": 0,
+      "fixed_anchor_max_positive_gap_mm": 0.00007976092297398707,
+      "fixed_anchor_metrics_and_contact": {
+        "right_distal_ring": {
+          "metric": {
+            "length_mm": 518.1615182734128,
+            "max_material_segment_error_mm": 0.00004797905935136765,
+            "segment_delta_outside_band": 0,
+            "min_edge_ratio": 0.9999925462537007,
+            "max_edge_ratio": 1.0000048266006005,
+            "seam_nodes": 83
+          },
+          "body": {
+            "segments": 83,
+            "broadphase_pairs": 25,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": 18.81247143466844,
+            "static_unsigned": true
+          },
+          "layer": {
+            "segments": 83,
+            "broadphase_pairs": 0,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": null,
+            "static_unsigned": true
+          }
+        },
+        "opposite_cuff": {
+          "metric": {
+            "length_mm": 319.5367175443898,
+            "max_material_segment_error_mm": 0.00010357719402651067,
+            "segment_delta_outside_band": 0,
+            "min_edge_ratio": 0.9999878210063845,
+            "max_edge_ratio": 1.0000081927191906,
+            "seam_nodes": 39
+          },
+          "body": {
+            "segments": 39,
+            "broadphase_pairs": 8,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": 18.56265530657269,
+            "static_unsigned": true
+          },
+          "layer": {
+            "segments": 39,
+            "broadphase_pairs": 0,
+            "strict_pairs": 0,
+            "deficit_pairs": 0,
+            "segments_with_crossings": 0,
+            "segments_with_deficits": 0,
+            "minimum_subset_gap_mm": null,
+            "static_unsigned": true
+          }
+        }
+      },
+      "mobile": {
+        "points": 5754,
+        "anchor_path_pairs": 701988,
+        "mandatory_points": 2121,
+        "violating_pairs": 80715,
+        "minimum_relocation_max_mm": 149.21310313824665,
+        "worst_pair": [
+          38,
+          4108
+        ],
+        "worst_chord_mm": 249.47820282686567,
+        "path_budget_mm": 100.265099688619,
+        "upward_required_points": 914,
+        "upward_required_max_mm": 143.23304826633088,
+        "downward_required_points": 0,
+        "downward_required_max_mm": 0,
+        "empty_axis_interval_points": 0,
+        "forced_components": [
+          2121
+        ],
+        "forced_material_fraction": 0.3686131386861314,
+        "native_material_distance_bands_from_right_ring": [
+          {
+            "lower_mm": 0,
+            "upper_mm": 100,
+            "points": 438,
+            "mandatory": 198,
+            "max_relocation_mm": 149.21310313824665
+          },
+          {
+            "lower_mm": 100,
+            "upper_mm": 200,
+            "points": 506,
+            "mandatory": 345,
+            "max_relocation_mm": 145.78901803185664
+          },
+          {
+            "lower_mm": 200,
+            "upper_mm": 300,
+            "points": 562,
+            "mandatory": 450,
+            "max_relocation_mm": 146.32280618155605
+          },
+          {
+            "lower_mm": 300,
+            "upper_mm": 400,
+            "points": 542,
+            "mandatory": 451,
+            "max_relocation_mm": 141.22190486235996
+          },
+          {
+            "lower_mm": 400,
+            "upper_mm": 600,
+            "points": 1338,
+            "mandatory": 622,
+            "max_relocation_mm": 134.90198436011585
+          },
+          {
+            "lower_mm": 600,
+            "upper_mm": 1000,
+            "points": 2284,
+            "mandatory": 55,
+            "max_relocation_mm": 59.50838457899088
+          },
+          {
+            "lower_mm": 1000,
+            "upper_mm": null,
+            "points": 84,
+            "mandatory": 0,
+            "max_relocation_mm": 0.0000871450115385447
+          }
+        ],
+        "native_path_witness_nodes": [
+          7506,
+          4013,
+          4011,
+          4009,
+          4007,
+          4005,
+          5321,
+          5184,
+          5183,
+          5845,
+          5883,
+          5924
+        ]
+      },
+      "regions": {
+        "neck": {
+          "points": 110,
+          "anchor_path_pairs": 13420,
+          "mandatory_points": 12,
+          "violating_pairs": 121,
+          "minimum_relocation_max_mm": 11.137744070089578,
+          "worst_pair": [
+            26,
+            34
+          ],
+          "worst_chord_mm": 258.9586079472702,
+          "path_budget_mm": 247.82086387718064,
+          "upward_required_points": 0,
+          "upward_required_max_mm": 0,
+          "downward_required_points": 0,
+          "downward_required_max_mm": 0,
+          "empty_axis_interval_points": 0,
+          "native_path_witness_nodes": [
+            7494,
+            5654,
+            5653,
+            5652,
+            5651,
+            5650,
+            5649,
+            5648,
+            5857,
+            5879,
+            5919,
+            7558,
+            6942,
+            6941,
+            6940,
+            6939,
+            6938,
+            6937,
+            6005,
+            6006,
+            6178,
+            6177,
+            6141,
+            6139
+          ]
+        },
+        "cap": {
+          "points": 109,
+          "anchor_path_pairs": 13298,
+          "mandatory_points": 76,
+          "violating_pairs": 3386,
+          "minimum_relocation_max_mm": 144.60864162416217,
+          "worst_pair": [
+            42,
+            31
+          ],
+          "worst_chord_mm": 256.0708742270892,
+          "path_budget_mm": 111.462232602927,
+          "upward_required_points": 51,
+          "upward_required_max_mm": 140.47233498186196,
+          "downward_required_points": 0,
+          "downward_required_max_mm": 0,
+          "empty_axis_interval_points": 0,
+          "native_path_witness_nodes": [
+            7510,
+            4407,
+            5314,
+            5316,
+            5318,
+            5320,
+            5322,
+            5186,
+            5185,
+            5846,
+            5885,
+            5927,
+            7415,
+            7582
+          ]
+        },
+        "hem": {
+          "points": 80,
+          "anchor_path_pairs": 9760,
+          "mandatory_points": 60,
+          "violating_pairs": 2965,
+          "minimum_relocation_max_mm": 133.31898199394809,
+          "worst_pair": [
+            63,
+            53
+          ],
+          "worst_chord_mm": 587.2496570634196,
+          "path_budget_mm": 453.9306750694715,
+          "upward_required_points": 39,
+          "upward_required_max_mm": 129.58324633452722,
+          "downward_required_points": 0,
+          "downward_required_max_mm": 0,
+          "empty_axis_interval_points": 0,
+          "native_path_witness_nodes": [
+            7531,
+            4202,
+            4204,
+            4206,
+            4208,
+            4210,
+            4212,
+            4213,
+            4215,
+            4217,
+            5829,
+            5894,
+            5935,
+            7408,
+            7182,
+            7183,
+            7187,
+            6546,
+            6549,
+            6551,
+            6578,
+            6579,
+            6800,
+            6801,
+            6924,
+            6649,
+            6650,
+            6651,
+            6857,
+            6858,
+            6902,
+            6680,
+            6679,
+            6683,
+            6914,
+            6880,
+            6881,
+            6882
+          ],
+          "neutral_hem_landmark_lower_bounds": {
+            "right": {
+              "vertex": 6882,
+              "mandatory_relocation_mm": 133.31898199394809,
+              "mandatory_upward_mm": 129.1241425468499,
+              "mandatory_downward_mm": 0
+            },
+            "left": {
+              "vertex": 3118,
+              "mandatory_relocation_mm": 0,
+              "mandatory_upward_mm": 0,
+              "mandatory_downward_mm": 0
+            },
+            "front": {
+              "vertex": 3246,
+              "mandatory_relocation_mm": 53.634780360119706,
+              "mandatory_upward_mm": 0,
+              "mandatory_downward_mm": 0
+            },
+            "back": {
+              "vertex": 3245,
+              "mandatory_relocation_mm": 68.240130607224,
+              "mandatory_upward_mm": 0,
+              "mandatory_downward_mm": 0
+            }
+          }
+        }
+      },
+      "legacy_gates": {
+        "body": "PASS",
+        "layer": "PASS"
+      },
+      "single_vertical_hem_mode": {
+        "interval_mm": [
+          134.8687890985832,
+          807.4500277305847
+        ],
+        "lower_witness": [
+          63,
+          53
+        ],
+        "upper_witness": [
+          30,
+          38
+        ],
+        "possible": true,
+        "translation_mm": 134.8687890985832,
+        "max_path_violation_mm": 1.1102230246251565e-13,
+        "numeric_rigid_projection_roundoff": 4.132150621671826e-8,
+        "material_metric": {
+          "length_mm": 1781.4078499137136,
+          "max_material_segment_error_mm": 1.4224732503009818e-13,
+          "segment_delta_outside_band": 0,
+          "min_edge_ratio": 0.9999999999999943,
+          "max_edge_ratio": 1.0000000000000064,
+          "seam_nodes": 80
+        },
+        "body_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 313,
+          "strict_pairs": 2,
+          "deficit_pairs": 81,
+          "segments_with_crossings": 2,
+          "segments_with_deficits": 11,
+          "minimum_subset_gap_mm": 0,
+          "static_unsigned": true
+        },
+        "layer_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 0,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": null,
+          "static_unsigned": true
+        },
+        "old_hem_metric": {
+          "length_mm": 1873.9940721691023,
+          "max_material_segment_error_mm": 2.8492298581505975,
+          "segment_delta_outside_band": 79,
+          "min_edge_ratio": 0.9894950919086766,
+          "max_edge_ratio": 1.097228842534267,
+          "seam_nodes": 80
+        },
+        "old_hem_body_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 8,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": 32.14146295576429,
+          "static_unsigned": true
+        },
+        "old_hem_layer_finite_segments": {
+          "segments": 80,
+          "broadphase_pairs": 409,
+          "strict_pairs": 0,
+          "deficit_pairs": 0,
+          "segments_with_crossings": 0,
+          "segments_with_deficits": 0,
+          "minimum_subset_gap_mm": 12.310819605420816,
+          "static_unsigned": true
+        },
+        "boundary_finite_candidate_pass": false
+      }
+    }
+  },
+  "cpu_seconds": 37.928553803999996,
+  "controls": {
+    "exact_metric_translation": true,
+    "empty_vertical_band": true,
+    "horizontal_reach_failure": true
+  },
+  "exit": 0,
+  "visual": {
+    "sha256": "c66b6ce96cd9565bcfdf1a9c4859de33fe575f47f7f2f74bdca22d7332c61394",
+    "width": 960,
+    "height": 758
+  }
+}
