@@ -1,0 +1,1308 @@
+{
+  "verdict": "HOLD, anatomically located nonlocal finite contact and exact one-ring material obstruction",
+  "base": "03742894b47e0622b9e61e8b6c200da5a41e04c9",
+  "actual_localization": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "STATIC",
+      "tag": "same_walk_material_idle_setup",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "SEED",
+      "proper_det": 0.9999999999999999,
+      "rigid_pin_max_error_m": 0.003447551116696197,
+      "harmonic_max_correction_m": 0.003447551116696197,
+      "harmonic_equation_residual": 4.40619762898109e-16,
+      "ko": 0,
+      "runtime_material_from_walk": true,
+      "walk_material_area_m2": 1.1405492159516082,
+      "same_idle_own_rest": false,
+      "same_idle_own_pos": false,
+      "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+      "seed_support_pose": "idle @ .36",
+      "target_support_pose": "walk_cycle @ 0",
+      "elapsed_s": 2.013379526004428
+    },
+    {
+      "phase": "LOCALIZATION",
+      "tag": "idle_setup_resolved_source_shell",
+      "summary": {
+        "checked_pairs": 24803,
+        "broadphase_s": 4.270578425996064,
+        "narrowphase_s": 0.44937941399984993,
+        "scalar_fallback": 0,
+        "contact_counts": {
+          "separated": 24803
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 22346,
+          "deficit": 2357,
+          "threshold_band": 100
+        },
+        "topology_counts": {
+          "unrelated": 24803
+        },
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false
+      },
+      "bad_pairs": 2457,
+      "unique_cloth_faces": 422,
+      "unique_skin_faces": 282,
+      "skin_distance_m": {
+        "min": 0.0024903482670458974,
+        "median": 0.007539219703555896,
+        "p95": 0.007986446762502097,
+        "max": 0.00800935180837237
+      },
+      "source_gap_m": {
+        "min": 0.010182970203459263,
+        "median": 0.029167194850742817,
+        "p95": 0.040148424357175826,
+        "max": 0.04517914727330208
+      },
+      "source_gaps_below_8mm": 0,
+      "source_gaps_below_7_9mm": 0,
+      "bad_pairs_all_three_vertices_source_gap_ok": 2457,
+      "relation": {
+        "nonlocal_source_graph": {
+          "count": 2444,
+          "distance_m": {
+            "min": 0.0024903482670458974,
+            "median": 0.0075378264957275285,
+            "p95": 0.007986446762502097,
+            "max": 0.00800935180837237
+          }
+        },
+        "two_hop_source_neighbor": {
+          "count": 11,
+          "distance_m": {
+            "min": 0.007824524878816566,
+            "median": 0.007879650470201964,
+            "p95": 0.007961896714563549,
+            "max": 0.007961896714563549
+          }
+        },
+        "one_hop_source_neighbor": {
+          "count": 2,
+          "distance_m": {
+            "min": 0.007961896714563549,
+            "median": 0.007961896714563549,
+            "p95": 0.007961896714563549,
+            "max": 0.007961896714563549
+          }
+        }
+      },
+      "vf_ee_family": {
+        "tie": 1012,
+        "EE": 1002,
+        "VF": 443
+      },
+      "float_feature_distance_max_delta_m": 5.204170427930421e-18,
+      "regions": [
+        {
+          "region_pair": "left_upper_arm -> left_upper_arm",
+          "pairs": 476,
+          "cloth_faces": 61,
+          "skin_faces": 73,
+          "distance_m": {
+            "min": 0.0024903482670458974,
+            "median": 0.007312673263658773,
+            "p95": 0.007968953266118538,
+            "max": 0.00800873847059573
+          },
+          "relation": {
+            "nonlocal_source_graph": 463,
+            "two_hop_source_neighbor": 11,
+            "one_hop_source_neighbor": 2
+          },
+          "feature": {
+            "EE": 178,
+            "VF": 83,
+            "tie": 215
+          },
+          "source_gap_ok": 476,
+          "dominant_joints": {
+            "left_arm -> left_arm": 476
+          }
+        },
+        {
+          "region_pair": "right_upper_arm -> right_upper_arm",
+          "pairs": 428,
+          "cloth_faces": 58,
+          "skin_faces": 67,
+          "distance_m": {
+            "min": 0.00678254569677593,
+            "median": 0.007623459959708439,
+            "p95": 0.007991596337246405,
+            "max": 0.008007778667132147
+          },
+          "relation": {
+            "nonlocal_source_graph": 428
+          },
+          "feature": {
+            "tie": 188,
+            "EE": 185,
+            "VF": 55
+          },
+          "source_gap_ok": 428,
+          "dominant_joints": {
+            "right_arm -> right_arm": 428
+          }
+        },
+        {
+          "region_pair": "left_upper_arm -> torso",
+          "pairs": 329,
+          "cloth_faces": 116,
+          "skin_faces": 44,
+          "distance_m": {
+            "min": 0.006340328852147193,
+            "median": 0.007560800334106979,
+            "p95": 0.007977860158085675,
+            "max": 0.00800883632282752
+          },
+          "relation": {
+            "nonlocal_source_graph": 329
+          },
+          "feature": {
+            "tie": 138,
+            "EE": 116,
+            "VF": 75
+          },
+          "source_gap_ok": 329,
+          "dominant_joints": {
+            "left_arm -> spine_3": 329
+          }
+        },
+        {
+          "region_pair": "right_shoulder -> right_upper_arm",
+          "pairs": 244,
+          "cloth_faces": 32,
+          "skin_faces": 69,
+          "distance_m": {
+            "min": 0.006795777656665825,
+            "median": 0.00778733988673506,
+            "p95": 0.007980777447137518,
+            "max": 0.008009201252715247
+          },
+          "relation": {
+            "nonlocal_source_graph": 244
+          },
+          "feature": {
+            "tie": 105,
+            "VF": 37,
+            "EE": 102
+          },
+          "source_gap_ok": 244,
+          "dominant_joints": {
+            "right_shoulder -> right_arm": 244
+          }
+        },
+        {
+          "region_pair": "left_shoulder -> left_upper_arm",
+          "pairs": 219,
+          "cloth_faces": 38,
+          "skin_faces": 68,
+          "distance_m": {
+            "min": 0.006243765756947834,
+            "median": 0.007689899414740221,
+            "p95": 0.008000867501874806,
+            "max": 0.00800935180837237
+          },
+          "relation": {
+            "nonlocal_source_graph": 219
+          },
+          "feature": {
+            "VF": 39,
+            "EE": 104,
+            "tie": 76
+          },
+          "source_gap_ok": 219,
+          "dominant_joints": {
+            "left_shoulder -> left_arm": 219
+          }
+        },
+        {
+          "region_pair": "left_upper_arm -> left_shoulder",
+          "pairs": 201,
+          "cloth_faces": 77,
+          "skin_faces": 16,
+          "distance_m": {
+            "min": 0.005770845979276698,
+            "median": 0.007134160040322982,
+            "p95": 0.007957063882078556,
+            "max": 0.008008836322827518
+          },
+          "relation": {
+            "nonlocal_source_graph": 201
+          },
+          "feature": {
+            "VF": 61,
+            "EE": 61,
+            "tie": 79
+          },
+          "source_gap_ok": 201,
+          "dominant_joints": {
+            "left_arm -> left_shoulder": 201
+          }
+        },
+        {
+          "region_pair": "right_upper_arm -> torso",
+          "pairs": 198,
+          "cloth_faces": 59,
+          "skin_faces": 30,
+          "distance_m": {
+            "min": 0.006550638006791671,
+            "median": 0.007693732414221382,
+            "p95": 0.008005716351974532,
+            "max": 0.008008342782598096
+          },
+          "relation": {
+            "nonlocal_source_graph": 198
+          },
+          "feature": {
+            "VF": 40,
+            "tie": 75,
+            "EE": 83
+          },
+          "source_gap_ok": 198,
+          "dominant_joints": {
+            "right_arm -> spine_3": 198
+          }
+        },
+        {
+          "region_pair": "torso -> left_upper_arm",
+          "pairs": 188,
+          "cloth_faces": 23,
+          "skin_faces": 49,
+          "distance_m": {
+            "min": 0.006588861090209974,
+            "median": 0.007557697448680883,
+            "p95": 0.007965230440894948,
+            "max": 0.007998648279966472
+          },
+          "relation": {
+            "nonlocal_source_graph": 188
+          },
+          "feature": {
+            "VF": 20,
+            "EE": 98,
+            "tie": 70
+          },
+          "source_gap_ok": 188,
+          "dominant_joints": {
+            "spine_3 -> left_arm": 188
+          }
+        },
+        {
+          "region_pair": "right_upper_arm -> right_shoulder",
+          "pairs": 98,
+          "cloth_faces": 32,
+          "skin_faces": 7,
+          "distance_m": {
+            "min": 0.0066757516558886695,
+            "median": 0.007401544665615597,
+            "p95": 0.007882837189184049,
+            "max": 0.007966485880237411
+          },
+          "relation": {
+            "nonlocal_source_graph": 98
+          },
+          "feature": {
+            "EE": 38,
+            "tie": 41,
+            "VF": 19
+          },
+          "source_gap_ok": 98,
+          "dominant_joints": {
+            "right_arm -> right_shoulder": 98
+          }
+        },
+        {
+          "region_pair": "torso -> right_upper_arm",
+          "pairs": 76,
+          "cloth_faces": 11,
+          "skin_faces": 30,
+          "distance_m": {
+            "min": 0.007056525409173827,
+            "median": 0.0074650725740711575,
+            "p95": 0.007990205422182312,
+            "max": 0.008009201252715247
+          },
+          "relation": {
+            "nonlocal_source_graph": 76
+          },
+          "feature": {
+            "tie": 25,
+            "EE": 37,
+            "VF": 14
+          },
+          "source_gap_ok": 76,
+          "dominant_joints": {
+            "spine_3 -> right_arm": 76
+          }
+        }
+      ],
+      "exact_witnesses": [
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "left_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.002490348267045898,
+          "vf_m": 0.0038800077598301398,
+          "ee_m": 0.002490348267045898,
+          "source_gap_min_m": 0.01667671464383602
+        },
+        {
+          "cloth_region": "right_upper_arm",
+          "body_region": "right_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.006782545696775932,
+          "vf_m": 0.006831534370111948,
+          "ee_m": 0.006782545696775932,
+          "source_gap_min_m": 0.020972197875380516
+        },
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "torso",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.006340328852147194,
+          "vf_m": 0.006421664270515289,
+          "ee_m": 0.006340328852147194,
+          "source_gap_min_m": 0.020543931052088737
+        },
+        {
+          "cloth_region": "right_shoulder",
+          "body_region": "right_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.006795777656665825,
+          "vf_m": 0.006974583713442755,
+          "ee_m": 0.006795777656665825,
+          "source_gap_min_m": 0.01545665692538023
+        },
+        {
+          "cloth_region": "left_shoulder",
+          "body_region": "left_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.006243765756947836,
+          "vf_m": 0.007339698261366385,
+          "ee_m": 0.006243765756947836,
+          "source_gap_min_m": 0.015111039392650127
+        },
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "left_shoulder",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "vertex_face",
+          "distance_m": 0.005770845979276697,
+          "vf_m": 0.005770845979276697,
+          "ee_m": 0.0059661373263834,
+          "source_gap_min_m": 0.02307617850601673
+        },
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "left_upper_arm",
+          "relation": "one_hop_source_neighbor",
+          "exact_feature": "vertex_face",
+          "distance_m": 0.007961896714563549,
+          "vf_m": 0.007961896714563549,
+          "ee_m": 0.007961896714563549,
+          "source_gap_min_m": 0.01629665493965149
+        },
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "left_upper_arm",
+          "relation": "two_hop_source_neighbor",
+          "exact_feature": "vertex_face",
+          "distance_m": 0.007824524878816567,
+          "vf_m": 0.007824524878816567,
+          "ee_m": 0.007879650470201964,
+          "source_gap_min_m": 0.01629665493965149
+        },
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "left_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "vertex_face",
+          "distance_m": 0.0038800077598301398,
+          "vf_m": 0.0038800077598301398,
+          "ee_m": 0.0038800077598301398,
+          "source_gap_min_m": 0.01667671464383602
+        }
+      ],
+      "material": {
+        "vertices": 3740,
+        "faces": 7128,
+        "edges": 10868,
+        "components": [
+          3740
+        ],
+        "euler": 0,
+        "boundary_edges": 352,
+        "nonmanifold_edges": 0,
+        "boundary_degree": {
+          "2": 352
+        },
+        "boundary_loops": [
+          [
+            258,
+            3.3175112183851363
+          ],
+          [
+            94,
+            2.8043701061536837
+          ]
+        ],
+        "irregular_boundary_components": [],
+        "rest_area_m2": 0.9460950668102879,
+        "rest_edge_m": {
+          "min": 0.0015425221150594402,
+          "median": 0.01775084427768415,
+          "p95": 0.03143281899256142,
+          "max": 0.07404104534472732
+        },
+        "raw": {
+          "edge_ratio": {
+            "min": 0.6840211846565275,
+            "median": 0.9999994748206255,
+            "p95": 1.010928056195651,
+            "max": 1.1717487371816508
+          },
+          "edge_outside": 52,
+          "face_area_ratio": {
+            "min": 0.13327454576405579,
+            "median": 0.9999980978938274,
+            "p95": 1.0259585588138473,
+            "max": 1.9162237199610475
+          },
+          "face_area_outside": 237,
+          "total_area_ratio": 0.9960118372983806
+        },
+        "resolved": {
+          "edge_ratio": {
+            "min": 0.056069644451118526,
+            "median": 0.9999993441688246,
+            "p95": 1.0147793291414113,
+            "max": 4.3270450275089996
+          },
+          "edge_outside": 545,
+          "face_area_ratio": {
+            "min": 0.05247771253337395,
+            "median": 0.9999972581139089,
+            "p95": 1.0237884094351974,
+            "max": 3.0913271174894454
+          },
+          "face_area_outside": 669,
+          "total_area_ratio": 0.9835935714693969
+        }
+      }
+    },
+    {
+      "phase": "LOCALIZATION",
+      "tag": "walk_t0_resolved_source_shell",
+      "summary": {
+        "checked_pairs": 26033,
+        "broadphase_s": 3.7724949230032507,
+        "narrowphase_s": 0.5707156839998788,
+        "scalar_fallback": 4,
+        "contact_counts": {
+          "separated": 26033
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 23497,
+          "deficit": 2400,
+          "threshold_band": 136
+        },
+        "topology_counts": {
+          "unrelated": 26033
+        },
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false
+      },
+      "bad_pairs": 2536,
+      "unique_cloth_faces": 443,
+      "unique_skin_faces": 304,
+      "skin_distance_m": {
+        "min": 0.001846650732006468,
+        "median": 0.007596930840952183,
+        "p95": 0.007992797499595918,
+        "max": 0.008009948362414162
+      },
+      "source_gap_m": {
+        "min": 0.007999989204108715,
+        "median": 0.029025012627243996,
+        "p95": 0.04013117402791977,
+        "max": 0.04467858374118805
+      },
+      "source_gaps_below_8mm": 1,
+      "source_gaps_below_7_9mm": 0,
+      "bad_pairs_all_three_vertices_source_gap_ok": 2536,
+      "relation": {
+        "nonlocal_source_graph": {
+          "count": 2536,
+          "distance_m": {
+            "min": 0.001846650732006468,
+            "median": 0.007596930840952183,
+            "p95": 0.007992797499595918,
+            "max": 0.008009948362414162
+          }
+        }
+      },
+      "vf_ee_family": {
+        "VF": 463,
+        "EE": 1034,
+        "tie": 1039
+      },
+      "float_feature_distance_max_delta_m": 4.336808689942018e-18,
+      "regions": [
+        {
+          "region_pair": "left_upper_arm -> left_upper_arm",
+          "pairs": 508,
+          "cloth_faces": 63,
+          "skin_faces": 79,
+          "distance_m": {
+            "min": 0.001846650732006468,
+            "median": 0.007466034760013316,
+            "p95": 0.008001955657984398,
+            "max": 0.008009948362414162
+          },
+          "relation": {
+            "nonlocal_source_graph": 508
+          },
+          "feature": {
+            "EE": 187,
+            "tie": 238,
+            "VF": 83
+          },
+          "source_gap_ok": 508,
+          "dominant_joints": {
+            "left_arm -> left_arm": 508
+          }
+        },
+        {
+          "region_pair": "left_upper_arm -> torso",
+          "pairs": 454,
+          "cloth_faces": 143,
+          "skin_faces": 47,
+          "distance_m": {
+            "min": 0.005578803887176457,
+            "median": 0.007532982258887866,
+            "p95": 0.007993888284485991,
+            "max": 0.008007809532391517
+          },
+          "relation": {
+            "nonlocal_source_graph": 454
+          },
+          "feature": {
+            "VF": 124,
+            "EE": 146,
+            "tie": 184
+          },
+          "source_gap_ok": 454,
+          "dominant_joints": {
+            "left_arm -> spine_3": 454
+          }
+        },
+        {
+          "region_pair": "right_upper_arm -> right_upper_arm",
+          "pairs": 405,
+          "cloth_faces": 63,
+          "skin_faces": 77,
+          "distance_m": {
+            "min": 0.005964062686096455,
+            "median": 0.00770440827645053,
+            "p95": 0.007978214229973309,
+            "max": 0.008009600553673765
+          },
+          "relation": {
+            "nonlocal_source_graph": 405
+          },
+          "feature": {
+            "EE": 193,
+            "tie": 159,
+            "VF": 53
+          },
+          "source_gap_ok": 405,
+          "dominant_joints": {
+            "right_arm -> right_arm": 405
+          }
+        },
+        {
+          "region_pair": "right_upper_arm -> torso",
+          "pairs": 250,
+          "cloth_faces": 72,
+          "skin_faces": 33,
+          "distance_m": {
+            "min": 0.007014457876503541,
+            "median": 0.007712849263347551,
+            "p95": 0.007975990639059224,
+            "max": 0.008007658755225399
+          },
+          "relation": {
+            "nonlocal_source_graph": 250
+          },
+          "feature": {
+            "tie": 101,
+            "VF": 48,
+            "EE": 101
+          },
+          "source_gap_ok": 250,
+          "dominant_joints": {
+            "right_arm -> spine_3": 250
+          }
+        },
+        {
+          "region_pair": "right_shoulder -> right_upper_arm",
+          "pairs": 202,
+          "cloth_faces": 33,
+          "skin_faces": 71,
+          "distance_m": {
+            "min": 0.005964062686096456,
+            "median": 0.007729858899356614,
+            "p95": 0.007991049206403741,
+            "max": 0.0079958047811789
+          },
+          "relation": {
+            "nonlocal_source_graph": 202
+          },
+          "feature": {
+            "tie": 95,
+            "VF": 27,
+            "EE": 80
+          },
+          "source_gap_ok": 202,
+          "dominant_joints": {
+            "right_shoulder -> right_arm": 202
+          }
+        },
+        {
+          "region_pair": "torso -> left_upper_arm",
+          "pairs": 198,
+          "cloth_faces": 26,
+          "skin_faces": 53,
+          "distance_m": {
+            "min": 0.006378221042870352,
+            "median": 0.007671881448255632,
+            "p95": 0.007993858028585812,
+            "max": 0.008009714249072328
+          },
+          "relation": {
+            "nonlocal_source_graph": 198
+          },
+          "feature": {
+            "tie": 72,
+            "VF": 30,
+            "EE": 96
+          },
+          "source_gap_ok": 198,
+          "dominant_joints": {
+            "spine_3 -> left_arm": 198
+          }
+        },
+        {
+          "region_pair": "left_shoulder -> left_upper_arm",
+          "pairs": 184,
+          "cloth_faces": 32,
+          "skin_faces": 64,
+          "distance_m": {
+            "min": 0.005892113014547083,
+            "median": 0.007772710175377584,
+            "p95": 0.007999781299110822,
+            "max": 0.008006838470052426
+          },
+          "relation": {
+            "nonlocal_source_graph": 184
+          },
+          "feature": {
+            "tie": 74,
+            "EE": 87,
+            "VF": 23
+          },
+          "source_gap_ok": 184,
+          "dominant_joints": {
+            "left_shoulder -> left_arm": 184
+          }
+        },
+        {
+          "region_pair": "left_upper_arm -> left_shoulder",
+          "pairs": 164,
+          "cloth_faces": 75,
+          "skin_faces": 13,
+          "distance_m": {
+            "min": 0.0056813159332786455,
+            "median": 0.007273504955615271,
+            "p95": 0.00795872276345852,
+            "max": 0.008007366739882726
+          },
+          "relation": {
+            "nonlocal_source_graph": 164
+          },
+          "feature": {
+            "VF": 44,
+            "EE": 62,
+            "tie": 58
+          },
+          "source_gap_ok": 164,
+          "dominant_joints": {
+            "left_arm -> left_shoulder": 164
+          }
+        },
+        {
+          "region_pair": "torso -> right_upper_arm",
+          "pairs": 87,
+          "cloth_faces": 13,
+          "skin_faces": 39,
+          "distance_m": {
+            "min": 0.00696000995389447,
+            "median": 0.007542084011923349,
+            "p95": 0.00799229708649534,
+            "max": 0.008003846319669652
+          },
+          "relation": {
+            "nonlocal_source_graph": 87
+          },
+          "feature": {
+            "tie": 28,
+            "EE": 45,
+            "VF": 14
+          },
+          "source_gap_ok": 87,
+          "dominant_joints": {
+            "spine_3 -> right_arm": 87
+          }
+        },
+        {
+          "region_pair": "right_upper_arm -> right_shoulder",
+          "pairs": 84,
+          "cloth_faces": 28,
+          "skin_faces": 6,
+          "distance_m": {
+            "min": 0.006822804504597284,
+            "median": 0.007349827269935918,
+            "p95": 0.00800148879429945,
+            "max": 0.008004959767330719
+          },
+          "relation": {
+            "nonlocal_source_graph": 84
+          },
+          "feature": {
+            "EE": 37,
+            "VF": 17,
+            "tie": 30
+          },
+          "source_gap_ok": 84,
+          "dominant_joints": {
+            "right_arm -> right_shoulder": 84
+          }
+        }
+      ],
+      "exact_witnesses": [
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "left_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.0018466507320064691,
+          "vf_m": 0.0022209845210415095,
+          "ee_m": 0.0018466507320064691,
+          "source_gap_min_m": 0.012119187042117119
+        },
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "torso",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "vertex_face",
+          "distance_m": 0.0055788038871764575,
+          "vf_m": 0.0055788038871764575,
+          "ee_m": 0.005681315933278646,
+          "source_gap_min_m": 0.02995115891098976
+        },
+        {
+          "cloth_region": "right_upper_arm",
+          "body_region": "right_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.005964062686096456,
+          "vf_m": 0.0062919729215764695,
+          "ee_m": 0.005964062686096456,
+          "source_gap_min_m": 0.02773483283817768
+        },
+        {
+          "cloth_region": "right_upper_arm",
+          "body_region": "torso",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.007014457876503541,
+          "vf_m": 0.007143434412311669,
+          "ee_m": 0.007014457876503541,
+          "source_gap_min_m": 0.021002696827054024
+        },
+        {
+          "cloth_region": "right_shoulder",
+          "body_region": "right_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.005964062686096456,
+          "vf_m": 0.0062919729215764695,
+          "ee_m": 0.005964062686096456,
+          "source_gap_min_m": 0.02773483283817768
+        },
+        {
+          "cloth_region": "torso",
+          "body_region": "left_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "edge_edge",
+          "distance_m": 0.006378221042870352,
+          "vf_m": 0.006446551382759767,
+          "ee_m": 0.006378221042870352,
+          "source_gap_min_m": 0.016469264402985573
+        },
+        {
+          "cloth_region": "left_upper_arm",
+          "body_region": "left_upper_arm",
+          "relation": "nonlocal_source_graph",
+          "exact_feature": "vertex_face",
+          "distance_m": 0.0022209845210415095,
+          "vf_m": 0.0022209845210415095,
+          "ee_m": 0.0022209845210415095,
+          "source_gap_min_m": 0.012119187042117119
+        }
+      ],
+      "material": {
+        "vertices": 3741,
+        "faces": 7127,
+        "edges": 10868,
+        "components": [
+          3741
+        ],
+        "euler": 0,
+        "boundary_edges": 355,
+        "nonmanifold_edges": 0,
+        "boundary_degree": {
+          "2": 355
+        },
+        "boundary_loops": [
+          [
+            260,
+            3.3312018779431622
+          ],
+          [
+            95,
+            2.882590742118463
+          ]
+        ],
+        "irregular_boundary_components": [],
+        "rest_area_m2": 0.947246203305303,
+        "rest_edge_m": {
+          "min": 0.001597267171572403,
+          "median": 0.017760044900697457,
+          "p95": 0.03144282348348652,
+          "max": 0.07402260897212992
+        },
+        "raw": {
+          "edge_ratio": {
+            "min": 0.48255741275596054,
+            "median": 0.9999997678235562,
+            "p95": 1.0285311520134823,
+            "max": 2.1263314455631224
+          },
+          "edge_outside": 394,
+          "face_area_ratio": {
+            "min": 0.3673327629857673,
+            "median": 0.9999993665981625,
+            "p95": 1.0473242104910385,
+            "max": 1.5787610149293685
+          },
+          "face_area_outside": 571,
+          "total_area_ratio": 0.9990958545395112
+        },
+        "resolved": {
+          "edge_ratio": {
+            "min": 0.03585916906726718,
+            "median": 0.9999996336880128,
+            "p95": 1.0498882032746577,
+            "max": 4.88980052520918
+          },
+          "edge_outside": 952,
+          "face_area_ratio": {
+            "min": 0.02086767732362209,
+            "median": 0.9999982441217934,
+            "p95": 1.0541078783515478,
+            "max": 4.1658195456142195
+          },
+          "face_area_outside": 1107,
+          "total_area_ratio": 0.9862214285890665
+        }
+      }
+    },
+    {
+      "phase": "RELATIVE",
+      "common_source_vertex_count": 3739,
+      "old_setup_vertices": 3740,
+      "walk_vertices": 3741,
+      "same_material_source_vertex_endpoint_motion_only": true,
+      "relative_world_offset_change_m": {
+        "min": 0.000036796642234548926,
+        "median": 0.001285916194319725,
+        "p95": 0.004461900284513831,
+        "max": 0.011299196630716324
+      },
+      "regions": {
+        "left_upper_arm": {
+          "min": 0.00034374339156784117,
+          "median": 0.0038755154237151146,
+          "p95": 0.006241344287991519,
+          "max": 0.008478423580527306
+        },
+        "left_shoulder": {
+          "min": 0.00010322049638489261,
+          "median": 0.0018101987661793828,
+          "p95": 0.005237556481733908,
+          "max": 0.0077862185426056385
+        },
+        "torso": {
+          "min": 0.000036796642234548926,
+          "median": 0.0011979887494817376,
+          "p95": 0.002900487789884209,
+          "max": 0.00821639597415924
+        },
+        "pelvis": {
+          "min": 0.00009437921835342422,
+          "median": 0.0013832364929839969,
+          "p95": 0.0032443376258015615,
+          "max": 0.00613153912127018
+        },
+        "left_leg": {
+          "min": 0.0010277664987370372,
+          "median": 0.0042894319631159306,
+          "p95": 0.008889027312397955,
+          "max": 0.011299196630716324
+        },
+        "right_upper_arm": {
+          "min": 0.000059024929214501753,
+          "median": 0.00026755587896332145,
+          "p95": 0.0026731388410553333,
+          "max": 0.0046472433023154736
+        },
+        "right_shoulder": {
+          "min": 0.00016909610712900758,
+          "median": 0.0011016265489161015,
+          "p95": 0.0025460440665483475,
+          "max": 0.008522084914147854
+        },
+        "right_leg": {
+          "min": 0.00029514089692384005,
+          "median": 0.002016752725467086,
+          "p95": 0.004475616384297609,
+          "max": 0.005226601846516132
+        }
+      },
+      "note": "endpoint differences, not linear or causally time-aligned motion"
+    },
+    {
+      "phase": "LOCALIZATION_DONE",
+      "wind": 0,
+      "elapsed_s": 14.034023394000542
+    }
+  ],
+  "actual_one_candidate_necessary": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "STATIC",
+      "tag": "same_walk_material_idle_setup",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "SEED",
+      "proper_det": 0.9999999999999999,
+      "rigid_pin_max_error_m": 0.003447551116696197,
+      "harmonic_max_correction_m": 0.003447551116696197,
+      "harmonic_equation_residual": 4.40619762898109e-16,
+      "ko": 0,
+      "runtime_material_from_walk": true,
+      "walk_material_area_m2": 1.1405492159516082,
+      "same_idle_own_rest": false,
+      "same_idle_own_pos": false,
+      "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+      "seed_support_pose": "idle @ .36",
+      "target_support_pose": "walk_cycle @ 0",
+      "elapsed_s": 3.6012074730024324
+    },
+    {
+      "phase": "NECESSARY",
+      "free_vertices": 13,
+      "fixed_neighbor_vertices": 17,
+      "affected_edges": 53,
+      "affected_faces": 41,
+      "target_exact_EE_distance_mm": 2.490348267045898,
+      "segment_parameters": [
+        0.411605527378272,
+        0.3829341551393218
+      ],
+      "required_additional_sep_mm": 5.509651732954103,
+      "anchor_pair_tests": 136,
+      "anchor_pair_impossibilities": 13,
+      "worst_anchor_pair": {
+        "a_local": 14,
+        "b_local": 15,
+        "required_m": 0.022685498028787686,
+        "path_bound_m": 0.020516557131,
+        "deficit_m": 0.0021689408977876856,
+        "path_edges": 1
+      },
+      "support_reach_tests": 51,
+      "support_reach_impossibilities": 0,
+      "worst_support": null,
+      "unaffected_exact_bad_edges": 499,
+      "unaffected_exact_bad_face_areas": 630,
+      "possible_total_area_ratio_range_outward": [
+        0.9841286914497949,
+        0.9845749553405649
+      ],
+      "global_total_area_conflict": true,
+      "exact_material_reference_existing_pose_corrected_source": true
+    },
+    {
+      "phase": "CANDIDATE_RESULT",
+      "status": "HOLD",
+      "reason": "local_fixed_boundary_reach_conflict",
+      "nonlinear_solver_executed": false,
+      "wind_arms": 0,
+      "geometry_modified": false,
+      "lower_band_untouched": true,
+      "physical_gate_relaxed": false,
+      "elapsed_s": 14.339057792996755
+    }
+  ],
+  "asset_and_runtime": "existing authorized fixed bd97 GNM + Blender4.3.2 CPU, underlying source shell shown exact in parent single material chart",
+  "source_pattern": "existing corrected source body shell rest, not reconstructed or measured cloth textile",
+  "candidate_shape_modified": false,
+  "solver_executed": false,
+  "wind_arms_executed": 0,
+  "raw_body_or_source_ids_uploaded": false
+}
