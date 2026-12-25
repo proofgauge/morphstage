@@ -1,0 +1,276 @@
+{
+  "phase": "result",
+  "decision": "HOLD_NONDEVELOPABLE_MEASURED_RAGLAN_REGION",
+  "neutral_only": true,
+  "exact_openings_mm": {
+    "hem": 1781.4078485248199,
+    "neck": 983.3574594609748,
+    "cuff_r": 314.32559652547525,
+    "cuff_l": 319.5366773847316
+  },
+  "panel": "front_sleeve_r",
+  "panel_faces": 2372,
+  "panel_boundary_nodes": 336,
+  "cyclic_obstruction": {
+    "total_pairs": 56280,
+    "violating_pairs": 28808,
+    "max_shortage_mm": 399.50662171827145,
+    "worst_pair_boundary_indices": [
+      84,
+      247
+    ],
+    "worst_pair_types": [
+      "underarm",
+      "shoulder"
+    ],
+    "cyclic_chord_mm": 525.9374224872528,
+    "valid_intrinsic_path_mm": 126.43080076898127,
+    "witness_material_nodes": [
+      7942,
+      5228,
+      5570,
+      4173,
+      4174,
+      5633,
+      5632,
+      5631,
+      5735,
+      5635,
+      5634,
+      5271,
+      5272,
+      3978,
+      7825
+    ],
+    "graph_path_upper_bound_not_exact_geodesic": true,
+    "by_boundary_pair": {
+      "cuff/cuff": {
+        "pairs": 231,
+        "violations": 0,
+        "maximum_shortage_mm": 6.505213034913027e-14,
+        "fraction": 0
+      },
+      "cuff/junction": {
+        "pairs": 110,
+        "violations": 0,
+        "maximum_shortage_mm": 6.483528991463317e-14,
+        "fraction": 0
+      },
+      "cuff/underarm": {
+        "pairs": 2596,
+        "violations": 1871,
+        "maximum_shortage_mm": 73.16639206660014,
+        "fraction": 0.7207241910631741
+      },
+      "cuff/raglan": {
+        "pairs": 440,
+        "violations": 13,
+        "maximum_shortage_mm": 7.092438935145884,
+        "fraction": 0.029545454545454545
+      },
+      "cuff/neck": {
+        "pairs": 308,
+        "violations": 0,
+        "maximum_shortage_mm": 0,
+        "fraction": 0
+      },
+      "cuff/shoulder": {
+        "pairs": 3454,
+        "violations": 2485,
+        "maximum_shortage_mm": 101.765175302029,
+        "fraction": 0.7194557035321366
+      },
+      "junction/underarm": {
+        "pairs": 590,
+        "violations": 184,
+        "maximum_shortage_mm": 73.98099064912562,
+        "fraction": 0.31186440677966104
+      },
+      "junction/junction": {
+        "pairs": 10,
+        "violations": 1,
+        "maximum_shortage_mm": 60.44373796386865,
+        "fraction": 0.1
+      },
+      "junction/raglan": {
+        "pairs": 100,
+        "violations": 22,
+        "maximum_shortage_mm": 70.13990796293528,
+        "fraction": 0.22
+      },
+      "junction/neck": {
+        "pairs": 70,
+        "violations": 14,
+        "maximum_shortage_mm": 66.04743881844605,
+        "fraction": 0.2
+      },
+      "junction/shoulder": {
+        "pairs": 785,
+        "violations": 374,
+        "maximum_shortage_mm": 315.1217825485912,
+        "fraction": 0.4764331210191083
+      },
+      "underarm/underarm": {
+        "pairs": 6903,
+        "violations": 0,
+        "maximum_shortage_mm": 6.418476861114186e-14,
+        "fraction": 0
+      },
+      "raglan/underarm": {
+        "pairs": 2360,
+        "violations": 1060,
+        "maximum_shortage_mm": 21.61791315693476,
+        "fraction": 0.4491525423728814
+      },
+      "neck/underarm": {
+        "pairs": 1652,
+        "violations": 863,
+        "maximum_shortage_mm": 79.83989931349377,
+        "fraction": 0.5223970944309927
+      },
+      "shoulder/underarm": {
+        "pairs": 18526,
+        "violations": 17733,
+        "maximum_shortage_mm": 399.50662171827145,
+        "fraction": 0.9571952931015869
+      },
+      "raglan/raglan": {
+        "pairs": 190,
+        "violations": 0,
+        "maximum_shortage_mm": 5.551115123125783e-14,
+        "fraction": 0
+      },
+      "neck/raglan": {
+        "pairs": 280,
+        "violations": 280,
+        "maximum_shortage_mm": 73.32212123585919,
+        "fraction": 1
+      },
+      "raglan/shoulder": {
+        "pairs": 3140,
+        "violations": 2831,
+        "maximum_shortage_mm": 328.59820999103005,
+        "fraction": 0.9015923566878981
+      },
+      "neck/neck": {
+        "pairs": 91,
+        "violations": 0,
+        "maximum_shortage_mm": 6.245004513516506e-14,
+        "fraction": 0
+      },
+      "neck/shoulder": {
+        "pairs": 2198,
+        "violations": 1077,
+        "maximum_shortage_mm": 42.25575169634149,
+        "fraction": 0.4899909008189263
+      },
+      "shoulder/shoulder": {
+        "pairs": 12246,
+        "violations": 0,
+        "maximum_shortage_mm": 1.474514954580286e-13,
+        "fraction": 0
+      }
+    }
+  },
+  "curvature": {
+    "euler": 1,
+    "interior_vertices": 1019,
+    "boundary_vertices": 336,
+    "interior_positive": 429,
+    "interior_negative": 590,
+    "interior_sum_rad": -2.305687230012235,
+    "boundary_sum_rad": 8.58887253719152,
+    "gauss_bonnet_error_rad": -3.0109248427834245e-13,
+    "interior_max_abs_deg": 41.97185250997225,
+    "interior_abs_p95_deg": 1.6383152097626272,
+    "boundary_concave": 166,
+    "boundary_positive": 170,
+    "category": {
+      "cuff": {
+        "boundary_vertices": 22,
+        "negative_required_turn": 10,
+        "required_turn_sum_deg": 7.676945031591063,
+        "cyclic_turn_sum_deg": 40.009247827333546,
+        "maximum_abs_turn_mismatch_deg": 11.722841639273215,
+        "seam_edge_length_mm": 186.74272360458528
+      },
+      "junction": {
+        "boundary_vertices": 5,
+        "negative_required_turn": 0,
+        "required_turn_sum_deg": 512.4884540502071,
+        "cyclic_turn_sum_deg": 5.587422666643807,
+        "maximum_abs_turn_mismatch_deg": 112.31249157554674,
+        "seam_edge_length_mm": 0
+      },
+      "neck": {
+        "boundary_vertices": 14,
+        "negative_required_turn": 10,
+        "required_turn_sum_deg": -40.80632987297742,
+        "cyclic_turn_sum_deg": 26.467563613366785,
+        "maximum_abs_turn_mismatch_deg": 37.29678464071139,
+        "seam_edge_length_mm": 132.35362873163956
+      },
+      "raglan": {
+        "boundary_vertices": 20,
+        "negative_required_turn": 11,
+        "required_turn_sum_deg": -19.991783282465626,
+        "cyclic_turn_sum_deg": 50.263743276173855,
+        "maximum_abs_turn_mismatch_deg": 39.85383435835894,
+        "seam_edge_length_mm": 245.20517670657716
+      },
+      "shoulder": {
+        "boundary_vertices": 157,
+        "negative_required_turn": 77,
+        "required_turn_sum_deg": 3.657178638638371,
+        "cyclic_turn_sum_deg": 138.86577756437646,
+        "maximum_abs_turn_mismatch_deg": 5.004288943187087,
+        "seam_edge_length_mm": 648.8500471274921
+      },
+      "underarm": {
+        "boundary_vertices": 118,
+        "negative_required_turn": 58,
+        "required_turn_sum_deg": 29.08168259189973,
+        "cyclic_turn_sum_deg": 98.80624505210561,
+        "maximum_abs_turn_mismatch_deg": 6.202004405078115,
+        "seam_edge_length_mm": 462.04045137724904
+      }
+    }
+  },
+  "raglan_development": {
+    "seam_nodes": 22,
+    "exact_material_length_mm": 245.20517670657716,
+    "local_developed_turn_sum_deg": -19.991783282465626,
+    "cyclic_turn_sum_deg": 50.263743276173855,
+    "local_developed_end_chord_mm": 233.71081734035533,
+    "cyclic_end_chord_mm": 236.6756835728811,
+    "max_point_difference_after_first_edge_alignment_mm": 115.08737151598379,
+    "exact_developed_edge_length_error_mm": 1.0408340855860843e-14,
+    "boundary_curve_only_not_full_pattern": true
+  },
+  "local_fan": {
+    "near_raglan_interior_nodes": 22,
+    "chosen_material_vertex": 7403,
+    "fan_faces": 6,
+    "first_radial_edge_mm": 5.878626265592224,
+    "angle_deficit_deg": 30.197654728381973,
+    "unfolded_fan_angle_sum_deg": 329.80234527161804,
+    "exact_triangle_edge_error_mm": 3.469446951953614e-15,
+    "unclosed_duplicate_vertex_gap_mm": 3.0625849731245225,
+    "beyond_length_numeric_band": true,
+    "closure_formula_error_mm": 1.3010426069826053e-15,
+    "one_cut_fan_only_not_a_new_pattern": true
+  },
+  "cpu_seconds": 4.33542345,
+  "new_cloth_or_skin_mapping": false,
+  "controls": {
+    "flat_fan_zero_defect": true,
+    "curved_fan_closure_gap": true
+  },
+  "exit": 0,
+  "visual": {
+    "width": 1080,
+    "height": 650,
+    "sha256": "de4d85ea9f89ecd47b0ea350756535384259dcd0efc82229a055422ea5678a1b"
+  },
+  "c_pack_sha256": "c8082e759d18659407215d3abd6ee993c0ae3e256f26d371957c89d6c1d8da3f"
+}
