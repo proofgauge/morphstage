@@ -1,0 +1,661 @@
+{
+  "actual": {
+    "phase": "result",
+    "decision": "HOLD_ADJACENT_CURVATURE_LOCAL_SEAM_ONLY",
+    "neutral_only": true,
+    "panel": "front_sleeve_r",
+    "original_opening_dimensions_mm": {
+      "hem": 1781.4078485248199,
+      "neck": 983.3574594609748,
+      "cuff_r": 314.32559652547525,
+      "cuff_l": 319.5366773847316
+    },
+    "selection_among_complete_face_sharing_interior_fans": [
+      {
+        "source_id": 5942,
+        "K_deg": -6.20551499292998,
+        "shared_faces": 3,
+        "union_faces": 11,
+        "union_interior": [
+          5942,
+          7403
+        ]
+      },
+      {
+        "source_id": 7401,
+        "K_deg": -5.915261130434855,
+        "shared_faces": 2,
+        "union_faces": 12,
+        "union_interior": [
+          7401,
+          7403
+        ]
+      },
+      {
+        "source_id": 5940,
+        "K_deg": 1.2554799842553517,
+        "shared_faces": 2,
+        "union_faces": 11,
+        "union_interior": [
+          5940,
+          7403
+        ]
+      },
+      {
+        "source_id": 7402,
+        "K_deg": 0.2272723257134681,
+        "shared_faces": 2,
+        "union_faces": 12,
+        "union_interior": [
+          7402,
+          7403
+        ]
+      }
+    ],
+    "measurement_source_vertex_ids": [
+      5939,
+      5940,
+      5941,
+      5942,
+      7161,
+      7164,
+      7401,
+      7402,
+      7403,
+      7404,
+      7455
+    ],
+    "measurement_source_faces": [
+      [
+        7401,
+        5942,
+        7403
+      ],
+      [
+        7161,
+        7402,
+        7403
+      ],
+      [
+        5942,
+        5940,
+        7404
+      ],
+      [
+        7404,
+        5940,
+        5939
+      ],
+      [
+        7455,
+        5941,
+        5942
+      ],
+      [
+        7164,
+        7403,
+        7404
+      ],
+      [
+        5940,
+        5942,
+        5941
+      ],
+      [
+        7403,
+        7402,
+        7401
+      ],
+      [
+        7403,
+        7164,
+        7161
+      ],
+      [
+        7404,
+        7403,
+        5942
+      ],
+      [
+        5942,
+        7401,
+        7455
+      ]
+    ],
+    "native_local_boundary_source_ids": [
+      5939,
+      5940,
+      5941,
+      7455,
+      7401,
+      7402,
+      7161,
+      7164,
+      7404
+    ],
+    "prior_positive_K_deg": 30.197654728381973,
+    "adjacent_negative_K_deg": -6.20551499292998,
+    "saddle_total_fan_angle_deg": 366.20551499293,
+    "min_sector_radius_mm": 1.221843364121314,
+    "terminal_cut_overlap_necessary_lower_mm2": 0.0808455779666687,
+    "terminal_cut_negative_control": {
+      "flat_faces": 11,
+      "flat_vertices": 13,
+      "pieces": 1,
+      "source_rejoin_exact": true,
+      "components": [
+        {
+          "faces": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "flat_vertices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "boundary_vertices": 13,
+          "dual_tree": true,
+          "material_area_mm2": 453.8614750542471,
+          "flat_area_mm2": 453.86147505424714,
+          "edge_error_mm": 4.336808689942018e-15,
+          "triangle_area_error_mm2": 2.710505431213761e-14,
+          "overlap": {
+            "triangle_pairs": 55,
+            "positive_area_overlap_pairs": [
+              [
+                4,
+                6,
+                2.6874614853199574
+              ]
+            ],
+            "max_overlap_mm2": 2.6874614853199574,
+            "area_numeric_band_mm2": 0.000001,
+            "not_physical_sewing_force": true
+          },
+          "intact_open_graph_path_pairs": 78,
+          "open_graph_path_violations": 0
+        }
+      ],
+      "maximum_edge_error_mm": 4.336808689942018e-15,
+      "maximum_triangle_area_error_mm2": 2.710505431213761e-14,
+      "placement_revisit_error_mm": 0,
+      "overlap_pairs": 1,
+      "maximum_overlap_mm2": 2.6874614853199574,
+      "path_pairs": 78,
+      "path_violations": 0
+    },
+    "terminal_cut_source_edge": [
+      5942,
+      5941
+    ],
+    "continuing_seam_source_path": [
+      5941,
+      5942,
+      7455
+    ],
+    "two_eligible_cut_ends_strictly_in_added_fan": [
+      5941,
+      7455
+    ],
+    "cut_ends_full_panel_boundary": false,
+    "component_material_sectors": [
+      {
+        "source_faces": [
+          [
+            7401,
+            5942,
+            7403
+          ],
+          [
+            7161,
+            7402,
+            7403
+          ],
+          [
+            5942,
+            5940,
+            7404
+          ],
+          [
+            7404,
+            5940,
+            5939
+          ],
+          [
+            7164,
+            7403,
+            7404
+          ],
+          [
+            5940,
+            5942,
+            5941
+          ],
+          [
+            7403,
+            7402,
+            7401
+          ],
+          [
+            7403,
+            7164,
+            7161
+          ],
+          [
+            7404,
+            7403,
+            5942
+          ],
+          [
+            5942,
+            7401,
+            7455
+          ]
+        ],
+        "saddle_sector_deg": 344.4086677741544,
+        "prior_8_faces": 8
+      },
+      {
+        "source_faces": [
+          [
+            7455,
+            5941,
+            5942
+          ]
+        ],
+        "saddle_sector_deg": 21.796847218775525,
+        "prior_8_faces": 0
+      }
+    ],
+    "prior_chart_preservation": {
+      "original_faces": 8,
+      "original_flat_vertices": 10,
+      "all_original_45_chord_pairs": true,
+      "max_old_chart_chord_error_mm": 0,
+      "prior_positive_dart_gap_mm": 7.608921814776662,
+      "new_positive_dart_gap_mm": 7.608921814776662,
+      "prior_corner_to_new_flat_ids": [
+        0,
+        1,
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        7
+      ],
+      "no_previous_face_or_cut_changed": true
+    },
+    "continuing_seam_positive_local": {
+      "flat_faces": 11,
+      "flat_vertices": 15,
+      "pieces": 2,
+      "source_rejoin_exact": true,
+      "components": [
+        {
+          "faces": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "flat_vertices": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14
+          ],
+          "boundary_vertices": 12,
+          "dual_tree": true,
+          "material_area_mm2": 426.2181557259556,
+          "flat_area_mm2": 426.2181557259557,
+          "edge_error_mm": 4.336808689942018e-15,
+          "triangle_area_error_mm2": 2.710505431213761e-14,
+          "overlap": {
+            "triangle_pairs": 45,
+            "positive_area_overlap_pairs": [],
+            "max_overlap_mm2": 3.3881317890172014e-15,
+            "area_numeric_band_mm2": 0.000001,
+            "not_physical_sewing_force": true
+          },
+          "intact_open_graph_path_pairs": 66,
+          "open_graph_path_violations": 0
+        },
+        {
+          "faces": [
+            4
+          ],
+          "flat_vertices": [
+            2,
+            5,
+            13
+          ],
+          "boundary_vertices": 3,
+          "dual_tree": true,
+          "material_area_mm2": 27.643319328291458,
+          "flat_area_mm2": 27.64331932829146,
+          "edge_error_mm": 1.734723475976807e-15,
+          "triangle_area_error_mm2": 3.3881317890172014e-15,
+          "overlap": {
+            "triangle_pairs": 0,
+            "positive_area_overlap_pairs": [],
+            "max_overlap_mm2": 0,
+            "area_numeric_band_mm2": 0.000001,
+            "not_physical_sewing_force": true
+          },
+          "intact_open_graph_path_pairs": 3,
+          "open_graph_path_violations": 0
+        }
+      ],
+      "maximum_edge_error_mm": 4.336808689942018e-15,
+      "maximum_triangle_area_error_mm2": 2.710505431213761e-14,
+      "placement_revisit_error_mm": 0,
+      "overlap_pairs": 0,
+      "maximum_overlap_mm2": 3.3881317890172014e-15,
+      "path_pairs": 69,
+      "path_violations": 0
+    },
+    "uncut_vs_open_material_path_bounds": {
+      "pieces": [
+        {
+          "pairs": 66,
+          "unchanged_local_path_pairs": 55,
+          "local_uncut_path_shortcut_violations": 7,
+          "local_uncut_violation_with_intact_path": 0,
+          "full_panel_uncut_path_shortcut_violations": 8,
+          "max_full_uncut_excess_mm": 7.608921814776663,
+          "worst_source_ids": [
+            7161,
+            7161
+          ],
+          "worst_flat_chord_mm": 7.608921814776663,
+          "worst_full_uncut_path_mm": 0
+        },
+        {
+          "pairs": 3,
+          "unchanged_local_path_pairs": 3,
+          "local_uncut_path_shortcut_violations": 0,
+          "local_uncut_violation_with_intact_path": 0,
+          "full_panel_uncut_path_shortcut_violations": 0,
+          "max_full_uncut_excess_mm": 0,
+          "worst_source_ids": [],
+          "worst_flat_chord_mm": 0,
+          "worst_full_uncut_path_mm": 0
+        }
+      ],
+      "uncut_full_panel_shortcuts_not_valid_after_real_seam": true,
+      "no_cross_piece_planar_chord_constraint": true,
+      "continuation_beyond_fragment_not_proven": true
+    },
+    "flat_triangle_to_source_vertex_ids": [
+      [
+        7401,
+        5942,
+        7403
+      ],
+      [
+        7161,
+        7402,
+        7403
+      ],
+      [
+        5942,
+        5940,
+        7404
+      ],
+      [
+        7404,
+        5940,
+        5939
+      ],
+      [
+        7455,
+        5941,
+        5942
+      ],
+      [
+        7164,
+        7403,
+        7404
+      ],
+      [
+        5940,
+        5942,
+        5941
+      ],
+      [
+        7403,
+        7402,
+        7401
+      ],
+      [
+        7403,
+        7164,
+        7161
+      ],
+      [
+        7404,
+        7403,
+        5942
+      ],
+      [
+        5942,
+        7401,
+        7455
+      ]
+    ],
+    "flat_to_source_vertex_ids": [
+      5939,
+      5940,
+      5941,
+      5941,
+      5942,
+      5942,
+      7161,
+      7161,
+      7164,
+      7401,
+      7402,
+      7403,
+      7404,
+      7455,
+      7455
+    ],
+    "stitch_seams": [
+      {
+        "source_edge": [
+          5941,
+          5942
+        ],
+        "source_faces": [
+          [
+            7455,
+            5941,
+            5942
+          ],
+          [
+            5940,
+            5942,
+            5941
+          ]
+        ],
+        "ordered_flat_edges": [
+          [
+            2,
+            5
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "ordered_source_corners": [
+          [
+            5941,
+            5942
+          ],
+          [
+            5942,
+            5941
+          ]
+        ],
+        "native_length_mm": 7.63554644177209,
+        "paired_length_mm": [
+          7.6355464417720915,
+          7.635546441772085
+        ],
+        "paired_error_mm": 6.071532165918825e-15,
+        "kind": "local_continuing_seam_unextended"
+      },
+      {
+        "source_edge": [
+          5942,
+          7455
+        ],
+        "source_faces": [
+          [
+            7455,
+            5941,
+            5942
+          ],
+          [
+            5942,
+            7401,
+            7455
+          ]
+        ],
+        "ordered_flat_edges": [
+          [
+            5,
+            13
+          ],
+          [
+            14,
+            4
+          ]
+        ],
+        "ordered_source_corners": [
+          [
+            5942,
+            7455
+          ],
+          [
+            7455,
+            5942
+          ]
+        ],
+        "native_length_mm": 19.500041248531407,
+        "paired_length_mm": [
+          19.500041248531407,
+          19.500041248531407
+        ],
+        "paired_error_mm": 0,
+        "kind": "local_continuing_seam_unextended"
+      },
+      {
+        "source_edge": [
+          7161,
+          7403
+        ],
+        "source_faces": [
+          [
+            7161,
+            7402,
+            7403
+          ],
+          [
+            7403,
+            7164,
+            7161
+          ]
+        ],
+        "ordered_flat_edges": [
+          [
+            11,
+            6
+          ],
+          [
+            7,
+            11
+          ]
+        ],
+        "ordered_source_corners": [
+          [
+            7403,
+            7161
+          ],
+          [
+            7161,
+            7403
+          ]
+        ],
+        "native_length_mm": 14.6053115344418,
+        "paired_length_mm": [
+          14.6053115344418,
+          14.605311534441803
+        ],
+        "paired_error_mm": 3.469446951953614e-15,
+        "kind": "existing_positive_dart"
+      }
+    ],
+    "seam_allowance_mm": null,
+    "stitch_legs_are_existing_material_not_fabric_allowance": true,
+    "raglan_arc": {
+      "source_ids": [
+        7161,
+        7164,
+        7404,
+        5939
+      ],
+      "flat_ids": [
+        7,
+        8,
+        12,
+        0
+      ],
+      "native_mm": 38.11373978778943,
+      "flat_mm": 38.11373978778942,
+      "native_concave_turn_deg": -29.49115424537031,
+      "flat_concave_turn_deg": -29.49115424537028
+    },
+    "other_full_panel_interior_defects_unresolved": 1017,
+    "no_runtime_or_contact_changes": true,
+    "cpu_seconds": 3.135088905
+  }
+}
