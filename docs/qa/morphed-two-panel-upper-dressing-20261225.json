@@ -1,0 +1,599 @@
+{
+  "verdict": "HOLD",
+  "base": "7726d74e0bfe8ea8a4aaf131f5a7653dbee759ec",
+  "historical_reference_parent": "09606f35",
+  "actual_body": "existing authorized exact GNM, matched current morph/posture actual idle .36 and original walk same-material prepared lower",
+  "prior_neutral_and_actual_measurement": [
+    {
+      "phase": "INIT",
+      "record": {
+        "t0": 0,
+        "clip": "walk_cycle",
+        "asset_counts": [
+          37105,
+          63496,
+          400,
+          720
+        ],
+        "edge_min": 0.9999983064278427,
+        "edge_max": 1.000002342991664,
+        "edge_outside": 0,
+        "face_area_min": 0.9999978961484163,
+        "face_area_max": 1.0000024683842315,
+        "face_area_outside": 0,
+        "total_area_ratio": 0.9999999608692522,
+        "body_v": [
+          3,
+          -0.01804835692465634
+        ],
+        "body_e": [
+          11,
+          -0.04518203491131434
+        ],
+        "body_f": [
+          9,
+          -0.05219998174259022
+        ],
+        "force": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "STATIC",
+      "record": {
+        "tag": "same_walk_material_idle_setup",
+        "material": {
+          "edge_min": 0.9464219620904267,
+          "edge_max": 1.0649262057281201,
+          "edge_bad": 0,
+          "area_min": 0.9463320000473935,
+          "area_max": 1.0648768265303103,
+          "area_bad": 0,
+          "total_area_ratio": 1.000018733735887,
+          "pin_exact": true,
+          "signed_v_e_f": [
+            [
+              0,
+              0.001
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "material_pass": true
+        },
+        "finite": [
+          {
+            "name": "skin",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.008
+          },
+          {
+            "name": "chiton",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "chiton_fold",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "belt",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_l",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_r",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          }
+        ],
+        "external_and_material_gate": true
+      }
+    },
+    {
+      "phase": "SEED",
+      "record": {
+        "proper_det": 0.9999999999999999,
+        "rigid_pin_max_error_m": 0.003447551116696197,
+        "harmonic_max_correction_m": 0.003447551116696197,
+        "harmonic_equation_residual": 4.40619762898109e-16,
+        "ko": 0,
+        "runtime_material_from_walk": true,
+        "walk_material_area_m2": 1.1405492159516082,
+        "same_idle_own_rest": false,
+        "same_idle_own_pos": false,
+        "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+        "seed_support_pose": "idle @ .36",
+        "target_support_pose": "walk_cycle @ 0",
+        "elapsed_s": 4.63062483700196
+      }
+    },
+    {
+      "phase": "DIMENSIONS",
+      "record": {
+        "neutral": {
+          "label": "original_neutral",
+          "panel_width_m": 0.8683802796410345,
+          "shoulder_joint_span_m": 0.3515774065858601,
+          "upper_arm_girth_m": [
+            0.2917072261360193,
+            0.29435663157109854
+          ],
+          "upper_arm_cuts": {
+            "left": {
+              "upper_arm_bone_m": 0.2584534748069326,
+              "max_sampled_girth_m": 0.2917072261360193,
+              "cut_count": 8
+            },
+            "right": {
+              "upper_arm_bone_m": 0.2583493982482417,
+              "max_sampled_girth_m": 0.29435663157109854,
+              "cut_count": 8
+            }
+          },
+          "head_projected_hull_perimeter_m": 0.602462451594733,
+          "head_projected_extent_m": [
+            0.18277542293071747,
+            0.21530849486589432
+          ],
+          "sampled_trunk_max_perimeter_m": 1.0457065719930987,
+          "neck_height_m": 1.3970731496810913,
+          "hip_height_m": 0.8973332047462463,
+          "shoulder_height_range_m": [
+            1.3701287508010864,
+            1.371138095855713
+          ]
+        },
+        "idle": {
+          "label": "actual_idle_morph_pose",
+          "panel_width_m": 0.8683802518363944,
+          "shoulder_joint_span_m": 0.3515774030156953,
+          "upper_arm_girth_m": [
+            0.3833406937886991,
+            0.38249708812229244
+          ],
+          "upper_arm_cuts": {
+            "left": {
+              "upper_arm_bone_m": 0.25845343351247063,
+              "max_sampled_girth_m": 0.3833406937886991,
+              "cut_count": 8
+            },
+            "right": {
+              "upper_arm_bone_m": 0.2583494153082285,
+              "max_sampled_girth_m": 0.38249708812229244,
+              "cut_count": 8
+            }
+          },
+          "head_projected_hull_perimeter_m": 0.6354884613287967,
+          "head_projected_extent_m": [
+            0.18880634754896164,
+            0.2258225679397583
+          ],
+          "sampled_trunk_max_perimeter_m": 1.2976417897876111,
+          "neck_height_m": 1.402227759361267,
+          "hip_height_m": 0.9020985960960388,
+          "shoulder_height_range_m": [
+            1.3747893571853638,
+            1.3773659467697144
+          ]
+        },
+        "prepared_lower_max_y_m": 0.9432672262191772,
+        "prepared_lower_band_max_y_m": 0.7424014806747437,
+        "split_bottom_y_m": 0.9492872262191773,
+        "upper_height_budget_m": 0.5379405331420898,
+        "old_full_panel_height_formula_m": 1.3562881863117218,
+        "neck_material_opening_m": 0.7257539437862334,
+        "arm_material_opening_m": 0.4555032799432777,
+        "shoulder_join_length_m": 0.025,
+        "neck_perimeter_margin_m": 0.09026548245743671,
+        "arm_perimeter_margin_m": 0.0721625861545786,
+        "waist_trunk_margin_m": 0.43911871388517776
+      }
+    }
+  ],
+  "actual_single_dressing_candidate": [
+    {
+      "phase": "INIT",
+      "record": {
+        "t0": 0,
+        "clip": "walk_cycle",
+        "asset_counts": [
+          37105,
+          63496,
+          400,
+          720
+        ],
+        "edge_min": 0.9999983064278427,
+        "edge_max": 1.000002342991664,
+        "edge_outside": 0,
+        "face_area_min": 0.9999978961484163,
+        "face_area_max": 1.0000024683842315,
+        "face_area_outside": 0,
+        "total_area_ratio": 0.9999999608692522,
+        "body_v": [
+          3,
+          -0.01804835692465634
+        ],
+        "body_e": [
+          11,
+          -0.04518203491131434
+        ],
+        "body_f": [
+          9,
+          -0.05219998174259022
+        ],
+        "force": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "STATIC",
+      "record": {
+        "tag": "same_walk_material_idle_setup",
+        "material": {
+          "edge_min": 0.9464219620904267,
+          "edge_max": 1.0649262057281201,
+          "edge_bad": 0,
+          "area_min": 0.9463320000473935,
+          "area_max": 1.0648768265303103,
+          "area_bad": 0,
+          "total_area_ratio": 1.000018733735887,
+          "pin_exact": true,
+          "signed_v_e_f": [
+            [
+              0,
+              0.001
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "material_pass": true
+        },
+        "finite": [
+          {
+            "name": "skin",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.008
+          },
+          {
+            "name": "chiton",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "chiton_fold",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "belt",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_l",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_r",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          }
+        ],
+        "external_and_material_gate": true
+      }
+    },
+    {
+      "phase": "SEED",
+      "record": {
+        "proper_det": 0.9999999999999999,
+        "rigid_pin_max_error_m": 0.003447551116696197,
+        "harmonic_max_correction_m": 0.003447551116696197,
+        "harmonic_equation_residual": 4.40619762898109e-16,
+        "ko": 0,
+        "runtime_material_from_walk": true,
+        "walk_material_area_m2": 1.1405492159516082,
+        "same_idle_own_rest": false,
+        "same_idle_own_pos": false,
+        "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+        "seed_support_pose": "idle @ .36",
+        "target_support_pose": "walk_cycle @ 0",
+        "elapsed_s": 8.859514725998451
+      }
+    },
+    {
+      "phase": "DIMENSIONS",
+      "record": {
+        "neutral": {
+          "label": "original_neutral",
+          "panel_width_m": 0.8683802796410345,
+          "shoulder_joint_span_m": 0.3515774065858601,
+          "upper_arm_girth_m": [
+            0.2917072261360193,
+            0.29435663157109854
+          ],
+          "upper_arm_cuts": {
+            "left": {
+              "upper_arm_bone_m": 0.2584534748069326,
+              "max_sampled_girth_m": 0.2917072261360193,
+              "cut_count": 8
+            },
+            "right": {
+              "upper_arm_bone_m": 0.2583493982482417,
+              "max_sampled_girth_m": 0.29435663157109854,
+              "cut_count": 8
+            }
+          },
+          "head_projected_hull_perimeter_m": 0.602462451594733,
+          "head_projected_extent_m": [
+            0.18277542293071747,
+            0.21530849486589432
+          ],
+          "sampled_trunk_max_perimeter_m": 1.0457065719930987,
+          "neck_height_m": 1.3970731496810913,
+          "hip_height_m": 0.8973332047462463,
+          "shoulder_height_range_m": [
+            1.3701287508010864,
+            1.371138095855713
+          ]
+        },
+        "idle": {
+          "label": "actual_idle_morph_pose",
+          "panel_width_m": 0.8683802518363944,
+          "shoulder_joint_span_m": 0.3515774030156953,
+          "upper_arm_girth_m": [
+            0.3833406937886991,
+            0.38249708812229244
+          ],
+          "upper_arm_cuts": {
+            "left": {
+              "upper_arm_bone_m": 0.25845343351247063,
+              "max_sampled_girth_m": 0.3833406937886991,
+              "cut_count": 8
+            },
+            "right": {
+              "upper_arm_bone_m": 0.2583494153082285,
+              "max_sampled_girth_m": 0.38249708812229244,
+              "cut_count": 8
+            }
+          },
+          "head_projected_hull_perimeter_m": 0.6354884613287967,
+          "head_projected_extent_m": [
+            0.18880634754896164,
+            0.2258225679397583
+          ],
+          "sampled_trunk_max_perimeter_m": 1.2976417897876111,
+          "neck_height_m": 1.402227759361267,
+          "hip_height_m": 0.9020985960960388,
+          "shoulder_height_range_m": [
+            1.3747893571853638,
+            1.3773659467697144
+          ]
+        },
+        "prepared_lower_max_y_m": 0.9432672262191772,
+        "prepared_lower_band_max_y_m": 0.7424014806747437,
+        "split_bottom_y_m": 0.9492872262191773,
+        "upper_height_budget_m": 0.5379405331420898,
+        "old_full_panel_height_formula_m": 1.3562881863117218,
+        "neck_material_opening_m": 0.7257539437862334,
+        "arm_material_opening_m": 0.4555032799432777,
+        "shoulder_join_length_m": 0.025,
+        "neck_perimeter_margin_m": 0.09026548245743671,
+        "arm_perimeter_margin_m": 0.0721625861545786,
+        "waist_trunk_margin_m": 0.43911871388517776
+      }
+    },
+    {
+      "phase": "OPENINGS",
+      "record": {
+        "top_material_panel_width_m": 2.1435617762375356,
+        "old_bone_width_m": 0.8683802518363944,
+        "neck_loop_m": 0.9878447996435038,
+        "prior_neck_loop_m": 0.7257539437862334,
+        "actual_arm_loops_m": [
+          0.632668582555585,
+          0.6358986984843107
+        ],
+        "prior_arm_loop_m": 0.4555032799432777,
+        "actual_shoulder_seams_m": [
+          0.5099624447062969,
+          0.5053932911895389
+        ],
+        "prior_shoulder_seam_m": 0.025,
+        "upper_cut_bottom_y_m": 0.9492872262191773,
+        "minimum_bottom_envelope_m": 1.3224322303344067,
+        "bottom_loop_material_m": 4.287123552475071,
+        "bottom_envelope_scale": 3.241847449068128,
+        "geometric_clearance_m": 0.00802,
+        "means": "reference envelope only; no full dressing path or material property"
+      }
+    },
+    {
+      "phase": "PATTERN",
+      "record": {
+        "panel_width_m": 2.1435617762375356,
+        "panel_height_m": 0.9045771420353156,
+        "prior_upper_height_budget_m": 0.5379405331420898,
+        "maximum_column_end_distance_m": 0.9045771420353156,
+        "material_area_m2": 3.8780339706501894,
+        "vertical_rows": 27,
+        "horizontal_columns": 125,
+        "unsewn_vertices": 6750,
+        "sewn_vertices": 6654,
+        "faces": 12896,
+        "euler": -2,
+        "boundary_loop_count": 4,
+        "loop_lengths_m": [
+          0.632668582555585,
+          0.6358986984843114,
+          0.9878447996435034,
+          4.287123552475071
+        ],
+        "side_seam_pairs": 54,
+        "shoulder_seam_pairs": 42,
+        "maximum_pre_weld_seam_gap_m": 2.2215299868541707e-16,
+        "material_shared_edge_difference_m": 0,
+        "minimum_material_edge_m": 0.00046486088374431134,
+        "shoulder_world_pins": 0,
+        "lower_seam_joined": false
+      }
+    },
+    {
+      "phase": "MATERIAL",
+      "record": {
+        "edge_min": 0.2267309055923681,
+        "edge_max": 5.759746613182557,
+        "edge_bad": 8004,
+        "face_min": 0.016232101653960086,
+        "face_max": 5.751899652733383,
+        "face_bad": 9870,
+        "total_area_ratio": 0.8765116989305349,
+        "degenerate_faces": 0,
+        "pass": false
+      }
+    },
+    {
+      "phase": "FINITE",
+      "record": [
+        {
+          "name": "skin",
+          "candidates": 42339,
+          "strict": 1250,
+          "bad": 14393,
+          "contacts": {
+            "separated": 41089,
+            "strict_interior_cross": 1250
+          },
+          "clearance": {
+            "diagnostic_separated": 27946,
+            "deficit": 14340,
+            "threshold_band": 53
+          }
+        },
+        {
+          "name": "separate_prior_lower",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "name": "belt",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "name": "sandals_l",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "name": "sandals_r",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        }
+      ]
+    },
+    {
+      "phase": "SELF",
+      "record": {
+        "status": "HOLD_budget",
+        "candidate_pairs": 109568,
+        "pass_all": false
+      }
+    },
+    {
+      "phase": "DRESS_RESULT",
+      "record": {
+        "status": "HOLD",
+        "static_geometry_pass": false,
+        "signed_check": null,
+        "full_garment_joined": false,
+        "lower_prior_geometry_exact": true,
+        "material_coverage_verified": false,
+        "images": 0,
+        "dynamic": 0,
+        "wind": 0,
+        "adopt": false,
+        "elapsed_s": 94.63058747500327
+      }
+    }
+  ],
+  "unchanged_lower_preparation": true,
+  "upper_physical_pattern": "two true planar rectangles with explicit side seams and shoulder joins; upper evaluation cut is a separate computational segment, no historical two-piece representation or full dress claim",
+  "no_material_law": true,
+  "wind_arms": 0,
+  "images": 0,
+  "no_raw_model_export": true
+}
