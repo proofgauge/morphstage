@@ -1,0 +1,327 @@
+{
+ "status": "HOLD",
+ "parent": "5990e167b8d717ee7c2b90a3e6b30b649584761d",
+ "actual_exit": 0,
+ "actual_blender": "4.3.2",
+ "source_helper_sha": "2ba6e518b4eb4245b8df3fbba0500f1249b4db6c",
+ "opening_helper_unchanged": "f073ac6c792652ddfc3b4f2c89349d0ddc6c159c",
+ "t0_original_contact_and_witness_exact": [
+  true,
+  true,
+  true
+ ],
+ "synth": {
+  "cases": 16,
+  "dense_samples_per_edge": 2001,
+  "records": [
+   {
+    "angle": 5,
+    "azimuth": 0,
+    "taper": false,
+    "definite_edges": 10,
+    "clear_edges": 23
+   },
+   {
+    "angle": 5,
+    "azimuth": 0,
+    "taper": true,
+    "definite_edges": 10,
+    "clear_edges": 23
+   },
+   {
+    "angle": 5,
+    "azimuth": 17,
+    "taper": false,
+    "definite_edges": 10,
+    "clear_edges": 23
+   },
+   {
+    "angle": 5,
+    "azimuth": 17,
+    "taper": true,
+    "definite_edges": 10,
+    "clear_edges": 23
+   },
+   {
+    "angle": 20,
+    "azimuth": 0,
+    "taper": false,
+    "definite_edges": 8,
+    "clear_edges": 25
+   },
+   {
+    "angle": 20,
+    "azimuth": 0,
+    "taper": true,
+    "definite_edges": 8,
+    "clear_edges": 25
+   },
+   {
+    "angle": 20,
+    "azimuth": 17,
+    "taper": false,
+    "definite_edges": 8,
+    "clear_edges": 25
+   },
+   {
+    "angle": 20,
+    "azimuth": 17,
+    "taper": true,
+    "definite_edges": 8,
+    "clear_edges": 25
+   },
+   {
+    "angle": 35,
+    "azimuth": 0,
+    "taper": false,
+    "definite_edges": 0,
+    "clear_edges": 33
+   },
+   {
+    "angle": 35,
+    "azimuth": 0,
+    "taper": true,
+    "definite_edges": 0,
+    "clear_edges": 33
+   },
+   {
+    "angle": 35,
+    "azimuth": 17,
+    "taper": false,
+    "definite_edges": 0,
+    "clear_edges": 33
+   },
+   {
+    "angle": 35,
+    "azimuth": 17,
+    "taper": true,
+    "definite_edges": 0,
+    "clear_edges": 33
+   },
+   {
+    "angle": 60,
+    "azimuth": 0,
+    "taper": false,
+    "definite_edges": 0,
+    "clear_edges": 33
+   },
+   {
+    "angle": 60,
+    "azimuth": 0,
+    "taper": true,
+    "definite_edges": 0,
+    "clear_edges": 33
+   },
+   {
+    "angle": 60,
+    "azimuth": 17,
+    "taper": false,
+    "definite_edges": 0,
+    "clear_edges": 33
+   },
+   {
+    "angle": 60,
+    "azimuth": 17,
+    "taper": true,
+    "definite_edges": 0,
+    "clear_edges": 33
+   }
+  ],
+  "passed": true
+ },
+ "by_id": [
+  {
+   "id": 7538,
+   "physical_departure_deg": [
+    20.685055889678107,
+    20.69220250246638
+   ],
+   "shading_departure_deg": [
+    28.957379094729703,
+    28.96467432635774
+   ],
+   "root_smooth_physical_difference_deg": [
+    8.939422517597759,
+    8.939886756081563
+   ],
+   "finite_forward_um": [
+    105.58342690133915,
+    105.60516134490382
+   ],
+   "finite_back_um": [
+    -0.024460666750044026,
+    0.001531387047306383
+   ],
+   "root_to_edge_margin_um": [
+    548.0839968632813,
+    548.0981624944869
+   ],
+   "actual_normal_dihedral_deg": [
+    3.0276296272397287,
+    3.0280119720461007
+   ],
+   "nearest_adjacent_vertex_mm": [
+    4.009635571675255,
+    4.009760480746143
+   ],
+   "rim_forward_disk_margin_um": [
+    9.582208834051814,
+    9.616562149055797
+   ],
+   "rim_definite_edges": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "explicit_contact_spans": [
+    2,
+    2
+   ],
+   "local_first_endpoint_max_step_um": 0.02046089227745052,
+   "local_first_axis_max_change_deg": 0.011181668845560587,
+   "local_whole_max_step_mm": 0.7190101275867945,
+   "local_tip_max_step_mm": 0.7190101275867945
+  },
+  {
+   "id": 39213,
+   "physical_departure_deg": [
+    16.556133269309086,
+    16.745584290148734
+   ],
+   "shading_departure_deg": [
+    17.510178367101684,
+    17.698339329327464
+   ],
+   "root_smooth_physical_difference_deg": [
+    1.477021568439003,
+    1.4779537829457834
+   ],
+   "finite_forward_um": [
+    97.22103315595278,
+    98.42543027586989
+   ],
+   "finite_back_um": [
+    -0.024398134329450753,
+    0.00010525290206962524
+   ],
+   "root_to_edge_margin_um": [
+    798.4357023550863,
+    798.4530748815265
+   ],
+   "actual_normal_dihedral_deg": [
+    4.227950611635887,
+    4.229448336711407
+   ],
+   "nearest_adjacent_vertex_mm": [
+    6.808863611084514,
+    6.808908478184579
+   ],
+   "rim_forward_disk_margin_um": [
+    3.2464547149259695,
+    3.554482293108418
+   ],
+   "rim_definite_edges": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "explicit_contact_spans": [
+    1,
+    1
+   ],
+   "local_first_endpoint_max_step_um": 0.9518982929797655,
+   "local_first_axis_max_change_deg": 0.19240443848811997,
+   "local_whole_max_step_mm": 0.5355107525664881,
+   "local_tip_max_step_mm": 0.5355107525664881
+  },
+  {
+   "id": 101608,
+   "physical_departure_deg": [
+    20.407557147743265,
+    20.417250847093467
+   ],
+   "shading_departure_deg": [
+    21.32007390137308,
+    21.32914923300641
+   ],
+   "root_smooth_physical_difference_deg": [
+    2.7024295466610457,
+    2.702787396329636
+   ],
+   "finite_forward_um": [
+    93.72478089673395,
+    93.78743805418164
+   ],
+   "finite_back_um": [
+    -0.0167779091720363,
+    0.059489360115545654
+   ],
+   "root_to_edge_margin_um": [
+    250.91035715934981,
+    250.93232171483174
+   ],
+   "actual_normal_dihedral_deg": [
+    5.490627332467391,
+    5.492156445011814
+   ],
+   "nearest_adjacent_vertex_mm": [
+    8.186614732676507,
+    8.187183095376126
+   ],
+   "rim_forward_disk_margin_um": [
+    2.7137933441162407,
+    2.736417206558386
+   ],
+   "rim_definite_edges": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "explicit_contact_spans": [
+    1,
+    1
+   ],
+   "local_first_endpoint_max_step_um": 0.1522048379280054,
+   "local_first_axis_max_change_deg": 0.015628466767059427,
+   "local_whole_max_step_mm": 0.004137339400632439,
+   "local_tip_max_step_mm": 0.004137339400632439
+  }
+ ],
+ "summary": {
+  "rows": 12,
+  "old_HOLD": 12,
+  "new_geometry_HOLD": 12,
+  "oriented_definite_rows": 12,
+  "forward_rim_definite_rows": 12,
+  "backward_rim_definite_rows": 0,
+  "cross_rim_definite_rows": 0,
+  "centerline_hits": 0,
+  "eye_oral_HOLD": 0,
+  "pixel_scale_illustrative": {
+   "250": {
+    "whole_head_width_m": 0.2714444696903229,
+    "pore_diameter_px": 0.15841177405108492,
+    "max_shaft_diameter_px": 0.07366338141896585
+   },
+   "512": {
+    "whole_head_width_m": 0.2714444696903229,
+    "pore_diameter_px": 0.32442731325662194,
+    "max_shaft_diameter_px": 0.15086260514604205
+   },
+   "1024": {
+    "whole_head_width_m": 0.2714444696903229,
+    "pore_diameter_px": 0.6488546265132439,
+    "max_shaft_diameter_px": 0.3017252102920841
+   }
+  },
+  "full_pool_untested": true,
+  "continuous_temporal_untested": true,
+  "root_radii_constant_bits": true,
+  "resources_restored": true,
+  "no_geometry_or_motion_change": true,
+  "art_pass": false
+ }
+}
