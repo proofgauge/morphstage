@@ -1,0 +1,486 @@
+{
+  "baseline_bbox": {
+    "WARP_ENV": [
+      {
+        "version": "1.20.1",
+        "gpu_devices": 0,
+        "cpu_device": "cpu"
+      }
+    ],
+    "WARP_BROAD_BUILD": [
+      {
+        "skin_v": 31750,
+        "skin_f": 63496,
+        "mesh_build_s": 0.10554169399983948
+      }
+    ],
+    "WARP_BROAD_ACTUAL": [
+      {
+        "label": {
+          "mode": "base",
+          "authored_shift_x_m": 0.0,
+          "box_expansion_m": 0.0
+        },
+        "query_triangles": 720,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.34528132500417996,
+        "warp_first_s": 8.468201821000548,
+        "warp_warm_s": [
+          0.0028161700029158965,
+          0.003528852997987997,
+          0.002142865996574983
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "base",
+          "authored_shift_x_m": 0.0,
+          "box_expansion_m": 0.008
+        },
+        "query_triangles": 720,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.4846127280034125,
+        "warp_first_s": 0.00618738800403662,
+        "warp_warm_s": [
+          0.008647848000691738,
+          0.0034160750001319684,
+          0.005495626006450038
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "base",
+          "authored_shift_x_m": 0.005,
+          "box_expansion_m": 0.0
+        },
+        "query_triangles": 720,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.40180738599883625,
+        "warp_first_s": 0.0026603879960021004,
+        "warp_warm_s": [
+          0.0024272800001199357,
+          0.0018879460039897822,
+          0.0018922820017905906
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "base",
+          "authored_shift_x_m": 0.005,
+          "box_expansion_m": 0.008
+        },
+        "query_triangles": 720,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.30715688400232466,
+        "warp_first_s": 0.0017019880033330992,
+        "warp_warm_s": [
+          0.0022642569965682924,
+          0.0020801520004170015,
+          0.0021699770004488528
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "hem",
+          "authored_shift_x_m": 0.0,
+          "box_expansion_m": 0.0
+        },
+        "query_triangles": 1240,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.6963245539955096,
+        "warp_first_s": 0.0032482640017406084,
+        "warp_warm_s": [
+          0.01643286999751581,
+          0.009369503997731954,
+          0.005544800005736761
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "hem",
+          "authored_shift_x_m": 0.0,
+          "box_expansion_m": 0.008
+        },
+        "query_triangles": 1240,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.6540715580049437,
+        "warp_first_s": 0.005813900999783073,
+        "warp_warm_s": [
+          0.0037791969953104854,
+          0.002923873995314352,
+          0.004609442999935709
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "hem",
+          "authored_shift_x_m": 0.005,
+          "box_expansion_m": 0.0
+        },
+        "query_triangles": 1240,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.6814046579966089,
+        "warp_first_s": 0.003878325005644001,
+        "warp_warm_s": [
+          0.0032960780008579604,
+          0.00328232700121589,
+          0.003223159001208842
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "hem",
+          "authored_shift_x_m": 0.005,
+          "box_expansion_m": 0.008
+        },
+        "query_triangles": 1240,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 0.6963341980008408,
+        "warp_first_s": 0.0028911749977851287,
+        "warp_warm_s": [
+          0.003944654003134929,
+          0.0063661390013294294,
+          0.004994455994165037
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "uniform",
+          "authored_shift_x_m": 0.0,
+          "box_expansion_m": 0.0
+        },
+        "query_triangles": 2880,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 2.1665401259961072,
+        "warp_first_s": 0.007187682000221685,
+        "warp_warm_s": [
+          0.01684512999781873,
+          0.0075074350024806336,
+          0.006517990004795138
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "uniform",
+          "authored_shift_x_m": 0.0,
+          "box_expansion_m": 0.008
+        },
+        "query_triangles": 2880,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 1.4462686289989506,
+        "warp_first_s": 0.006162519995996263,
+        "warp_warm_s": [
+          0.007201450003776699,
+          0.0060120650014141575,
+          0.006647653004620224
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "uniform",
+          "authored_shift_x_m": 0.005,
+          "box_expansion_m": 0.0
+        },
+        "query_triangles": 2880,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 2.216168929997366,
+        "warp_first_s": 0.008978764999483246,
+        "warp_warm_s": [
+          0.007030373002635315,
+          0.00921837700298056,
+          0.006154067006718833
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "mode": "uniform",
+          "authored_shift_x_m": 0.005,
+          "box_expansion_m": 0.008
+        },
+        "query_triangles": 2880,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 0,
+        "max_per_triangle": 0,
+        "numpy_exhaustive_s": 2.58689030300593,
+        "warp_first_s": 0.003354932996444404,
+        "warp_warm_s": [
+          0.015619699996022973,
+          0.00965232100134017,
+          0.008460565994028002
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": "degenerate_exact_box_boundaries",
+        "query_triangles": 4,
+        "skin_triangles": 2,
+        "all_pairs_exact": true,
+        "pairs": 3,
+        "max_per_triangle": 1,
+        "numpy_exhaustive_s": 7.671499770367518e-05,
+        "warp_first_s": 0.001893824002763722,
+        "warp_warm_s": [
+          0.0002082900027744472,
+          0.0001329990045633167,
+          0.0023564529983559623
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      }
+    ]
+  },
+  "positive_bbox": {
+    "WARP_ENV": [
+      {
+        "version": "1.20.1",
+        "gpu_devices": 0,
+        "cpu_device": "cpu"
+      }
+    ],
+    "WARP_BROAD_BUILD": [
+      {
+        "skin_v": 31750,
+        "skin_f": 63496,
+        "mesh_build_s": 0.06319435299519682
+      }
+    ],
+    "WARP_BROAD_ACTUAL": [
+      {
+        "label": {
+          "actual_skin_box_positive": true,
+          "box_expansion_m": 0.0
+        },
+        "query_triangles": 1000,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 14394,
+        "max_per_triangle": 73,
+        "numpy_exhaustive_s": 0.9788037949983845,
+        "warp_first_s": 0.07393961100024171,
+        "warp_warm_s": [
+          0.011397800997656304,
+          0.026045960999908857,
+          0.014981027001340408
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": {
+          "actual_skin_box_positive": true,
+          "box_expansion_m": 0.008
+        },
+        "query_triangles": 1000,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 103642,
+        "max_per_triangle": 834,
+        "numpy_exhaustive_s": 0.6481549829986761,
+        "warp_first_s": 0.04490304999490036,
+        "warp_warm_s": [
+          0.02207369099778589,
+          0.03079448499920545,
+          0.023526873999799136
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": "actual_skin_centroid_positive",
+        "query_triangles": 1000,
+        "skin_triangles": 63496,
+        "all_pairs_exact": true,
+        "pairs": 1995,
+        "max_per_triangle": 17,
+        "numpy_exhaustive_s": 0.4245339979970595,
+        "warp_first_s": 0.006184495003253687,
+        "warp_warm_s": [
+          0.009441547997994348,
+          0.013518026004021522,
+          0.012448100998881273
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": "degenerate_exact_box_boundaries",
+        "query_triangles": 4,
+        "skin_triangles": 2,
+        "all_pairs_exact": true,
+        "pairs": 3,
+        "max_per_triangle": 1,
+        "numpy_exhaustive_s": 9.810599294723943e-05,
+        "warp_first_s": 0.0005814670003019273,
+        "warp_warm_s": [
+          0.0002647039946168661,
+          0.000249181997787673,
+          0.0006985610016272403
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      },
+      {
+        "label": "synthetic_refit",
+        "query_triangles": 4,
+        "skin_triangles": 2,
+        "all_pairs_exact": true,
+        "pairs": 3,
+        "max_per_triangle": 1,
+        "numpy_exhaustive_s": 0.00010611899779178202,
+        "warp_first_s": 0.0025453650014242157,
+        "warp_warm_s": [
+          0.00038738700095564127,
+          0.0002840029992512427,
+          0.00033057199470931664
+        ],
+        "no_narrowphase_or_ccd_claim": true
+      }
+    ]
+  },
+  "explicit_cpu": {
+    "WARP_ENV": [
+      {
+        "version": "1.20.1",
+        "gpu_devices": 0,
+        "selected_device": "cpu",
+        "request": "cpu"
+      }
+    ],
+    "WARP_BUILD": [
+      {
+        "skin_vertices": 31750,
+        "skin_triangles": 63496,
+        "warp_build_s": 0.05349378699611407,
+        "blender_bvh_build_s": 0.20808864400169114,
+        "unsigned_only": true
+      }
+    ],
+    "WARP_ACTUAL": [
+      {
+        "mode": "base",
+        "queries": 2240,
+        "hits": 1616,
+        "max_unsigned_distance_error_mm": 3.725290298461914e-05,
+        "p95_unsigned_distance_error_mm": 1.4901161193847656e-05,
+        "cold_or_first_call_s": 0.03967004500009352,
+        "device_setup_s": 0.0009309279994340613,
+        "warm_rounds_s": [
+          {
+            "reference": 0.06517827400239184,
+            "warp": 0.03891281600226648
+          },
+          {
+            "warp": 0.06661718399845995,
+            "reference": 0.1659822060028091
+          },
+          {
+            "reference": 0.08347788999526529,
+            "warp": 0.010927352996077389
+          }
+        ],
+        "near_8mm_uncertainty_10um": 0,
+        "not_collision_proof": true
+      },
+      {
+        "mode": "hem",
+        "queries": 3840,
+        "hits": 2638,
+        "max_unsigned_distance_error_mm": 3.725290298461914e-05,
+        "p95_unsigned_distance_error_mm": 1.4901161193847656e-05,
+        "cold_or_first_call_s": 0.018615110995597206,
+        "device_setup_s": 0.00016892200073925778,
+        "warm_rounds_s": [
+          {
+            "reference": 0.02444182899489533,
+            "warp": 0.011980882998614106
+          },
+          {
+            "warp": 0.008923686000343878,
+            "reference": 0.020883609002339654
+          },
+          {
+            "reference": 0.018105639996065293,
+            "warp": 0.012433244002750143
+          }
+        ],
+        "near_8mm_uncertainty_10um": 0,
+        "not_collision_proof": true
+      },
+      {
+        "mode": "uniform",
+        "queries": 8800,
+        "hits": 6320,
+        "max_unsigned_distance_error_mm": 3.725290298461914e-05,
+        "p95_unsigned_distance_error_mm": 1.4901161193847656e-05,
+        "cold_or_first_call_s": 0.022703871996782254,
+        "device_setup_s": 0.000166959005582612,
+        "warm_rounds_s": [
+          {
+            "reference": 0.0807801369955996,
+            "warp": 0.0897684789961204
+          },
+          {
+            "warp": 0.09848632699868176,
+            "reference": 0.0677638890047092
+          },
+          {
+            "reference": 0.1545507320042816,
+            "warp": 0.12100014599855058
+          }
+        ],
+        "near_8mm_uncertainty_10um": 0,
+        "not_collision_proof": true
+      }
+    ]
+  },
+  "explicit_cuda_reject": {
+    "exit_code": 7,
+    "message": "Explicit CUDA requested but no compatible CUDA device; CPU fallback forbidden",
+    "hardware_actual": false
+  },
+  "source_sha256": {
+    "query_device.py": "7fc043d6c12d9381a77a4f48e91497b5e3241ec08d990204034d64de3a3d896b",
+    "broadphase.py": "a9b2407d51f574e60e790599eb1ced950c0870aec3936419b89d9128258e9ad9",
+    "broadphase-positive.py": "f3c1d81936da32417c8030e1939393c34c810a3ea399b1dccd62364fcd328875"
+  }
+}
