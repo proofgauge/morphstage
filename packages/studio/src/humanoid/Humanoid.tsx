@@ -160,7 +160,7 @@ export function Humanoid(props: HumanoidProps) {
     if (!asset || !parts) return;
     const t = props.playing || props.clip !== 'none' ? props.time : 0;
     let pose = evaluateAnimation(props.clip, t, props.sequence, props.posture, props.gait, props.pose);
-    pose = applyLife(pose, t, props.life, props.jawOpen);
+    pose = applyLife(pose, t, props.life, props.jawOpen, props.pose);
     pose = applyAnatomy(pose);
     pose = applyRom(pose, asset.rig.rom);
     const extras = correctiveWeights(pose);
