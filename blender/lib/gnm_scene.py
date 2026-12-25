@@ -130,7 +130,10 @@ def _rain_cards(pairs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
 
 class GnmScene:
-    def __init__(self):
+    def __init__(self, *, single_chiton_material_chart: bool = False):
+        if type(single_chiton_material_chart) is not bool:
+            raise TypeError("single_chiton_material_chart must be a bool")
+        self.single_chiton_material_chart = single_chiton_material_chart
         self.objects = {}
         self.look = "photoreal"
         self.cast = []
@@ -206,7 +209,31 @@ class GnmScene:
                         0.16 if marble else 0.0,
                         float(wet_fabric.get("clearcoat", 0.0)),
                     )
-                self.objects[layer_name] = _make_mesh(f"MS_{layer_name}", layer["posed"], layer["indices"], mat)
+                chart = layer.get("face_material_ids")
+                if chart is not None:
+                    ids = np.asarray(chart)
+                    if (
+                        layer["name"] != "chiton" or layer["material"] != "fabric"
+                        or layer.get("face_material_keys") != ("primary", "secondary")
+                        or ids.shape != (len(layer["indices"]) // 3,) or ids.dtype != np.uint8
+                        or np.any(ids > 1)
+                    ):
+                        raise ValueError("invalid single chiton material chart")
+                obj = _make_mesh(f"MS_{layer_name}", layer["posed"], layer["indices"], mat)
+                if chart is not None:
+                    secondary = principled(
+                        f"MS_{layer_name}_secondary",
+                        colors.get("secondary", colors["primary"]),
+                        float(wet_fabric.get("roughness", spec["roughness"])),
+                        float(spec["metalness"]),
+                        0.16 if marble else 0.0,
+                        float(wet_fabric.get("clearcoat", 0.0)),
+                    )
+                    obj.data.materials.append(secondary)
+                    if len(obj.data.polygons) != len(ids):
+                        raise ValueError("material chart polygon count mismatch")
+                    obj.data.polygons.foreach_set("material_index", ids.astype(np.int32))
+                self.objects[layer_name] = obj
 
     def build(self, scene: dict, time: float = 0.0):
         import bpy
@@ -219,7 +246,10 @@ class GnmScene:
         self.cast = cast_members(scene)
         first = None
         for member in self.cast:
-            evaluated = evaluate_character(scene, time, member)
+            if self.single_chiton_material_chart:
+                evaluated = evaluate_character(scene, time, member, single_chiton_material_chart=True)
+            else:
+                evaluated = evaluate_character(scene, time, member)
             if first is None:
                 first = evaluated
             self._build_member(evaluated)
@@ -238,6 +268,10 @@ class GnmScene:
         return root, list(self.objects.values()), first
 
     def update(self, scene: dict, time: float) -> None:
+        # Opt-in chart is an explicitly static research scene until the
+        # whole physical shell's topology has a continuous contract.
+        if self.single_chiton_material_chart:
+            raise ValueError("single chiton material chart is a static research view")
         self.cast = cast_members(scene)
         first = None
         for member in self.cast:

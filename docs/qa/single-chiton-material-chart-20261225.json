@@ -1,0 +1,855 @@
+{
+  "verdict": "HOLD_legacy_upper_shell_finite_contact_and_self; single_source_surface_material_representation_technically_verified",
+  "base": "68393791ce900c3af4097b1f1cf02cf4a65bd5ed",
+  "candidate_blobs": {
+    "wardrobe": "fc7066df8281fecc74d8106943f904920aef7c5a",
+    "character": "d7a5a8b657af641d13e2df7674e5c9ea2e0cbdca",
+    "gnm_scene": "6daed48016e09d016a7c0b7f04ac1466190a87d4"
+  },
+  "actual_geometry_records": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "STATIC",
+      "tag": "same_walk_material_idle_setup",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "chiton_fold",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "SEED",
+      "proper_det": 0.9999999999999999,
+      "rigid_pin_max_error_m": 0.003447551116696197,
+      "harmonic_max_correction_m": 0.003447551116696197,
+      "harmonic_equation_residual": 4.40619762898109e-16,
+      "ko": 0,
+      "runtime_material_from_walk": true,
+      "walk_material_area_m2": 1.1405492159516082,
+      "same_idle_own_rest": false,
+      "same_idle_own_pos": false,
+      "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+      "seed_support_pose": "idle @ .36",
+      "target_support_pose": "walk_cycle @ 0",
+      "elapsed_s": 2.8460236250029993
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_0",
+      "union_old_count": 8741,
+      "union_new_count": 8741,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4210,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2918,
+      "single_physical_chiton_faces": 7128,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 0,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": null
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_1",
+      "union_old_count": 8741,
+      "union_new_count": 8741,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4211,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2918,
+      "single_physical_chiton_faces": 7128,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 1,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": true
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_2",
+      "union_old_count": 8740,
+      "union_new_count": 8740,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4211,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2918,
+      "single_physical_chiton_faces": 7128,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 1,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": true
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_3",
+      "union_old_count": 8737,
+      "union_new_count": 8737,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4213,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2915,
+      "single_physical_chiton_faces": 7125,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 3,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": false
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_4",
+      "union_old_count": 8737,
+      "union_new_count": 8737,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4215,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2915,
+      "single_physical_chiton_faces": 7125,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 5,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": true
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_5",
+      "union_old_count": 8738,
+      "union_new_count": 8738,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4216,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2916,
+      "single_physical_chiton_faces": 7126,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 6,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": false
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_6",
+      "union_old_count": 8738,
+      "union_new_count": 8738,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4216,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2916,
+      "single_physical_chiton_faces": 7126,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 6,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": true
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_7",
+      "union_old_count": 8739,
+      "union_new_count": 8739,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4216,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2917,
+      "single_physical_chiton_faces": 7127,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 6,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": false
+    },
+    {
+      "phase": "CHART",
+      "tag": "source_knot_8",
+      "union_old_count": 8739,
+      "union_new_count": 8739,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4216,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2917,
+      "single_physical_chiton_faces": 7127,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 6,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true,
+      "fixed_material_chart_source_faces_exact": true,
+      "physical_mesh_compact_indices_same_as_previous": true
+    },
+    {
+      "phase": "LEGACY",
+      "exact": 40,
+      "count": 40,
+      "no_optin": true
+    },
+    {
+      "phase": "ACTUAL",
+      "old_default_entire_exact": true,
+      "body_exact": true,
+      "tag": "actual_idle",
+      "union_old_count": 8741,
+      "union_new_count": 8741,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4210,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2918,
+      "single_physical_chiton_faces": 7128,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 0,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true
+    },
+    {
+      "phase": "STATIC",
+      "tag": "single_chart_same_material_prep",
+      "material": {
+        "edge_min": 0.9464219620904267,
+        "edge_max": 1.0649262057281201,
+        "edge_bad": 0,
+        "area_min": 0.9463320000473935,
+        "area_max": 1.0648768265303103,
+        "area_bad": 0,
+        "total_area_ratio": 1.000018733735887,
+        "pin_exact": true,
+        "signed_v_e_f": [
+          [
+            0,
+            0.001
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "material_pass": true
+      },
+      "finite": [
+        {
+          "name": "skin",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.008
+        },
+        {
+          "name": "chiton",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "belt",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_l",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        },
+        {
+          "name": "sandals_r",
+          "pairs": 0,
+          "bad": 0,
+          "strict": 0,
+          "threshold_band": 0,
+          "clearance_m": 0.006
+        }
+      ],
+      "external_and_material_gate": true
+    },
+    {
+      "phase": "ACTUAL",
+      "old_default_entire_exact": true,
+      "body_exact": true,
+      "tag": "actual_walk",
+      "union_old_count": 8739,
+      "union_new_count": 8739,
+      "union_exact": true,
+      "union_lost": 0,
+      "union_new": 0,
+      "old_fold_faces": 4216,
+      "chart_secondary_faces": 4210,
+      "chart_primary_faces": 2917,
+      "single_physical_chiton_faces": 7127,
+      "source_face_ids_unique": true,
+      "chart_old_fold_removed_faces": 6,
+      "chart_new_faces": 0,
+      "other_layers_exact": true,
+      "chiton_geometry_exact": true,
+      "duplicated_layer_removed": true
+    },
+    {
+      "phase": "PREP",
+      "connected_lower_geometry_exact": true,
+      "material_rest_exact": true,
+      "pins_exact": true,
+      "previous_exact_lower_self_certificate_applicable": true,
+      "all_other_physical_obstacles_exact_except_removed_duplicate_fold": true
+    },
+    {
+      "phase": "SINGLE_SELF",
+      "tag": "raw_chiton",
+      "vertices": 3740,
+      "faces": 7128,
+      "exact_duplicate_coordinate_faces": 0,
+      "near_pairs": 47730,
+      "class_counts": {
+        "shared_exact_certificate": 42132,
+        "shared_HOLD": 14,
+        "unrelated_clear": 5175,
+        "unrelated_HOLD": 409
+      },
+      "full_pass": false
+    },
+    {
+      "phase": "FINITE_PART",
+      "label": "complete_raw_prepared",
+      "layer": "chiton",
+      "rows": [
+        {
+          "a": "chiton",
+          "b": "skin",
+          "candidates": 26627,
+          "strict": 398,
+          "bad": 6637,
+          "contacts": {
+            "separated": 26229,
+            "strict_interior_cross": 398
+          },
+          "clearance": {
+            "diagnostic_separated": 19990,
+            "deficit": 6613,
+            "threshold_band": 24
+          }
+        }
+      ]
+    },
+    {
+      "phase": "FINITE_PART",
+      "label": "complete_raw_prepared",
+      "layer": "chiton_lower",
+      "rows": [
+        {
+          "a": "chiton_lower",
+          "b": "skin",
+          "candidates": 101,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {
+            "separated": 101
+          },
+          "clearance": {
+            "diagnostic_separated": 101
+          }
+        },
+        {
+          "a": "chiton_lower",
+          "b": "chiton",
+          "candidates": 444,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {
+            "separated": 444
+          },
+          "clearance": {
+            "diagnostic_separated": 444
+          }
+        }
+      ]
+    },
+    {
+      "phase": "FINITE_PART",
+      "label": "complete_raw_prepared",
+      "layer": "belt",
+      "rows": [
+        {
+          "a": "belt",
+          "b": "skin",
+          "candidates": 16,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {
+            "separated": 16
+          },
+          "clearance": {
+            "diagnostic_separated": 16
+          }
+        },
+        {
+          "a": "belt",
+          "b": "chiton",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "a": "belt",
+          "b": "chiton_lower",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        }
+      ]
+    },
+    {
+      "phase": "FINITE_PART",
+      "label": "complete_raw_prepared",
+      "layer": "sandals_l",
+      "rows": [
+        {
+          "a": "sandals_l",
+          "b": "skin",
+          "candidates": 10986,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {
+            "separated": 10986
+          },
+          "clearance": {
+            "diagnostic_separated": 10986
+          }
+        },
+        {
+          "a": "sandals_l",
+          "b": "chiton",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "a": "sandals_l",
+          "b": "chiton_lower",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "a": "sandals_l",
+          "b": "belt",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        }
+      ]
+    },
+    {
+      "phase": "FINITE_PART",
+      "label": "complete_raw_prepared",
+      "layer": "sandals_r",
+      "rows": [
+        {
+          "a": "sandals_r",
+          "b": "skin",
+          "candidates": 11215,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {
+            "separated": 11215
+          },
+          "clearance": {
+            "diagnostic_separated": 11215
+          }
+        },
+        {
+          "a": "sandals_r",
+          "b": "chiton",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "a": "sandals_r",
+          "b": "chiton_lower",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "a": "sandals_r",
+          "b": "belt",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        },
+        {
+          "a": "sandals_r",
+          "b": "sandals_l",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {},
+          "clearance": {}
+        }
+      ]
+    },
+    {
+      "phase": "FINITE_RESULT",
+      "label": "complete_raw_prepared",
+      "scope": "all candidate clothing and actual skin/different-garment pairs",
+      "pair_categories": 15,
+      "checked": 15,
+      "full_pass": false
+    },
+    {
+      "phase": "SINGLE_SELF",
+      "tag": "resolved_chiton",
+      "vertices": 3740,
+      "faces": 7128,
+      "exact_duplicate_coordinate_faces": 0,
+      "near_pairs": 48884,
+      "class_counts": {
+        "shared_exact_certificate": 42096,
+        "shared_HOLD": 50,
+        "unrelated_clear": 6086,
+        "unrelated_HOLD": 652
+      },
+      "full_pass": false
+    },
+    {
+      "phase": "RESOLVED_CHART_SHELL",
+      "all_relevant_source_stage_exact": true,
+      "chart_metadata_unchanged": true,
+      "rows": [
+        {
+          "b": "skin",
+          "candidates": 24803,
+          "strict": 0,
+          "bad": 2457,
+          "contacts": {
+            "separated": 24803
+          }
+        },
+        {
+          "b": "chiton_lower",
+          "candidates": 444,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {
+            "separated": 444
+          }
+        },
+        {
+          "b": "belt",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {}
+        },
+        {
+          "b": "sandals_l",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {}
+        },
+        {
+          "b": "sandals_r",
+          "candidates": 0,
+          "strict": 0,
+          "bad": 0,
+          "contacts": {}
+        }
+      ],
+      "all_pass": false
+    },
+    {
+      "phase": "LAYER_RANK",
+      "applicable_ranked_source_shell_pairs": 0,
+      "independent_fold_layer_removed": true,
+      "no_separate_fold_gap_claim": true
+    },
+    {
+      "phase": "CONTACT_RESULT",
+      "status": "HOLD_until_self_and_all_finite_verified",
+      "all_raw_full_pair_checks_pass": false,
+      "all_relevant_resolved_chiton_pairs_pass": false,
+      "raw_chiton_self_pass": false,
+      "resolved_chiton_self_pass": false,
+      "lower_initial_static_pass": true,
+      "wind_arms_executed": 0,
+      "elapsed_s": 41.935911423002835
+    }
+  ],
+  "actual_blender_records": [
+    {
+      "phase": "INIT",
+      "t0": 0,
+      "clip": "walk_cycle",
+      "asset_counts": [
+        37105,
+        63496,
+        400,
+        720
+      ],
+      "edge_min": 0.9999983064278427,
+      "edge_max": 1.000002342991664,
+      "edge_outside": 0,
+      "face_area_min": 0.9999978961484163,
+      "face_area_max": 1.0000024683842315,
+      "face_area_outside": 0,
+      "total_area_ratio": 0.9999999608692522,
+      "body_v": [
+        3,
+        -0.01804835692465634
+      ],
+      "body_e": [
+        11,
+        -0.04518203491131434
+      ],
+      "body_f": [
+        9,
+        -0.05219998174259022
+      ],
+      "force": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "phase": "BLENDER_DEFAULT",
+      "exact": true,
+      "objects": 12,
+      "default_chiton_slots": 1,
+      "default_fold_slots": 1
+    },
+    {
+      "phase": "NATIVE_OLD",
+      "native_render": "{'FINISHED'}",
+      "pixel_buffer_readable": false
+    },
+    {
+      "phase": "BLENDER_CHART",
+      "default_exact": true,
+      "one_physical_chiton_object": true,
+      "old_chiton_vertices": 3741,
+      "chart_vertices": 3741,
+      "old_chiton_faces": 7127,
+      "chart_faces": 7127,
+      "chart_primary_faces": 2917,
+      "chart_secondary_faces": 4210,
+      "actual_polygon_ids_exact": true,
+      "underlying_coords_indices_exact": true,
+      "materials_old_properties_exact": true,
+      "other_objects_exact": true,
+      "update_fail_closed": true,
+      "old_total_upper_faces": 11343,
+      "single_upper_faces": 7127
+    },
+    {
+      "phase": "NATIVE_OPTIN",
+      "native_render": "{'FINISHED'}",
+      "pixel_buffer_readable": false
+    },
+    {
+      "phase": "CHART_VISUAL",
+      "method": "actual Blender mesh and polygon material-slot orthographic diagnostic; native pixel buffer unavailable",
+      "width": 840,
+      "height": 448,
+      "elapsed_s": 8.071378045999154
+    }
+  ],
+  "visual_diagnostic": {
+    "sha256": "410472d7c5a1082890f2bd396ae504900fd6a8a032a957cb8062075ec7974bab",
+    "size": 26106,
+    "shape": [
+      448,
+      840,
+      3
+    ],
+    "diagnostic_pixels_compared": 176400,
+    "changed_pixels": 0,
+    "max_rgb_delta": 0,
+    "mean_max_rgb_delta": 0
+  },
+  "scope": "actual GNM, exact old runtime source, CPU Blender 4.3.2; raw complete distinct clothing/skin finite pairs, single chiton self, original relevant source-shell projection, actual static single-shell material slots; no full production collision or moving source topology",
+  "no_separate_physical_fold_claim": true,
+  "no_new_packages": true,
+  "wind_arms_executed": 0,
+  "raw_asset_or_visual_file_uploaded": false
+}

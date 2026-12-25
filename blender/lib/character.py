@@ -59,9 +59,12 @@ def evaluate_character(
     character: dict | None = None,
     *,
     fixed_fold_material_chart: bool = False,
+    single_chiton_material_chart: bool = False,
 ) -> dict:
-    if type(fixed_fold_material_chart) is not bool:
-        raise TypeError("fixed_fold_material_chart must be a bool")
+    if type(fixed_fold_material_chart) is not bool or type(single_chiton_material_chart) is not bool:
+        raise TypeError("material chart flags must be bools")
+    if fixed_fold_material_chart and single_chiton_material_chart:
+        raise ValueError("choose only one material chart experiment")
     asset = get_asset()
     character = character or scene["character"]
     morphs = character["morphs"]
@@ -105,9 +108,15 @@ def evaluate_character(
     # The Greek safe chiton fold has a body-source material chart.
     # Its face membership depends on user body morphs, not the
     # pose-dependent correctives applied to the actual skinned shape.
-    if fixed_fold_material_chart and wardrobe["preset"] == "greek_chiton" and wardrobe["modesty_mode"] == "youtube_safe":
+    supported_chart = wardrobe["preset"] == "greek_chiton" and wardrobe["modesty_mode"] == "youtube_safe"
+    if single_chiton_material_chart and not supported_chart:
+        raise ValueError("single chiton material chart requires Greek youtube-safe chiton")
+    if (fixed_fold_material_chart or single_chiton_material_chart) and supported_chart:
         fold_reference = apply_morphs(asset, morphs)
-        garments = build_wardrobe(asset, rest, wardrobe, fold_reference_positions=fold_reference)
+        garments = build_wardrobe(
+            asset, rest, wardrobe, fold_reference_positions=fold_reference,
+            single_chiton_material_chart=single_chiton_material_chart,
+        )
     else:
         garments = build_wardrobe(asset, rest, wardrobe)
     for layer in garments:

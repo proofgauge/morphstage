@@ -452,6 +452,7 @@ def build_wardrobe(
     wardrobe: dict,
     *,
     fold_reference_positions: np.ndarray | None = None,
+    single_chiton_material_chart: bool = False,
 ) -> list[dict]:
     names = asset["manifest"]["jointNames"]
     bind = asset["joint_bind"]
@@ -465,6 +466,12 @@ def build_wardrobe(
     hem = wardrobe["hem_length"]
     sleeve = wardrobe["sleeve_length"]
     modesty = wardrobe.get("modesty_mode", "classical")
+    if type(single_chiton_material_chart) is not bool:
+        raise TypeError("single_chiton_material_chart must be a bool")
+    if single_chiton_material_chart and (
+        preset != "greek_chiton" or modesty != "youtube_safe" or fold_reference_positions is None
+    ):
+        raise ValueError("single chiton material chart requires Greek youtube-safe chiton and a material reference")
     offset = 0.018 + drape * 0.016
     normals = asset.get("normals")
     layers = []
@@ -651,7 +658,29 @@ def build_wardrobe(
                     if ref.shape != positions.shape or ref.dtype.kind != "f" or not np.isfinite(ref).all():
                         raise ValueError("chiton fold material reference must match the finite body vertex array")
                     fold_faces = fold_region(ref[indices.reshape(-1, 3)].mean(axis=1))
-                add_shell("chiton_fold", fold_region, "secondary", face_mask=fold_faces)
+                if single_chiton_material_chart:
+                    # This opt-in is a colour chart on ONE existing
+                    # physical shell, not a separate folded textile.
+                    # Match source-face identity, not compact array
+                    # offsets; fail if the visual chart is not a subset.
+                    base = next((x for x in layers if x["name"] == "chiton"), None)
+                    if base is None or fold_faces is None or base.get("sources") is None:
+                        raise ValueError("missing single chiton source shell or reference chart")
+                    source_tris = indices.reshape(-1, 3)
+                    wanted = source_tris[skin[source_tris].all(axis=1) & fold_faces]
+                    keys = set(map(tuple, wanted.tolist()))
+                    primary = base["sources"][base["indices"].reshape(-1, 3)]
+                    source_order = list(map(tuple, primary.tolist()))
+                    if len(keys) != len(wanted) or len(set(source_order)) != len(source_order):
+                        raise ValueError("duplicate source face in material chart")
+                    if not keys.issubset(source_order):
+                        raise ValueError("fold colour chart not contained in chiton source shell")
+                    base["face_material_ids"] = np.fromiter(
+                        (int(key in keys) for key in source_order), dtype=np.uint8, count=len(source_order)
+                    )
+                    base["face_material_keys"] = ("primary", "secondary")
+                else:
+                    add_shell("chiton_fold", fold_region, "secondary", face_mask=fold_faces)
         # A body-derived chiton shell has no single joined skirt hem. A
         # separate rigid ring would span the gap between its leg surfaces.
         if preset not in HEM_TRIM_EXCLUDED_PRESETS:
