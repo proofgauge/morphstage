@@ -51,15 +51,49 @@ function distanceToPolyline(point:Vec,route:RouteTrajectory) {
   }
   return best;
 }
-function swingCorridor(route:RouteTrajectory,old:Vec,target:Vec,allowed:number) {
+
+/** Exact Boolean radius queries. A prior witness changes only search order. */
+class PolylineCorridor {
+  private last=0;
+  private readonly safe: boolean;
+  constructor(private readonly route:RouteTrajectory){
+    this.safe=Object.getPrototypeOf(route)===RouteTrajectory.prototype&&
+      route.points.every(p=>p.xz.every(v=>Math.abs(v)<=1e100));
+  }
+  eligible(point:Vec){
+    return this.safe&&Math.abs(point[0])<=1e100&&Math.abs(point[2])<=1e100;
+  }
+  within(point:Vec,margin:number,limit:number,landing=false){
+    // Preserve the old full-distance arithmetic outside the finite fast domain,
+    // including its distinction between a landing rejection and swing acceptance.
+    if(!this.eligible(point)){
+      const value=distanceToPolyline(point,this.route)+margin;
+      return landing?!(value>limit):value<=limit;
+    }
+    const [x,,z]=point,points=this.route.points,n=points.length-1;
+    for(let offset=0;offset<n;offset++){
+      const i=(this.last+offset)%n;
+      const a=points[i].xz,b=points[i+1].xz,dx=b[0]-a[0],dz=b[1]-a[1],length2=dx*dx+dz*dz;
+      if(length2<=0)continue;
+      const u=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/length2));
+      if(Math.hypot(x-a[0]-u*dx,z-a[1]-u*dz)+margin<=limit){
+        this.last=i;return true;
+      }
+    }
+    return false;
+  }
+}
+function swingCorridor(route:RouteTrajectory,old:Vec,target:Vec,allowed:number,polyline?:PolylineCorridor) {
   const length=xzDistance(old,target),count=Math.max(1,Math.ceil(length/.02));
   if(count>512)return false;
+  if(polyline&&!(polyline.eligible(old)&&polyline.eligible(target)))polyline=undefined;
   let bound=0;
   for(let i=0;i<=count;i++){
     const u=i/count,point:Vec=[old[0]+u*(target[0]-old[0]),0,old[2]+u*(target[2]-old[2])];
-    bound=Math.max(bound,distanceToPolyline(point,route));
+    if(!polyline)bound=Math.max(bound,distanceToPolyline(point,route));
+    else if(!polyline.within(point,length/(2*count),allowed+EPS))return false;
   }
-  return bound+length/(2*count)<=allowed+EPS;
+  return polyline?true:bound+length/(2*count)<=allowed+EPS;
 }
 function maxRootReach(route:RouteTrajectory,anchor:Vec,a:number,b:number) {
   let worst=0;
@@ -87,10 +121,11 @@ export class WorldFootfallPlan {
   private readonly blocks: Block[]=[];
   private readonly totalSteps: number;
   private readonly perSide: Record<Side,FootfallEvent[]>;
+  private readonly polyline: PolylineCorridor;
 
   constructor(route:RouteTrajectory,settings:FootfallSettings){
     if(!(route instanceof RouteTrajectory)||route.primitives.length>MAX_PRIMITIVES)throw new FootfallPlanError('Expected bounded ordered route prototype');
-    this.route=route;
+    this.route=route;this.polyline=new PolylineCorridor(route);
     const [c,lead]=config(settings);this.settings=c;
     const peak=Math.max(...route.timeline.filter(e=>e.state==='move').map(e=>Math.max(e.v0,e.v0+e.a*(e.t1-e.t0))));
     if(peak>c.max_walk_speed_mps+EPS)throw new FootfallPlanError('Route exceeds configured walk speed; explicit flight contract required');
@@ -138,7 +173,7 @@ export class WorldFootfallPlan {
     if(Math.abs(sample.distance_m-s)>1e-7)throw new FootfallPlanError('Landing time/distance mismatch');
     const p=sample.position,yaw=sample.heading_rad,lateral=this.settings.lateral_m*(side==='left'?1:-1);
     const position=Object.freeze([p[0]+lateral*Math.cos(yaw),0,p[2]-lateral*Math.sin(yaw)] as const);
-    if(distanceToPolyline(position,this.route)+this.settings.foot_margin_m>this.settings.foot_corridor_m+EPS)
+    if(!this.polyline.within(position,this.settings.foot_margin_m,this.settings.foot_corridor_m+EPS,true))
       throw new FootfallPlanError('Landing reference outside explicit corridor');
     return Object.freeze({position,yaw_rad:yaw,station_m:s,land_time_s:t});
   }
@@ -160,7 +195,7 @@ export class WorldFootfallPlan {
     if(xzDistance(old.position,target.position)>c.max_swing_reach_m+EPS)throw new FootfallPlanError('Sole target exceeds configured swing reach');
     if(Math.abs(target.yaw_rad-old.yaw_rad)>c.max_foot_yaw_rad+EPS)throw new FootfallPlanError('Sole target yaw exceeds configured step-turn bound');
     if(xzDistance(opposite.position,target.position)>c.max_stance_span_m+EPS)throw new FootfallPlanError('Double-support span exceeds configured limit');
-    if(!swingCorridor(this.route,old.position,target.position,c.foot_corridor_m-c.foot_margin_m))throw new FootfallPlanError('Conservative swing chord leaves approved corridor');
+    if(!swingCorridor(this.route,old.position,target.position,c.foot_corridor_m-c.foot_margin_m,this.polyline))throw new FootfallPlanError('Conservative swing chord leaves approved corridor');
     feet[side]=target;
     return {side,kind,lift_time_s:lift,land_time_s:touch,lift_distance_m:this.route.at(lift).distance_m,
       land_distance_m:s,previous:old,target};
