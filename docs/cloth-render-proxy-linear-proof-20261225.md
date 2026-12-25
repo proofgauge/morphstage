@@ -56,7 +56,7 @@ Existing fixture runtime (same exact parent source), asset files SHA-256:
 - rig.json `2c7c400d75f8000915270c0a6bbad0ec0ef1825f4f50aa2dad9ca56b284ac017`
 - parts.bin `bb435cb223ef68f107b9bc09e11a51221a8f9b504c9097b70408f78a87c322e4`
 
-Exact parent `cloth-spatial-refinement/compare.py` diagnostic source
+Exact parent [`compare.py` diagnostic source](https://github.com/proofgauge/morphstage/blob/b55bec0ad1e24d5023b9c2c284f61b023bfa4414/research/cloth-spatial-20261225/compare.py), preserved at `b55bec0ad1e24d5023b9c2c284f61b023bfa4414` (same local `cloth-spatial-refinement/compare.py`; Git blob `f39f7045fe66c0f11d28848c7bc0d2be2dc07772`),
 SHA-256 `0567f4aea6c66d4f8acde87e1effbc7f7d056c9f0e30c3724fe2c3855048b580`.
 The script requires this exact parent diagnostic, not a lookalike
 garment, and verifies all its pinned runtime sources and four pack
