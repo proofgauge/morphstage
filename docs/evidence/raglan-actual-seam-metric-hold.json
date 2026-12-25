@@ -1,0 +1,875 @@
+{
+  "study": "frozen right front raglan material-seam reachability",
+  "read_date": "2026-12-25",
+  "profile": "athletic",
+  "source_hashes": {
+    "C_pack_sha256": "c8082e759d18659407215d3abd6ee993c0ae3e256f26d371957c89d6c1d8da3f",
+    "official_weights_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+    "D_sha256": "3cf75840ac7c0e52a9cd3843dab18d85bf152b7c4d7f8b45f4eca5d371757f8a"
+  },
+  "controls": {
+    "positive_negative_reachability": true,
+    "fixed_barycentric_exact": true
+  },
+  "visual": {
+    "sha256": "db6becb64312b95c25cd3be4d969ebb7a75f37112d700db238d08cd810c06884",
+    "width": 1260,
+    "height": 580
+  },
+  "phase": "result",
+  "fixed_path": [
+    6234,
+    6225,
+    6228,
+    6220,
+    6025,
+    6028,
+    7146,
+    7149,
+    7152,
+    7155,
+    7158,
+    7161,
+    7164,
+    7404,
+    5939,
+    5938,
+    5937,
+    5895,
+    5894,
+    5829,
+    5830,
+    8034
+  ],
+  "fixed_path_edges": {
+    "neutral": {
+      "length_mm": 245.20517670657716,
+      "signed_change_mm": 0,
+      "absolute_change_mm": 0,
+      "shortening_mm": 0,
+      "extension_mm": 0,
+      "max_edge_discrepancy_mm": 0,
+      "worst_edge_row": 0,
+      "edges_outside_numeric_band": 0,
+      "min_ratio": 1,
+      "max_ratio": 1
+    },
+    "actor_material": {
+      "length_mm": 248.966716653757,
+      "signed_change_mm": 3.761539947179837,
+      "absolute_change_mm": 4.385894671771237,
+      "shortening_mm": 0.3121773622956998,
+      "extension_mm": 4.073717309475536,
+      "max_edge_discrepancy_mm": 0.5711703588048307,
+      "worst_edge_row": 14,
+      "edges_outside_numeric_band": 20,
+      "min_ratio": 0.8859406510935419,
+      "max_ratio": 1.038176788310188
+    },
+    "lower_lbs": {
+      "length_mm": 254.24057905167857,
+      "signed_change_mm": 9.035402345101405,
+      "absolute_change_mm": 14.19827198499205,
+      "shortening_mm": 2.581434819945322,
+      "extension_mm": 11.616837165046727,
+      "max_edge_discrepancy_mm": 3.2927603313246574,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 21,
+      "min_ratio": 0.8390911150559497,
+      "max_ratio": 2.2030664130609097
+    },
+    "lower_final": {
+      "length_mm": 254.24057905167857,
+      "signed_change_mm": 9.035402345101405,
+      "absolute_change_mm": 14.19827198499205,
+      "shortening_mm": 2.581434819945322,
+      "extension_mm": 11.616837165046727,
+      "max_edge_discrepancy_mm": 3.2927603313246574,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 21,
+      "min_ratio": 0.8390911150559497,
+      "max_ratio": 2.2030664130609097
+    },
+    "raised_lbs": {
+      "length_mm": 305.2342716447456,
+      "signed_change_mm": 60.029094938168484,
+      "absolute_change_mm": 91.93660220587677,
+      "shortening_mm": 15.953753633854133,
+      "extension_mm": 75.98284857202263,
+      "max_edge_discrepancy_mm": 26.787494456435045,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 21,
+      "min_ratio": 0.6967374685756796,
+      "max_ratio": 10.787270140498666
+    },
+    "raised_final": {
+      "length_mm": 361.9845672467327,
+      "signed_change_mm": 116.77939054015553,
+      "absolute_change_mm": 146.71258713031185,
+      "shortening_mm": 14.966598295078159,
+      "extension_mm": 131.7459888352337,
+      "max_edge_discrepancy_mm": 43.35741715938028,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 21,
+      "min_ratio": 0.682363060808185,
+      "max_ratio": 16.841375348608132
+    },
+    "material_to_lower_lbs": {
+      "length_mm": 254.24057905167857,
+      "signed_change_mm": 5.273862397921568,
+      "absolute_change_mm": 11.996451269342232,
+      "shortening_mm": 3.361294435710333,
+      "extension_mm": 8.635156833631902,
+      "max_edge_discrepancy_mm": 3.604937693620357,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 21,
+      "min_ratio": 0.8169198978815146,
+      "max_ratio": 2.4866975122335813
+    },
+    "lower_lbs_to_final": {
+      "length_mm": 254.24057905167857,
+      "signed_change_mm": 0,
+      "absolute_change_mm": 0,
+      "shortening_mm": 0,
+      "extension_mm": 0,
+      "max_edge_discrepancy_mm": 0,
+      "worst_edge_row": 0,
+      "edges_outside_numeric_band": 0,
+      "min_ratio": 1,
+      "max_ratio": 1
+    },
+    "material_to_raised_lbs": {
+      "length_mm": 305.2342716447456,
+      "signed_change_mm": 56.267554990988664,
+      "absolute_change_mm": 93.42005528410289,
+      "shortening_mm": 18.576250146557108,
+      "extension_mm": 74.84380513754577,
+      "max_edge_discrepancy_mm": 27.099671818730744,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 21,
+      "min_ratio": 0.6897143696248271,
+      "max_ratio": 12.176064081926516
+    },
+    "raised_lbs_to_final": {
+      "length_mm": 361.9845672467327,
+      "signed_change_mm": 56.750295601987034,
+      "absolute_change_mm": 91.08798928088846,
+      "shortening_mm": 17.1688468394507,
+      "extension_mm": 73.91914244143774,
+      "max_edge_discrepancy_mm": 16.569922702945238,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 14,
+      "min_ratio": 0.3629657865290181,
+      "max_ratio": 2.0575522717092944
+    },
+    "lower_to_raised": {
+      "length_mm": 361.9845672467327,
+      "signed_change_mm": 107.74398819505413,
+      "absolute_change_mm": 146.6243720023543,
+      "shortening_mm": 19.440191903650103,
+      "extension_mm": 127.18418009870422,
+      "max_edge_discrepancy_mm": 40.064656828055625,
+      "worst_edge_row": 16,
+      "edges_outside_numeric_band": 21,
+      "min_ratio": 0.651074577834103,
+      "max_ratio": 8.8495092709768
+    }
+  },
+  "graphs": {
+    "source_material_only": {
+      "allowed_vertices": 3455,
+      "allowed_edges": 9905,
+      "edges_within_numeric_band": 5866,
+      "reachable_from_neck": 5,
+      "axilla_reachable": false,
+      "cut_edges": 10,
+      "cut_min_error_mm": 0.020223139215885116,
+      "minimax_required_max_discrepancy_mm": 0.17661927829059135
+    },
+    "lower_lbs_only": {
+      "allowed_vertices": 3455,
+      "allowed_edges": 9905,
+      "edges_within_numeric_band": 4500,
+      "reachable_from_neck": 1,
+      "axilla_reachable": false,
+      "cut_edges": 2,
+      "cut_min_error_mm": 0.05964191652663153,
+      "minimax_required_max_discrepancy_mm": 2.077839015165787
+    },
+    "lower_final_only": {
+      "allowed_vertices": 3455,
+      "allowed_edges": 9905,
+      "edges_within_numeric_band": 4254,
+      "reachable_from_neck": 1,
+      "axilla_reachable": false,
+      "cut_edges": 2,
+      "cut_min_error_mm": 0.05964191652663153,
+      "minimax_required_max_discrepancy_mm": 2.077839015165787
+    },
+    "raised_lbs_only": {
+      "allowed_vertices": 3455,
+      "allowed_edges": 9905,
+      "edges_within_numeric_band": 4478,
+      "reachable_from_neck": 1,
+      "axilla_reachable": false,
+      "cut_edges": 2,
+      "cut_min_error_mm": 0.2548180244112113,
+      "minimax_required_max_discrepancy_mm": 11.029907977394453
+    },
+    "raised_final_only": {
+      "allowed_vertices": 3455,
+      "allowed_edges": 9905,
+      "edges_within_numeric_band": 4230,
+      "reachable_from_neck": 1,
+      "axilla_reachable": false,
+      "cut_edges": 2,
+      "cut_min_error_mm": 0.2548180244112113,
+      "minimax_required_max_discrepancy_mm": 13.397434833510472
+    },
+    "all_stages": {
+      "allowed_vertices": 3455,
+      "allowed_edges": 9905,
+      "edges_within_numeric_band": 4194,
+      "reachable_from_neck": 1,
+      "axilla_reachable": false,
+      "cut_edges": 2,
+      "cut_min_error_mm": 0.2548180244112113,
+      "minimax_required_max_discrepancy_mm": 13.397434833510472
+    },
+    "both_final": {
+      "allowed_vertices": 3455,
+      "allowed_edges": 9905,
+      "edges_within_numeric_band": 4210,
+      "reachable_from_neck": 1,
+      "axilla_reachable": false,
+      "cut_edges": 2,
+      "cut_min_error_mm": 0.2548180244112113,
+      "minimax_required_max_discrepancy_mm": 13.397434833510472
+    }
+  },
+  "all_material_indices_exact": true,
+  "reference_stage_is_ours_measurement_not_actual_sewing_pattern": true,
+  "legacy_lower": {
+    "body": "PASS",
+    "layer": "PASS"
+  },
+  "legacy_raised": {
+    "body": "PASS",
+    "layer": "PASS"
+  },
+  "path_edge_length_mm": {
+    "neutral": [
+      12.48844848676715,
+      13.308618828169056,
+      13.786887113778958,
+      14.572492997365273,
+      14.664503316060161,
+      11.984933050732286,
+      11.91083471530747,
+      11.728415669007063,
+      9.519709437938413,
+      11.739302531377279,
+      11.033841566894912,
+      12.147220427267321,
+      12.324657863325703,
+      13.641861497196397,
+      14.961194591961132,
+      14.167773927554649,
+      2.736973034553454,
+      12.994671470140291,
+      2.9424766535830886,
+      12.38781946435021,
+      10.162540063246883
+    ],
+    "actor_material": [
+      12.497934561733762,
+      13.366327117371075,
+      13.864836499048565,
+      14.685897317595028,
+      14.79929758570776,
+      12.189533222460865,
+      12.117045166045589,
+      11.935544811725531,
+      9.718783115627524,
+      12.047834418678201,
+      11.330152232435443,
+      12.459739398122151,
+      12.618164835698403,
+      14.012101804357789,
+      15.532364950765963,
+      14.47682289605982,
+      2.4247956722577544,
+      13.082425061918775,
+      3.0275588630007895,
+      12.513535781852273,
+      10.266021341293923
+    ],
+    "lower_lbs": [
+      12.309688076587895,
+      13.199598753648127,
+      13.710032673119915,
+      14.550789824854219,
+      15.044004330560153,
+      12.084806650541296,
+      12.147467957631333,
+      11.951647640800289,
+      9.67243844861147,
+      12.148848586639728,
+      11.543159867835177,
+      12.523172012469617,
+      12.91694000863826,
+      11.446764775121352,
+      16.157557601751222,
+      15.605309403635706,
+      6.029733365878111,
+      13.721828650314794,
+      4.316289491721515,
+      12.825465460112968,
+      10.335035471205403
+    ],
+    "lower_final": [
+      12.309688076587895,
+      13.199598753648127,
+      13.710032673119915,
+      14.550789824854219,
+      15.044004330560153,
+      12.084806650541296,
+      12.147467957631333,
+      11.951647640800289,
+      9.67243844861147,
+      12.148848586639728,
+      11.543159867835177,
+      12.523172012469617,
+      12.91694000863826,
+      11.446764775121352,
+      16.157557601751222,
+      15.605309403635706,
+      6.029733365878111,
+      13.721828650314794,
+      4.316289491721515,
+      12.825465460112968,
+      10.335035471205403
+    ],
+    "raised_lbs": [
+      12.878686332460735,
+      13.749150152363947,
+      14.297712788516563,
+      15.240214931593869,
+      16.706519386734282,
+      11.459114462636302,
+      10.34488281574889,
+      9.87506265860986,
+      8.209603503965315,
+      10.535023939318712,
+      10.484404878944005,
+      10.823734321695776,
+      23.169928338025997,
+      23.44306344630751,
+      13.205931576705877,
+      15.481760700973153,
+      29.5244674909885,
+      12.212732348049645,
+      26.126038722411966,
+      10.385616410729183,
+      7.080622437965561
+    ],
+    "raised_final": [
+      12.878686332460735,
+      13.749150152363947,
+      14.297712788516563,
+      15.240214931593869,
+      16.706519386734282,
+      11.459114462636302,
+      10.1281971374021,
+      11.20374198070945,
+      7.372590172347103,
+      10.65101651975251,
+      10.081718216474744,
+      10.823734321695776,
+      8.409891263032591,
+      39.63314070959674,
+      12.253507484682842,
+      31.85453190034699,
+      46.094390193933734,
+      13.044163962849668,
+      38.19704387320929,
+      17.319190580079088,
+      10.586310876314352
+    ]
+  },
+  "finite_contact": {
+    "neutral": {
+      "body": {
+        "checked_pairs": 400,
+        "broadphase_s": 0.11609904299984919,
+        "narrowphase_s": 0.009735790998092853,
+        "scalar_fallback": 0,
+        "contact_counts": {
+          "separated": 400
+        },
+        "clearance_counts": {
+          "deficit": 69,
+          "diagnostic_separated": 331
+        },
+        "topology_counts": {
+          "unrelated": 400
+        },
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false,
+        "strict_pair_examples": [],
+        "strict_pairs_by_topology": {
+          "unrelated": 0
+        },
+        "finite_min_checked_mm": 3.881225010941804
+      },
+      "lower": {
+        "checked_pairs": 0,
+        "broadphase_s": 0.006497635004052427,
+        "narrowphase_s": 0.000003054003173019737,
+        "scalar_fallback": 0,
+        "contact_counts": {},
+        "clearance_counts": {},
+        "topology_counts": {},
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false,
+        "strict_pair_examples": [],
+        "strict_pairs_by_topology": {},
+        "finite_min_checked_mm": null
+      },
+      "other_top": {
+        "checked_pairs": 578,
+        "broadphase_s": 0.02207454099698225,
+        "narrowphase_s": 2.2849978739977814,
+        "scalar_fallback": 412,
+        "contact_counts": {
+          "boundary_contact_or_near": 405,
+          "separated": 156,
+          "strict_interior_cross": 13,
+          "coplanar_boundary_or_near": 4
+        },
+        "clearance_counts": {
+          "unresolved_contact": 422,
+          "diagnostic_separated": 155,
+          "threshold_band": 1
+        },
+        "topology_counts": {
+          "shared_vertex_unresolved": 314,
+          "unrelated": 168,
+          "shared_edge_expected_contact": 92,
+          "shared_edge_unresolved": 3,
+          "shared_vertex_extra_overlap": 1
+        },
+        "strict_primitive_witnesses": 25,
+        "boundary_primitive_witnesses": 2020,
+        "physical_pass": false,
+        "strict_pair_examples": [
+          [
+            2716,
+            3652
+          ],
+          [
+            2716,
+            6822
+          ],
+          [
+            2953,
+            3657
+          ],
+          [
+            2953,
+            7679
+          ],
+          [
+            3652,
+            3822
+          ],
+          [
+            3652,
+            3823
+          ],
+          [
+            3652,
+            6573
+          ],
+          [
+            3652,
+            7680
+          ],
+          [
+            3657,
+            6820
+          ],
+          [
+            3822,
+            6821
+          ],
+          [
+            3822,
+            6822
+          ],
+          [
+            6820,
+            7517
+          ]
+        ],
+        "strict_pairs_by_topology": {
+          "shared_edge_expected_contact": 0,
+          "shared_edge_unresolved": 0,
+          "shared_vertex_extra_overlap": 1,
+          "shared_vertex_unresolved": 0,
+          "unrelated": 12
+        },
+        "finite_min_checked_mm": 0
+      }
+    },
+    "lower_final": {
+      "body": {
+        "checked_pairs": 246,
+        "broadphase_s": 0.12571755499811843,
+        "narrowphase_s": 0.02733863899629796,
+        "scalar_fallback": 0,
+        "contact_counts": {
+          "separated": 246
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 246
+        },
+        "topology_counts": {
+          "unrelated": 246
+        },
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false,
+        "strict_pair_examples": [],
+        "strict_pairs_by_topology": {
+          "unrelated": 0
+        },
+        "finite_min_checked_mm": 8.942105284746985
+      },
+      "lower": {
+        "checked_pairs": 0,
+        "broadphase_s": 0.00993695800571004,
+        "narrowphase_s": 0.000002382999809924513,
+        "scalar_fallback": 0,
+        "contact_counts": {},
+        "clearance_counts": {},
+        "topology_counts": {},
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false,
+        "strict_pair_examples": [],
+        "strict_pairs_by_topology": {},
+        "finite_min_checked_mm": null
+      },
+      "other_top": {
+        "checked_pairs": 639,
+        "broadphase_s": 0.03915919499559095,
+        "narrowphase_s": 2.4755255479976768,
+        "scalar_fallback": 416,
+        "contact_counts": {
+          "separated": 213,
+          "strict_interior_cross": 19,
+          "boundary_contact_or_near": 403,
+          "coplanar_boundary_or_near": 4
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 213,
+          "unresolved_contact": 426
+        },
+        "topology_counts": {
+          "unrelated": 229,
+          "shared_vertex_unresolved": 312,
+          "shared_vertex_extra_overlap": 3,
+          "shared_edge_expected_contact": 92,
+          "shared_edge_unresolved": 3
+        },
+        "strict_primitive_witnesses": 35,
+        "boundary_primitive_witnesses": 2020,
+        "physical_pass": false,
+        "strict_pair_examples": [
+          [
+            2055,
+            6802
+          ],
+          [
+            2374,
+            2920
+          ],
+          [
+            2374,
+            2934
+          ],
+          [
+            2375,
+            2934
+          ],
+          [
+            2641,
+            2937
+          ],
+          [
+            2641,
+            6803
+          ],
+          [
+            2775,
+            2937
+          ],
+          [
+            2934,
+            10361
+          ],
+          [
+            2934,
+            10586
+          ],
+          [
+            2934,
+            14488
+          ],
+          [
+            2934,
+            14489
+          ],
+          [
+            2934,
+            14713
+          ]
+        ],
+        "strict_pairs_by_topology": {
+          "shared_edge_expected_contact": 0,
+          "shared_edge_unresolved": 0,
+          "shared_vertex_extra_overlap": 3,
+          "shared_vertex_unresolved": 0,
+          "unrelated": 16
+        },
+        "finite_min_checked_mm": 0
+      }
+    },
+    "raised_final": {
+      "body": {
+        "checked_pairs": 1598,
+        "broadphase_s": 0.09843366700079059,
+        "narrowphase_s": 0.05983690399443731,
+        "scalar_fallback": 0,
+        "contact_counts": {
+          "separated": 1583,
+          "strict_interior_cross": 15
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 1274,
+          "deficit": 320,
+          "threshold_band": 4
+        },
+        "topology_counts": {
+          "unrelated": 1598
+        },
+        "strict_primitive_witnesses": 30,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false,
+        "strict_pair_examples": [
+          [
+            2952,
+            11316
+          ],
+          [
+            2953,
+            42482
+          ],
+          [
+            3651,
+            42480
+          ],
+          [
+            3652,
+            10732
+          ],
+          [
+            3653,
+            42482
+          ],
+          [
+            6820,
+            11316
+          ],
+          [
+            6820,
+            42482
+          ],
+          [
+            6821,
+            42482
+          ],
+          [
+            7505,
+            9704
+          ],
+          [
+            7505,
+            10588
+          ],
+          [
+            7505,
+            41452
+          ],
+          [
+            7509,
+            9703
+          ]
+        ],
+        "strict_pairs_by_topology": {
+          "unrelated": 15
+        },
+        "finite_min_checked_mm": 0
+      },
+      "lower": {
+        "checked_pairs": 0,
+        "broadphase_s": 0.006364747998304665,
+        "narrowphase_s": 0.00000236400228459388,
+        "scalar_fallback": 0,
+        "contact_counts": {},
+        "clearance_counts": {},
+        "topology_counts": {},
+        "strict_primitive_witnesses": 0,
+        "boundary_primitive_witnesses": 0,
+        "physical_pass": false,
+        "strict_pair_examples": [],
+        "strict_pairs_by_topology": {},
+        "finite_min_checked_mm": null
+      },
+      "other_top": {
+        "checked_pairs": 1207,
+        "broadphase_s": 0.023128264001570642,
+        "narrowphase_s": 2.4256938549951883,
+        "scalar_fallback": 420,
+        "contact_counts": {
+          "boundary_contact_or_near": 401,
+          "separated": 713,
+          "strict_interior_cross": 89,
+          "coplanar_boundary_or_near": 4
+        },
+        "clearance_counts": {
+          "unresolved_contact": 494,
+          "diagnostic_separated": 713
+        },
+        "topology_counts": {
+          "shared_vertex_unresolved": 310,
+          "unrelated": 797,
+          "shared_edge_expected_contact": 92,
+          "shared_vertex_extra_overlap": 5,
+          "shared_edge_unresolved": 3
+        },
+        "strict_primitive_witnesses": 173,
+        "boundary_primitive_witnesses": 2020,
+        "physical_pass": false,
+        "strict_pair_examples": [
+          [
+            2913,
+            2937
+          ],
+          [
+            2913,
+            2938
+          ],
+          [
+            2913,
+            2953
+          ],
+          [
+            2913,
+            2954
+          ],
+          [
+            2913,
+            2955
+          ],
+          [
+            2913,
+            2957
+          ],
+          [
+            2913,
+            6803
+          ],
+          [
+            2913,
+            6804
+          ],
+          [
+            2913,
+            6822
+          ],
+          [
+            2913,
+            6823
+          ],
+          [
+            2913,
+            6825
+          ],
+          [
+            2913,
+            7577
+          ]
+        ],
+        "strict_pairs_by_topology": {
+          "shared_edge_expected_contact": 0,
+          "shared_edge_unresolved": 0,
+          "shared_vertex_extra_overlap": 5,
+          "shared_vertex_unresolved": 0,
+          "unrelated": 84
+        },
+        "finite_min_checked_mm": 0
+      }
+    }
+  },
+  "path_incident_faces": [
+    2913,
+    2920,
+    2934,
+    2936,
+    2937,
+    2952,
+    2953,
+    2973,
+    3050,
+    3054,
+    3057,
+    3067,
+    3492,
+    3493,
+    3636,
+    3638,
+    3641,
+    3651,
+    3652,
+    3653,
+    3825,
+    6802,
+    6803,
+    6820,
+    6821,
+    6822,
+    6842,
+    6923,
+    6927,
+    6930,
+    6940,
+    7341,
+    7342,
+    7344,
+    7345,
+    7346,
+    7503,
+    7505,
+    7507,
+    7509,
+    7511,
+    7682
+  ],
+  "computed_cpu_seconds": 20.551065338,
+  "decision": "HOLD_FROZEN_SURFACE_ONLY",
+  "physical_pass": false
+}
