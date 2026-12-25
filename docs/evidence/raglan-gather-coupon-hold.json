@@ -1,0 +1,370 @@
+{
+  "controls": {
+    "phase": "controls",
+    "finite_ribbon_hinge_metric": true,
+    "positive_original_to_material_gap": true,
+    "original_shortcut_remains_after_longer_graph_route": true,
+    "synthetic_no_extra_overlap": true
+  },
+  "actual": {
+    "phase": "result",
+    "decision": "HOLD_GATHERED_EXTRA_RIBBON_NECESSARY_ONLY",
+    "neutral_only": true,
+    "original_openings_mm": {
+      "hem": 1781.4078485248199,
+      "neck": 983.3574594609748,
+      "cuff_r": 314.32559652547525,
+      "cuff_l": 319.5366773847316
+    },
+    "original_top_body_lower_arrays_byte_exact": true,
+    "original_full_material_graph_unchanged": true,
+    "previous_8_chart": {
+      "original_faces": 8,
+      "original_flat_vertices": 10,
+      "all_original_45_chord_pairs": true,
+      "max_old_chart_chord_error_mm": 0,
+      "prior_positive_dart_gap_mm": 7.608921814776662,
+      "new_positive_dart_gap_mm": 7.608921814776662,
+      "prior_corner_to_new_flat_ids": [
+        0,
+        1,
+        4,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        7
+      ],
+      "no_previous_face_or_cut_changed": true
+    },
+    "previous_11_geometry": {
+      "flat_faces": 11,
+      "flat_vertices": 15,
+      "pieces": 2,
+      "source_rejoin_exact": true,
+      "components": [
+        {
+          "faces": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "flat_vertices": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14
+          ],
+          "boundary_vertices": 12,
+          "dual_tree": true,
+          "material_area_mm2": 426.2181557259556,
+          "flat_area_mm2": 426.2181557259557,
+          "edge_error_mm": 4.336808689942018e-15,
+          "triangle_area_error_mm2": 2.710505431213761e-14,
+          "overlap": {
+            "triangle_pairs": 45,
+            "positive_area_overlap_pairs": [],
+            "max_overlap_mm2": 3.3881317890172014e-15,
+            "area_numeric_band_mm2": 0.000001,
+            "not_physical_sewing_force": true
+          },
+          "intact_open_graph_path_pairs": 66,
+          "open_graph_path_violations": 0
+        },
+        {
+          "faces": [
+            4
+          ],
+          "flat_vertices": [
+            2,
+            5,
+            13
+          ],
+          "boundary_vertices": 3,
+          "dual_tree": true,
+          "material_area_mm2": 27.643319328291458,
+          "flat_area_mm2": 27.64331932829146,
+          "edge_error_mm": 1.734723475976807e-15,
+          "triangle_area_error_mm2": 3.3881317890172014e-15,
+          "overlap": {
+            "triangle_pairs": 0,
+            "positive_area_overlap_pairs": [],
+            "max_overlap_mm2": 0,
+            "area_numeric_band_mm2": 0.000001,
+            "not_physical_sewing_force": true
+          },
+          "intact_open_graph_path_pairs": 3,
+          "open_graph_path_violations": 0
+        }
+      ],
+      "maximum_edge_error_mm": 4.336808689942018e-15,
+      "maximum_triangle_area_error_mm2": 2.710505431213761e-14,
+      "placement_revisit_error_mm": 0,
+      "overlap_pairs": 0,
+      "maximum_overlap_mm2": 3.3881317890172014e-15,
+      "path_pairs": 69,
+      "path_violations": 0
+    },
+    "previous_raglan_arc_mm": 245.20517670657716,
+    "original_full_cut_path_source_ids": [
+      5939,
+      5898,
+      5941
+    ],
+    "original_full_cut_path_length_mm": 35.54170710200922,
+    "fixed_local_chart_chord_mm": 35.61993103804724,
+    "measured_required_extra_path_mm": 0.07822393603802019,
+    "additional_coupon_source_edge": [
+      5939,
+      5898
+    ],
+    "adjacent_original_source_faces": [
+      [
+        5898,
+        5897,
+        5939
+      ],
+      [
+        5939,
+        5940,
+        5898
+      ]
+    ],
+    "edge_outside_fixed_11_faces": true,
+    "adjacent_source_triangle_altitudes_mm": [
+      1.6512282673635486,
+      3.6151337194780937
+    ],
+    "fixture_width_rule": "minimum adjacent source triangle altitude (ours, not textile allowance)",
+    "source_neighbor_normal_span_mm": [
+      -1.220747314379197,
+      7.610495905309445e-17
+    ],
+    "half_space_offset_required_mm": 7.610495905309445e-17,
+    "numerical_extra_offset_mm": 0.01,
+    "selected_coupon_centerline_attachment_offset_mm": 0.010000000000000077,
+    "measured_new_max_outward_height_mm": 0.8954821765990313,
+    "source_nearest_skin_vertex_sign_proxy_distance_mm": 17.88389902930449,
+    "coupon_geometry": {
+      "original_chord_mm": 20.00791518984382,
+      "new_flat_length_mm": 20.086139125881843,
+      "retained_3d_arc_mm": 20.086139125881843,
+      "actual_excess_mm": 0.07822393603802019,
+      "one_fold_height_mm": 0.8854821765990313,
+      "finite_width_mm": 1.6512282673635486,
+      "flat_area_mm2": 33.16680070685305,
+      "spatial_area_mm2": 33.16680070685249,
+      "extra_area_vs_flat_chord_width_mm2": 0.12916557437041715,
+      "maximum_material_edge_error_mm": 1.2663481374630692e-13,
+      "maximum_material_triangle_area_error_mm2": 9.317362419797304e-14,
+      "flat_overlap_pairs": 0,
+      "independent_material_vertices": 9,
+      "faces": 8,
+      "two_attachment_link_lengths_mm": [
+        0.009999999999987413,
+        0.009999999999987413
+      ],
+      "same_point_welding": false,
+      "new_material_rail_ids_unchanged": true,
+      "one_fold_only_not_general_minimum_height": true,
+      "thread_pitch_thickness_strength_measured": false
+    },
+    "coupon_self_finite": {
+      "finite_pairs": 23,
+      "contact_counts": {
+        "coplanar_boundary_or_near": 10,
+        "separated": 2,
+        "boundary_contact_or_near": 11
+      },
+      "topology_counts": {
+        "shared_edge_unresolved": 6,
+        "shared_vertex_unresolved": 13,
+        "unrelated": 2,
+        "shared_edge_expected_contact": 2
+      },
+      "extra_overlap_pairs": [],
+      "unrelated_touch_pairs": [],
+      "physical_thickness_not_certified": true
+    },
+    "new_coupon_finite_actual_body_and_layer": [
+      {
+        "query": "actual_skin_8mm",
+        "clearance_threshold_mm": 8,
+        "finite_pairs": 0,
+        "contact_counts": {},
+        "clearance_counts": {},
+        "bad_pairs": 0,
+        "first_bad_pairs": [],
+        "strict_crossing_pairs": [],
+        "min_tested_gap_mm": null,
+        "broadphase_outside_band_if_no_pairs": true,
+        "broadphase_radius_mm": 8.010000999999999,
+        "physical_pass": false
+      },
+      {
+        "query": "actual_unchanged_bottom_6mm",
+        "clearance_threshold_mm": 6,
+        "finite_pairs": 0,
+        "contact_counts": {},
+        "clearance_counts": {},
+        "bad_pairs": 0,
+        "first_bad_pairs": [],
+        "strict_crossing_pairs": [],
+        "min_tested_gap_mm": null,
+        "broadphase_outside_band_if_no_pairs": true,
+        "broadphase_radius_mm": 6.010001,
+        "physical_pass": false
+      },
+      {
+        "query": "actual_unchanged_top_no_unrelated_contact",
+        "clearance_threshold_mm": 0,
+        "finite_pairs": 80,
+        "contact_counts": {
+          "separated": 73,
+          "strict_interior_cross": 7
+        },
+        "clearance_counts": {
+          "diagnostic_separated": 42,
+          "unresolved_contact": 7,
+          "threshold_band": 31
+        },
+        "bad_pairs": 38,
+        "first_bad_pairs": [
+          {
+            "pair": [
+              0,
+              14302
+            ],
+            "contact": "strict_interior_cross",
+            "clearance": "unresolved_contact",
+            "distance_mm": 0
+          },
+          {
+            "pair": [
+              1,
+              5798
+            ],
+            "contact": "separated",
+            "clearance": "threshold_band",
+            "distance_mm": 0.009999999999987304
+          },
+          {
+            "pair": [
+              1,
+              6965
+            ],
+            "contact": "separated",
+            "clearance": "threshold_band",
+            "distance_mm": 0.00999999999998737
+          },
+          {
+            "pair": [
+              1,
+              6966
+            ],
+            "contact": "separated",
+            "clearance": "threshold_band",
+            "distance_mm": 0.0023266984930389806
+          },
+          {
+            "pair": [
+              1,
+              13126
+            ],
+            "contact": "separated",
+            "clearance": "threshold_band",
+            "distance_mm": 0.00999999999998708
+          },
+          {
+            "pair": [
+              1,
+              13127
+            ],
+            "contact": "separated",
+            "clearance": "threshold_band",
+            "distance_mm": 0.009999999999987238
+          },
+          {
+            "pair": [
+              1,
+              14302
+            ],
+            "contact": "strict_interior_cross",
+            "clearance": "unresolved_contact",
+            "distance_mm": 0
+          },
+          {
+            "pair": [
+              2,
+              5798
+            ],
+            "contact": "separated",
+            "clearance": "threshold_band",
+            "distance_mm": 0.009999999999987413
+          }
+        ],
+        "strict_crossing_pairs": [
+          [
+            0,
+            14302
+          ],
+          [
+            1,
+            14302
+          ],
+          [
+            2,
+            14302
+          ],
+          [
+            3,
+            6966
+          ],
+          [
+            3,
+            14302
+          ],
+          [
+            6,
+            13087
+          ],
+          [
+            7,
+            13087
+          ]
+        ],
+        "min_tested_gap_mm": 0,
+        "broadphase_outside_band_if_no_pairs": false,
+        "broadphase_radius_mm": 0.010001000000000001,
+        "physical_pass": false
+      }
+    ],
+    "purely_additive_graph_shortcut_after_coupon_mm": 35.54170710200922,
+    "still_original_shortage_mm": 0.07822393603802019,
+    "graph_invariant_means_pure_addition_not_a_metric_remedy": true,
+    "no_existing_edge_stretched_or_removed": true,
+    "material_constants_and_thread_diameter": null,
+    "stitch_allowance_mm": null,
+    "actual_sewing_thread_contact_not_simulated": true,
+    "global_neutral_and_raised_pose_not_verified": true,
+    "no_runtime_change": true,
+    "cpu_seconds": 4.137747942
+  }
+}
