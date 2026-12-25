@@ -1,0 +1,995 @@
+{
+ "status": "HOLD",
+ "parent": "47e8235d78ab3486c0d89f403a37dbaa1e44e7a8",
+ "actual_exit": 0,
+ "actual_blender": "4.3.2",
+ "source_helper_sha": "f073ac6c792652ddfc3b4f2c89349d0ddc6c159c",
+ "geometry_results_exact_against_initial_run": [
+  true,
+  true,
+  true
+ ],
+ "synth": {
+  "vertical": {
+   "radius_spans": [
+    2,
+    0,
+    0
+   ],
+   "center_spans": [
+    2,
+    0,
+    0
+   ],
+   "centerline_intersection_spans": 0,
+   "events": [],
+   "worst": null,
+   "HOLD": false
+  },
+  "shallow": {
+   "radius_spans": [
+    0,
+    0,
+    1
+   ],
+   "center_spans": [
+    1,
+    0,
+    0
+   ],
+   "centerline_intersection_spans": 0,
+   "events": [
+    {
+     "span": 1,
+     "arc_um": 85.67117343961023,
+     "gap_um": -32.50467482870101,
+     "tag": "collision"
+    }
+   ],
+   "worst": {
+    "span": 1,
+    "arc_um": 85.67117343961023,
+    "gap_um": -32.50467482870101,
+    "tag": "collision"
+   },
+   "HOLD": true
+  },
+  "shallow_oriented_disk_witness": {
+   "arc_um": 271.5370375429811,
+   "disk_inside_margin_um": 16.243587487575933,
+   "aperture_outside_circle_margin_um": 186.57426491339714,
+   "original_finite_triangle_edge_margin_um": 203.41576139460125,
+   "plane_residual_nm": 0,
+   "disk_perp_residual_nm": 0,
+   "disk_radius_um": 40,
+   "axis_angle_deg": 5.000000000000001
+  },
+  "reentry": {
+   "radius_spans": [
+    2,
+    0,
+    1
+   ],
+   "center_spans": [
+    2,
+    1,
+    0
+   ],
+   "centerline_intersection_spans": 1,
+   "events": [
+    {
+     "span": 3,
+     "arc_um": 554.1381265149109,
+     "gap_um": -40,
+     "tag": "collision"
+    }
+   ],
+   "worst": {
+    "span": 3,
+    "arc_um": 554.1381265149109,
+    "gap_um": -40,
+    "tag": "collision"
+   },
+   "HOLD": true
+  },
+  "bottom": {
+   "radius_spans": [
+    0,
+    0,
+    1
+   ],
+   "center_spans": [
+    0,
+    1,
+    0
+   ],
+   "centerline_intersection_spans": 1,
+   "events": [
+    {
+     "span": 1,
+     "arc_um": 350,
+     "gap_um": -20,
+     "tag": "collision"
+    }
+   ],
+   "worst": {
+    "span": 1,
+    "arc_um": 350,
+    "gap_um": -20,
+    "tag": "collision"
+   },
+   "HOLD": true
+  },
+  "unrelated_skin": {
+   "radius_spans": [
+    1,
+    0,
+    1
+   ],
+   "center_spans": [
+    1,
+    1,
+    0
+   ],
+   "centerline_intersection_spans": 1,
+   "events": [
+    {
+     "span": 1,
+     "arc_um": 120.00000000000003,
+     "gap_um": -39.99999999999998,
+     "tag": "collision"
+    }
+   ],
+   "worst": {
+    "span": 1,
+    "arc_um": 120.00000000000003,
+    "gap_um": -39.99999999999998,
+    "tag": "collision"
+   },
+   "HOLD": true
+  },
+  "edge_HOLD": true,
+  "planar_area_um2": 2000000,
+  "hole_area_um2": 23197.912636077766,
+  "annulus_area_um2": 1976802.0873639225
+ },
+ "rows": [
+  {
+   "id": 7538,
+   "pool_row": 34333,
+   "source_face_index": 283,
+   "radius_root_um": 39.99103500973433,
+   "departure_angle_deg": 20.69220250246638,
+   "ideal_straight_shaft_plane_major_radius_um": 113.17762255202979,
+   "root_canonical_error_um": 0.10057474639269995,
+   "stored_root_signed_source_plane_um": 0.017691307677061147,
+   "hole_center_to_material_address_um": 0,
+   "nearest_other_pool_root_id": 67596,
+   "nearest_other_pool_root_um": 753.4182952305473,
+   "root_neighborhood_overlap_count": 0,
+   "old_strict": {
+    "radius_spans": [
+     82,
+     0,
+     2
+    ],
+    "prox_events": [
+     0,
+     0,
+     2
+    ],
+    "mid_events": [
+     0,
+     0,
+     0
+    ],
+    "root_storage_crossings_um": [],
+    "root_other_hits": [],
+    "root_source_status": "outward",
+    "negative_dense_signed": 0,
+    "centerline_uncertain": 0,
+    "centerline_intersection_spans": 0,
+    "centerline_min_signed_m": 0.00003494418160698842,
+    "first_bad": [
+     0.00007998207001946867,
+     -0.000011709502605004639,
+     1,
+     "collision"
+    ],
+    "worst": [
+     0.00007998207001946867,
+     -0.000011709502605004639,
+     1,
+     "collision"
+    ],
+    "source_departure_dot": 0.000034908389553574414
+   },
+   "old_strict_HOLD": true,
+   "original_full_no_skip": {
+    "radius_spans": [
+     82,
+     0,
+     2
+    ],
+    "center_spans": [
+     83,
+     1,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [
+     {
+      "span": 1,
+      "arc_um": 0,
+      "gap_um": -39.97334370205713,
+      "tag": "collision"
+     },
+     {
+      "span": 2,
+      "arc_um": 98.79335834961798,
+      "gap_um": -5.062021937564185,
+      "tag": "collision"
+     }
+    ],
+    "worst": {
+     "span": 1,
+     "arc_um": 0,
+     "gap_um": -39.97334370205713,
+     "tag": "collision"
+    },
+    "HOLD": true
+   },
+   "non_target_skin_full_no_skip": {
+    "radius_spans": [
+     84,
+     0,
+     0
+    ],
+    "center_spans": [
+     84,
+     0,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [],
+    "worst": null,
+    "HOLD": false
+   },
+   "other_geometry": {
+    "oral": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    },
+    "cornea": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    }
+   },
+   "analytic_first_span_oriented_disk_witness": {
+    "arc_um": 89.72777220891265,
+    "disk_inside_margin_um": 6.078114978186401,
+    "aperture_outside_circle_margin_um": 9.892760171264266,
+    "original_finite_triangle_edge_margin_um": 460.0931071269565,
+    "plane_residual_nm": 2.5275463146068322e-9,
+    "disk_perp_residual_nm": 1.6940658945086007e-12,
+    "disk_radius_um": 39.9883718676187,
+    "axis_angle_deg": 20.69220250246638
+   },
+   "aperture": {
+    "top_radius_um": 86,
+    "bottom_radius_um": 34,
+    "depth_um": 350,
+    "segments": 64,
+    "face_edge_margin_um": 548.091542788823,
+    "source_planar_area_um2": 6572675.67474583,
+    "mouth_area_um2": 23197.912636077766,
+    "annulus_area_um2": 6549477.762109752,
+    "minimum_twice_triangle_area_um2": 3.5076493514992464,
+    "actual_annulus_tris": 67,
+    "actual_wall_tris": 128,
+    "actual_bottom_tris": 64,
+    "retained_unmodified_skin_tris": 5513,
+    "root_center_z_um": 0.0176913076772056,
+    "root_center_rho_um": 0.09900655152375704,
+    "root_center_inside_cavity": false,
+    "root_start_free": true,
+    "non_target_exact": true
+   },
+   "explicit_geometry_full_no_skip": {
+    "radius_spans": [
+     82,
+     0,
+     2
+    ],
+    "center_spans": [
+     84,
+     0,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [
+     {
+      "span": 1,
+      "arc_um": 80.43520756481793,
+      "gap_um": -9.58444328946204,
+      "tag": "collision"
+     },
+     {
+      "span": 2,
+      "arc_um": 98.79335834961798,
+      "gap_um": -5.062021937579506,
+      "tag": "collision"
+     }
+    ],
+    "worst": {
+     "span": 1,
+     "arc_um": 80.43520756481793,
+     "gap_um": -9.58444328946204,
+     "tag": "collision"
+    },
+    "HOLD": true
+   },
+   "contact_by_geometry": {
+    "rim_surface": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [
+      {
+       "span": 1,
+       "arc_um": 80.43520756481793,
+       "gap_um": -9.58444328946204,
+       "tag": "collision"
+      },
+      {
+       "span": 2,
+       "arc_um": 98.79335834961798,
+       "gap_um": -5.062021937579506,
+       "tag": "collision"
+      }
+     ],
+     "worst": {
+      "span": 1,
+      "arc_um": 80.43520756481793,
+      "gap_um": -9.58444328946204,
+      "tag": "collision"
+     },
+     "HOLD": true
+    },
+    "cavity_wall": {
+     "radius_spans": [
+      82,
+      0,
+      2
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [
+      {
+       "span": 1,
+       "arc_um": 80.43520756482545,
+       "gap_um": -9.584443289456516,
+       "tag": "collision"
+      },
+      {
+       "span": 2,
+       "arc_um": 98.79335834961798,
+       "gap_um": -4.4795569299197115,
+       "tag": "collision"
+      }
+     ],
+     "worst": {
+      "span": 1,
+      "arc_um": 80.43520756482545,
+      "gap_um": -9.584443289456516,
+      "tag": "collision"
+     },
+     "HOLD": true
+    },
+    "cavity_bottom": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    }
+   },
+   "outcome": "HOLD_PHYSICAL_OR_NEIGHBOUR"
+  },
+  {
+   "id": 39213,
+   "pool_row": 1533,
+   "source_face_index": 1553,
+   "radius_root_um": 28.0059775832342,
+   "departure_angle_deg": 16.745584290148734,
+   "ideal_straight_shaft_plane_major_radius_um": 97.20164234749973,
+   "root_canonical_error_um": 0.018804064822835004,
+   "stored_root_signed_source_plane_um": -0.006178778851680545,
+   "hole_center_to_material_address_um": 0.016617806990896707,
+   "nearest_other_pool_root_id": 39236,
+   "nearest_other_pool_root_um": 632.0478595115482,
+   "root_neighborhood_overlap_count": 0,
+   "old_strict": {
+    "radius_spans": [
+     83,
+     0,
+     1
+    ],
+    "prox_events": [
+     0,
+     0,
+     1
+    ],
+    "mid_events": [
+     0,
+     0,
+     0
+    ],
+    "root_storage_crossings_um": [
+     0.021444974017996957
+    ],
+    "root_other_hits": [],
+    "root_source_status": "source_inside_then_out",
+    "negative_dense_signed": 0,
+    "centerline_uncertain": 1,
+    "centerline_intersection_spans": 0,
+    "centerline_min_signed_m": 0.00007749644368004738,
+    "first_bad": [
+     0.0000560119551664684,
+     -0.000011873425894388793,
+     1,
+     "collision"
+    ],
+    "worst": [
+     0.0000560119551664684,
+     -0.000011873425894388793,
+     1,
+     "collision"
+    ],
+    "source_departure_dot": 0.00007749338062889213
+   },
+   "old_strict_HOLD": true,
+   "original_full_no_skip": {
+    "radius_spans": [
+     83,
+     0,
+     1
+    ],
+    "center_spans": [
+     83,
+     1,
+     0
+    ],
+    "centerline_intersection_spans": 1,
+    "events": [
+     {
+      "span": 1,
+      "arc_um": 0.021444974018808186,
+      "gap_um": -28.005977419479336,
+      "tag": "collision"
+     }
+    ],
+    "worst": {
+     "span": 1,
+     "arc_um": 0.021444974018808186,
+     "gap_um": -28.005977419479336,
+     "tag": "collision"
+    },
+    "HOLD": true
+   },
+   "non_target_skin_full_no_skip": {
+    "radius_spans": [
+     84,
+     0,
+     0
+    ],
+    "center_spans": [
+     84,
+     0,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [],
+    "worst": null,
+    "HOLD": false
+   },
+   "other_geometry": {
+    "oral": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    },
+    "cornea": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    }
+   },
+   "analytic_first_span_oriented_disk_witness": {
+    "arc_um": 87.82287383844121,
+    "disk_inside_margin_um": 1.5874558006354553,
+    "aperture_outside_circle_margin_um": 5.711517902128464,
+    "original_finite_triangle_edge_margin_um": 770.4928467832165,
+    "plane_residual_nm": 5.254992404765679e-9,
+    "disk_perp_residual_nm": 1.6940658945086007e-12,
+    "disk_radius_um": 28.005307012994624,
+    "axis_angle_deg": 16.745584290148734
+   },
+   "aperture": {
+    "top_radius_um": 86,
+    "bottom_radius_um": 34,
+    "depth_um": 350,
+    "segments": 64,
+    "face_edge_margin_um": 798.4364314667249,
+    "source_planar_area_um2": 16568096.473625734,
+    "mouth_area_um2": 23197.912636077766,
+    "annulus_area_um2": 16544898.56098966,
+    "minimum_twice_triangle_area_um2": 3.5076493518121197,
+    "actual_annulus_tris": 67,
+    "actual_wall_tris": 128,
+    "actual_bottom_tris": 64,
+    "retained_unmodified_skin_tris": 5513,
+    "root_center_z_um": -0.0061787788396574506,
+    "root_center_rho_um": 0.015640317945916405,
+    "root_center_inside_cavity": true,
+    "root_start_free": true,
+    "non_target_exact": true
+   },
+   "explicit_geometry_full_no_skip": {
+    "radius_spans": [
+     83,
+     0,
+     1
+    ],
+    "center_spans": [
+     84,
+     0,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [
+     {
+      "span": 1,
+      "arc_um": 82.30045214318251,
+      "gap_um": -3.2476664577214325,
+      "tag": "collision"
+     }
+    ],
+    "worst": {
+     "span": 1,
+     "arc_um": 82.30045214318251,
+     "gap_um": -3.2476664577214325,
+     "tag": "collision"
+    },
+    "HOLD": true
+   },
+   "contact_by_geometry": {
+    "rim_surface": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [
+      {
+       "span": 1,
+       "arc_um": 82.30045214318288,
+       "gap_um": -3.2476664577173295,
+       "tag": "collision"
+      }
+     ],
+     "worst": {
+      "span": 1,
+      "arc_um": 82.30045214318288,
+      "gap_um": -3.2476664577173295,
+      "tag": "collision"
+     },
+     "HOLD": true
+    },
+    "cavity_wall": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [
+      {
+       "span": 1,
+       "arc_um": 82.30045214318251,
+       "gap_um": -3.2476664577214325,
+       "tag": "collision"
+      }
+     ],
+     "worst": {
+      "span": 1,
+      "arc_um": 82.30045214318251,
+      "gap_um": -3.2476664577214325,
+      "tag": "collision"
+     },
+     "HOLD": true
+    },
+    "cavity_bottom": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    }
+   },
+   "outcome": "HOLD_PHYSICAL_OR_NEIGHBOUR"
+  },
+  {
+   "id": 101608,
+   "pool_row": 11317,
+   "source_face_index": 3999,
+   "radius_root_um": 32.692576496629044,
+   "departure_angle_deg": 20.412506396670093,
+   "ideal_straight_shaft_plane_major_radius_um": 93.7349977903068,
+   "root_canonical_error_um": 0.06468056296635276,
+   "stored_root_signed_source_plane_um": 0.0016333346697719464,
+   "hole_center_to_material_address_um": 0.00009812469947183184,
+   "nearest_other_pool_root_id": 101593,
+   "nearest_other_pool_root_um": 811.8757404816874,
+   "root_neighborhood_overlap_count": 0,
+   "old_strict": {
+    "radius_spans": [
+     83,
+     0,
+     1
+    ],
+    "prox_events": [
+     0,
+     0,
+     1
+    ],
+    "mid_events": [
+     0,
+     0,
+     0
+    ],
+    "root_storage_crossings_um": [],
+    "root_other_hits": [],
+    "root_source_status": "outward",
+    "negative_dense_signed": 0,
+    "centerline_uncertain": 0,
+    "centerline_intersection_spans": 0,
+    "centerline_min_signed_m": 0.00010259427760850315,
+    "first_bad": [
+     0.00006538515299325809,
+     -0.000009885597148332502,
+     1,
+     "collision"
+    ],
+    "worst": [
+     0.00006538515299325809,
+     -0.000009885597148332502,
+     1,
+     "collision"
+    ],
+    "source_departure_dot": 0.00010259398463270677
+   },
+   "old_strict_HOLD": true,
+   "original_full_no_skip": {
+    "radius_spans": [
+     83,
+     0,
+     1
+    ],
+    "center_spans": [
+     83,
+     1,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [
+     {
+      "span": 1,
+      "arc_um": 0,
+      "gap_um": -32.69094316195939,
+      "tag": "collision"
+     }
+    ],
+    "worst": {
+     "span": 1,
+     "arc_um": 0,
+     "gap_um": -32.69094316195939,
+     "tag": "collision"
+    },
+    "HOLD": true
+   },
+   "non_target_skin_full_no_skip": {
+    "radius_spans": [
+     84,
+     0,
+     0
+    ],
+    "center_spans": [
+     84,
+     0,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [],
+    "worst": null,
+    "HOLD": false
+   },
+   "other_geometry": {
+    "oral": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    },
+    "cornea": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    }
+   },
+   "analytic_first_span_oriented_disk_witness": {
+    "arc_um": 84.28782620914507,
+    "disk_inside_margin_um": 1.3228407194738745,
+    "aperture_outside_circle_margin_um": 3.9947229949953234,
+    "original_finite_triangle_edge_margin_um": 206.96733196728474,
+    "plane_residual_nm": 2.253107639696439e-9,
+    "disk_perp_residual_nm": 1.6940658945086007e-12,
+    "disk_radius_um": 32.69188952957667,
+    "axis_angle_deg": 20.412506396670093
+   },
+   "aperture": {
+    "top_radius_um": 86,
+    "bottom_radius_um": 34,
+    "depth_um": 350,
+    "segments": 64,
+    "face_edge_margin_um": 250.91035715934981,
+    "source_planar_area_um2": 18523337.180720467,
+    "mouth_area_um2": 23197.912636077766,
+    "annulus_area_um2": 18500139.268084392,
+    "minimum_twice_triangle_area_um2": 3.507649352197591,
+    "actual_annulus_tris": 67,
+    "actual_wall_tris": 128,
+    "actual_bottom_tris": 64,
+    "retained_unmodified_skin_tris": 5513,
+    "root_center_z_um": 0.0016333346700400848,
+    "root_center_rho_um": 0.06466234115571096,
+    "root_center_inside_cavity": false,
+    "root_start_free": true,
+    "non_target_exact": true
+   },
+   "explicit_geometry_full_no_skip": {
+    "radius_spans": [
+     83,
+     0,
+     1
+    ],
+    "center_spans": [
+     84,
+     0,
+     0
+    ],
+    "centerline_intersection_spans": 0,
+    "events": [
+     {
+      "span": 1,
+      "arc_um": 80.47963885239403,
+      "gap_um": -2.7380527532475947,
+      "tag": "collision"
+     }
+    ],
+    "worst": {
+     "span": 1,
+     "arc_um": 80.47963885239403,
+     "gap_um": -2.7380527532475947,
+     "tag": "collision"
+    },
+    "HOLD": true
+   },
+   "contact_by_geometry": {
+    "rim_surface": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [
+      {
+       "span": 1,
+       "arc_um": 80.47963885239082,
+       "gap_um": -2.738052753246131,
+       "tag": "collision"
+      }
+     ],
+     "worst": {
+      "span": 1,
+      "arc_um": 80.47963885239082,
+      "gap_um": -2.738052753246131,
+      "tag": "collision"
+     },
+     "HOLD": true
+    },
+    "cavity_wall": {
+     "radius_spans": [
+      83,
+      0,
+      1
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [
+      {
+       "span": 1,
+       "arc_um": 80.47963885239403,
+       "gap_um": -2.7380527532475947,
+       "tag": "collision"
+      }
+     ],
+     "worst": {
+      "span": 1,
+      "arc_um": 80.47963885239403,
+      "gap_um": -2.7380527532475947,
+      "tag": "collision"
+     },
+     "HOLD": true
+    },
+    "cavity_bottom": {
+     "radius_spans": [
+      84,
+      0,
+      0
+     ],
+     "center_spans": [
+      84,
+      0,
+      0
+     ],
+     "centerline_intersection_spans": 0,
+     "events": [],
+     "worst": null,
+     "HOLD": false
+    }
+   },
+   "outcome": "HOLD_PHYSICAL_OR_NEIGHBOUR"
+  }
+ ],
+ "summary": {
+  "fixed_ids": [
+   7538,
+   39213,
+   101608
+  ],
+  "rows": 3,
+  "old_strict_HOLD": 3,
+  "constructed": 3,
+  "oriented_disk_definite": 3,
+  "full_geometry_clear": 0,
+  "all_outcomes": [
+   "HOLD_PHYSICAL_OR_NEIGHBOUR",
+   "HOLD_PHYSICAL_OR_NEIGHBOUR",
+   "HOLD_PHYSICAL_OR_NEIGHBOUR"
+  ],
+  "root_radius_all_unchanged": true,
+  "original_source_unchanged": true,
+  "all_actual_spans_no_skip": true,
+  "anatomical_individual_unmeasured": true,
+  "full_pool_not_tested": true
+ }
+}
