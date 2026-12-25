@@ -24,7 +24,7 @@ from lib.lipsync import jaw_at, load_envelope  # noqa: E402
 from lib.looks import canonical_look, needs_stylize, stylize_sequence  # noqa: E402
 from lib.passes import enable_passes, write_passes  # noqa: E402
 from lib.presentation import apply_presentation, hide_character_from_camera, resolve_presentation  # noqa: E402
-from lib.render import configure_render, encode_mp4, export_fbx, export_glb  # noqa: E402
+from lib.render import configure_render, cycles_device_scope, encode_mp4, export_fbx, export_glb, render_still  # noqa: E402
 from lib.scene import load_scene, try_jsonschema, validate_daylight_angular_diameter  # noqa: E402
 from lib.stage import apply_stage_weather  # noqa: E402
 
@@ -46,7 +46,7 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
-def _write_shadow_pass(out_dir: Path, frame: int) -> None:
+def _write_shadow_pass(out_dir: Path, frame: int, *, require_gpu: bool = False) -> None:
     """Hide the beauty character and keep only the catcher shadow."""
     import bpy
 
@@ -58,7 +58,7 @@ def _write_shadow_pass(out_dir: Path, frame: int) -> None:
     hide_character_from_camera()
     path = out_dir / f"shadow_{frame:04d}.png"
     scene.render.filepath = str(path)
-    bpy.ops.render.render(write_still=True)
+    render_still(require_gpu=require_gpu)
     scene.render.film_transparent = previous
     for obj in bpy.data.objects:
         if obj.get("morphstage_part"):
@@ -68,6 +68,7 @@ def _write_shadow_pass(out_dir: Path, frame: int) -> None:
 def render_frames(scene_doc: dict, builder: GnmScene, out_dir: Path, export_passes: bool = False) -> None:
     import bpy
 
+    require_gpu = (scene_doc["render"]["engine"] == "cycles" and scene_doc["render"].get("device", "CPU") == "GPU")
     fps = int(scene_doc["animation"]["fps"])
     duration = float(scene_doc["animation"]["duration"])
     frames = max(1, int(round(duration * fps)))
@@ -93,7 +94,7 @@ def render_frames(scene_doc: dict, builder: GnmScene, out_dir: Path, export_pass
         bpy.context.scene.frame_set(frame + 1)
         path = out_dir / f"frame_{frame + 1:04d}.png"
         bpy.context.scene.render.filepath = str(path)
-        bpy.ops.render.render(write_still=True)
+        render_still(require_gpu=require_gpu)
         if look == "photoreal":
             grade_png(path, scene_doc.get("lighting"))
         if export_passes:
@@ -118,14 +119,13 @@ def render_frames(scene_doc: dict, builder: GnmScene, out_dir: Path, export_pass
                 float((scene_doc.get("stage") or {}).get("light_wrap", 0.35)),
             )
         if export_passes:
-            _write_shadow_pass(out_dir, frame + 1)
+            _write_shadow_pass(out_dir, frame + 1, require_gpu=require_gpu)
 
 
 def main() -> None:
     args = parse_args(sys.argv)
     scene_path = Path(args.scene)
     out_dir = Path(args.out)
-    out_dir.mkdir(parents=True, exist_ok=True)
     try_jsonschema(scene_path)
     scene = load_scene(scene_path)
     if args.look:
@@ -138,6 +138,14 @@ def main() -> None:
         scene["stage"]["match_background"] = True
     # CLI overrides must not make a Blender-only angular diameter silently ineffective.
     validate_daylight_angular_diameter(scene, skip_render=args.skip_render)
+    # GPU device discovery is needed only for frame output, not a mesh export.
+    will_render = scene["render"]["format"] in {"png_seq", "mp4"} and not args.skip_render
+    with cycles_device_scope(scene, will_render=will_render):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        run_job(scene, args, out_dir, will_render=will_render)
+
+
+def run_job(scene: dict, args: argparse.Namespace, out_dir: Path, *, will_render: bool) -> None:
     scene = apply_stage_weather(scene)
     plate = (scene.get("stage") or {}).get("background")
     if plate and (scene.get("stage") or {}).get("match_background", True):
@@ -166,7 +174,7 @@ def main() -> None:
         enable_passes(out_dir)
     camera = create_camera(scene)
     keyframe_camera(camera, scene)
-    configure_render(scene, out_dir)
+    configure_render(scene, out_dir, will_render=will_render)
 
     fmt = scene["render"]["format"]
     if fmt == "glb" or args.skip_render:
@@ -174,7 +182,7 @@ def main() -> None:
     if fmt == "fbx":
         export_fbx(out_dir / "morphstage_character.fbx")
         export_glb(out_dir / "morphstage_character.glb")
-    if fmt in {"png_seq", "mp4"} and not args.skip_render:
+    if will_render:
         render_frames(scene, builder, out_dir, export_passes=export_passes)
         look = canonical_look(scene.get("look") or scene.get("character", {}).get("look") or "photoreal")
         if needs_stylize(look):
