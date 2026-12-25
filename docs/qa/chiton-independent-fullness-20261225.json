@@ -1,0 +1,2729 @@
+{
+  "verdict": "SEPARATE_LAYER_STATIC_FULLNESS_LINE_PASS; PHYSICAL_GARMENT_AND_ART_HOLD",
+  "base": "5a077d5960e3af3926ffb55b3a1663675a21daf9",
+  "prior_probe_blob": "a7f0eff4fbcadda23c21c168acd307813d406cf3",
+  "official_GNM_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "primary_sources": [
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/247004",
+      "accession": "03.12.17",
+      "culture": "Greek, late Classical",
+      "read_and_actual_object_image_viewed": "2026-12-25 JST"
+    },
+    {
+      "url": "https://www.getty.edu/publications/terracottas/catalogue/26/",
+      "accession": "78.AD.294.1",
+      "culture": "Taranto region, late fourth–third c BCE",
+      "curatorial_catalog_read": "2026-12-25 JST"
+    },
+    {
+      "url": "https://www.getty.edu/publications/ambers/objects/8/",
+      "accession": "76.AO.77",
+      "culture": "Etruscan, 525–500 BCE, comparative only",
+      "read_and_actual_drapery_detail_viewed": "2026-12-25 JST"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/ancient-greek-dress",
+      "read": "2026-12-25 JST"
+    },
+    {
+      "url": "https://www.metmuseum.org/essays/contemporary-deconstructions-of-classical-dress",
+      "read": "2026-12-25 JST"
+    }
+  ],
+  "construction_is_ours_not_historical_two_piece_claim": true,
+  "body_gap_mm": 8,
+  "other_layer_gap_mm": 6,
+  "numerical_hold_band_mm": 0.01,
+  "actual_records": [
+    {
+      "phase": "INIT",
+      "record": {
+        "t0": 0,
+        "clip": "walk_cycle",
+        "asset_counts": [
+          37105,
+          63496,
+          400,
+          720
+        ],
+        "edge_min": 0.9999983064278427,
+        "edge_max": 1.000002342991664,
+        "edge_outside": 0,
+        "face_area_min": 0.9999978961484163,
+        "face_area_max": 1.0000024683842315,
+        "face_area_outside": 0,
+        "total_area_ratio": 0.9999999608692522,
+        "body_v": [
+          3,
+          -0.01804835692465634
+        ],
+        "body_e": [
+          11,
+          -0.04518203491131434
+        ],
+        "body_f": [
+          9,
+          -0.05219998174259022
+        ],
+        "force": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "STATIC",
+      "record": {
+        "tag": "same_walk_material_idle_setup",
+        "material": {
+          "edge_min": 0.9464219620904267,
+          "edge_max": 1.0649262057281201,
+          "edge_bad": 0,
+          "area_min": 0.9463320000473935,
+          "area_max": 1.0648768265303103,
+          "area_bad": 0,
+          "total_area_ratio": 1.000018733735887,
+          "pin_exact": true,
+          "signed_v_e_f": [
+            [
+              0,
+              0.001
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "material_pass": true
+        },
+        "finite": [
+          {
+            "name": "skin",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.008
+          },
+          {
+            "name": "chiton",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "chiton_fold",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "belt",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_l",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_r",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          }
+        ],
+        "external_and_material_gate": true
+      }
+    },
+    {
+      "phase": "SEED",
+      "record": {
+        "proper_det": 0.9999999999999999,
+        "rigid_pin_max_error_m": 0.003447551116696197,
+        "harmonic_max_correction_m": 0.003447551116696197,
+        "harmonic_equation_residual": 4.40619762898109e-16,
+        "ko": 0,
+        "runtime_material_from_walk": true,
+        "walk_material_area_m2": 1.1405492159516082,
+        "same_idle_own_rest": false,
+        "same_idle_own_pos": false,
+        "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+        "seed_support_pose": "idle @ .36",
+        "target_support_pose": "walk_cycle @ 0",
+        "elapsed_s": 1.6936185589947854
+      }
+    },
+    {
+      "phase": "SUPPORT_CONTROLS",
+      "record": [
+        "in_plane_edge",
+        "tangent_closed_slab",
+        "constant_offset_disk",
+        "outside_slab",
+        "interior_stationary",
+        "reversed_edge",
+        "nonunit_plane_and_direction",
+        "positive_optimum_clipped_to_endpoint",
+        "negative_optimum_clipped_to_endpoint",
+        "irrational_optimum_bracket"
+      ]
+    },
+    {
+      "phase": "ANATOMICAL_ANCHOR",
+      "record": {
+        "name": "neck",
+        "station": 0.5,
+        "offset_m": 0.16521172763122527,
+        "status": "unique_closed_axis_contour",
+        "closed": 1,
+        "open": 0,
+        "axis_loops": 1,
+        "axis_boundary_ambiguous": 0,
+        "perimeter_m": 0.46268690389880673,
+        "convex_perimeter_m": 0.45910417586740493,
+        "section_center_from_bone_axis_m": 0.00903300612828286,
+        "dominant_joints": {
+          "neck": 231
+        },
+        "component_faces": 231
+      }
+    },
+    {
+      "phase": "FORBIDDEN_SECTION",
+      "record": {
+        "name": "neck",
+        "exact_radius_mm": 8,
+        "source_cut_faces": 231,
+        "slab_faces": 1178,
+        "witnessed_groups": 1,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 19338,
+          "faces": 1178,
+          "edges": 1883,
+          "dominant_joints": {
+            "neck": 1177,
+            "left_shoulder": 1
+          },
+          "exact_interval_width_mm": [
+            174.28664099436418,
+            174.28664099436608
+          ],
+          "exact_interval_height_mm": [
+            157.0227424359927,
+            157.02274243599445
+          ],
+          "support_interval_max_width_m": 8e-17
+        },
+        "other_groups": [],
+        "target_separations": []
+      }
+    },
+    {
+      "phase": "CONSTRUCTION_SECTION",
+      "record": {
+        "name": "neck",
+        "existing_construction_radius_mm": 8.02,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 19338,
+          "faces": 1180,
+          "edges": 1886,
+          "dominant_joints": {
+            "neck": 1179,
+            "left_shoulder": 1
+          },
+          "exact_interval_width_mm": [
+            174.37667350870697,
+            174.37667350870888
+          ],
+          "exact_interval_height_mm": [
+            157.06528266173808,
+            157.06528266173981
+          ],
+          "support_interval_max_width_m": 8.02e-17
+        },
+        "witnessed_groups": 1,
+        "target_separations": [],
+        "additional_target_faces": 2,
+        "target_contains_exact_r_group": true
+      }
+    },
+    {
+      "phase": "OPENING",
+      "record": {
+        "name": "neck",
+        "status": "candidate",
+        "max_support_bound_gap_m": 8.02e-17,
+        "directions": 16,
+        "perimeter_m": 0.5299387725190916,
+        "audit": {
+          "name": "neck_3D_section_opening",
+          "segments": 16,
+          "candidates": 1568,
+          "checked": 1568,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.01996097029981,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 24538,
+            "skin_dominant_joint": "neck",
+            "skin_face_axial_range_from_plane_mm": [
+              -8.973732574147247,
+              -6.41967213011262
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "elapsed_s": 12.067402417000267,
+        "physical_garment": false
+      }
+    },
+    {
+      "phase": "ANATOMICAL_ANCHOR",
+      "record": {
+        "name": "left",
+        "station": 0.25,
+        "status": "unique_closed_axis_contour",
+        "closed": 2,
+        "open": 0,
+        "axis_loops": 1,
+        "axis_boundary_ambiguous": 0,
+        "perimeter_m": 0.40077574707135183,
+        "convex_perimeter_m": 0.40074779951704576,
+        "section_center_from_bone_axis_m": 0.05458010217624118,
+        "dominant_joints": {
+          "left_arm": 81
+        },
+        "component_faces": 81
+      }
+    },
+    {
+      "phase": "FORBIDDEN_SECTION",
+      "record": {
+        "name": "left",
+        "exact_radius_mm": 8,
+        "source_cut_faces": 81,
+        "slab_faces": 631,
+        "witnessed_groups": 2,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 8,
+          "faces": 237,
+          "edges": 395,
+          "dominant_joints": {
+            "left_arm": 237
+          },
+          "exact_interval_width_mm": [
+            140.15782447262262,
+            140.15782447262418
+          ],
+          "exact_interval_height_mm": [
+            148.78907712657985,
+            148.7890771265815
+          ],
+          "support_interval_max_width_m": 8e-17
+        },
+        "other_groups": [
+          {
+            "id": 2522,
+            "faces": 394,
+            "edges": 687,
+            "dominant_joints": {
+              "spine_2": 126,
+              "spine_1": 95,
+              "hips": 79,
+              "right_leg": 94
+            },
+            "exact_interval_width_mm": [
+              639.459788420314,
+              639.4597884203206
+            ],
+            "exact_interval_height_mm": [
+              408.37345347852334,
+              408.37345347852755
+            ],
+            "support_interval_max_width_m": 8e-17
+          }
+        ],
+        "target_separations": [
+          {
+            "other": 2522,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.94007548422673
+          }
+        ]
+      }
+    },
+    {
+      "phase": "CONSTRUCTION_SECTION",
+      "record": {
+        "name": "left",
+        "existing_construction_radius_mm": 8.02,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 8,
+          "faces": 237,
+          "edges": 395,
+          "dominant_joints": {
+            "left_arm": 237
+          },
+          "exact_interval_width_mm": [
+            140.2004835062641,
+            140.20048350626567
+          ],
+          "exact_interval_height_mm": [
+            148.83025477892332,
+            148.83025477892497
+          ],
+          "support_interval_max_width_m": 8.02e-17
+        },
+        "witnessed_groups": 2,
+        "target_separations": [
+          {
+            "other": 2522,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.8772923101455
+          }
+        ],
+        "additional_target_faces": 0,
+        "target_contains_exact_r_group": true
+      }
+    },
+    {
+      "phase": "OPENING",
+      "record": {
+        "name": "left",
+        "status": "candidate",
+        "max_support_bound_gap_m": 8.02e-17,
+        "directions": 16,
+        "perimeter_m": 0.45995931158776765,
+        "audit": {
+          "name": "left_3D_section_opening",
+          "segments": 16,
+          "candidates": 512,
+          "checked": 512,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.019983050505479,
+          "worst": {
+            "segment": 6,
+            "skin_face_local": 1380,
+            "skin_dominant_joint": "left_arm",
+            "skin_face_axial_range_from_plane_mm": [
+              -10.26065324432662,
+              -1.8340037016710358
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "elapsed_s": 4.701311026998155,
+        "physical_garment": false
+      }
+    },
+    {
+      "phase": "ANATOMICAL_ANCHOR",
+      "record": {
+        "name": "right",
+        "station": 0.25,
+        "status": "unique_closed_axis_contour",
+        "closed": 2,
+        "open": 0,
+        "axis_loops": 1,
+        "axis_boundary_ambiguous": 0,
+        "perimeter_m": 0.3996829025571545,
+        "convex_perimeter_m": 0.3996531456011822,
+        "section_center_from_bone_axis_m": 0.05445850689588396,
+        "dominant_joints": {
+          "right_arm": 81
+        },
+        "component_faces": 81
+      }
+    },
+    {
+      "phase": "FORBIDDEN_SECTION",
+      "record": {
+        "name": "right",
+        "exact_radius_mm": 8,
+        "source_cut_faces": 81,
+        "slab_faces": 632,
+        "witnessed_groups": 2,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 9596,
+          "faces": 237,
+          "edges": 396,
+          "dominant_joints": {
+            "right_arm": 237
+          },
+          "exact_interval_width_mm": [
+            138.42489599104425,
+            138.4248959910458
+          ],
+          "exact_interval_height_mm": [
+            149.9220086776096,
+            149.92200867761127
+          ],
+          "support_interval_max_width_m": 8e-17
+        },
+        "other_groups": [
+          {
+            "id": 2561,
+            "faces": 395,
+            "edges": 687,
+            "dominant_joints": {
+              "hips": 79,
+              "left_leg": 92,
+              "spine_1": 95,
+              "spine_2": 129
+            },
+            "exact_interval_width_mm": [
+              639.1835569819415,
+              639.1835569819481
+            ],
+            "exact_interval_height_mm": [
+              408.22265250858374,
+              408.22265250858794
+            ],
+            "support_interval_max_width_m": 8e-17
+          }
+        ],
+        "target_separations": [
+          {
+            "other": 2561,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.59466797035526
+          }
+        ]
+      }
+    },
+    {
+      "phase": "CONSTRUCTION_SECTION",
+      "record": {
+        "name": "right",
+        "existing_construction_radius_mm": 8.02,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 9596,
+          "faces": 237,
+          "edges": 396,
+          "dominant_joints": {
+            "right_arm": 237
+          },
+          "exact_interval_width_mm": [
+            138.46808546975004,
+            138.46808546975157
+          ],
+          "exact_interval_height_mm": [
+            149.96319691570886,
+            149.96319691571054
+          ],
+          "support_interval_max_width_m": 8.02e-17
+        },
+        "witnessed_groups": 2,
+        "target_separations": [
+          {
+            "other": 2561,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.53022488361814
+          }
+        ],
+        "additional_target_faces": 0,
+        "target_contains_exact_r_group": true
+      }
+    },
+    {
+      "phase": "OPENING",
+      "record": {
+        "name": "right",
+        "status": "candidate",
+        "max_support_bound_gap_m": 8.02e-17,
+        "directions": 16,
+        "perimeter_m": 0.4592762748979397,
+        "audit": {
+          "name": "right_3D_section_opening",
+          "segments": 16,
+          "candidates": 509,
+          "checked": 509,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.019980899780768,
+          "worst": {
+            "segment": 14,
+            "skin_face_local": 10814,
+            "skin_dominant_joint": "right_arm",
+            "skin_face_axial_range_from_plane_mm": [
+              -7.323524824857307,
+              -1.7529453870268144
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "elapsed_s": 4.670066514001519,
+        "physical_garment": false
+      }
+    },
+    {
+      "phase": "CONNECT_NECESSARY",
+      "record": {
+        "side": "left",
+        "required_endpoint_path_length_lower_bound_m": 0.2613389774280569,
+        "old_25mm_join_fails": true,
+        "endpoints_clear": true,
+        "straight_not_actual_seam": true,
+        "direct_chord_audit": {
+          "name": "left_direct_connection_lower_bound",
+          "segments": 1,
+          "candidates": 378,
+          "checked": 378,
+          "below_8mm": 62,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 0,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 1108,
+            "skin_dominant_joint": "left_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "left_arm": 23,
+            "left_shoulder": 34,
+            "neck": 5
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "CONNECT_NECESSARY",
+      "record": {
+        "side": "right",
+        "required_endpoint_path_length_lower_bound_m": 0.2654068748471526,
+        "old_25mm_join_fails": true,
+        "endpoints_clear": true,
+        "straight_not_actual_seam": true,
+        "direct_chord_audit": {
+          "name": "right_direct_connection_lower_bound",
+          "segments": 1,
+          "candidates": 426,
+          "checked": 426,
+          "below_8mm": 63,
+          "threshold_band": 4,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 0,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 10645,
+            "skin_dominant_joint": "right_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "right_arm": 22,
+            "right_shoulder": 36,
+            "neck": 5
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "RESULT",
+      "record": {
+        "status": "STATIC_OPENINGS_ONLY_NO_GARMENT_CLAIM",
+        "all_three_finite_openings_pass": true,
+        "lower_material_and_external_unchanged": true,
+        "loft": false,
+        "images": 0,
+        "wind": 0,
+        "dynamics": 0,
+        "elapsed_s": 25.185059488998377
+      }
+    },
+    {
+      "phase": "ROUTE_DOMAIN",
+      "record": {
+        "side": "left",
+        "x_count": 39,
+        "y_count": 8,
+        "node_count": 312,
+        "edge_count": 2083,
+        "spacing_m": 0.008,
+        "actual_body_domain_faces": 492,
+        "domain_x_extent_m": [
+          -0.016,
+          0.28
+        ],
+        "domain_y_extent_m": [
+          -0.016,
+          0.04
+        ],
+        "chord_mm": [
+          261.3389624516726,
+          261.33896245167267
+        ],
+        "actual_noncoplanar_chord_skin_hits": 2,
+        "global_material_path_lower_bound_mm": 262.9602236813435,
+        "lower_bound_witness_parameter": 0.9205740941091513,
+        "bound_interval_width_mm": 2e-14,
+        "not_global_optimum": true
+      }
+    },
+    {
+      "phase": "ROUTE_PATH",
+      "record": {
+        "side": "left",
+        "status": "certified_optimistic_minimum_graph_path",
+        "broadphase_pairs": 1600,
+        "exact_pairs": 526,
+        "aabb_distance_culled": 186,
+        "blocked_pair_lt8": 49,
+        "blocked_pair_band": 0,
+        "degenerate_pairs": 0,
+        "evaluated_edges": 161,
+        "iterations": 8,
+        "blocked_edges": 49,
+        "blocked_nodes": 58,
+        "safe_edges": 112,
+        "unmeasured_edges": 1922,
+        "elapsed_s": 2.151327013001719,
+        "segments": 25,
+        "shortest_graph_length_mm": [
+          276.77378600000003,
+          276.77381099999997
+        ],
+        "global_material_path_lower_bound_mm": 262.9602236813435,
+        "global_feasible_upper_bound_mm": 276.77381099999997,
+        "superior_height_over_chord_mm": 32.00004054486538,
+        "finite_full_route": {
+          "name": "left_shoulder_route",
+          "segments": 25,
+          "candidates": 249,
+          "checked": 249,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.396292108954059,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 56288,
+            "skin_dominant_joint": "neck"
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "opening_and_self_intersections": {
+          "nonallowed_intersections": 0,
+          "examples": [],
+          "clear": true
+        },
+        "endpoint_positions_preserved": true,
+        "static_line_pass": true,
+        "not_global_optimum": true,
+        "no_garment_claim": true
+      }
+    },
+    {
+      "phase": "ROUTE_DOMAIN",
+      "record": {
+        "side": "right",
+        "x_count": 40,
+        "y_count": 8,
+        "node_count": 320,
+        "edge_count": 2138,
+        "spacing_m": 0.008,
+        "actual_body_domain_faces": 508,
+        "domain_x_extent_m": [
+          -0.016,
+          0.28800000000000003
+        ],
+        "domain_y_extent_m": [
+          -0.016,
+          0.04
+        ],
+        "chord_mm": [
+          265.4068958198006,
+          265.4068958198006
+        ],
+        "actual_noncoplanar_chord_skin_hits": 2,
+        "global_material_path_lower_bound_mm": 267.12212231640854,
+        "lower_bound_witness_parameter": 0.9269261277482104,
+        "bound_interval_width_mm": 2e-14,
+        "not_global_optimum": true
+      }
+    },
+    {
+      "phase": "ROUTE_PATH",
+      "record": {
+        "side": "right",
+        "status": "certified_optimistic_minimum_graph_path",
+        "broadphase_pairs": 1570,
+        "exact_pairs": 553,
+        "aabb_distance_culled": 177,
+        "blocked_pair_lt8": 44,
+        "blocked_pair_band": 0,
+        "degenerate_pairs": 0,
+        "evaluated_edges": 157,
+        "iterations": 7,
+        "blocked_edges": 44,
+        "blocked_nodes": 54,
+        "safe_edges": 113,
+        "unmeasured_edges": 1981,
+        "elapsed_s": 2.320604638000077,
+        "segments": 26,
+        "shortest_graph_length_mm": [
+          280.515128,
+          280.515154
+        ],
+        "global_material_path_lower_bound_mm": 267.12212231640854,
+        "global_feasible_upper_bound_mm": 280.515154,
+        "superior_height_over_chord_mm": 32.000042941022016,
+        "finite_full_route": {
+          "name": "right_shoulder_route",
+          "segments": 26,
+          "candidates": 303,
+          "checked": 303,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.019016202647302,
+          "worst": {
+            "segment": 24,
+            "skin_face_local": 10645,
+            "skin_dominant_joint": "right_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "opening_and_self_intersections": {
+          "nonallowed_intersections": 0,
+          "examples": [],
+          "clear": true
+        },
+        "endpoint_positions_preserved": true,
+        "static_line_pass": true,
+        "not_global_optimum": true,
+        "no_garment_claim": true
+      }
+    },
+    {
+      "phase": "ROUTE_PAIR",
+      "record": {
+        "exact_pairs": 650,
+        "min_exact_distance_mm": 174.37681403426848,
+        "no_mutual_intersection": true,
+        "unchanged_paths": true
+      }
+    },
+    {
+      "phase": "ROUTE_RETAINED_LAYERS",
+      "record": [
+        {
+          "side": "left",
+          "layer": "same_material_lower",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        },
+        {
+          "side": "left",
+          "layer": "belt",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        },
+        {
+          "side": "left",
+          "layer": "sandals_l",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        },
+        {
+          "side": "left",
+          "layer": "sandals_r",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        },
+        {
+          "side": "right",
+          "layer": "same_material_lower",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        },
+        {
+          "side": "right",
+          "layer": "belt",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        },
+        {
+          "side": "right",
+          "layer": "sandals_l",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        },
+        {
+          "side": "right",
+          "layer": "sandals_r",
+          "candidates": 0,
+          "bad": 0,
+          "band": 0,
+          "degenerate": 0,
+          "min_candidate_distance_mm": null,
+          "clear": true
+        }
+      ]
+    },
+    {
+      "phase": "CONDITIONAL_MATERIAL",
+      "record": {
+        "actual_ring_perimeter_brackets_mm": {
+          "neck": [
+            529.938757,
+            529.9387730000001
+          ],
+          "left": [
+            459.959313,
+            459.95932899999997
+          ],
+          "right": [
+            459.276256,
+            459.276272
+          ]
+        },
+        "equal_panel_top_edge_for_chosen_routes_mm": [
+          1281.876077,
+          1281.876152
+        ],
+        "historical_dimension_claim": false,
+        "cut_pattern": false
+      }
+    },
+    {
+      "phase": "ROUTE_RESULT",
+      "record": {
+        "status": "STATIC_SHOULDER_LINES_ONLY",
+        "both_static_finite_lines": true,
+        "joint_routes_and_retained_layers_pass": true,
+        "lower_arrays_byteexact": true,
+        "same_openings": true,
+        "old_lower_material_and_external_gate": true,
+        "loft": false,
+        "images": 0,
+        "dynamics": 0,
+        "wind": 0,
+        "elapsed_s": 7.93018288800522
+      }
+    },
+    {
+      "phase": "FRONT_AXIS",
+      "record": {
+        "torso_lateral_rule": "left_to_right_shoulders_projected_horizontal",
+        "anterior_sign_from_eye_head_joint_m": 0.08414430429599294,
+        "anterior_world_positive_z": true,
+        "same_actual_idle": true
+      }
+    },
+    {
+      "phase": "UPPER_ARCS",
+      "record": {
+        "name": "neck",
+        "endpoint_indices": [
+          0,
+          7
+        ],
+        "status": "two_disjoint_oriented_arcs",
+        "front_interior_count": 8,
+        "back_interior_count": 6,
+        "min_anterior_side_margin_mm": 13.54541973658826,
+        "anterior_direction_alignment": 0.962384791957894,
+        "arc_edge_count": {
+          "front": 9,
+          "back": 7
+        },
+        "front_mm": [
+          312.828221,
+          312.82823
+        ],
+        "back_mm": [
+          217.110536,
+          217.110543
+        ],
+        "actual_ring_mm": [
+          529.938757,
+          529.938773
+        ]
+      }
+    },
+    {
+      "phase": "UPPER_ARCS",
+      "record": {
+        "name": "left",
+        "endpoint_indices": [
+          15,
+          7
+        ],
+        "status": "two_disjoint_oriented_arcs",
+        "front_interior_count": 7,
+        "back_interior_count": 7,
+        "min_anterior_side_margin_mm": 23.18219887613495,
+        "anterior_direction_alignment": 0.9818145946900637,
+        "arc_edge_count": {
+          "front": 8,
+          "back": 8
+        },
+        "front_mm": [
+          230.997877,
+          230.997885
+        ],
+        "back_mm": [
+          228.961436,
+          228.961444
+        ],
+        "actual_ring_mm": [
+          459.959313,
+          459.959329
+        ]
+      }
+    },
+    {
+      "phase": "UPPER_ARCS",
+      "record": {
+        "name": "right",
+        "endpoint_indices": [
+          0,
+          8
+        ],
+        "status": "two_disjoint_oriented_arcs",
+        "front_interior_count": 7,
+        "back_interior_count": 7,
+        "min_anterior_side_margin_mm": 22.67440981427758,
+        "anterior_direction_alignment": 0.9741509445458345,
+        "arc_edge_count": {
+          "front": 8,
+          "back": 8
+        },
+        "front_mm": [
+          228.794761,
+          228.794769
+        ],
+        "back_mm": [
+          230.481495,
+          230.481503
+        ],
+        "actual_ring_mm": [
+          459.276256,
+          459.276272
+        ]
+      }
+    },
+    {
+      "phase": "TOP_MATERIAL_GRAPH",
+      "record": {
+        "status": "BOUNDARY_ONLY_PASS",
+        "front_back": {
+          "front": {
+            "edge_count": 76,
+            "exact_total_width_mm": 1281.8761145,
+            "actual_top_path_mm": [
+              1329.909773,
+              1329.909849
+            ],
+            "actual_unpaired_open_arcs_mm": [
+              772.620859,
+              772.620884
+            ],
+            "opening_rest_scale": 0.9378301851893475,
+            "ratio_interval": [
+              0.9999996446020201,
+              1.0662911547494907
+            ],
+            "all_boundary_edge_ratios_gate": true
+          },
+          "back": {
+            "edge_count": 74,
+            "exact_total_width_mm": 1281.8761145,
+            "actual_top_path_mm": [
+              1233.842381,
+              1233.842455
+            ],
+            "actual_unpaired_open_arcs_mm": [
+              676.553467,
+              676.55349
+            ],
+            "opening_rest_scale": 1.0709976343725207,
+            "ratio_interval": [
+              0.9337088475916974,
+              1.00000035539798
+            ],
+            "all_boundary_edge_ratios_gate": true
+          }
+        },
+        "actual_shoulders_total_mm": [
+          557.288914,
+          557.288965
+        ],
+        "shared_shoulder_rest_outer_mm": [
+          516.0082537037038,
+          605.748875
+        ],
+        "opening_rest_outer_mm": {
+          "front": [
+            715.3896842592593,
+            839.8053086956522
+          ],
+          "back": [
+            626.4383953703704,
+            735.3842282608696
+          ]
+        },
+        "common_open_rest_outer_mm": [
+          715.3896842592593,
+          735.3842282608696
+        ],
+        "equal_panel_width_necessary_outer_mm": [
+          1231.397937962963,
+          1341.1331032608696
+        ],
+        "chosen_top_equal_panel_width_mm": 1281.8761145,
+        "paired_material_seam_intervals": [
+          {
+            "name": "shoulder_left",
+            "front": [
+              216.63678551657685,
+              493.4105840165768
+            ],
+            "back": [
+              245.2171606025258,
+              521.9909591025258
+            ],
+            "sewn_edge_pairs": 25,
+            "paired_length_difference_mm": 0
+          },
+          {
+            "name": "shoulder_right",
+            "front": [
+              786.7903366696968,
+              1067.3054776696968
+            ],
+            "back": [
+              754.5158333043676,
+              1035.0309743043674
+            ],
+            "sewn_edge_pairs": 26,
+            "paired_length_difference_mm": 0
+          }
+        ],
+        "paired_segment_count": 51,
+        "unpaired_opening_edges_once": 48,
+        "exact_equal_width": true,
+        "paired_material_edge_length_max_error_mm": 0,
+        "upper_boundary_only": true
+      }
+    },
+    {
+      "phase": "LOWER_MATERIAL_GRAPH",
+      "record": {
+        "topological_boundary_loops": [
+          40,
+          40
+        ],
+        "true_upper_boundary_vertices": 40,
+        "true_top_rest_circumference_mm": [
+          1582.124781,
+          1582.124821
+        ],
+        "true_top_posed_circumference_mm": [
+          1582.124743,
+          1582.124783
+        ],
+        "front_back_lower_partition": {
+          "status": "two_disjoint_oriented_arcs",
+          "front_interior_count": 19,
+          "back_interior_count": 19,
+          "min_anterior_side_margin_mm": 27.811956919643652,
+          "anterior_direction_alignment": 0.9978745328515234
+        },
+        "lower_arc_lengths": {
+          "front": {
+            "rest_mm": [
+              792.262632,
+              792.262652
+            ],
+            "posed_mm": [
+              792.262605,
+              792.262625
+            ]
+          },
+          "back": {
+            "rest_mm": [
+              789.862149,
+              789.862169
+            ],
+            "posed_mm": [
+              789.862138,
+              789.862158
+            ]
+          }
+        },
+        "pin_row_is_interior": true,
+        "internal_40_pin_rest_circumference_mm": [
+          1756.399015,
+          1756.399055
+        ],
+        "internal_40_pin_posed_circumference_mm": [
+          1756.526348,
+          1756.526388
+        ],
+        "direct_identical_rest_seam_width_mm": [
+          791.0623905,
+          791.0624105
+        ],
+        "even_world_edge_min_ratio_allows_width_at_most_mm": 859.8504255434783,
+        "upper_necessary_width_outer_mm": [
+          1231.397937962963,
+          1341.1331032608696
+        ],
+        "equal_rest_width_disjoint": true,
+        "rest_width_gap_lower_bound_mm": 440.33552746296294,
+        "world_width_disjoint_even_allowing_existing_strain": true,
+        "world_width_gap_lower_bound_mm": 371.5475124194847,
+        "largest_possible_upper_bottom_world_to_rest_ratio": 0.6424100342482407,
+        "required_ratio_at_least": 0.92,
+        "side_seam_necessary_chords": [
+          {
+            "side": "left",
+            "chord_mm": [
+              385.320975,
+              385.320976
+            ],
+            "rest_length_necessary_lower_mm": 356.7786805555556,
+            "safe_route_not_constructed": true
+          },
+          {
+            "side": "right",
+            "chord_mm": [
+              384.487436,
+              384.487437
+            ],
+            "rest_length_necessary_lower_mm": 356.0068851851852,
+            "safe_route_not_constructed": true
+          }
+        ],
+        "old_retained_top_rim_skin_audit": {
+          "name": "retained_lower_true_upper_rim",
+          "segments": 40,
+          "candidates": 8,
+          "checked": 8,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 53.109971231686075,
+          "worst": {
+            "segment": 14,
+            "skin_face_local": 44368,
+            "skin_dominant_joint": "hips"
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "not_gather_or_pleat_model": true
+      }
+    },
+    {
+      "phase": "MATERIAL_GRAPH_RESULT",
+      "record": {
+        "status": "HOLD_direct_fixed_lower_sewing_infeasible",
+        "top_boundary_material_graph_pass": true,
+        "paired_shoulders_exact": true,
+        "direct_equal_panel_fixed_lower_necessary_gate": false,
+        "old_dynamic_lower_material_and_external_gate": true,
+        "old_lower_arrays_byteexact": true,
+        "upper_faces_generated": 0,
+        "upper_mesh_generated": false,
+        "loft": false,
+        "images": 0,
+        "wind": 0,
+        "dynamics": 0,
+        "elapsed_s": 0.6586773270028061
+      }
+    },
+    {
+      "phase": "FULLNESS_STATION",
+      "record": {
+        "y_m": 0.9349084591674804,
+        "overlap_below_lowest_retained_rim_mm": 6.020000000000025,
+        "retained_lower_top_y_range_m": [
+          0.9409284591674805,
+          0.9432672262191772
+        ],
+        "exact_body_component_connected_and_isolated": true,
+        "actual_skin_cut_faces": 126,
+        "witnessed_skin_groups": 1,
+        "target_skin_component": {
+          "id": 2560,
+          "faces": 234,
+          "edges": 415,
+          "dominant_joints": {
+            "hips": 136,
+            "left_leg": 49,
+            "right_leg": 49
+          },
+          "exact_interval_width_mm": [
+            424.3073806370869,
+            424.3073806370871
+          ],
+          "exact_interval_height_mm": [
+            358.51627451930636,
+            358.51627451930653
+          ],
+          "support_interval_max_width_m": 8.02e-17
+        },
+        "skin_target_separations": [],
+        "no_skin_or_layer_geometry_changed": true
+      }
+    },
+    {
+      "phase": "FULLNESS_BASE",
+      "record": {
+        "support_directions": 40,
+        "support_owners": {
+          "retained_lower": 40
+        },
+        "obstacles": [
+          {
+            "name": "skin_trunk",
+            "active_faces": 234,
+            "edges": 415,
+            "construction_radius_mm": 8.02
+          },
+          {
+            "name": "retained_lower",
+            "active_faces": 80,
+            "edges": 160,
+            "construction_radius_mm": 6.02
+          }
+        ],
+        "max_support_bound_gap_m": 6.02e-17,
+        "valid_outer_support_polygon": true,
+        "existing_8_6_clearance_unchanged": true,
+        "one_angular_cell_per_retained_top_edge": true
+      }
+    },
+    {
+      "phase": "FULLNESS_MATERIAL",
+      "record": {
+        "panel": {
+          "front": {
+            "rest_mm": 1281.8761145,
+            "actual_arc_mm": [
+              1281.876095,
+              1281.876135
+            ],
+            "base_chord_total_mm": [
+              827.417588,
+              827.417608
+            ],
+            "actual_arc_to_rest_ratio_interval": [
+              0.9999999847879215,
+              1.0000000159921851
+            ]
+          },
+          "back": {
+            "rest_mm": 1281.8761145,
+            "actual_arc_mm": [
+              1281.876129,
+              1281.876169
+            ],
+            "base_chord_total_mm": [
+              808.320525,
+              808.320545
+            ],
+            "actual_arc_to_rest_ratio_interval": [
+              1.0000000113115455,
+              1.0000000425158089
+            ]
+          }
+        },
+        "lower_total_rest_mm": [
+          1582.124781,
+          1582.124821
+        ],
+        "upper_width_per_equal_panel_mm": 1281.8761145,
+        "upper_total_rest_excess_over_lower_rest_mm": [
+          981.627408,
+          981.627448
+        ],
+        "actual_outward_fold_amplitude_mm": [
+          0.41414487873,
+          127.4283562167
+        ],
+        "ring_segments": 80,
+        "exact_rest_upper_width_each": true,
+        "upper_to_lower_station_mapping": "ordered_nonsewn_angular_cells",
+        "sewing_pairs": 0,
+        "welds": 0,
+        "all_tips_outward": true,
+        "edge_ratio_interval": [
+          0.9999963540052289,
+          1.0000066593101815
+        ],
+        "edge_gate": true,
+        "cells": [
+          {
+            "source_ring_edge_index": 0,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              28.185668,
+              28.185669
+            ],
+            "upper_cell_rest_mm": 1.1829223129285675,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.04196892800126786,
+              0.04196892949028448
+            ],
+            "base_chord_mm": [
+              0.763545,
+              0.763546
+            ],
+            "fold_amplitude_mm": [
+              0.45174775062,
+              0.45174775063
+            ],
+            "actual_two_segment_arc_mm": [
+              1.182918,
+              1.18292
+            ],
+            "edge_ratio_interval": [
+              0.9999963540052289,
+              0.9999980447333334
+            ]
+          },
+          {
+            "source_ring_edge_index": 1,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              27.267824,
+              27.267825
+            ],
+            "upper_cell_rest_mm": 45.13600733995293,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.6552844731823286,
+              1.6552845338870066
+            ],
+            "base_chord_mm": [
+              29.134115,
+              29.134116
+            ],
+            "fold_amplitude_mm": [
+              17.23704189971,
+              17.23704189972
+            ],
+            "actual_two_segment_arc_mm": [
+              45.135996,
+              45.135998
+            ],
+            "edge_ratio_interval": [
+              0.9999997044498679,
+              0.9999998373814308
+            ]
+          },
+          {
+            "source_ring_edge_index": 2,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              30.93713,
+              30.937131
+            ],
+            "upper_cell_rest_mm": 64.33160557364259,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.0794302346149225,
+              2.0794303018296327
+            ],
+            "base_chord_mm": [
+              41.524373,
+              41.524374
+            ],
+            "fold_amplitude_mm": [
+              24.56767140176,
+              24.56767140177
+            ],
+            "actual_two_segment_arc_mm": [
+              64.331626,
+              64.331628
+            ],
+            "edge_ratio_interval": [
+              1.0000002864277557,
+              1.0000003796945092
+            ]
+          },
+          {
+            "source_ring_edge_index": 3,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              42.028852,
+              42.028853
+            ],
+            "upper_cell_rest_mm": 61.3379911979808,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.4594257711001726,
+              1.4594258058245513
+            ],
+            "base_chord_mm": [
+              39.592073,
+              39.592074
+            ],
+            "fold_amplitude_mm": [
+              23.42443626128,
+              23.42443626129
+            ],
+            "actual_two_segment_arc_mm": [
+              61.337984,
+              61.337986
+            ],
+            "edge_ratio_interval": [
+              0.9999998500443099,
+              0.9999999478629682
+            ]
+          },
+          {
+            "source_ring_edge_index": 4,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              94.399647,
+              94.399648
+            ],
+            "upper_cell_rest_mm": 177.21792982244216,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.8773155787873503,
+              1.8773155986742422
+            ],
+            "base_chord_mm": [
+              114.389551,
+              114.389552
+            ],
+            "fold_amplitude_mm": [
+              67.67796025859,
+              67.6779602586
+            ],
+            "actual_two_segment_arc_mm": [
+              177.217936,
+              177.217938
+            ],
+            "edge_ratio_interval": [
+              1.000000001001918,
+              1.0000000800006967
+            ]
+          },
+          {
+            "source_ring_edge_index": 5,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              53.731904,
+              53.731905
+            ],
+            "upper_cell_rest_mm": 111.1350087138113,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.068324372899329,
+              2.0683244113927417
+            ],
+            "base_chord_mm": [
+              71.734749,
+              71.73475
+            ],
+            "fold_amplitude_mm": [
+              42.4414769974,
+              42.44147699741
+            ],
+            "actual_two_segment_arc_mm": [
+              111.134998,
+              111.135
+            ],
+            "edge_ratio_interval": [
+              0.9999998136157855,
+              1.000000011573209
+            ]
+          },
+          {
+            "source_ring_edge_index": 6,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              13.524155,
+              13.524156
+            ],
+            "upper_cell_rest_mm": 48.63070625363725,
+            "upper_cell_to_lower_rest_length_interval": [
+              3.5958403802527306,
+              3.595840646135544
+            ],
+            "base_chord_mm": [
+              31.389852,
+              31.389853
+            ],
+            "fold_amplitude_mm": [
+              18.57163668771,
+              18.57163668772
+            ],
+            "actual_two_segment_arc_mm": [
+              48.630722,
+              48.630724
+            ],
+            "edge_ratio_interval": [
+              1.0000002826683758,
+              1.0000004060472132
+            ]
+          },
+          {
+            "source_ring_edge_index": 7,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              29.529476,
+              29.529477
+            ],
+            "upper_cell_rest_mm": 5.362445179498065,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.18159634793051246,
+              0.18159635408017621
+            ],
+            "base_chord_mm": [
+              3.461318,
+              3.461319
+            ],
+            "fold_amplitude_mm": [
+              2.04787029085,
+              2.04787029086
+            ],
+            "actual_two_segment_arc_mm": [
+              5.362445,
+              5.362447
+            ],
+            "edge_ratio_interval": [
+              0.9999997800447322,
+              1.0000005259731037
+            ]
+          },
+          {
+            "source_ring_edge_index": 8,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              33.540903,
+              33.540904
+            ],
+            "upper_cell_rest_mm": 52.96883506406782,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.5792309910331523,
+              1.5792310381168873
+            ],
+            "base_chord_mm": [
+              34.190001,
+              34.190002
+            ],
+            "fold_amplitude_mm": [
+              20.22832955824,
+              20.22832955825
+            ],
+            "actual_two_segment_arc_mm": [
+              52.968815,
+              52.968817
+            ],
+            "edge_ratio_interval": [
+              0.9999995645728702,
+              0.9999997156050761
+            ]
+          },
+          {
+            "source_ring_edge_index": 9,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              44.269349,
+              44.26935
+            ],
+            "upper_cell_rest_mm": 40.966915568757514,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.9254013345295902,
+              0.9254013554334741
+            ],
+            "base_chord_mm": [
+              26.443075,
+              26.443076
+            ],
+            "fold_amplitude_mm": [
+              15.64490281672,
+              15.64490281673
+            ],
+            "actual_two_segment_arc_mm": [
+              40.966929,
+              40.966931
+            ],
+            "edge_ratio_interval": [
+              1.0000003034458982,
+              1.000000401085663
+            ]
+          },
+          {
+            "source_ring_edge_index": 10,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              38.064711,
+              38.064712
+            ],
+            "upper_cell_rest_mm": 82.01739222108014,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.1546831149301786,
+              2.1546831715359707
+            ],
+            "base_chord_mm": [
+              52.940087,
+              52.940088
+            ],
+            "fold_amplitude_mm": [
+              31.32171672037,
+              31.32171672038
+            ],
+            "actual_two_segment_arc_mm": [
+              82.01741,
+              82.017412
+            ],
+            "edge_ratio_interval": [
+              1.000000167999975,
+              1.0000002899253342
+            ]
+          },
+          {
+            "source_ring_edge_index": 11,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              13.359624,
+              13.359625
+            ],
+            "upper_cell_rest_mm": 30.337136721302358,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.270807505547675,
+              2.2708076755230806
+            ],
+            "base_chord_mm": [
+              19.58183,
+              19.581831
+            ],
+            "fold_amplitude_mm": [
+              11.58548426151,
+              11.58548426152
+            ],
+            "actual_two_segment_arc_mm": [
+              30.337136,
+              30.337138
+            ],
+            "edge_ratio_interval": [
+              0.9999999102979829,
+              1.000000108075382
+            ]
+          },
+          {
+            "source_ring_edge_index": 12,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              43.227888,
+              43.227889
+            ],
+            "upper_cell_rest_mm": 45.94068121681534,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.0627556024495053,
+              1.0627556270344585
+            ],
+            "base_chord_mm": [
+              29.653511,
+              29.653512
+            ],
+            "fold_amplitude_mm": [
+              17.54433968227,
+              17.54433968228
+            ],
+            "actual_two_segment_arc_mm": [
+              45.940681,
+              45.940683
+            ],
+            "edge_ratio_interval": [
+              0.9999998864445366,
+              1.0000001476509377
+            ]
+          },
+          {
+            "source_ring_edge_index": 13,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              56.891932,
+              56.891933
+            ],
+            "upper_cell_rest_mm": 128.5857726968581,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.260175844207264,
+              2.2601758839347923
+            ],
+            "base_chord_mm": [
+              82.998762,
+              82.998763
+            ],
+            "fold_amplitude_mm": [
+              49.10576923873,
+              49.10576923874
+            ],
+            "actual_two_segment_arc_mm": [
+              128.58575,
+              128.585752
+            ],
+            "edge_ratio_interval": [
+              0.9999998079347537,
+              0.9999998545962147
+            ]
+          },
+          {
+            "source_ring_edge_index": 14,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              91.007831,
+              91.007832
+            ],
+            "upper_cell_rest_mm": 192.83773988610193,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.1189136764196506,
+              2.118913699702413
+            ],
+            "base_chord_mm": [
+              124.471731,
+              124.471732
+            ],
+            "fold_amplitude_mm": [
+              73.64302752402,
+              73.64302752403
+            ],
+            "actual_two_segment_arc_mm": [
+              192.837752,
+              192.837754
+            ],
+            "edge_ratio_interval": [
+              1.0000000213334697,
+              1.0000001146761939
+            ]
+          },
+          {
+            "source_ring_edge_index": 15,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              33.166074,
+              33.166075
+            ],
+            "upper_cell_rest_mm": 37.75723824134241,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.138429501873297,
+              1.138429536198418
+            ],
+            "base_chord_mm": [
+              24.371312,
+              24.371313
+            ],
+            "fold_amplitude_mm": [
+              14.41915525823,
+              14.41915525824
+            ],
+            "actual_two_segment_arc_mm": [
+              37.757222,
+              37.757224
+            ],
+            "edge_ratio_interval": [
+              0.9999994639082901,
+              0.9999997287581697
+            ]
+          },
+          {
+            "source_ring_edge_index": 16,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              28.690636,
+              28.690637
+            ],
+            "upper_cell_rest_mm": 15.69108869896623,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.5469062502504295,
+              0.5469062693126158
+            ],
+            "base_chord_mm": [
+              10.128188,
+              10.128189
+            ],
+            "fold_amplitude_mm": [
+              5.99228807439,
+              5.9922880744
+            ],
+            "actual_two_segment_arc_mm": [
+              15.691075,
+              15.691077
+            ],
+            "edge_ratio_interval": [
+              0.9999989357675206,
+              0.9999994456110474
+            ]
+          },
+          {
+            "source_ring_edge_index": 17,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              28.380428,
+              28.380429
+            ],
+            "upper_cell_rest_mm": 35.0361228700534,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.2345170282680857,
+              1.2345170717669727
+            ],
+            "base_chord_mm": [
+              22.614903,
+              22.614904
+            ],
+            "fold_amplitude_mm": [
+              13.37998546093,
+              13.37998546094
+            ],
+            "actual_two_segment_arc_mm": [
+              35.03611,
+              35.036112
+            ],
+            "edge_ratio_interval": [
+              0.9999994614114847,
+              0.9999998609990775
+            ]
+          },
+          {
+            "source_ring_edge_index": 18,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              29.50444,
+              29.504441
+            ],
+            "upper_cell_rest_mm": 47.83777413703626,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.6213753765758945,
+              1.6213754315295006
+            ],
+            "base_chord_mm": [
+              30.878035,
+              30.878036
+            ],
+            "fold_amplitude_mm": [
+              18.26882287586,
+              18.26882287587
+            ],
+            "actual_two_segment_arc_mm": [
+              47.83777,
+              47.837772
+            ],
+            "edge_ratio_interval": [
+              0.9999998717115006,
+              0.9999999971353964
+            ]
+          },
+          {
+            "source_ring_edge_index": 19,
+            "panel": "front",
+            "lower_retained_rest_edge_mm": [
+              32.55416,
+              32.554161
+            ],
+            "upper_cell_rest_mm": 57.56480078372484,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.76827781811747,
+              1.7682778724354995
+            ],
+            "base_chord_mm": [
+              37.156577,
+              37.156578
+            ],
+            "fold_amplitude_mm": [
+              21.98348851646,
+              21.98348851647
+            ],
+            "actual_two_segment_arc_mm": [
+              57.56482,
+              57.564822
+            ],
+            "edge_ratio_interval": [
+              1.0000003338198846,
+              1.0000003685633385
+            ]
+          },
+          {
+            "source_ring_edge_index": 20,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              41.353596,
+              41.353597
+            ],
+            "upper_cell_rest_mm": 68.12743379003841,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.6474367100409286,
+              1.6474367498787388
+            ],
+            "base_chord_mm": [
+              42.959536,
+              42.959537
+            ],
+            "fold_amplitude_mm": [
+              26.43778286084,
+              26.43778286085
+            ],
+            "actual_two_segment_arc_mm": [
+              68.127421,
+              68.127423
+            ],
+            "edge_ratio_interval": [
+              0.9999997682278997,
+              0.9999998856548973
+            ]
+          },
+          {
+            "source_ring_edge_index": 21,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              38.32102,
+              38.321021
+            ],
+            "upper_cell_rest_mm": 46.16515296636242,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.2046952758999407,
+              1.204695307336872
+            ],
+            "base_chord_mm": [
+              29.110645,
+              29.110646
+            ],
+            "fold_amplitude_mm": [
+              17.91501948821,
+              17.91501948822
+            ],
+            "actual_two_segment_arc_mm": [
+              46.165164,
+              46.165166
+            ],
+            "edge_ratio_interval": [
+              1.000000065712716,
+              1.0000004556171966
+            ]
+          },
+          {
+            "source_ring_edge_index": 22,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              34.289002,
+              34.289003
+            ],
+            "upper_cell_rest_mm": 22.162319304876984,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.6463389823517757,
+              0.6463390012015219
+            ],
+            "base_chord_mm": [
+              13.97503,
+              13.975031
+            ],
+            "fold_amplitude_mm": [
+              8.60039117597,
+              8.60039117598
+            ],
+            "actual_two_segment_arc_mm": [
+              22.162324,
+              22.162326
+            ],
+            "edge_ratio_interval": [
+              1.0000002118516096,
+              1.000000302094872
+            ]
+          },
+          {
+            "source_ring_edge_index": 23,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              35.720839,
+              35.72084
+            ],
+            "upper_cell_rest_mm": 61.36780159952378,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.7179831605170477,
+              1.7179832086117512
+            ],
+            "base_chord_mm": [
+              38.697073,
+              38.697074
+            ],
+            "fold_amplitude_mm": [
+              23.81461500579,
+              23.8146150058
+            ],
+            "actual_two_segment_arc_mm": [
+              61.367801,
+              61.367803
+            ],
+            "edge_ratio_interval": [
+              0.9999999413450754,
+              1.000000071706597
+            ]
+          },
+          {
+            "source_ring_edge_index": 24,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              34.516264,
+              34.516265
+            ],
+            "upper_cell_rest_mm": 64.05711031693092,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.8558528947709412,
+              1.8558529485384316
+            ],
+            "base_chord_mm": [
+              40.392887,
+              40.392888
+            ],
+            "fold_amplitude_mm": [
+              24.8582382475,
+              24.85823824751
+            ],
+            "actual_two_segment_arc_mm": [
+              64.057106,
+              64.057108
+            ],
+            "edge_ratio_interval": [
+              0.9999998077195357,
+              1.0000000887187863
+            ]
+          },
+          {
+            "source_ring_edge_index": 25,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              32.767671,
+              32.767672
+            ],
+            "upper_cell_rest_mm": 69.09764012806475,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.1087137385916446,
+              2.108713802945127
+            ],
+            "base_chord_mm": [
+              43.571325,
+              43.571326
+            ],
+            "fold_amplitude_mm": [
+              26.81428456942,
+              26.81428456943
+            ],
+            "actual_two_segment_arc_mm": [
+              69.097642,
+              69.097644
+            ],
+            "edge_ratio_interval": [
+              0.9999999402575146,
+              1.0000001428693546
+            ]
+          },
+          {
+            "source_ring_edge_index": 26,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              30.699569,
+              30.69957
+            ],
+            "upper_cell_rest_mm": 11.717157755355277,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.38167172228651014,
+              0.38167173471898835
+            ],
+            "base_chord_mm": [
+              7.38856,
+              7.388561
+            ],
+            "fold_amplitude_mm": [
+              4.54700353478,
+              4.54700353479
+            ],
+            "actual_two_segment_arc_mm": [
+              11.717159,
+              11.717161
+            ],
+            "edge_ratio_interval": [
+              0.9999991674298937,
+              1.0000012157081963
+            ]
+          },
+          {
+            "source_ring_edge_index": 27,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              11.102221,
+              11.102222
+            ],
+            "upper_cell_rest_mm": 1.0672088931249524,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.0961257028660526,
+              0.0961257115242934
+            ],
+            "base_chord_mm": [
+              0.672956,
+              0.672957
+            ],
+            "fold_amplitude_mm": [
+              0.41414487873,
+              0.41414487874
+            ],
+            "actual_two_segment_arc_mm": [
+              1.06721,
+              1.067212
+            ],
+            "edge_ratio_interval": [
+              0.9999972890734223,
+              1.0000066593101815
+            ]
+          },
+          {
+            "source_ring_edge_index": 28,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              43.702081,
+              43.702082
+            ],
+            "upper_cell_rest_mm": 101.98721299214537,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.3336923168133126,
+              2.33369237021334
+            ],
+            "base_chord_mm": [
+              64.310706,
+              64.310707
+            ],
+            "fold_amplitude_mm": [
+              39.57753369702,
+              39.57753369703
+            ],
+            "actual_two_segment_arc_mm": [
+              101.987212,
+              101.987214
+            ],
+            "edge_ratio_interval": [
+              0.9999999706615635,
+              1.0000000294924682
+            ]
+          },
+          {
+            "source_ring_edge_index": 29,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              152.736635,
+              152.736636
+            ],
+            "upper_cell_rest_mm": 328.36970258080805,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.1499079145674522,
+              2.1499079286433673
+            ],
+            "base_chord_mm": [
+              207.06211,
+              207.062111
+            ],
+            "fold_amplitude_mm": [
+              127.42835621669,
+              127.4283562167
+            ],
+            "actual_two_segment_arc_mm": [
+              328.369688,
+              328.36969
+            ],
+            "edge_ratio_interval": [
+              0.9999999555963661,
+              0.999999961687062
+            ]
+          },
+          {
+            "source_ring_edge_index": 30,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              42.895442,
+              42.895443
+            ],
+            "upper_cell_rest_mm": 52.450063762939756,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.222742093208823,
+              1.2227421217139984
+            ],
+            "base_chord_mm": [
+              33.07376,
+              33.073761
+            ],
+            "fold_amplitude_mm": [
+              20.35396492362,
+              20.35396492363
+            ],
+            "actual_two_segment_arc_mm": [
+              52.450063,
+              52.450065
+            ],
+            "edge_ratio_interval": [
+              0.9999999282567172,
+              1.0000000807827472
+            ]
+          },
+          {
+            "source_ring_edge_index": 31,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              9.014584,
+              9.014585
+            ],
+            "upper_cell_rest_mm": 44.87770343322009,
+            "upper_cell_to_lower_rest_length_interval": [
+              4.978343809861474,
+              4.978344362115888
+            ],
+            "base_chord_mm": [
+              28.29881,
+              28.298811
+            ],
+            "fold_amplitude_mm": [
+              17.41540696495,
+              17.41540696496
+            ],
+            "actual_two_segment_arc_mm": [
+              44.877712,
+              44.877714
+            ],
+            "edge_ratio_interval": [
+              1.0000000571949923,
+              1.0000003691539148
+            ]
+          },
+          {
+            "source_ring_edge_index": 32,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              30.843625,
+              30.843626
+            ],
+            "upper_cell_rest_mm": 46.47159175704981,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.506683804201549,
+              1.5066838530506645
+            ],
+            "base_chord_mm": [
+              29.303878,
+              29.303879
+            ],
+            "fold_amplitude_mm": [
+              18.03393716651,
+              18.03393716652
+            ],
+            "actual_two_segment_arc_mm": [
+              46.471594,
+              46.471596
+            ],
+            "edge_ratio_interval": [
+              0.9999999621908839,
+              1.0000001773761105
+            ]
+          },
+          {
+            "source_ring_edge_index": 33,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              31.283804,
+              31.283805
+            ],
+            "upper_cell_rest_mm": 61.243581872693774,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.9576768833808347,
+              1.9576769459588026
+            ],
+            "base_chord_mm": [
+              38.618743,
+              38.618744
+            ],
+            "fold_amplitude_mm": [
+              23.76640997904,
+              23.76640997905
+            ],
+            "actual_two_segment_arc_mm": [
+              61.243584,
+              61.243586
+            ],
+            "edge_ratio_interval": [
+              0.9999999694222037,
+              1.0000001327046195
+            ]
+          },
+          {
+            "source_ring_edge_index": 34,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              36.254727,
+              36.254728
+            ],
+            "upper_cell_rest_mm": 12.967352471407214,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.35767341769623023,
+              0.35767342756179665
+            ],
+            "base_chord_mm": [
+              8.176903,
+              8.176904
+            ],
+            "fold_amplitude_mm": [
+              5.03215855715,
+              5.03215855716
+            ],
+            "actual_two_segment_arc_mm": [
+              12.967363,
+              12.967365
+            ],
+            "edge_ratio_interval": [
+              1.00000073481405,
+              1.0000010432810258
+            ]
+          },
+          {
+            "source_ring_edge_index": 35,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              34.780025,
+              34.780026
+            ],
+            "upper_cell_rest_mm": 49.82979507882183,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.4327129910374947,
+              1.432713032231053
+            ],
+            "base_chord_mm": [
+              31.421481,
+              31.421482
+            ],
+            "fold_amplitude_mm": [
+              19.3371339304,
+              19.33713393041
+            ],
+            "actual_two_segment_arc_mm": [
+              49.829806,
+              49.829808
+            ],
+            "edge_ratio_interval": [
+              1.0000001790330093,
+              1.0000002994428965
+            ]
+          },
+          {
+            "source_ring_edge_index": 36,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              34.02237,
+              34.022371
+            ],
+            "upper_cell_rest_mm": 50.50825712365609,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.4845601772920556,
+              1.4845602209268811
+            ],
+            "base_chord_mm": [
+              31.849303,
+              31.849304
+            ],
+            "fold_amplitude_mm": [
+              19.60042017892,
+              19.60042017893
+            ],
+            "actual_two_segment_arc_mm": [
+              50.508235,
+              50.508237
+            ],
+            "edge_ratio_interval": [
+              0.9999994629857051,
+              0.9999997005706205
+            ]
+          },
+          {
+            "source_ring_edge_index": 37,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              41.170376,
+              41.170377
+            ],
+            "upper_cell_rest_mm": 98.45924746792602,
+            "upper_cell_to_lower_rest_length_interval": [
+              2.3915070650901744,
+              2.391507123178229
+            ],
+            "base_chord_mm": [
+              62.086055,
+              62.086056
+            ],
+            "fold_amplitude_mm": [
+              38.20845836835,
+              38.20845836836
+            ],
+            "actual_two_segment_arc_mm": [
+              98.459234,
+              98.459236
+            ],
+            "edge_ratio_interval": [
+              0.9999998225872484,
+              0.9999999241521116
+            ]
+          },
+          {
+            "source_ring_edge_index": 38,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              44.747927,
+              44.747928
+            ],
+            "upper_cell_rest_mm": 43.3421363742174,
+            "upper_cell_to_lower_rest_length_interval": [
+              0.9685842073898349,
+              0.9685842290351774
+            ],
+            "base_chord_mm": [
+              27.330518,
+              27.330519
+            ],
+            "fold_amplitude_mm": [
+              16.8195089592,
+              16.81950895921
+            ],
+            "actual_two_segment_arc_mm": [
+              43.342145,
+              43.342147
+            ],
+            "edge_ratio_interval": [
+              1.000000175943856,
+              1.0000002682328
+            ]
+          },
+          {
+            "source_ring_edge_index": 39,
+            "panel": "back",
+            "lower_retained_rest_edge_mm": [
+              29.640371,
+              29.640372
+            ],
+            "upper_cell_rest_mm": 47.607644830837096,
+            "upper_cell_to_lower_rest_length_interval": [
+              1.6061756860149088,
+              1.6061757402036936
+            ],
+            "base_chord_mm": [
+              30.020246,
+              30.020247
+            ],
+            "fold_amplitude_mm": [
+              18.47479816969,
+              18.4747981697
+            ],
+            "actual_two_segment_arc_mm": [
+              47.607666,
+              47.607668
+            ],
+            "edge_ratio_interval": [
+              1.0000004446588984,
+              1.000000486668958
+            ]
+          }
+        ],
+        "no_surface_metric_claim": true
+      }
+    },
+    {
+      "phase": "FULLNESS_CLEARANCE",
+      "record": {
+        "body": {
+          "name": "independent_fullness_ring",
+          "segments": 80,
+          "candidates": 0,
+          "checked": 0,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": null,
+          "worst": null,
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "retained_layers": [
+          {
+            "name": "retained_lower",
+            "candidates": 269,
+            "checked": 269,
+            "below_gap": 0,
+            "band": 0,
+            "degenerate": 0,
+            "unchecked": 0,
+            "min_candidate_distance_mm": 6.024915407453376,
+            "clear": true
+          },
+          {
+            "name": "belt",
+            "candidates": 0,
+            "checked": 0,
+            "below_gap": 0,
+            "band": 0,
+            "degenerate": 0,
+            "unchecked": 0,
+            "min_candidate_distance_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_l",
+            "candidates": 0,
+            "checked": 0,
+            "below_gap": 0,
+            "band": 0,
+            "degenerate": 0,
+            "unchecked": 0,
+            "min_candidate_distance_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_r",
+            "candidates": 0,
+            "checked": 0,
+            "below_gap": 0,
+            "band": 0,
+            "degenerate": 0,
+            "unchecked": 0,
+            "min_candidate_distance_mm": null,
+            "clear": true
+          }
+        ],
+        "self_line": {
+          "nonadjacent_pairs": 3080,
+          "nonadjacent_zero": 0,
+          "nonadjacent_uncertainty_band": 0,
+          "adjacent_overlap": 0,
+          "min_exact_nonadjacent_mm": 0.5222988459602612,
+          "clear": true
+        },
+        "actual_overlap_plane_below_lower_rim": true,
+        "old_lower_arrays_byteexact": true
+      }
+    },
+    {
+      "phase": "FULLNESS_RESULT",
+      "record": {
+        "status": "STATIC_FULLNESS_LINE_ONLY_PASS_GARMENT_HOLD",
+        "static_storage_line_pass": true,
+        "upper_width_preserved": true,
+        "lower_separately_retained": true,
+        "no_weld_or_press": true,
+        "full_surface_material_area_not_proven": true,
+        "belt_load_path_not_proven": true,
+        "old_8_6_thresholds_unchanged": true,
+        "faces_generated": 0,
+        "images": 0,
+        "loft": false,
+        "wind": 0,
+        "dynamics": 0,
+        "elapsed_s": 5.77471562899882
+      }
+    }
+  ],
+  "first_same_candidate_clearance_repeated_identical": true,
+  "first_run_exit": 0,
+  "complete_evidence_replay_exit": 0,
+  "independent_controls": {
+    "passed": 9,
+    "names": [
+      "offplane_triangle_continuous_disk_support",
+      "offslab_inactive_triangle",
+      "exact_support_polygon",
+      "invalid_halfspaces_HOLD",
+      "three_dimensional_two_segment_material_storage",
+      "one_to_one_station_correspondence_without_welding",
+      "layer_7mm_pass",
+      "layer_6mm_band_HOLD",
+      "layer_under_6mm_HOLD"
+    ]
+  },
+  "independent_controls_exit": 0,
+  "main_modified": false,
+  "raw_coordinates_uploaded": false,
+  "mesh_faces": 0,
+  "loft": 0,
+  "images": 0,
+  "wind": 0,
+  "dynamics": 0
+}
