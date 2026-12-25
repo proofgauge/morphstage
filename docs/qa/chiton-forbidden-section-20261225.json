@@ -1,0 +1,695 @@
+{
+  "verdict": "STATIC_3D_FORBIDDEN_SECTION_OPENINGS_PASS; WHOLE_GARMENT_HOLD",
+  "base": "b54722f182ffe3b8d4cf9e01a058bd0c0c73290c",
+  "original_GNM_source_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "same_prior_anatomical_stations": {
+    "neck": 0.5,
+    "left_arm": 0.25,
+    "right_arm": 0.25
+  },
+  "forbidden_radius_mm": 8,
+  "existing_candidate_construction_radius_mm": 8.02,
+  "exact_continuous_in_each_fixed_plane": true,
+  "not_continuous_between_planes_or_poses": true,
+  "all_actual_skin_faces": 63496,
+  "actual_records": [
+    {
+      "phase": "INIT",
+      "record": {
+        "t0": 0,
+        "clip": "walk_cycle",
+        "asset_counts": [
+          37105,
+          63496,
+          400,
+          720
+        ],
+        "edge_min": 0.9999983064278427,
+        "edge_max": 1.000002342991664,
+        "edge_outside": 0,
+        "face_area_min": 0.9999978961484163,
+        "face_area_max": 1.0000024683842315,
+        "face_area_outside": 0,
+        "total_area_ratio": 0.9999999608692522,
+        "body_v": [
+          3,
+          -0.01804835692465634
+        ],
+        "body_e": [
+          11,
+          -0.04518203491131434
+        ],
+        "body_f": [
+          9,
+          -0.05219998174259022
+        ],
+        "force": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "STATIC",
+      "record": {
+        "tag": "same_walk_material_idle_setup",
+        "material": {
+          "edge_min": 0.9464219620904267,
+          "edge_max": 1.0649262057281201,
+          "edge_bad": 0,
+          "area_min": 0.9463320000473935,
+          "area_max": 1.0648768265303103,
+          "area_bad": 0,
+          "total_area_ratio": 1.000018733735887,
+          "pin_exact": true,
+          "signed_v_e_f": [
+            [
+              0,
+              0.001
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "material_pass": true
+        },
+        "finite": [
+          {
+            "name": "skin",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.008
+          },
+          {
+            "name": "chiton",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "chiton_fold",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "belt",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_l",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_r",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          }
+        ],
+        "external_and_material_gate": true
+      }
+    },
+    {
+      "phase": "SEED",
+      "record": {
+        "proper_det": 0.9999999999999999,
+        "rigid_pin_max_error_m": 0.003447551116696197,
+        "harmonic_max_correction_m": 0.003447551116696197,
+        "harmonic_equation_residual": 4.40619762898109e-16,
+        "ko": 0,
+        "runtime_material_from_walk": true,
+        "walk_material_area_m2": 1.1405492159516082,
+        "same_idle_own_rest": false,
+        "same_idle_own_pos": false,
+        "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+        "seed_support_pose": "idle @ .36",
+        "target_support_pose": "walk_cycle @ 0",
+        "elapsed_s": 2.298164205996727
+      }
+    },
+    {
+      "phase": "SUPPORT_CONTROLS",
+      "record": [
+        "in_plane_edge",
+        "tangent_closed_slab",
+        "constant_offset_disk",
+        "outside_slab",
+        "interior_stationary",
+        "reversed_edge",
+        "nonunit_plane_and_direction",
+        "positive_optimum_clipped_to_endpoint",
+        "negative_optimum_clipped_to_endpoint",
+        "irrational_optimum_bracket"
+      ]
+    },
+    {
+      "phase": "ANATOMICAL_ANCHOR",
+      "record": {
+        "name": "neck",
+        "station": 0.5,
+        "offset_m": 0.16521172763122527,
+        "status": "unique_closed_axis_contour",
+        "closed": 1,
+        "open": 0,
+        "axis_loops": 1,
+        "axis_boundary_ambiguous": 0,
+        "perimeter_m": 0.46268690389880673,
+        "convex_perimeter_m": 0.45910417586740493,
+        "section_center_from_bone_axis_m": 0.00903300612828286,
+        "dominant_joints": {
+          "neck": 231
+        },
+        "component_faces": 231
+      }
+    },
+    {
+      "phase": "FORBIDDEN_SECTION",
+      "record": {
+        "name": "neck",
+        "exact_radius_mm": 8,
+        "source_cut_faces": 231,
+        "slab_faces": 1178,
+        "witnessed_groups": 1,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 19338,
+          "faces": 1178,
+          "edges": 1883,
+          "dominant_joints": {
+            "neck": 1177,
+            "left_shoulder": 1
+          },
+          "exact_interval_width_mm": [
+            174.28664099436418,
+            174.28664099436608
+          ],
+          "exact_interval_height_mm": [
+            157.0227424359927,
+            157.02274243599445
+          ],
+          "support_interval_max_width_m": 8e-17
+        },
+        "other_groups": [],
+        "target_separations": []
+      }
+    },
+    {
+      "phase": "CONSTRUCTION_SECTION",
+      "record": {
+        "name": "neck",
+        "existing_construction_radius_mm": 8.02,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 19338,
+          "faces": 1180,
+          "edges": 1886,
+          "dominant_joints": {
+            "neck": 1179,
+            "left_shoulder": 1
+          },
+          "exact_interval_width_mm": [
+            174.37667350870697,
+            174.37667350870888
+          ],
+          "exact_interval_height_mm": [
+            157.06528266173808,
+            157.06528266173981
+          ],
+          "support_interval_max_width_m": 8.02e-17
+        },
+        "witnessed_groups": 1,
+        "target_separations": [],
+        "additional_target_faces": 2,
+        "target_contains_exact_r_group": true
+      }
+    },
+    {
+      "phase": "OPENING",
+      "record": {
+        "name": "neck",
+        "status": "candidate",
+        "max_support_bound_gap_m": 8.02e-17,
+        "directions": 16,
+        "perimeter_m": 0.5299387725190916,
+        "audit": {
+          "name": "neck_3D_section_opening",
+          "segments": 16,
+          "candidates": 1568,
+          "checked": 1568,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.01996097029981,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 24538,
+            "skin_dominant_joint": "neck",
+            "skin_face_axial_range_from_plane_mm": [
+              -8.973732574147247,
+              -6.41967213011262
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "elapsed_s": 23.16191227499803,
+        "physical_garment": false
+      }
+    },
+    {
+      "phase": "ANATOMICAL_ANCHOR",
+      "record": {
+        "name": "left",
+        "station": 0.25,
+        "status": "unique_closed_axis_contour",
+        "closed": 2,
+        "open": 0,
+        "axis_loops": 1,
+        "axis_boundary_ambiguous": 0,
+        "perimeter_m": 0.40077574707135183,
+        "convex_perimeter_m": 0.40074779951704576,
+        "section_center_from_bone_axis_m": 0.05458010217624118,
+        "dominant_joints": {
+          "left_arm": 81
+        },
+        "component_faces": 81
+      }
+    },
+    {
+      "phase": "FORBIDDEN_SECTION",
+      "record": {
+        "name": "left",
+        "exact_radius_mm": 8,
+        "source_cut_faces": 81,
+        "slab_faces": 631,
+        "witnessed_groups": 2,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 8,
+          "faces": 237,
+          "edges": 395,
+          "dominant_joints": {
+            "left_arm": 237
+          },
+          "exact_interval_width_mm": [
+            140.15782447262262,
+            140.15782447262418
+          ],
+          "exact_interval_height_mm": [
+            148.78907712657985,
+            148.7890771265815
+          ],
+          "support_interval_max_width_m": 8e-17
+        },
+        "other_groups": [
+          {
+            "id": 2522,
+            "faces": 394,
+            "edges": 687,
+            "dominant_joints": {
+              "spine_2": 126,
+              "spine_1": 95,
+              "hips": 79,
+              "right_leg": 94
+            },
+            "exact_interval_width_mm": [
+              639.459788420314,
+              639.4597884203206
+            ],
+            "exact_interval_height_mm": [
+              408.37345347852334,
+              408.37345347852755
+            ],
+            "support_interval_max_width_m": 8e-17
+          }
+        ],
+        "target_separations": [
+          {
+            "other": 2522,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.94007548422673
+          }
+        ]
+      }
+    },
+    {
+      "phase": "CONSTRUCTION_SECTION",
+      "record": {
+        "name": "left",
+        "existing_construction_radius_mm": 8.02,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 8,
+          "faces": 237,
+          "edges": 395,
+          "dominant_joints": {
+            "left_arm": 237
+          },
+          "exact_interval_width_mm": [
+            140.2004835062641,
+            140.20048350626567
+          ],
+          "exact_interval_height_mm": [
+            148.83025477892332,
+            148.83025477892497
+          ],
+          "support_interval_max_width_m": 8.02e-17
+        },
+        "witnessed_groups": 2,
+        "target_separations": [
+          {
+            "other": 2522,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.8772923101455
+          }
+        ],
+        "additional_target_faces": 0,
+        "target_contains_exact_r_group": true
+      }
+    },
+    {
+      "phase": "OPENING",
+      "record": {
+        "name": "left",
+        "status": "candidate",
+        "max_support_bound_gap_m": 8.02e-17,
+        "directions": 16,
+        "perimeter_m": 0.45995931158776765,
+        "audit": {
+          "name": "left_3D_section_opening",
+          "segments": 16,
+          "candidates": 512,
+          "checked": 512,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.019983050505479,
+          "worst": {
+            "segment": 6,
+            "skin_face_local": 1380,
+            "skin_dominant_joint": "left_arm",
+            "skin_face_axial_range_from_plane_mm": [
+              -10.26065324432662,
+              -1.8340037016710358
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "elapsed_s": 11.940930114993535,
+        "physical_garment": false
+      }
+    },
+    {
+      "phase": "ANATOMICAL_ANCHOR",
+      "record": {
+        "name": "right",
+        "station": 0.25,
+        "status": "unique_closed_axis_contour",
+        "closed": 2,
+        "open": 0,
+        "axis_loops": 1,
+        "axis_boundary_ambiguous": 0,
+        "perimeter_m": 0.3996829025571545,
+        "convex_perimeter_m": 0.3996531456011822,
+        "section_center_from_bone_axis_m": 0.05445850689588396,
+        "dominant_joints": {
+          "right_arm": 81
+        },
+        "component_faces": 81
+      }
+    },
+    {
+      "phase": "FORBIDDEN_SECTION",
+      "record": {
+        "name": "right",
+        "exact_radius_mm": 8,
+        "source_cut_faces": 81,
+        "slab_faces": 632,
+        "witnessed_groups": 2,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 9596,
+          "faces": 237,
+          "edges": 396,
+          "dominant_joints": {
+            "right_arm": 237
+          },
+          "exact_interval_width_mm": [
+            138.42489599104425,
+            138.4248959910458
+          ],
+          "exact_interval_height_mm": [
+            149.9220086776096,
+            149.92200867761127
+          ],
+          "support_interval_max_width_m": 8e-17
+        },
+        "other_groups": [
+          {
+            "id": 2561,
+            "faces": 395,
+            "edges": 687,
+            "dominant_joints": {
+              "hips": 79,
+              "left_leg": 92,
+              "spine_1": 95,
+              "spine_2": 129
+            },
+            "exact_interval_width_mm": [
+              639.1835569819415,
+              639.1835569819481
+            ],
+            "exact_interval_height_mm": [
+              408.22265250858374,
+              408.22265250858794
+            ],
+            "support_interval_max_width_m": 8e-17
+          }
+        ],
+        "target_separations": [
+          {
+            "other": 2561,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.59466797035526
+          }
+        ]
+      }
+    },
+    {
+      "phase": "CONSTRUCTION_SECTION",
+      "record": {
+        "name": "right",
+        "existing_construction_radius_mm": 8.02,
+        "target_connected_component_certified": true,
+        "target": {
+          "id": 9596,
+          "faces": 237,
+          "edges": 396,
+          "dominant_joints": {
+            "right_arm": 237
+          },
+          "exact_interval_width_mm": [
+            138.46808546975004,
+            138.46808546975157
+          ],
+          "exact_interval_height_mm": [
+            149.96319691570886,
+            149.96319691571054
+          ],
+          "support_interval_max_width_m": 8.02e-17
+        },
+        "witnessed_groups": 2,
+        "target_separations": [
+          {
+            "other": 2561,
+            "axis": "horizontal",
+            "separated": true,
+            "certified_lower_gap_mm": 49.53022488361814
+          }
+        ],
+        "additional_target_faces": 0,
+        "target_contains_exact_r_group": true
+      }
+    },
+    {
+      "phase": "OPENING",
+      "record": {
+        "name": "right",
+        "status": "candidate",
+        "max_support_bound_gap_m": 8.02e-17,
+        "directions": 16,
+        "perimeter_m": 0.4592762748979397,
+        "audit": {
+          "name": "right_3D_section_opening",
+          "segments": 16,
+          "candidates": 509,
+          "checked": 509,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 8.019980899780768,
+          "worst": {
+            "segment": 14,
+            "skin_face_local": 10814,
+            "skin_dominant_joint": "right_arm",
+            "skin_face_axial_range_from_plane_mm": [
+              -7.323524824857307,
+              -1.7529453870268144
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "elapsed_s": 5.840807430999121,
+        "physical_garment": false
+      }
+    },
+    {
+      "phase": "CONNECT_NECESSARY",
+      "record": {
+        "side": "left",
+        "required_endpoint_path_length_lower_bound_m": 0.2613389774280569,
+        "old_25mm_join_fails": true,
+        "endpoints_clear": true,
+        "straight_not_actual_seam": true,
+        "direct_chord_audit": {
+          "name": "left_direct_connection_lower_bound",
+          "segments": 1,
+          "candidates": 378,
+          "checked": 378,
+          "below_8mm": 62,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 0,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 1108,
+            "skin_dominant_joint": "left_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "left_arm": 23,
+            "left_shoulder": 34,
+            "neck": 5
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "CONNECT_NECESSARY",
+      "record": {
+        "side": "right",
+        "required_endpoint_path_length_lower_bound_m": 0.2654068748471526,
+        "old_25mm_join_fails": true,
+        "endpoints_clear": true,
+        "straight_not_actual_seam": true,
+        "direct_chord_audit": {
+          "name": "right_direct_connection_lower_bound",
+          "segments": 1,
+          "candidates": 426,
+          "checked": 426,
+          "below_8mm": 63,
+          "threshold_band": 4,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 0,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 10645,
+            "skin_dominant_joint": "right_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "right_arm": 22,
+            "right_shoulder": 36,
+            "neck": 5
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "RESULT",
+      "record": {
+        "status": "STATIC_OPENINGS_ONLY_NO_GARMENT_CLAIM",
+        "all_three_finite_openings_pass": true,
+        "lower_material_and_external_unchanged": true,
+        "loft": false,
+        "images": 0,
+        "wind": 0,
+        "dynamics": 0,
+        "elapsed_s": 45.710750805003045
+      }
+    }
+  ],
+  "controls": {
+    "passed": 21,
+    "names": [
+      "in_plane_edge",
+      "tangent_closed_slab",
+      "constant_offset_disk",
+      "outside_slab",
+      "interior_stationary",
+      "reversed_edge",
+      "nonunit_plane_and_direction",
+      "positive_optimum_clipped_to_endpoint",
+      "negative_optimum_clipped_to_endpoint",
+      "irrational_optimum_bracket",
+      "edge_and_vertex_slab_connectivity_offslab_excluded_and_far_group_isolated",
+      "overlap_between_unshared_pieces_HOLD",
+      "exact_touch_between_unshared_pieces_HOLD",
+      "separated_between_unshared_pieces_certified",
+      "parallel",
+      "piercing",
+      "coplanar",
+      "parallel_crossing",
+      "outside_vertex",
+      "exact_8mm_tie",
+      "under_8mm"
+    ],
+    "synthetic_triangles": 45,
+    "exact_barycentric_disk_checks": 3707
+  },
+  "blender_exit": 0,
+  "independent_controls_exit": 0,
+  "main_changed": false,
+  "raw_GNM_vertices_uploaded": false,
+  "loft_count": 0,
+  "images": 0,
+  "wind_trials": 0
+}
