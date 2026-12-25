@@ -1,0 +1,814 @@
+{
+  "verdict": "HOLD_BOTH_LENGTH_PRESERVING_SIDE_LINES_SELF_UNCERTAINTY_BAND; EXTERNAL_FINITE_AND_MATERIAL_LINE_PASS",
+  "base": "26a481a464018fe600135a5566fa1037ee1c1bd3",
+  "prior_probe_blob": "874e203922c850803c5e7fa8ae1451525ab1fe29",
+  "official_GNM_sha256": "262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "fixed_material_height_mm": 687,
+  "body_clearance_mm": 8,
+  "retained_layer_clearance_mm": 6,
+  "uncertainty_band_mm": 0.01,
+  "actual_records": [
+    {
+      "phase": "REFINED_FULLNESS",
+      "record": {
+        "mean_measured_base_chord_mm": 40.893453325,
+        "original_cells": 40,
+        "subcells": 59,
+        "source_cell_subdivision_counts": [
+          1,
+          1,
+          2,
+          1,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          3,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          6,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        "maximum_subchord_mm": 40.392888,
+        "amplitudes_mm": [
+          0.41414487873,
+          24.85823824751
+        ],
+        "edge_ratio_interval": [
+          0.9999963540052289,
+          1.0000066593101815
+        ],
+        "actual_ring_arc_mm": [
+          2563.752119,
+          2563.752237
+        ],
+        "exact_rest_width_each_mm": 1281.8761145,
+        "no_weld_to_lower": true,
+        "body": {
+          "name": "subdivided_fullness",
+          "segments": 118,
+          "candidates": 0,
+          "checked": 0,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": null,
+          "worst": null,
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "retained_layers": [
+          {
+            "name": "lower",
+            "candidates": 357,
+            "checked": 357,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": 6.021561310726262,
+            "clear": true
+          },
+          {
+            "name": "belt",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_l",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_r",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          }
+        ],
+        "self_line": {
+          "nonadjacent_pairs": 6785,
+          "below_or_overlap_zero": 0,
+          "uncertainty_band": 0,
+          "adjacent_overlap": 0,
+          "min_nonadjacent_mm": 0.5222988459602612,
+          "clear": true
+        },
+        "pass_line": true,
+        "elapsed_s": 12.11299752099876
+      }
+    },
+    {
+      "phase": "UPPER_FIXED_BOUNDARY",
+      "record": {
+        "H_m": 0.687,
+        "max_column_chord_m": 0.686836618729018,
+        "W_mm": 1281.8761145,
+        "material_x_counts": {
+          "front": 199,
+          "back": 192
+        },
+        "vertical_rows": 11,
+        "minimum_x_step_mm": 0.007172625916598027,
+        "paired_shoulders_exact_local_arclength": true,
+        "side_lines": [
+          {
+            "side": "left",
+            "body": {
+              "name": "left_side_line",
+              "segments": 2,
+              "candidates": 685,
+              "checked": 685,
+              "below_8mm": 45,
+              "threshold_band": 0,
+              "degenerate_body_face_pairs": 0,
+              "unchecked": 0,
+              "min_exact_sampled_mm": 0,
+              "worst": {
+                "segment": 0,
+                "skin_face_local": 32679,
+                "skin_dominant_joint": "left_arm"
+              },
+              "below_8mm_dominant_joint_pairs": {
+                "left_arm": 26,
+                "left_elbow": 19
+              },
+              "below_8mm_plane_side_pairs": {},
+              "clear": false
+            },
+            "retained_layers": [
+              {
+                "name": "lower",
+                "candidates": 4,
+                "checked": 4,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": 6.037287657600746,
+                "clear": true
+              },
+              {
+                "name": "belt",
+                "candidates": 0,
+                "checked": 0,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": null,
+                "clear": true
+              },
+              {
+                "name": "sandals_l",
+                "candidates": 0,
+                "checked": 0,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": null,
+                "clear": true
+              },
+              {
+                "name": "sandals_r",
+                "candidates": 0,
+                "checked": 0,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": null,
+                "clear": true
+              }
+            ],
+            "forbidden_opening_intersections": {
+              "nonallowed_intersections": 0,
+              "examples": [],
+              "clear": true
+            },
+            "actual_side_arc_mm": [
+              687.000002,
+              687.000004
+            ],
+            "rest_side_height_mm": 687,
+            "clear": false
+          },
+          {
+            "side": "right",
+            "body": {
+              "name": "right_side_line",
+              "segments": 2,
+              "candidates": 587,
+              "checked": 587,
+              "below_8mm": 38,
+              "threshold_band": 0,
+              "degenerate_body_face_pairs": 0,
+              "unchecked": 0,
+              "min_exact_sampled_mm": 0,
+              "worst": {
+                "segment": 0,
+                "skin_face_local": 42214,
+                "skin_dominant_joint": "right_arm"
+              },
+              "below_8mm_dominant_joint_pairs": {
+                "right_arm": 24,
+                "right_elbow": 14
+              },
+              "below_8mm_plane_side_pairs": {},
+              "clear": false
+            },
+            "retained_layers": [
+              {
+                "name": "lower",
+                "candidates": 4,
+                "checked": 4,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": 6.860401277414694,
+                "clear": true
+              },
+              {
+                "name": "belt",
+                "candidates": 0,
+                "checked": 0,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": null,
+                "clear": true
+              },
+              {
+                "name": "sandals_l",
+                "candidates": 0,
+                "checked": 0,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": null,
+                "clear": true
+              },
+              {
+                "name": "sandals_r",
+                "candidates": 0,
+                "checked": 0,
+                "bad": 0,
+                "band": 0,
+                "degenerate": 0,
+                "min_candidate_mm": null,
+                "clear": true
+              }
+            ],
+            "forbidden_opening_intersections": {
+              "nonallowed_intersections": 0,
+              "examples": [],
+              "clear": true
+            },
+            "actual_side_arc_mm": [
+              687.000004,
+              687.000006
+            ],
+            "rest_side_height_mm": 687,
+            "clear": false
+          }
+        ]
+      }
+    },
+    {
+      "phase": "UPPER_SURFACE_RESULT",
+      "record": {
+        "status": "HOLD_side_boundary_not_finite_clear",
+        "faces": 0,
+        "no_surface_claim": true
+      }
+    },
+    {
+      "phase": "SIDE_GUIDE",
+      "record": {
+        "side": "left",
+        "status": "certified_guide_graph_minimum",
+        "chord_m": 0.3947711536950155,
+        "lateral_extent_m": [
+          -0.28800000000000003,
+          0.28800000000000003
+        ],
+        "nx": 51,
+        "ny": 73,
+        "nodes": 3723,
+        "edges": 28678,
+        "spacing_m": 0.008,
+        "nondecreasing_longitudinal": true,
+        "broadphase_pairs": 24,
+        "exact_pairs": 16,
+        "aabb_culled": 8,
+        "degenerate": 0,
+        "body_blocked": 0,
+        "layer_blocked": 0,
+        "opening_blocked": 0,
+        "iterations": 1,
+        "tested_edges": 50,
+        "blocked_edges": 0,
+        "blocked_nodes": 0,
+        "safe_edges": 50,
+        "elapsed_s": 0.6932800759968814,
+        "segments": 50,
+        "shortest_monotone_graph_length_mm": [
+          394.771133,
+          394.771183
+        ],
+        "needed_arc_nominal_surplus_mm": [
+          292.228817,
+          292.228867
+        ],
+        "old_edge_minimum_arc_mm": 632.04,
+        "body": {
+          "name": "left_side_guide",
+          "segments": 50,
+          "candidates": 12,
+          "checked": 12,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 11.872559215562996,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 32185,
+            "skin_dominant_joint": "left_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "retained_layers": [
+          {
+            "name": "lower",
+            "candidates": 12,
+            "checked": 12,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": 6.037287657600746,
+            "clear": true
+          },
+          {
+            "name": "belt",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_l",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_r",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          }
+        ],
+        "opening_self": {
+          "nonallowed_intersections": 0,
+          "examples": [],
+          "clear": true
+        },
+        "guide_clear": true,
+        "graph_only_not_global_minimum": true
+      }
+    },
+    {
+      "phase": "SIDE_FOLD",
+      "record": {
+        "side": "left",
+        "status": "HOLD",
+        "kind": "one_lower_third_return_fold",
+        "prefix_segments": 1,
+        "prefix_length_mm": [
+          264.000045,
+          264.000046
+        ],
+        "tail_chord_mm": 130.77110788125603,
+        "tail_material_target_mm": 422.9999545,
+        "fixed_handle_length_mm": 273.7001790972047,
+        "tail_polyline_segments": 96,
+        "target_root_not_contact_tuning": true,
+        "actual_line_arc_mm": [
+          686.999954,
+          687.000051
+        ],
+        "fixed_rest_height_mm": 687,
+        "segments": 97,
+        "edge_ratio_interval": [
+          0.9999990506308842,
+          1.0000009566471362
+        ],
+        "material_line_pass": true,
+        "body": {
+          "name": "left_final_length_preserving_side",
+          "segments": 97,
+          "candidates": 106,
+          "checked": 106,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 11.872559215562996,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 32185,
+            "skin_dominant_joint": "left_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "retained_layers": [
+          {
+            "name": "lower",
+            "candidates": 34,
+            "checked": 34,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": 6.037287657600746,
+            "clear": true
+          },
+          {
+            "name": "belt",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_l",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_r",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          }
+        ],
+        "opening_crossings": {
+          "nonallowed_intersections": 0,
+          "examples": [],
+          "clear": true
+        },
+        "self_line": {
+          "nonadjacent_pairs": 4560,
+          "below_or_overlap_zero": 0,
+          "uncertainty_band": 1,
+          "adjacent_overlap": 0,
+          "min_nonadjacent_mm": 0.000006218595333195539,
+          "clear": false
+        },
+        "shape_screen": {
+          "max_local_turn_deg": 20.27208110272195,
+          "vertical_directions": [
+            -1,
+            1
+          ],
+          "downward_extent_below_waist_mm": 116.00250005722046,
+          "maximum_outward_from_waist_anchor_mm": 89.92440502423722,
+          "pass_screen": true,
+          "numerical_screen_only_not_cloth_naturality": true
+        },
+        "same_exact_endpoints": true,
+        "pass_line": false,
+        "no_upper_surface_claim": true
+      }
+    },
+    {
+      "phase": "SIDE_GUIDE",
+      "record": {
+        "side": "right",
+        "status": "certified_guide_graph_minimum",
+        "chord_m": 0.39171817646609564,
+        "lateral_extent_m": [
+          -0.28800000000000003,
+          0.28800000000000003
+        ],
+        "nx": 50,
+        "ny": 73,
+        "nodes": 3650,
+        "edges": 28103,
+        "spacing_m": 0.008,
+        "nondecreasing_longitudinal": true,
+        "broadphase_pairs": 10,
+        "exact_pairs": 8,
+        "aabb_culled": 2,
+        "degenerate": 0,
+        "body_blocked": 0,
+        "layer_blocked": 0,
+        "opening_blocked": 0,
+        "iterations": 1,
+        "tested_edges": 49,
+        "blocked_edges": 0,
+        "blocked_nodes": 0,
+        "safe_edges": 49,
+        "elapsed_s": 0.814222940003674,
+        "segments": 49,
+        "shortest_monotone_graph_length_mm": [
+          391.718159,
+          391.718208
+        ],
+        "needed_arc_nominal_surplus_mm": [
+          295.281792,
+          295.281841
+        ],
+        "old_edge_minimum_arc_mm": 632.04,
+        "body": {
+          "name": "right_side_guide",
+          "segments": 49,
+          "candidates": 6,
+          "checked": 6,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 12.165004713205537,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 10009,
+            "skin_dominant_joint": "right_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "retained_layers": [
+          {
+            "name": "lower",
+            "candidates": 4,
+            "checked": 4,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": 6.860401277414694,
+            "clear": true
+          },
+          {
+            "name": "belt",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_l",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_r",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          }
+        ],
+        "opening_self": {
+          "nonallowed_intersections": 0,
+          "examples": [],
+          "clear": true
+        },
+        "guide_clear": true,
+        "graph_only_not_global_minimum": true
+      }
+    },
+    {
+      "phase": "SIDE_FOLD",
+      "record": {
+        "side": "right",
+        "status": "HOLD",
+        "kind": "one_lower_third_return_fold",
+        "prefix_segments": 1,
+        "prefix_length_mm": [
+          264.000011,
+          264.000012
+        ],
+        "tail_chord_mm": 127.71816468723776,
+        "tail_material_target_mm": 422.9999885,
+        "fixed_handle_length_mm": 274.5161524581373,
+        "tail_polyline_segments": 96,
+        "target_root_not_contact_tuning": true,
+        "actual_line_arc_mm": [
+          686.999929,
+          687.000026
+        ],
+        "fixed_rest_height_mm": 687,
+        "segments": 97,
+        "edge_ratio_interval": [
+          0.9999990809370495,
+          1.0000008535607672
+        ],
+        "material_line_pass": true,
+        "body": {
+          "name": "right_final_length_preserving_side",
+          "segments": 97,
+          "candidates": 102,
+          "checked": 102,
+          "below_8mm": 0,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 12.165004713205537,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 10009,
+            "skin_dominant_joint": "right_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {},
+          "below_8mm_plane_side_pairs": {},
+          "clear": true
+        },
+        "retained_layers": [
+          {
+            "name": "lower",
+            "candidates": 16,
+            "checked": 16,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": 6.860401277414694,
+            "clear": true
+          },
+          {
+            "name": "belt",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_l",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          },
+          {
+            "name": "sandals_r",
+            "candidates": 0,
+            "checked": 0,
+            "bad": 0,
+            "band": 0,
+            "degenerate": 0,
+            "min_candidate_mm": null,
+            "clear": true
+          }
+        ],
+        "opening_crossings": {
+          "nonallowed_intersections": 0,
+          "examples": [],
+          "clear": true
+        },
+        "self_line": {
+          "nonadjacent_pairs": 4560,
+          "below_or_overlap_zero": 0,
+          "uncertainty_band": 1,
+          "adjacent_overlap": 0,
+          "min_nonadjacent_mm": 1.173036252247241e-7,
+          "clear": false
+        },
+        "shape_screen": {
+          "max_local_turn_deg": 19.21947795705197,
+          "vertical_directions": [
+            -1,
+            1
+          ],
+          "downward_extent_below_waist_mm": 117.65682697296143,
+          "maximum_outward_from_waist_anchor_mm": 89.93169169498678,
+          "pass_screen": true,
+          "numerical_screen_only_not_cloth_naturality": true
+        },
+        "same_exact_endpoints": true,
+        "pass_line": false,
+        "no_upper_surface_claim": true
+      }
+    },
+    {
+      "phase": "SIDE_LENGTH_RESULT",
+      "record": {
+        "status": "HOLD",
+        "both_line_screens_pass": false,
+        "fixed_rest_height_mm": 687,
+        "same_opening_and_fullness_endpoints": true,
+        "lower_arrays_byteexact": true,
+        "no_upper_faces": 0,
+        "images": 0,
+        "wind": 0,
+        "dynamics": 0,
+        "elapsed_s": 81.72877593199519
+      }
+    }
+  ],
+  "independent_controls": {
+    "passed": 9,
+    "names": [
+      "fixed_endpoint_non_decreasing_guide_graph",
+      "body_8_02_pass_8_01_HOLD_and_piercing",
+      "layer_6_02_pass_6_01_HOLD_and_piercing",
+      "allowed_contact_at_own_anchor",
+      "shared_ray_overlap_rejected",
+      "unrelated_ring_crossing_rejected",
+      "single_material_arclength_root_fixed_endpoints",
+      "numerical_one_return_fold_screen",
+      "abrupt_and_repeated_reversal_HOLD"
+    ]
+  },
+  "blender_exit": 0,
+  "controls_exit": 0,
+  "main_modified": false,
+  "raw_coordinates_uploaded": false,
+  "faces": 0,
+  "images": 0,
+  "wind": 0,
+  "dynamics": 0
+}
