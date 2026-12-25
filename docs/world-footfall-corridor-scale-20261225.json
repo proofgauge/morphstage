@@ -1,0 +1,991 @@
+{
+  "record_version": 1,
+  "base_commit": "b33712c8facedd6fec6c865a086f899a95612d4a",
+  "runtime": {
+    "python": "3.12.16",
+    "node": "24.24.0"
+  },
+  "seed": 24301,
+  "repetitions": {
+    "10 py-base": [
+      {
+        "cpu_s": [
+          0.000424732000000011,
+          0.08373506699999997,
+          0.022775140000000027
+        ],
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "holds": 10,
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "raw_runtime_hash": "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c",
+        "rss_end_peak_kib": 16384,
+        "rss_plan_peak_kib": 12672,
+        "rss_start_kib": 12416,
+        "seek_samples": 1002,
+        "segments": 30,
+        "steps": 100,
+        "wall_s": [
+          0.0004288199997972697,
+          0.08373108299565502,
+          0.022774330005631782
+        ]
+      },
+      {
+        "cpu_s": [
+          0.0004449420000000037,
+          0.08687478,
+          0.02135145999999999
+        ],
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "holds": 10,
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "raw_runtime_hash": "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c",
+        "rss_end_peak_kib": 16384,
+        "rss_plan_peak_kib": 12672,
+        "rss_start_kib": 12416,
+        "seek_samples": 1002,
+        "segments": 30,
+        "steps": 100,
+        "wall_s": [
+          0.0004485789977479726,
+          0.08686885499628261,
+          0.021370424001361243
+        ]
+      },
+      {
+        "cpu_s": [
+          0.0023908790000000124,
+          0.155356223,
+          0.042159272000000025
+        ],
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "holds": 10,
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "raw_runtime_hash": "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c",
+        "rss_end_peak_kib": 16384,
+        "rss_plan_peak_kib": 12672,
+        "rss_start_kib": 12416,
+        "seek_samples": 1002,
+        "segments": 30,
+        "steps": 100,
+        "wall_s": [
+          0.002391686000919435,
+          0.1553039149948745,
+          0.04221276400494389
+        ]
+      }
+    ],
+    "10 py-candidate": [
+      {
+        "cpu_s": [
+          0.0007407120000000045,
+          0.06339350899999999,
+          0.082513739
+        ],
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "holds": 10,
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "raw_runtime_hash": "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c",
+        "rss_end_peak_kib": 16640,
+        "rss_plan_peak_kib": 12928,
+        "rss_start_kib": 12672,
+        "seek_samples": 1002,
+        "segments": 30,
+        "steps": 100,
+        "wall_s": [
+          0.000743829004932195,
+          0.06338971199875232,
+          0.08252789999824017
+        ]
+      },
+      {
+        "cpu_s": [
+          0.0009938089999999983,
+          0.024323575,
+          0.01670120900000001
+        ],
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "holds": 10,
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "raw_runtime_hash": "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c",
+        "rss_end_peak_kib": 16640,
+        "rss_plan_peak_kib": 12928,
+        "rss_start_kib": 12672,
+        "seek_samples": 1002,
+        "segments": 30,
+        "steps": 100,
+        "wall_s": [
+          0.0009979579990613274,
+          0.024318799005413894,
+          0.016700562999176327
+        ]
+      },
+      {
+        "cpu_s": [
+          0.002737303999999982,
+          0.047259524000000025,
+          0.031323974999999976
+        ],
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "holds": 10,
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "raw_runtime_hash": "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c",
+        "rss_end_peak_kib": 16640,
+        "rss_plan_peak_kib": 12928,
+        "rss_start_kib": 12672,
+        "seek_samples": 1002,
+        "segments": 30,
+        "steps": 100,
+        "wall_s": [
+          0.002739205003308598,
+          0.047255331999622285,
+          0.031325971001933794
+        ]
+      }
+    ],
+    "10 ts-base": [
+      {
+        "steps": 100,
+        "segments": 30,
+        "holds": 10,
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "wall_s": [
+          0.005689910999999938,
+          0.119439435,
+          0.019923997999999984
+        ],
+        "cpu_s": [
+          0.006390000000000118,
+          0.17553300000000016,
+          0.025868999999999698
+        ],
+        "rss_start_kib": 109280,
+        "rss_plan_peak_kib": 115680,
+        "rss_end_peak_kib": 120160,
+        "raw_runtime_hash": "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4",
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 100,
+        "segments": 30,
+        "holds": 10,
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "wall_s": [
+          0.003669894999999997,
+          0.04439344200000005,
+          0.013042029999999954
+        ],
+        "cpu_s": [
+          0.004124999999999934,
+          0.068886,
+          0.023811000000000027
+        ],
+        "rss_start_kib": 123108,
+        "rss_plan_peak_kib": 129636,
+        "rss_end_peak_kib": 133732,
+        "raw_runtime_hash": "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4",
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 100,
+        "segments": 30,
+        "holds": 10,
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "wall_s": [
+          0.002915723000000071,
+          0.05715477999999984,
+          0.015874745000000075
+        ],
+        "cpu_s": [
+          0.015159000000000145,
+          0.12637300000000007,
+          0.02626699999999982
+        ],
+        "rss_start_kib": 121768,
+        "rss_plan_peak_kib": 130600,
+        "rss_end_peak_kib": 134824,
+        "raw_runtime_hash": "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4",
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "seek_samples": 1002
+      }
+    ],
+    "10 ts-candidate": [
+      {
+        "steps": 100,
+        "segments": 30,
+        "holds": 10,
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "wall_s": [
+          0.0022287720000001626,
+          0.0388391939999999,
+          0.014033627999999907
+        ],
+        "cpu_s": [
+          0.0027319999999999567,
+          0.06544699999999981,
+          0.02105300000000021
+        ],
+        "rss_start_kib": 128208,
+        "rss_plan_peak_kib": 133328,
+        "rss_end_peak_kib": 137020,
+        "raw_runtime_hash": "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4",
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 100,
+        "segments": 30,
+        "holds": 10,
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "wall_s": [
+          0.0037858850000000075,
+          0.06689664000000016,
+          0.039097157999999806
+        ],
+        "cpu_s": [
+          0.005954000000000015,
+          0.12760400000000027,
+          0.06901699999999966
+        ],
+        "rss_start_kib": 109552,
+        "rss_plan_peak_kib": 115184,
+        "rss_end_peak_kib": 118644,
+        "raw_runtime_hash": "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4",
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 100,
+        "segments": 30,
+        "holds": 10,
+        "distance_m": 40.00000000000003,
+        "duration_s": 59.74999999999999,
+        "wall_s": [
+          0.005307828999999856,
+          0.04617774200000008,
+          0.015521924000000126
+        ],
+        "cpu_s": [
+          0.00583800000000001,
+          0.0733649999999999,
+          0.022402000000000033
+        ],
+        "rss_start_kib": 114864,
+        "rss_plan_peak_kib": 119984,
+        "rss_end_peak_kib": 123648,
+        "raw_runtime_hash": "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4",
+        "parity_hash": "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f",
+        "seek_samples": 1002
+      }
+    ],
+    "100 py-base": [
+      {
+        "cpu_s": [
+          0.003521020999999999,
+          11.560147556,
+          0.07868085900000032
+        ],
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "holds": 100,
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "raw_runtime_hash": "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178",
+        "rss_end_peak_kib": 18688,
+        "rss_plan_peak_kib": 13440,
+        "rss_start_kib": 12416,
+        "seek_samples": 1002,
+        "segments": 300,
+        "steps": 1000,
+        "wall_s": [
+          0.00352263300010236,
+          11.614349998999387,
+          0.07869051300076535
+        ]
+      },
+      {
+        "cpu_s": [
+          0.011174874000000001,
+          8.121977484,
+          0.0695098630000004
+        ],
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "holds": 100,
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "raw_runtime_hash": "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178",
+        "rss_end_peak_kib": 19072,
+        "rss_plan_peak_kib": 13568,
+        "rss_start_kib": 12416,
+        "seek_samples": 1002,
+        "segments": 300,
+        "steps": 1000,
+        "wall_s": [
+          0.011175831001310144,
+          8.167808124002477,
+          0.06950936200155411
+        ]
+      },
+      {
+        "cpu_s": [
+          0.005112780000000011,
+          11.256477595,
+          0.10331773400000088
+        ],
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "holds": 100,
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "raw_runtime_hash": "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178",
+        "rss_end_peak_kib": 18816,
+        "rss_plan_peak_kib": 13568,
+        "rss_start_kib": 12416,
+        "seek_samples": 1002,
+        "segments": 300,
+        "steps": 1000,
+        "wall_s": [
+          0.005115615997056011,
+          11.286996982002165,
+          0.10333089099731296
+        ]
+      }
+    ],
+    "100 py-candidate": [
+      {
+        "cpu_s": [
+          0.008442827000000014,
+          0.697924839,
+          0.05744706700000002
+        ],
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "holds": 100,
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "raw_runtime_hash": "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178",
+        "rss_end_peak_kib": 19328,
+        "rss_plan_peak_kib": 14080,
+        "rss_start_kib": 12672,
+        "seek_samples": 1002,
+        "segments": 300,
+        "steps": 1000,
+        "wall_s": [
+          0.008442740996542852,
+          0.6979359540055157,
+          0.057448191997536924
+        ]
+      },
+      {
+        "cpu_s": [
+          0.006038417000000004,
+          0.36384294,
+          0.061255225999999996
+        ],
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "holds": 100,
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "raw_runtime_hash": "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178",
+        "rss_end_peak_kib": 19456,
+        "rss_plan_peak_kib": 14080,
+        "rss_start_kib": 12672,
+        "seek_samples": 1002,
+        "segments": 300,
+        "steps": 1000,
+        "wall_s": [
+          0.006040113999915775,
+          0.363882248995651,
+          0.06126020300143864
+        ]
+      },
+      {
+        "cpu_s": [
+          0.017581499,
+          0.612186285,
+          0.06988462100000004
+        ],
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "holds": 100,
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "raw_runtime_hash": "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178",
+        "rss_end_peak_kib": 19328,
+        "rss_plan_peak_kib": 14080,
+        "rss_start_kib": 12672,
+        "seek_samples": 1002,
+        "segments": 300,
+        "steps": 1000,
+        "wall_s": [
+          0.017588139002327807,
+          0.6124600049952278,
+          0.06988615100272
+        ]
+      }
+    ],
+    "100 ts-base": [
+      {
+        "steps": 1000,
+        "segments": 300,
+        "holds": 100,
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "wall_s": [
+          0.01523703999999998,
+          0.744426504,
+          0.05684597399999984
+        ],
+        "cpu_s": [
+          0.01670600000000011,
+          0.845297,
+          0.11916100000000007
+        ],
+        "rss_start_kib": 123284,
+        "rss_plan_peak_kib": 131220,
+        "rss_end_peak_kib": 152724,
+        "raw_runtime_hash": "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78",
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 1000,
+        "segments": 300,
+        "holds": 100,
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "wall_s": [
+          0.017807816000000004,
+          0.4133995070000001,
+          0.07728745099999992
+        ],
+        "cpu_s": [
+          0.01944799999999991,
+          0.5255939999999999,
+          0.12469300000000016
+        ],
+        "rss_start_kib": 125432,
+        "rss_plan_peak_kib": 132984,
+        "rss_end_peak_kib": 154360,
+        "raw_runtime_hash": "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78",
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 1000,
+        "segments": 300,
+        "holds": 100,
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "wall_s": [
+          0.01765687200000002,
+          0.4617187899999999,
+          0.028567105000000082
+        ],
+        "cpu_s": [
+          0.05741700000000005,
+          0.5969090000000001,
+          0.052888999999999964
+        ],
+        "rss_start_kib": 107212,
+        "rss_plan_peak_kib": 117964,
+        "rss_end_peak_kib": 139340,
+        "raw_runtime_hash": "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78",
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "seek_samples": 1002
+      }
+    ],
+    "100 ts-candidate": [
+      {
+        "steps": 1000,
+        "segments": 300,
+        "holds": 100,
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "wall_s": [
+          0.015219088000000056,
+          0.6556922559999998,
+          0.2674809150000001
+        ],
+        "cpu_s": [
+          0.06570399999999998,
+          1.1720329999999999,
+          0.3505340000000001
+        ],
+        "rss_start_kib": 116832,
+        "rss_plan_peak_kib": 128352,
+        "rss_end_peak_kib": 145632,
+        "raw_runtime_hash": "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78",
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 1000,
+        "segments": 300,
+        "holds": 100,
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "wall_s": [
+          0.012187297999999942,
+          0.24256080999999996,
+          0.07324527000000011
+        ],
+        "cpu_s": [
+          0.018403999999999865,
+          0.47198000000000007,
+          0.10325600000000001
+        ],
+        "rss_start_kib": 121632,
+        "rss_plan_peak_kib": 130464,
+        "rss_end_peak_kib": 149664,
+        "raw_runtime_hash": "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78",
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "seek_samples": 1002
+      },
+      {
+        "steps": 1000,
+        "segments": 300,
+        "holds": 100,
+        "distance_m": 399.9999999999992,
+        "duration_s": 596.7499999999999,
+        "wall_s": [
+          0.011366314000000103,
+          0.249323576,
+          0.04654338299999995
+        ],
+        "cpu_s": [
+          0.01414099999999996,
+          0.5006759999999999,
+          0.10833700000000013
+        ],
+        "rss_start_kib": 110832,
+        "rss_plan_peak_kib": 127216,
+        "rss_end_peak_kib": 139504,
+        "raw_runtime_hash": "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78",
+        "parity_hash": "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e",
+        "seek_samples": 1002
+      }
+    ]
+  },
+  "summary_min_median_max": {
+    "10 py-base": {
+      "n": 3,
+      "cpu_plan": [
+        0.083735,
+        0.086875,
+        0.155356
+      ],
+      "wall_plan": [
+        0.083731,
+        0.086869,
+        0.155304
+      ],
+      "cpu_route": [
+        0.000425,
+        0.000445,
+        0.002391
+      ],
+      "wall_route": [
+        0.000429,
+        0.000449,
+        0.002392
+      ],
+      "cpu_seek": [
+        0.021351,
+        0.022775,
+        0.042159
+      ],
+      "rss_plan": [
+        12672,
+        12672,
+        12672
+      ],
+      "rss_start": [
+        12416,
+        12416,
+        12416
+      ],
+      "rss_delta": [
+        256,
+        256,
+        256
+      ],
+      "hash": [
+        "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f"
+      ],
+      "raw": [
+        "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c"
+      ]
+    },
+    "10 py-candidate": {
+      "n": 3,
+      "cpu_plan": [
+        0.024324,
+        0.04726,
+        0.063394
+      ],
+      "wall_plan": [
+        0.024319,
+        0.047255,
+        0.06339
+      ],
+      "cpu_route": [
+        0.000741,
+        0.000994,
+        0.002737
+      ],
+      "wall_route": [
+        0.000744,
+        0.000998,
+        0.002739
+      ],
+      "cpu_seek": [
+        0.016701,
+        0.031324,
+        0.082514
+      ],
+      "rss_plan": [
+        12928,
+        12928,
+        12928
+      ],
+      "rss_start": [
+        12672,
+        12672,
+        12672
+      ],
+      "rss_delta": [
+        256,
+        256,
+        256
+      ],
+      "hash": [
+        "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f"
+      ],
+      "raw": [
+        "ff8159798e18b6e2b39d0618e95b7f56797a5310e13f71eaa2e4dabb83f9f30c"
+      ]
+    },
+    "10 ts-base": {
+      "n": 3,
+      "cpu_plan": [
+        0.068886,
+        0.126373,
+        0.175533
+      ],
+      "wall_plan": [
+        0.044393,
+        0.057155,
+        0.119439
+      ],
+      "cpu_route": [
+        0.004125,
+        0.00639,
+        0.015159
+      ],
+      "wall_route": [
+        0.002916,
+        0.00367,
+        0.00569
+      ],
+      "cpu_seek": [
+        0.023811,
+        0.025869,
+        0.026267
+      ],
+      "rss_plan": [
+        115680,
+        129636,
+        130600
+      ],
+      "rss_start": [
+        109280,
+        121768,
+        123108
+      ],
+      "rss_delta": [
+        6400,
+        6528,
+        8832
+      ],
+      "hash": [
+        "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f"
+      ],
+      "raw": [
+        "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4"
+      ]
+    },
+    "10 ts-candidate": {
+      "n": 3,
+      "cpu_plan": [
+        0.065447,
+        0.073365,
+        0.127604
+      ],
+      "wall_plan": [
+        0.038839,
+        0.046178,
+        0.066897
+      ],
+      "cpu_route": [
+        0.002732,
+        0.005838,
+        0.005954
+      ],
+      "wall_route": [
+        0.002229,
+        0.003786,
+        0.005308
+      ],
+      "cpu_seek": [
+        0.021053,
+        0.022402,
+        0.069017
+      ],
+      "rss_plan": [
+        115184,
+        119984,
+        133328
+      ],
+      "rss_start": [
+        109552,
+        114864,
+        128208
+      ],
+      "rss_delta": [
+        5120,
+        5120,
+        5632
+      ],
+      "hash": [
+        "161a3b6b0cc36e8a0ca991f05aff5f230dedc10cae0dd94bbf6535799643305f"
+      ],
+      "raw": [
+        "ade99bdc03960b077f6668cef1a5ca240a4a2ec0d34d532bebcf977bb2ec06f4"
+      ]
+    },
+    "100 py-base": {
+      "n": 3,
+      "cpu_plan": [
+        8.121977,
+        11.256478,
+        11.560148
+      ],
+      "wall_plan": [
+        8.167808,
+        11.286997,
+        11.61435
+      ],
+      "cpu_route": [
+        0.003521,
+        0.005113,
+        0.011175
+      ],
+      "wall_route": [
+        0.003523,
+        0.005116,
+        0.011176
+      ],
+      "cpu_seek": [
+        0.06951,
+        0.078681,
+        0.103318
+      ],
+      "rss_plan": [
+        13440,
+        13568,
+        13568
+      ],
+      "rss_start": [
+        12416,
+        12416,
+        12416
+      ],
+      "rss_delta": [
+        1024,
+        1152,
+        1152
+      ],
+      "hash": [
+        "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e"
+      ],
+      "raw": [
+        "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178"
+      ]
+    },
+    "100 py-candidate": {
+      "n": 3,
+      "cpu_plan": [
+        0.363843,
+        0.612186,
+        0.697925
+      ],
+      "wall_plan": [
+        0.363882,
+        0.61246,
+        0.697936
+      ],
+      "cpu_route": [
+        0.006038,
+        0.008443,
+        0.017581
+      ],
+      "wall_route": [
+        0.00604,
+        0.008443,
+        0.017588
+      ],
+      "cpu_seek": [
+        0.057447,
+        0.061255,
+        0.069885
+      ],
+      "rss_plan": [
+        14080,
+        14080,
+        14080
+      ],
+      "rss_start": [
+        12672,
+        12672,
+        12672
+      ],
+      "rss_delta": [
+        1408,
+        1408,
+        1408
+      ],
+      "hash": [
+        "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e"
+      ],
+      "raw": [
+        "0ea316dffa858fb57f9fdaa8f9e0f9c8d0a93ab34ff6ebca46b6bac1a44bd178"
+      ]
+    },
+    "100 ts-base": {
+      "n": 3,
+      "cpu_plan": [
+        0.525594,
+        0.596909,
+        0.845297
+      ],
+      "wall_plan": [
+        0.4134,
+        0.461719,
+        0.744427
+      ],
+      "cpu_route": [
+        0.016706,
+        0.019448,
+        0.057417
+      ],
+      "wall_route": [
+        0.015237,
+        0.017657,
+        0.017808
+      ],
+      "cpu_seek": [
+        0.052889,
+        0.119161,
+        0.124693
+      ],
+      "rss_plan": [
+        117964,
+        131220,
+        132984
+      ],
+      "rss_start": [
+        107212,
+        123284,
+        125432
+      ],
+      "rss_delta": [
+        7552,
+        7936,
+        10752
+      ],
+      "hash": [
+        "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e"
+      ],
+      "raw": [
+        "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78"
+      ]
+    },
+    "100 ts-candidate": {
+      "n": 3,
+      "cpu_plan": [
+        0.47198,
+        0.500676,
+        1.172033
+      ],
+      "wall_plan": [
+        0.242561,
+        0.249324,
+        0.655692
+      ],
+      "cpu_route": [
+        0.014141,
+        0.018404,
+        0.065704
+      ],
+      "wall_route": [
+        0.011366,
+        0.012187,
+        0.015219
+      ],
+      "cpu_seek": [
+        0.103256,
+        0.108337,
+        0.350534
+      ],
+      "rss_plan": [
+        127216,
+        128352,
+        130464
+      ],
+      "rss_start": [
+        110832,
+        116832,
+        121632
+      ],
+      "rss_delta": [
+        8832,
+        11520,
+        16384
+      ],
+      "hash": [
+        "3065443385d359042c7265294f03b0ca5dad58024f72f8ba69cecd98e142aa8e"
+      ],
+      "raw": [
+        "c7cf9401f6275882cbe88addd5ee1b7b6b265aea74923bd7de4025ba56bfaf78"
+      ]
+    }
+  },
+  "projection_probe_count": [
+    {
+      "steps": 100,
+      "old_queries": 4175,
+      "raw_segments": 20,
+      "old_probes": 83500,
+      "candidate_probes": 4394,
+      "ratio": 19.003186162949476
+    },
+    {
+      "steps": 1000,
+      "old_queries": 41871,
+      "raw_segments": 200,
+      "old_probes": 8374200,
+      "candidate_probes": 62070,
+      "ratio": 134.9154180763654
+    }
+  ]
+}

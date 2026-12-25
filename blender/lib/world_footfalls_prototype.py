@@ -93,7 +93,46 @@ def _distance_to_polyline(point, route):
     return best
 
 
-def _swing_corridor(route, old, new, allowed):
+
+class _PolylineCorridor:
+    """Exact Boolean radius queries; prior witness affects search order only.
+
+    For ordinary finite coordinates the old minimum-distance test is
+    equivalent to existence of any segment whose distance + margin <= limit.
+    Keep all original projection arithmetic and the final addition/comparison;
+    use the old complete-distance path outside a conservative finite domain.
+    """
+    def __init__(self, route):
+        self.route = route
+        self.last = 0
+        self.safe = (type(route) is RouteTrajectory and
+                     all(abs(v) <= 1e100 for p in route.points for v in p["xz"]))
+
+    def eligible(self, point):
+        return self.safe and all(abs(point[k]) <= 1e100 for k in (0, 2))
+
+    def within(self, point, margin, limit, *, landing=False):
+        if not self.eligible(point):
+            value = _distance_to_polyline(point, self.route) + margin
+            return not (value > limit) if landing else value <= limit
+        x, z = point[0], point[2]
+        points = self.route.points
+        n = len(points) - 1
+        for offset in range(n):
+            i = (self.last + offset) % n
+            a, b = points[i]["xz"], points[i + 1]["xz"]
+            dx, dz = b[0] - a[0], b[1] - a[1]
+            length2 = dx * dx + dz * dz
+            if length2 <= 0:
+                continue
+            u = max(0., min(1., ((x - a[0]) * dx + (z - a[1]) * dz) / length2))
+            if math.hypot(x - a[0] - u * dx, z - a[1] - u * dz) + margin <= limit:
+                self.last = i
+                return True
+        return False
+
+
+def _swing_corridor(route, old, new, allowed, polyline=None):
     # A conservative straight-chord reference between planned anchors.
     # Distance to a closed polyline is 1-Lipschitz; half sample spacing
     # upper-bounds any unsampled point's additional distance.
@@ -101,12 +140,17 @@ def _swing_corridor(route, old, new, allowed):
     count = max(1, math.ceil(length / .02))
     if count > 512:
         return False
+    if polyline is not None and not (polyline.eligible(old) and polyline.eligible(new)):
+        polyline = None  # retain old whole-chord calculation outside the fast domain
     bound = 0.
     for i in range(count + 1):
         u = i / count
         point = (old[0] + u * (new[0] - old[0]), 0., old[2] + u * (new[2] - old[2]))
-        bound = max(bound, _distance_to_polyline(point, route))
-    return bound + length / (2 * count) <= allowed + EPS
+        if polyline is None:
+            bound = max(bound, _distance_to_polyline(point, route))
+        elif not polyline.within(point, length / (2 * count), allowed + EPS):
+            return False
+    return True if polyline is not None else bound + length / (2 * count) <= allowed + EPS
 
 
 def _max_root_reach(route, anchor, a, b):
@@ -134,6 +178,7 @@ class WorldFootfallPlan:
         if not isinstance(route, RouteTrajectory) or len(route.primitives) > MAX_PRIMITIVES:
             raise FootfallPlanError("Expected bounded ordered route prototype")
         self.route = route
+        self._polyline = _PolylineCorridor(route)
         self.settings, next_side = _required(settings)
         c = self.settings
         peak = max(max(e["v0"], e["v0"]+e["a"]*(e["t1"]-e["t0"]))
@@ -195,7 +240,7 @@ class WorldFootfallPlan:
         # The existing GNM bind convention labels anatomical left as local +X.
         lateral = self.settings["lateral_m"] * (1 if side == "left" else -1)
         pos = (p[0] + lateral * math.cos(yaw), 0., p[2] - lateral * math.sin(yaw))
-        if _distance_to_polyline(pos, self.route) + self.settings["foot_margin_m"] > self.settings["foot_corridor_m"] + EPS:
+        if not self._polyline.within(pos, self.settings["foot_margin_m"], self.settings["foot_corridor_m"] + EPS, landing=True):
             raise FootfallPlanError("Landing reference outside explicit corridor")
         return SoleReference(pos, yaw, s, time_s)
 
@@ -230,7 +275,7 @@ class WorldFootfallPlan:
         if _xz_distance(other.position, target.position) > c["max_stance_span_m"] + EPS:
             raise FootfallPlanError("Double-support span exceeds configured limit")
         if not _swing_corridor(self.route, old.position, target.position,
-                               c["foot_corridor_m"] - c["foot_margin_m"]):
+                               c["foot_corridor_m"] - c["foot_margin_m"], self._polyline):
             raise FootfallPlanError("Conservative swing chord leaves approved corridor")
         feet[side] = target
         return FootfallEvent(side, kind, lift, touch, self.route.at(lift)["distance_m"],
