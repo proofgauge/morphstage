@@ -1,0 +1,1088 @@
+{
+  "verdict": "HOLD_lowest_sampled_independent_neck_and_superior_armhole_connections",
+  "base": "149d6daf6202b6fbf2a0e63637b47ef7115917d2",
+  "previous_candidate_retained": true,
+  "asset": "GNM fixed source 262c7a3ff1a3b28926b3b251324a58c465eace7a8d1950c9da28f41db3556353",
+  "one_position_rule": "first complete simple source-edge loop containing axis whose every intersected face has neck dominant skin weights on existing increasing nine-station skin domain; arm t=.25, highest world-up arm anchor then neck lateral anchor; no optimization for clearance",
+  "not_continuous_anatomical_minimum": true,
+  "gate_mm": 8,
+  "existing_section_padding_mm": 8.02,
+  "actual_records": [
+    {
+      "phase": "INIT",
+      "record": {
+        "t0": 0,
+        "clip": "walk_cycle",
+        "asset_counts": [
+          37105,
+          63496,
+          400,
+          720
+        ],
+        "edge_min": 0.9999983064278427,
+        "edge_max": 1.000002342991664,
+        "edge_outside": 0,
+        "face_area_min": 0.9999978961484163,
+        "face_area_max": 1.0000024683842315,
+        "face_area_outside": 0,
+        "total_area_ratio": 0.9999999608692522,
+        "body_v": [
+          3,
+          -0.01804835692465634
+        ],
+        "body_e": [
+          11,
+          -0.04518203491131434
+        ],
+        "body_f": [
+          9,
+          -0.05219998174259022
+        ],
+        "force": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "phase": "STATIC",
+      "record": {
+        "tag": "same_walk_material_idle_setup",
+        "material": {
+          "edge_min": 0.9464219620904267,
+          "edge_max": 1.0649262057281201,
+          "edge_bad": 0,
+          "area_min": 0.9463320000473935,
+          "area_max": 1.0648768265303103,
+          "area_bad": 0,
+          "total_area_ratio": 1.000018733735887,
+          "pin_exact": true,
+          "signed_v_e_f": [
+            [
+              0,
+              0.001
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "material_pass": true
+        },
+        "finite": [
+          {
+            "name": "skin",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.008
+          },
+          {
+            "name": "chiton",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "chiton_fold",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "belt",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_l",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          },
+          {
+            "name": "sandals_r",
+            "pairs": 0,
+            "bad": 0,
+            "strict": 0,
+            "threshold_band": 0,
+            "clearance_m": 0.006
+          }
+        ],
+        "external_and_material_gate": true
+      }
+    },
+    {
+      "phase": "SEED",
+      "record": {
+        "proper_det": 0.9999999999999999,
+        "rigid_pin_max_error_m": 0.003447551116696197,
+        "harmonic_max_correction_m": 0.003447551116696197,
+        "harmonic_equation_residual": 4.40619762898109e-16,
+        "ko": 0,
+        "runtime_material_from_walk": true,
+        "walk_material_area_m2": 1.1405492159516082,
+        "same_idle_own_rest": false,
+        "same_idle_own_pos": false,
+        "max_difference_to_idle_authored_shape_m": 0.003884150879457593,
+        "seed_support_pose": "idle @ .36",
+        "target_support_pose": "walk_cycle @ 0",
+        "elapsed_s": 2.1902238719994784
+      }
+    },
+    {
+      "phase": "NECK_SCAN",
+      "record": [
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.5365506083637912,
+          "convex_perimeter_m": 1.4900874753395514,
+          "section_center_from_bone_axis_m": 0.031154722309819527,
+          "dominant_joints": {
+            "left_arm": 65,
+            "left_shoulder": 24,
+            "right_arm": 63,
+            "spine_3": 98,
+            "right_shoulder": 21
+          },
+          "component_faces": 271,
+          "t": 0.1,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.4669264839894183,
+          "convex_perimeter_m": 1.4472449707571524,
+          "section_center_from_bone_axis_m": 0.025733097139700845,
+          "dominant_joints": {
+            "left_arm": 61,
+            "left_shoulder": 27,
+            "right_arm": 59,
+            "spine_3": 98,
+            "right_shoulder": 27
+          },
+          "component_faces": 272,
+          "t": 0.2,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.4007810831185488,
+          "convex_perimeter_m": 1.3913001536035359,
+          "section_center_from_bone_axis_m": 0.020049616546920102,
+          "dominant_joints": {
+            "right_arm": 49,
+            "left_shoulder": 32,
+            "left_arm": 53,
+            "spine_3": 96,
+            "right_shoulder": 32
+          },
+          "component_faces": 262,
+          "t": 0.30000000000000004,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.345058264852296,
+          "convex_perimeter_m": 1.334093721178576,
+          "section_center_from_bone_axis_m": 0.014661739915119069,
+          "dominant_joints": {
+            "left_shoulder": 40,
+            "left_arm": 42,
+            "spine_3": 98,
+            "right_shoulder": 43,
+            "right_arm": 41
+          },
+          "component_faces": 264,
+          "t": 0.4,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.2778742273063493,
+          "convex_perimeter_m": 1.2731256099643964,
+          "section_center_from_bone_axis_m": 0.00972307897428774,
+          "dominant_joints": {
+            "left_arm": 39,
+            "right_arm": 37,
+            "spine_3": 93,
+            "right_shoulder": 49,
+            "left_shoulder": 48
+          },
+          "component_faces": 266,
+          "t": 0.5,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.2074540215565608,
+          "convex_perimeter_m": 1.2052851603129646,
+          "section_center_from_bone_axis_m": 0.003879225454157498,
+          "dominant_joints": {
+            "right_shoulder": 60,
+            "spine_3": 87,
+            "left_arm": 29,
+            "left_shoulder": 58,
+            "right_arm": 29
+          },
+          "component_faces": 263,
+          "t": 0.6,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.1329693516310582,
+          "convex_perimeter_m": 1.1270189838078133,
+          "section_center_from_bone_axis_m": 0.0030668553056204264,
+          "dominant_joints": {
+            "spine_3": 78,
+            "right_shoulder": 70,
+            "left_shoulder": 72,
+            "right_arm": 21,
+            "left_arm": 19,
+            "neck": 8
+          },
+          "component_faces": 268,
+          "t": 0.7000000000000001,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 1.0506623482083248,
+          "convex_perimeter_m": 1.0440778043541274,
+          "section_center_from_bone_axis_m": 0.00820922008383626,
+          "dominant_joints": {
+            "neck": 45,
+            "right_shoulder": 83,
+            "left_shoulder": 84,
+            "left_arm": 4,
+            "right_arm": 5,
+            "spine_3": 51
+          },
+          "component_faces": 272,
+          "t": 0.8,
+          "worn_neck_candidate": false
+        },
+        {
+          "status": "unique_closed_axis_contour",
+          "closed": 1,
+          "open": 0,
+          "axis_loops": 1,
+          "axis_boundary_ambiguous": 0,
+          "perimeter_m": 0.930475471277521,
+          "convex_perimeter_m": 0.9174840487490642,
+          "section_center_from_bone_axis_m": 0.013729918164441378,
+          "dominant_joints": {
+            "right_shoulder": 82,
+            "neck": 119,
+            "left_shoulder": 82,
+            "spine_3": 1
+          },
+          "component_faces": 284,
+          "t": 0.9,
+          "worn_neck_candidate": false
+        }
+      ]
+    },
+    {
+      "phase": "NECK_SKIN_DOMAIN",
+      "record": {
+        "neck_vertices": 2399,
+        "axial_min_m": 0.09854562042471338,
+        "axial_max_m": 0.23187783483773716,
+        "stations": [
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 1.0513338693452767,
+            "convex_perimeter_m": 1.044699413818885,
+            "section_center_from_bone_axis_m": 0.008180569970131326,
+            "dominant_joints": {
+              "neck": 45,
+              "right_shoulder": 83,
+              "left_shoulder": 84,
+              "left_arm": 4,
+              "right_arm": 5,
+              "spine_3": 51
+            },
+            "component_faces": 272,
+            "skin_domain_t": 0.1,
+            "axial_offset_m": 0.11187884186601575,
+            "worn_neck_candidate": false
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.9361390898502262,
+            "convex_perimeter_m": 0.9250955064111619,
+            "section_center_from_bone_axis_m": 0.013440302809760328,
+            "dominant_joints": {
+              "right_shoulder": 80,
+              "neck": 118,
+              "left_shoulder": 82,
+              "spine_3": 2
+            },
+            "component_faces": 282,
+            "skin_domain_t": 0.2,
+            "axial_offset_m": 0.12521206330731813,
+            "worn_neck_candidate": false
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.7659168610302476,
+            "convex_perimeter_m": 0.7369058632041808,
+            "section_center_from_bone_axis_m": 0.015911355145585344,
+            "dominant_joints": {
+              "right_shoulder": 51,
+              "neck": 152,
+              "left_shoulder": 55
+            },
+            "component_faces": 258,
+            "skin_domain_t": 0.30000000000000004,
+            "axial_offset_m": 0.13854528474862052,
+            "worn_neck_candidate": false
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.5530429670001127,
+            "convex_perimeter_m": 0.5429320601395815,
+            "section_center_from_bone_axis_m": 0.013374594311445916,
+            "dominant_joints": {
+              "neck": 197,
+              "left_shoulder": 22,
+              "right_shoulder": 12
+            },
+            "component_faces": 231,
+            "skin_domain_t": 0.4,
+            "axial_offset_m": 0.15187850618992288,
+            "worn_neck_candidate": false
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.46268690389880673,
+            "convex_perimeter_m": 0.45910417586740493,
+            "section_center_from_bone_axis_m": 0.00903300612828286,
+            "dominant_joints": {
+              "neck": 231
+            },
+            "component_faces": 231,
+            "skin_domain_t": 0.5,
+            "axial_offset_m": 0.16521172763122527,
+            "worn_neck_candidate": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.43108226829054686,
+            "convex_perimeter_m": 0.42758931253316607,
+            "section_center_from_bone_axis_m": 0.00490088231392574,
+            "dominant_joints": {
+              "neck": 230
+            },
+            "component_faces": 230,
+            "skin_domain_t": 0.6,
+            "axial_offset_m": 0.17854494907252766,
+            "worn_neck_candidate": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.4291990020065325,
+            "convex_perimeter_m": 0.4275912042944049,
+            "section_center_from_bone_axis_m": 0.0014439078433295396,
+            "dominant_joints": {
+              "neck": 212,
+              "head": 21
+            },
+            "component_faces": 233,
+            "skin_domain_t": 0.7000000000000001,
+            "axial_offset_m": 0.19187817051383005,
+            "worn_neck_candidate": false
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.4530733002603147,
+            "convex_perimeter_m": 0.4507527593773234,
+            "section_center_from_bone_axis_m": 0.003889226804894812,
+            "dominant_joints": {
+              "neck": 170,
+              "head": 69
+            },
+            "component_faces": 239,
+            "skin_domain_t": 0.8,
+            "axial_offset_m": 0.2052113919551324,
+            "worn_neck_candidate": false
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 1,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.501566813878705,
+            "convex_perimeter_m": 0.4935111770290914,
+            "section_center_from_bone_axis_m": 0.012330136454454112,
+            "dominant_joints": {
+              "neck": 139,
+              "head": 98
+            },
+            "component_faces": 237,
+            "skin_domain_t": 0.9,
+            "axial_offset_m": 0.21854461339643477,
+            "worn_neck_candidate": false
+          }
+        ]
+      }
+    },
+    {
+      "phase": "HEAD_ENTRY",
+      "record": {
+        "head_projection_convex_perimeter_m": 0.6632056038642602,
+        "projected_head_extent_m": [
+          0.1888079128026571,
+          0.2382955878090685
+        ],
+        "projection_center_from_neck_axis_m": 0.005258966280215146,
+        "head_clearance_envelope_perimeter_m": 0.7247721445823783,
+        "not_worn_neck_requirement": true
+      }
+    },
+    {
+      "phase": "NECK_RESULT",
+      "record": {
+        "station": 0.5,
+        "station_is_actual_skin_domain": true,
+        "selection": "first_fully_neck_dominant_closed_axis_contour_on_existing_grid",
+        "not_continuous_anatomical_infimum": true,
+        "axial_offset_m": 0.16521172763122527,
+        "actual_contour_m": 0.46268690389880673,
+        "actual_convex_m": 0.45910417586740493,
+        "worn_padded_loop_m": 0.5162495230165003,
+        "center_from_neck_axis_m": 0.00903300612828286,
+        "old_padded_head_centered_opening_m": 0.9878447996435038,
+        "loop_audit": {
+          "name": "worn_neck",
+          "segments": 16,
+          "candidates": 1828,
+          "checked": 1828,
+          "below_8mm": 458,
+          "threshold_band": 3,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 4.540570983914923,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 24596,
+            "skin_dominant_joint": "neck",
+            "skin_face_axial_range_from_plane_mm": [
+              -6.41967213011262,
+              -3.82830994347589
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "neck": 457,
+            "left_shoulder": 1
+          },
+          "below_8mm_plane_side_pairs": {
+            "below": 336,
+            "straddles_or_touches": 119,
+            "above": 3
+          },
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "ARM_SCAN",
+      "record": {
+        "side": "left",
+        "stations": [
+          {
+            "status": "axis_contour_HOLD",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 0,
+            "axis_boundary_ambiguous": 0,
+            "t": 0.15
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.40077574707135183,
+            "convex_perimeter_m": 0.40074779951704576,
+            "section_center_from_bone_axis_m": 0.05458010217624118,
+            "dominant_joints": {
+              "left_arm": 81
+            },
+            "component_faces": 81,
+            "t": 0.25,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.36737190931589714,
+            "convex_perimeter_m": 0.36736200281829073,
+            "section_center_from_bone_axis_m": 0.04591315451630881,
+            "dominant_joints": {
+              "left_arm": 79
+            },
+            "component_faces": 79,
+            "t": 0.35,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.34345327398296466,
+            "convex_perimeter_m": 0.3434462985911326,
+            "section_center_from_bone_axis_m": 0.04143288820333175,
+            "dominant_joints": {
+              "left_arm": 74
+            },
+            "component_faces": 74,
+            "t": 0.45,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.31993629630267223,
+            "convex_perimeter_m": 0.3199332340307682,
+            "section_center_from_bone_axis_m": 0.03929121504483303,
+            "dominant_joints": {
+              "left_arm": 74
+            },
+            "component_faces": 74,
+            "t": 0.55,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.2970348582766445,
+            "convex_perimeter_m": 0.29703239331164627,
+            "section_center_from_bone_axis_m": 0.039085610444907576,
+            "dominant_joints": {
+              "left_arm": 75
+            },
+            "component_faces": 75,
+            "t": 0.65,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.28014139181743897,
+            "convex_perimeter_m": 0.2801195269644937,
+            "section_center_from_bone_axis_m": 0.04203183288889517,
+            "dominant_joints": {
+              "left_arm": 59,
+              "left_elbow": 19
+            },
+            "component_faces": 78,
+            "t": 0.75,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "axis_contour_HOLD",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 0,
+            "axis_boundary_ambiguous": 0,
+            "t": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "phase": "ARM_RESULT",
+      "record": {
+        "side": "left",
+        "station": 0.25,
+        "wear_contour_m": 0.40077574707135183,
+        "actual_convex_m": 0.40074779951704576,
+        "padded_loop_m": 0.45697181390255476,
+        "center_from_bone_axis_m": 0.05458010217624118,
+        "loop_audit": {
+          "name": "left_arm_opening",
+          "segments": 16,
+          "candidates": 544,
+          "checked": 544,
+          "below_8mm": 88,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 7.210900271350123,
+          "worst": {
+            "segment": 6,
+            "skin_face_local": 1380,
+            "skin_dominant_joint": "left_arm",
+            "skin_face_axial_range_from_plane_mm": [
+              -10.26065324432662,
+              -1.8340037016710358
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "left_arm": 88
+          },
+          "below_8mm_plane_side_pairs": {
+            "above": 2,
+            "straddles_or_touches": 52,
+            "below": 34
+          },
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "ARM_SCAN",
+      "record": {
+        "side": "right",
+        "stations": [
+          {
+            "status": "axis_contour_HOLD",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 0,
+            "axis_boundary_ambiguous": 0,
+            "t": 0.15
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.3996829025571545,
+            "convex_perimeter_m": 0.3996531456011822,
+            "section_center_from_bone_axis_m": 0.05445850689588396,
+            "dominant_joints": {
+              "right_arm": 81
+            },
+            "component_faces": 81,
+            "t": 0.25,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.3672336206711426,
+            "convex_perimeter_m": 0.367223547149239,
+            "section_center_from_bone_axis_m": 0.04524338562988358,
+            "dominant_joints": {
+              "right_arm": 79
+            },
+            "component_faces": 79,
+            "t": 0.35,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.34402552212560106,
+            "convex_perimeter_m": 0.3440170657728685,
+            "section_center_from_bone_axis_m": 0.0406860534489163,
+            "dominant_joints": {
+              "right_arm": 76
+            },
+            "component_faces": 76,
+            "t": 0.45,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.32004066181893126,
+            "convex_perimeter_m": 0.3200376507288593,
+            "section_center_from_bone_axis_m": 0.03849549284871202,
+            "dominant_joints": {
+              "right_arm": 74
+            },
+            "component_faces": 74,
+            "t": 0.55,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.2978915070379373,
+            "convex_perimeter_m": 0.29788727912415836,
+            "section_center_from_bone_axis_m": 0.03864729407324525,
+            "dominant_joints": {
+              "right_arm": 78
+            },
+            "component_faces": 78,
+            "t": 0.65,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "unique_closed_axis_contour",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 1,
+            "axis_boundary_ambiguous": 0,
+            "perimeter_m": 0.28296907081996214,
+            "convex_perimeter_m": 0.28294631328386,
+            "section_center_from_bone_axis_m": 0.04173818355527397,
+            "dominant_joints": {
+              "right_arm": 59,
+              "right_elbow": 22
+            },
+            "component_faces": 81,
+            "t": 0.75,
+            "independent_upper_arm_contour": true
+          },
+          {
+            "status": "axis_contour_HOLD",
+            "closed": 2,
+            "open": 0,
+            "axis_loops": 0,
+            "axis_boundary_ambiguous": 0,
+            "t": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "phase": "ARM_RESULT",
+      "record": {
+        "side": "right",
+        "station": 0.25,
+        "wear_contour_m": 0.3996829025571545,
+        "actual_convex_m": 0.3996531456011822,
+        "padded_loop_m": 0.45598145336744345,
+        "center_from_bone_axis_m": 0.05445850689588396,
+        "loop_audit": {
+          "name": "right_arm_opening",
+          "segments": 16,
+          "candidates": 534,
+          "checked": 534,
+          "below_8mm": 81,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 7.15192175135893,
+          "worst": {
+            "segment": 15,
+            "skin_face_local": 10642,
+            "skin_dominant_joint": "right_arm",
+            "skin_face_axial_range_from_plane_mm": [
+              -6.005726963945129,
+              -0.2280886004571893
+            ]
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "right_arm": 81
+          },
+          "below_8mm_plane_side_pairs": {
+            "straddles_or_touches": 47,
+            "below": 31,
+            "above": 3
+          },
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "ARMHOLE_TOP_CONNECTION",
+      "record": {
+        "side": "left",
+        "raw_neck_lateral_to_arm_top_m": 0.26863707642343404,
+        "padded_anchor_chord_m": 0.26294336994458395,
+        "arm_actual_top_height_above_section_center_m": 0.04852202788278204,
+        "arm_padded_top_height_above_section_center_m": 0.05495625540870286,
+        "old_25mm_join_necessary_length_fails": true,
+        "direct_chord_audit": {
+          "name": "left_direct_chord_not_seam",
+          "segments": 1,
+          "candidates": 488,
+          "checked": 488,
+          "below_8mm": 63,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 0,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 1110,
+            "skin_dominant_joint": "left_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "left_arm": 23,
+            "left_shoulder": 34,
+            "neck": 6
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "SHOULDER",
+      "record": {
+        "side": "left",
+        "selection": "maximum_world_up_armhole_anchor_then_neck_lateral",
+        "eligible_vertices": 3270,
+        "path_vertices": 31,
+        "direct_anchor_distance_m": 0.26294336994458395,
+        "body_surface_graph_path_m": 0.2871576643931358,
+        "offset_cloth_line_candidate_m": 0.2991906605319648,
+        "connectors_m": [
+          0.00292037319518711,
+          0.004347349889859131
+        ],
+        "audit": {
+          "name": "left_shoulder_join",
+          "segments": 32,
+          "candidates": 543,
+          "checked": 543,
+          "below_8mm": 131,
+          "threshold_band": 48,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 7.554182542789338,
+          "worst": {
+            "segment": 30,
+            "skin_face_local": 1104,
+            "skin_dominant_joint": "left_arm"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "neck": 21,
+            "left_shoulder": 74,
+            "left_arm": 36
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        },
+        "candidate_only": true
+      }
+    },
+    {
+      "phase": "ARMHOLE_TOP_CONNECTION",
+      "record": {
+        "side": "right",
+        "raw_neck_lateral_to_arm_top_m": 0.27258800844892084,
+        "padded_anchor_chord_m": 0.2672751942843131,
+        "arm_actual_top_height_above_section_center_m": 0.0478481804605948,
+        "arm_padded_top_height_above_section_center_m": 0.0543171847073749,
+        "old_25mm_join_necessary_length_fails": true,
+        "direct_chord_audit": {
+          "name": "right_direct_chord_not_seam",
+          "segments": 1,
+          "candidates": 533,
+          "checked": 533,
+          "below_8mm": 72,
+          "threshold_band": 0,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 0,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 25604,
+            "skin_dominant_joint": "right_shoulder"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "right_arm": 19,
+            "right_shoulder": 38,
+            "neck": 15
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        }
+      }
+    },
+    {
+      "phase": "SHOULDER",
+      "record": {
+        "side": "right",
+        "selection": "maximum_world_up_armhole_anchor_then_neck_lateral",
+        "eligible_vertices": 3273,
+        "path_vertices": 31,
+        "direct_anchor_distance_m": 0.2672751942843131,
+        "body_surface_graph_path_m": 0.28674531815462023,
+        "offset_cloth_line_candidate_m": 0.3018117068608331,
+        "connectors_m": [
+          0.003312947412017055,
+          0.008126466919947093
+        ],
+        "audit": {
+          "name": "right_shoulder_join",
+          "segments": 32,
+          "candidates": 556,
+          "checked": 556,
+          "below_8mm": 130,
+          "threshold_band": 38,
+          "degenerate_body_face_pairs": 0,
+          "unchecked": 0,
+          "min_exact_sampled_mm": 7.369912556871605,
+          "worst": {
+            "segment": 0,
+            "skin_face_local": 25523,
+            "skin_dominant_joint": "neck"
+          },
+          "below_8mm_dominant_joint_pairs": {
+            "neck": 25,
+            "right_shoulder": 69,
+            "right_arm": 36
+          },
+          "below_8mm_plane_side_pairs": {},
+          "clear": false
+        },
+        "candidate_only": true
+      }
+    },
+    {
+      "phase": "DRESS_ENTRY_BUDGET",
+      "record": {
+        "worn_neck_perimeter_m": 0.5162495230165003,
+        "head_clearance_envelope_m": 0.7247721445823783,
+        "worn_neck_requires_head_passage": false,
+        "conditional_one_open_perimeter_m": {
+          "left": 1.5716026579829845,
+          "right": 1.57585439010561
+        },
+        "conditional_both_open_perimeter_m": 2.631207525072094,
+        "conditional_panel_width_m": 1.315603762536047,
+        "path_placement_certified": false,
+        "not_a_cut_pattern": true
+      }
+    },
+    {
+      "phase": "RESULT",
+      "record": {
+        "status": "NECESSARY_ONLY_HOLD",
+        "lower_initial_state_unchanged": true,
+        "neck_selection_not_optimized_for_clearance": true,
+        "offset_m": 0.00802,
+        "loft_executed": false,
+        "images": 0,
+        "dynamics": 0,
+        "wind": 0,
+        "elapsed_s": 26.844961474998854
+      }
+    }
+  ],
+  "blender_exit": 0,
+  "main_modified": false,
+  "raw_asset_uploaded": false,
+  "rendered_images": 0,
+  "dynamic_trials": 0,
+  "controls": {
+    "passed": 7,
+    "names": [
+      "parallel_inside_projection_9mm",
+      "edge_face_piercing_interior",
+      "coplanar_overlap_endpoints_outside",
+      "parallel_projection_cross_endpoints_outside",
+      "outside_vertex_distance",
+      "exact_8mm_tie",
+      "7_9mm_under_offset"
+    ]
+  }
+}
