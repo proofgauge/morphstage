@@ -25,11 +25,17 @@ def normal(v,f):
 def actor(key,table=HOME/'cast.csv',**options):
     with open(table,encoding='utf-8-sig') as fp:
         row=next(x for x in csv.DictReader(fp) if x['id']==key)
+    styles=('curl','straight','thin','bald','coil','wreath','under','shoulder')
+    beards=('none','short','regular','long','salt')
+    if row.get('hair','').isdigit():row['hair']=styles[int(row['hair'])]
+    if row.get('beard','').isdigit():row['beard']=beards[int(row['beard'])]
+    if row.get('sex') in ('0','1'):row['sex']=('M','F')[int(row['sex'])]
     row.update({k:v for k,v in options.items() if v is not None})
     for k in ('age','build','bone','wave','wide','bridge','chin','lip','spacing','tilt','wing','mouth','height','hairline','temple','roundness','link','cheekline','radix','hump','break_y','drop','tip_z','malar','gonion','slant','orbit','jut','neck','brow','skew','vault','occiput','ear','chin_pad','rest_lid'):row[k]=float(row[k])
     for k in ('skin','iris','dark'):row[k]=rgb(row[k])
     if row.get('beard_color'):row['beard_color']=rgb(row['beard_color'])
     row['wrinkles']=float(row.get('wrinkles',1.))
+    if not (row['sex'] in ('M','F') and 0.<=row['wrinkles']<=2.):raise ValueError('sex / wrinkles')
     row['seed']=int(row['seed'])
     if not (20<=row['age']<=85 and -1<=row['build']<=1 and 0<=row['bone']<=1):raise ValueError('age/build/bone')
     return row
@@ -258,17 +264,19 @@ def shape(base,d,values,look=(0,0),study=False):
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
     pain=pray*d.get('_strain',0.)
     soft=joy*d.get('_soft',0.)
-    smile=joy-soft*.41
+    smile=(joy-soft*.37)*(1.+.39*(1.-joy))
     from acting import mix
     lower,wide,protrude,peel,tuck=d.get('_mouth',mix())*speak*talk
     brow=(6.75*shock+6.28*fear-.92*pray+1.48*speak+.78*smile)*G(33,19,29,12)
     brow+=(7.48*sad+2.96*fear+5.4*pain)*G(16,18,14,13)-(2.73*sad+1.8*pain)*G(43,17,14,11)
+    brow+=(2.18+4.22*(1.-shock))*shock*G(44,19,21,12)
+    brow-=fear*(2.99+1.08*(1-fear))*G(22,17,13,10)
     v[:,1]+=brow
-    v[:,0]-=s*G(17,17,16,12)*(2.87*sad+3.75*fear+.95*pray+3.24*pain)
+    v[:,0]-=s*G(17,17,16,12)*(2.87*sad+5.31*fear+.95*pray+3.24*pain)
     v[:,2]+=.226*brow
     for h,w in [(32,.46),(39,.34),(46,.215)]:
         t=y-h+.0018*(a-20)**2-1.05*np.cos(.124*x)
-        v[:,2]-=w*(shock+.69*fear)*np.exp(-(t/1.55)**2)*G(15,h,34,8)
+        v[:,2]-=w*(shock*(1.43+.44*(1.-shock))+.69*fear)*np.exp(-(t/1.55)**2)*G(15,h,34,8)
     v[:,2]-=(.67*fear+1.1*pain+.53*sad)*G(6,21,2.86,10)
     cheek=G(36,-29,23,19)
     v[:,1]+=cheek*(5.48*smile+2*squint+.23*fear-.81*sad+1.92*pain)
@@ -280,11 +288,11 @@ def shape(base,d,values,look=(0,0),study=False):
     part=5.28*shock+4.89*fear+lower+1.85*(joy-soft)+.81*pain
     corner=G(24,-69,16,15)
     arch=G(20,-70,19,16)*ease(1.,24.,a)
-    v[:,1]+=(5.02*smile-5.35*sad-.35*fear-2.64*pain+.14*wide)*corner+.56*smile*arch
+    v[:,1]+=(5.02*smile-5.35*sad-1.62*fear-2.64*pain+.14*wide)*corner+.89*smile*arch
     v[:,1]+=sad*(1.72*G(3,-74,14,7)-.9*G(30,-59,15,12))
     v[:,2]+=sad*(2.15*G(2,-75,15,6)+.97*G(14,-84,17,10))
-    v[:,0]+=s*((3.25*smile+7.35*fear-2.5*shock+wide)*G(21,-69,17,15))
-    v[:,2]-=corner*(2.45*smile+1.88*fear)
+    v[:,0]+=s*((3.25*smile+(8.02+3.6*(1.-fear))*fear-2.5*shock+wide)*G(21,-69,17,15))
+    v[:,2]-=corner*(2.63*smile+1.88*fear)
     opening=part*(.34*G(0,-82,34,26)+.73*G(0,-70,22,17))*ease(25,16,a)
     v[:,1]-=opening*base.lower+part*.42*G(0,-102,38,22)
     v[:,2]-=part*.165*base.lower*G(0,-89,27,27)

@@ -23,7 +23,7 @@ def draw(folder,out,task,cast,samples,level='near',size=None):
                 node.inputs[0].default_value=(.345,.345,.345,1)
                 node.inputs['Roughness'].default_value=.77
                 node.inputs['Coat Weight'].default_value=0.
-        else:items=P.install(obj,maps=folder/k)
+        else:items=P.install(obj,maps=folder/k if level!='tiny' and (folder/k/'skin_color.png').exists() else None)
         for mode in (('morning','day','lamp') if task=='cast' else ('morning',)):
             angles={'women':[37,90,142],'match':[24],'cast':[0,37,90],'form':[0,37,90],'front':[0],'profile':[90]}[task]
             for angle in angles:
@@ -36,9 +36,9 @@ if __name__=='__main__':
     ap.add_argument('folder',type=Path);ap.add_argument('out',type=Path)
     ap.add_argument('task',choices=['women','form','cast','match','front','profile'])
     ap.add_argument('--cast',default='ABCDEFGH')
-    ap.add_argument('--level',default='near',choices=['near','far'])
+    ap.add_argument('--level',default='near',choices=['near','far','tiny'])
     ap.add_argument('--samples',type=int,default=8)
     ap.add_argument('--size',type=int,nargs=2)
     a=ap.parse_args(sys.argv[sys.argv.index('--')+1:])
     a.out.mkdir(exist_ok=True,parents=True)
-    draw(a.folder,a.out,a.task,a.cast,a.samples,a.level,a.size)
+    draw(a.folder,a.out,a.task,a.cast.split(",") if "," in a.cast else ([a.cast] if (a.folder/a.cast).is_dir() else a.cast),a.samples,a.level,a.size)

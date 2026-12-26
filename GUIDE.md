@@ -1,8 +1,8 @@
-# Head v2 の使い方
+# Head v3 の使い方
 
 ## 用意するもの
 
-作成には Python 3 と NumPy を使います。確認用の絵だけ Blender 4.5.9 の Cycles を使います。各人物は架空の役です。地域名は配役用の設定です。年代や地域を代表する顔という意味はありません。
+作成には Python 3 と NumPy を使います。着衣時の接触判定と確認用の絵には Blender 4.5.9 の Cycles を使います。各人物は架空の役です。地域名は配役用の設定です。年代や地域を代表する顔という意味はありません。
 
 手元に morphstage の GNM Body 4.0 がある場合は body.json、body.bin、parts.bin、LICENSE.GNM.txt のあるフォルダーを --gnm で指定します。新たに作るときは [Google GNM](https://github.com/google/GNM) の公式 Body 4.0 と LICENSE を用意し、[morphstage の出力道具と同じ場所の補助ファイル](https://github.com/proofgauge/morphstage/tree/b33712c8facedd6fec6c865a086f899a95612d4a/tools) を使います。[元の手順](https://github.com/proofgauge/morphstage/blob/b33712c8facedd6fec6c865a086f899a95612d4a/README.md) に従い、GNM が読み込める場所で実行します。
 
@@ -22,11 +22,11 @@ pack.py の --cast AD なら2人だけを作ります。--tests は省けます�
 
 ## 役と芝居
 
-cast.csv の1行が1人です。A、B、C、D、E、F は男性、G、H は女性です。skin、iris、dark は6桁の sRGB です。age は20〜85、build は −1〜1、bone は0〜1で、骨と皮下組織の見え方を調整します。wide、bridge、chin、lip、spacing は1前後の倍率です。tilt は眉の傾き、wing、mouth は小鼻と口の広がりを mm 単位で、height は顔の縦の比率を変えます。wave は巻きの強さです。seed を固定すると同じ人の毛と色むらが再現できます。
+cast.csv の1行が1人です。A、B、C、D、E、F は男性、G、J、H、K は順に20、35、50、70歳の女性です。skin、iris、dark は6桁の sRGB です。age は20〜85、build は −1〜1、bone は0〜1で、骨と皮下組織の見え方を調整します。wide、bridge、chin、lip、spacing は1前後の倍率です。tilt は眉の傾き、wing、mouth は小鼻と口の広がりを mm 単位で、height は顔の縦の比率を変えます。wave は巻きの強さです。seed を固定すると同じ人の毛と色むらが再現できます。
 
 |指定|値と動き|
 |---|---|
-|--hair|curl 短い巻き毛、straight 短い直毛、shoulder 肩丈、thin 薄い白髪、bald 毛なし|
+|--hair|curl 短い巻き毛、straight 短い直毛、shoulder 肩丈、thin 薄い白髪、bald 毛なし、coil 中央分けの低いまとめ髪、wreath 巻いた三つ編み、under 頭布用|
 |--beard|none、short、regular、long、salt 白まじり|
 |--mood|quiet 静か、sad 悲しい、surprise 驚き、fear 怖い、joy 喜ぶ、prayer 祈り、speech 話す|
 |--amount、--blink、--squint、--talk|0〜1。表情の強さ、まばたき、目を細める量、発話時の開き。祈りは強さに応じて目を閉じる|
@@ -35,7 +35,7 @@ cast.csv の1行が1人です。A、B、C、D、E、F は男性、G、H は女�
 
 ## 顔を作り分ける列
 
-表の1行を複製して id と seed を変え、--table で渡せます。元の8人の値付近から動かすのが目安です。外見が変わる列を変更したら、近景、遠景と肌の画像をまとめて作り直します。v1 の配役表には以下の列がありません。
+表の1行を複製して id と seed を変え、--table で渡せます。元の10人の値付近から動かすのが目安です。外見が変わる列を変更したら、近景、遠景と肌の画像をまとめて作り直します。v1 の配役表には以下の列がありません。
 
 |場所|指定方法|
 |---|---|
@@ -69,13 +69,65 @@ with np.load(path, allow_pickle=False) as h:
     loop_uv = h['skin_corner_uv'].copy()
 ```
 
-同じ人物で連続したコマを計算するとき、毛の束の曲がりは無表情の頭で決めます。各コマで動いた三角形の同じ位置に根元を戻します。頭を別の道具で回すときも、首の下まで頭と一緒に回すと肩に肌の点が現れます。体の境界を固定し、首で回転を弱めます。distance.py の neck_update は静止した胴体に合わせた試写例です。
+同じ人物で連続したコマを計算するとき、毛の束の曲がりは無表情の頭で決めます。各コマで動いた三角形の同じ位置に根元を戻します。頭を別の道具で回すときも、首の下まで頭と一緒に回すと肩に肌の点が現れます。体の境界を固定し、首で回転を弱めます。fit_hair.py は首の付け根を支点にして、同じ胴体に前後左右の動きを加えられます。
 
 ## 別の描画道具へ渡すデータ
 
 - near.npz は近景、far.npz は遠景です。1コマずつ保存します。座標は世界座標で回転済みです。origin、rotation、scale を重ねて適用しません。Blender の軸に変換する場合は (x, -z, y) です。
-- skin、eye、water、teeth、tongue、hair に各部の点があります。各部の末尾に _faces を付けると0始まりの三角形または四角形、_uv で点の UV、_rgb で線形 RGB です。皮膚には面の角ごとの skin_corner_uv を優先します。遠景は歯と舌を省きます。眼球は虹彩、瞳孔、白目と角膜のふくらみをまとめた表面です。water は下まぶたの細い水の縁です。
+- skin、eye、water、teeth、tongue、hair に各部の点があります。各部の末尾に _faces を付けると0始まりの三角形または四角形、_uv で点の UV、_rgb で線形 RGB です。皮膚には面の角ごとの skin_corner_uv を優先します。近景の歯は上12本と下12本に分かれます。遠景は上の前歯6本だけ残し、舌を省きます。眼球は虹彩、瞳孔、白目と角膜のふくらみをまとめた表面です。water は下まぶたの細い水の縁です。
 - skin_color.png は sRGB、skin_roughness.png と skin_height.png は線形の8ビットです。高さは中間値0.5、差1で0.43mm、見本の強さ0.72です。materials.json は色、拡散、光沢、毛の幅と材料値の説明です。画像を読めないときは skin_rgb、skin_rough も使えます。
 - 毛は二通りあります。線を使う場合は strands[本,点,3]、strand_radii[本,点]、fibre_color[本,3] を使います。束の見え方に合わせて子の毛を足せます。帯状の形を使う場合は hair、hair_faces、hair_uv、hair_rgb を両面で描きます。radii はその半幅です。両方同時に描くと濃くなります。遠景では同系統の近くの毛の色を線形空間で混ぜ、代表する毛束の太さを変えています。近景の毛の色をそのまま間引くと白髪が明滅しやすくなります。
-- kind の0〜5は髪、あごひげ、口ひげ、眉、上まつ毛、下まつ毛です。root_faces は skin_faces に対する番号、root_bary はその三角形の3点の重みです。髪の形は頭や毛根に追従します。肩や服との接触と、風や慣性による追加の揺れは含みません。
+- kind の0〜5は髪、あごひげ、口ひげ、眉、上まつ毛、下まつ毛です。root_faces は skin_faces に対する番号、root_bary はその三角形の3点の重みです。髪の形は頭や毛根に追従します。単体の head.py は接触を解きません。衣装との接触と慣性を加える手順は下記です。
 - 付属の portrait.py は標準位置の見本専用です。台、背景、肩の布は確認用の小道具です。別の場所に立つ人を描くときは使う側のカメラと光を合わせてください。
+
+## 1行ずつ配役を作る
+
+`people.csv` の1行を複製し、先頭の id に別の名前を入れます。英数字、ハイフン、下線が使えます。日本語の文字も使えます。表の中で重複させません。色は6桁の16進数です。表計算ソフトでは先頭のゼロを残してください。
+
+|列|値|
+|---|---|
+|sex|0 男、1 女|
+|hair|0 巻き毛、1 直毛、2 薄毛、3 はげ、4 低いまとめ髪、5 巻いた三つ編み、6 頭布用、7 肩丈|
+|beard|0 なし、1 短い、2 ふつう、3 長い、4 白まじり|
+|dark、beard_color、skin、iris|髪、ひげ、肌、虹彩の色。白髪は年と種類に応じてここから変化|
+|wrinkles、skew|しわの重みは0〜2。左右差の符号で側を変え、絶対値で量を調整|
+
+age だけを変えると骨の設定、髪型、色むらの起点を保ったまま年を取ります。seed を変えると別の配役になります。女性用の髪を単体の --hair で変えた場合も、対応する肌の画像を更新できます。初期の10人用の cast.csv は文字の指定に対応します。
+
+```
+python pack.py One --table people.csv --cast M02 --res 1536
+python head.py aged/head.npz --table people.csv --actor M02 --age 70 --maps 1536
+python people.py stage.csv --seed 989 --men 5 --women 3 --minimum 3.85 --avoid people.csv --out Background --level tiny
+```
+
+--seed を付けると新しい表を作ります。既存ファイルへの上書きはしません。付けなければ既存の表を読みます。--avoid は繰り返し指定できます。既存10人、追加指定の表、新しい表で先に採った人と、無表情の頭の27点と眼球の中心2点を比較します。色、髪、名前は距離に加えません。--minimum は対応点間の距離の二乗平均平方根で、単位は mm です。1000候補を選び直しても指定距離に届かなければ例外になります。値を変えずに別の seed で再試行できます。形の距離では人が見分けられるかを確定できません。
+
+tiny.npz は背景用です。肌は頂点色を使い、肌の画像と近景用の毛の線は読みません。skin_cluster は元の頭から縮小後の点への対応で、元の頭の面は残しません。元の胴体の頭を外し、neck_source_index に neck_index の点を合わせます。約70〜110画素の顔を想定しました。近づく場合は far、near に切り替えます。
+
+## 芝居と台詞
+
+```
+python head.py quiet-joy.npz --actor D --mood joy --amount .4 --soft
+python head.py trouble.npz --actor B --mood prayer --amount 1 --strain --pitch 16
+python head.py syllable.npz --actor C --mood speech --talk 1 --viseme seal --following open --blend .65
+python speak.py talk --actor A
+python test_poses.py assets/gnm poses ABDE
+blender -b --factory-startup -P stage.py -- poses Heads plates --cast ABDE --size 314 360 --samples 12
+```
+
+喜びの --soft は口を閉じ、祈りの --strain は眉間と唇にも力を入れます。--amount は0〜1。祈りは0.4ですでに閉眼します。発話は rest 安静、seal 唇を合わせる、open 縦に開く、wide 横へ開く、round 丸める、teeth 前歯を下唇に近付ける、の6形です。--blend は次の形への進み具合です。acting.line は24 fps の時刻例です。音声や音素認識は使いません。夜は灯をカメラの左寄り、目に近い高さに寄せ、白目の上にまぶたの影を残します。光源位置と距離は portrait.setup の lamp を参照してください。
+
+## v5 の衣装に合わせる
+
+[delivery-v5](https://github.com/proofgauge/morphstage/tree/8938843a145a4de63bac59687b7c3638ef97249d) 側で `python examples.py down outfits` を実行し、出力ファイルを指定します。breeze と walk も同じ指定です。服の NPZ には robe_vertices[T,N,3]、robe_faces[F,4]、必要に応じて belt、veil、mantle も同じ形で用意します。体と服の動き、長さの単位と座標は一致させます。着衣の試写には各部品の _rgb も読みます。
+
+```
+blender -b --factory-startup -t 8 --python-exit-code 1 -P fit_hair.py -- outfits/down-body.npz outfits/down.npz bow --actor D --turn --frame 24
+blender -b --factory-startup -t 8 --python-exit-code 1 -P fit_hair.py -- outfits/down-body.npz outfits/down.npz shoulder --actor F --hair shoulder --turn --frame 24 --audit-only
+blender -b --factory-startup -t 8 --python-exit-code 1 -P fit_hair.py -- outfits/breeze-body.npz outfits/breeze.npz covered --actor G --hair under
+blender -b --factory-startup -t 8 --python-exit-code 1 -P clothed.py -- outfits/down-body.npz outfits/down.npz bow Heads pictures
+```
+
+--frame なしでは全コマを順番に処理します。--turn は指定した1コマに72コマの頭の動きを加えます。--action には frame,pitch,yaw,roll,blink の列を持つ CSV も指定できます。frame は元の体と衣装の0始まりの番号です。--table と --actor で配役を替えられます。頭布の下は under を指定します。頭布そのものは v5 の入力を使います。
+
+出力は frame000.npz から始まり、元の体のコマ番号は body_frame です。fit.csv が検査表です。異常時にはコマ番号を示して止まります。--audit-only は検査だけを行います。--diagnose は原因調査時に最後のコマまで記録する指定です。異常のあるコマは使えません。新しい動きには新しい出力先を使います。

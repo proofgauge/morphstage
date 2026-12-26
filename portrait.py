@@ -103,6 +103,7 @@ def shawl(bust=False):
     return o
 def install(d,bare=False,maps=None):
     objects=[]
+    if bool(d.get('tiny',False)):maps=None
     centre=np.array([0.,1.604,.112])
     for k in ('skin','eye','teeth','tongue','water','hair'):
         if k not in d or (bare and k=='hair'):continue
