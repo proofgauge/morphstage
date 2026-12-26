@@ -6,6 +6,7 @@ import bpy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import cinema as c,actors,wardrobe
 def panel(a):
+    if a.dest.exists():raise FileExistsError(a.dest)
     actors.GNM_DIR=a.gnm
     faces=actors.Playback().faces
     b=wardrobe.read(a.body)[a.frame]
@@ -18,8 +19,9 @@ def panel(a):
     ht=mid*2+.139
     width=max(.87, max(np.ptp(c.xyz(b,v,0.)[:,0]) for v in views)+.13)
     if a.seat:width=max(1.24,width)
+    if d['outer']:width=max(width,1.45 if a.seat else 1.18)
     h=int(px*ht/width)
-    scene=c.studio(a,px,h,ht,mid)
+    scene=c.studio(a,px,h,max(ht,width),mid)
     mat={'body':c.fabric('Body',(.33,.211,.153),False),'seat':c.fabric('Clay',(.235,.163,.108),False)}
     for k in ('robe','belt','tails','veil','mantle'):
         mat[k]=c.fabric(k,d[('outer' if k in ('veil','mantle') else 'belt' if k=='tails' else k)+'_rgb'])
@@ -60,7 +62,6 @@ def panel(a):
             j+=1
     out=bpy.data.images.new('Contacts',width=w,height=h,float_buffer=True)
     out.pixels.foreach_set(canv[:,:w].ravel())
-    scene.render.image_settings.file_format='PNG'
     scene.render.image_settings.file_format='PNG'
     scene.render.image_settings.color_depth='8'
     scene.render.image_settings.color_mode='RGB'

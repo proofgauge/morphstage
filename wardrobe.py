@@ -92,12 +92,12 @@ def clothes(w,b,d,floor,seat,loop):
     inner=build(w,local,dims,0.,(seat-floor)/scale if seat>floor else 0.)
     parts={k:((v*scale+np.array([0.,floor,0.])).astype(np.float32),q,t) for k,(v,q,t) in inner.items()}
     from loom import Fabric
+    guides=parts
     parts=Fabric(parts,d).integrate(w,b,parts,floor,seat,loop)
     stats={}
     if d['outer']:
-        from outer import drape
-        k,p,stats=drape(w,b,parts,d,floor,seat,loop)
-        parts[k]=p
+        from sheet import wrap
+        parts,stats=wrap(w,b,guides,parts,d,floor,seat,loop)
     return parts,stats
 
 def audit(w,b,parts,d,floor,seat,loop,stats):

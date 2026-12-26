@@ -1,6 +1,6 @@
 """Dynamics for a fitted pattern, SI units, Y up. No Blender scene or cache."""
 import numpy as np
-from wear import KEEP,ROWS,N,H,surf
+from wear import KEEP,ROWS,N,surf
 
 def length(v):
     return np.sqrt(np.einsum('ij,ij->i',v,v)+1e-16)
@@ -23,6 +23,7 @@ class Fabric:
             self.faces[key]=q
             i+=v.shape[1]
         self.size=i
+        self.topologies={k:q.tolist() for k,q in self.faces.items()}
         self.seed=np.concatenate([v for v,_,_ in parts.values()],1).astype(float)
         self.robe=r=self.sheet['robe']
         self.belt=b=self.sheet['belt']
@@ -251,6 +252,7 @@ class Fabric:
     def clear(self,g,v,gain,skin,bench):
         # Collision line search in the local displacement field. Limit
         # only impacted triangles and their immediate supporting warp.
+        from mathutils.bvhtree import BVHTree
         x=g+v*gain[:,None]
         for it in range(14):
             trees={'body':skin}
@@ -258,7 +260,7 @@ class Fabric:
             adjust=np.zeros(self.size)
             for key,sl in self.sheet.items():
                 q=self.faces[key]
-                tree=surf(x[sl].astype(np.float32),q)
+                tree=BVHTree.FromPolygons(x[sl].astype(np.float32).tolist(),self.topologies[key],all_triangles=False)
                 trees[key]=tree
                 for other,mesh in trees.items():
                     pairs=tree.overlap(mesh)
@@ -284,9 +286,11 @@ class Fabric:
         v[:,:,1]=np.maximum(v[:,:,1],floor+.0018-self.seed[:,:,1])
         gain=np.ones(v.shape[:2])
         ids=np.arange(len(v))
+        from mathutils.bvhtree import BVHTree
+        body_faces=w.faces.tolist()
         for k in range(6):
             for i in ids:
-                skin=surf(b[i],w.faces)
+                skin=BVHTree.FromPolygons(b[i].tolist(),body_faces,all_triangles=True)
                 self.clear(self.seed[i],v[i],gain[i],skin,bench)
             if k==5:break
             # The influence of impending contacts ramps up over three frames.
