@@ -24,7 +24,7 @@ def regions(p,d):
         arch+=ease(.59,.93,r)*ease(1.47,1.28,r)*(2.*np.sin(y*.22+q)+2.7*np.sin(x*.59+z*.21))
     if d["hair"] in ("coil","wreath"):
         arch+=np.sin(7.1*r+np.sign(x)*.5+q)*3.7+np.sin(y*.34+x*.29+q)*1.87
-        arch-=ease(1.61,2.28,r)*8.
+        arch-=ease(1.08,1.41,r)*19.+ease(1.55,2.31,r)*6.
     parted=d['hair'] in ('under','wreath','coil')
     if parted:
         # A continuous rounded edge, with a short, soft part. Comb roots on
@@ -42,8 +42,8 @@ def regions(p,d):
         scalp*=1.-.92*part
         side=ease(.76,.99,r)*ease(1.45,1.24,r)*ease(35.,8.,y)
         rear=ease(1.51,2.32,r)*ease(-16,-45,y)
-        scalp*=1.-.65*side
-        scalp*=1.-rear*(1.-ease(-64,-21,y))
+        scalp*=1.-(.65 if d['hair']=='under' else .28)*side
+        scalp*=1.-rear*(1.-(ease(-64,-21,y) if d['hair']=='under' else ease(-85,-54,y)))
     ear=ease(68,74,a)*ease(5,-12,y)*ease(-91,-59,z)*ease(-35,-50,z)
     scalp*=(1-ear)*ease(-87,-37,y)
     if d['hair']=='thin':scalp*=.84*ease(.42,1.51,r)*ease(105,61,y)+.052
@@ -97,7 +97,7 @@ def paint(p,d,study=False):
             # lightness order and avoid compounding the redness of darker samples.
             skin*=1.-(sun*exposure[:,None])*[.232,.328,.385]
             tint(sun*(.62+exposure),(.005,-.002,-.009))
-            blood=.80*cheek+.84*bulb+.83*helix+.23*g(19,-22,23,11)
+            blood=.60*(.80*cheek+.84*bulb+.23*g(19,-22,23,11))+.83*helix
             tint(blood*(.86+.14*np.sin(.046*x+d['seed'])),(.053,-.016,-.005))
             tint(g(35,-10,17,7)*(.55+.45*age),(-.045,-.041,-.022))
             tint(g(12,22,38,16),(.008,.005,-.006))

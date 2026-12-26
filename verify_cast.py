@@ -2,21 +2,22 @@
 import sys,csv,argparse
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from people import Base,actor,keys,generate,signature,HOME
+from people import Base,actor,keys,generate,signature,front_separation,HOME
 from head import make
 from tiny import reduce
 import numpy as np
-def verify(gnm,output):
+def verify(gnm,output,saved_only=False):
     b=Base(gnm)
     table=HOME/'people.csv'
     ids=keys(table)
-    fn=output.with_suffix('.replayed.csv')
-    generate(b,fn,5172,minimum=4.15)
-    # The table contains directed edits to a v4 cast. Test regeneration
-    # of the v5 search separately from replaying the 24 saved roles.
-    copy=output.with_suffix('.second.csv')
-    generate(b,copy,5172,minimum=4.15)
-    if copy.read_bytes()!=fn.read_bytes():raise ValueError('seed replay failed')
+    if not saved_only:
+        fn=output.with_suffix('.replayed.csv')
+        generate(b,fn,5172,minimum=4.15)
+        # The table contains directed edits to a v4 cast. Test regeneration
+        # of the v6 search separately from replaying the 24 saved roles.
+        copy=output.with_suffix('.second.csv')
+        generate(b,copy,5172,minimum=4.15)
+        if copy.read_bytes()!=fn.read_bytes():raise ValueError('seed replay failed')
     bank=[signature(b,actor(k)) for k in keys(HOME/'cast.csv')]
     result=[]
     for k in ids:
@@ -24,6 +25,8 @@ def verify(gnm,output):
         sig=signature(b,d)
         rms=np.sqrt(np.mean(((np.array(bank)-sig)**2).sum(2),axis=1)).min()
         if rms<4.15:raise ValueError(('similar',k,rms))
+        front=float(front_separation(sig,np.array(bank)).min())
+        if front<2.41:raise ValueError(('frontal similarity',k,front))
         bank.append(sig)
         m=make(b,d,far=True)
         other=make(b,actor(k,table),far=True)
@@ -35,15 +38,16 @@ def verify(gnm,output):
                     t[name+'_uv'].shape==(len(p),2) and t[name+'_rgb'].shape==p.shape):
                 raise ValueError((k,name))
         if int(t['triangles'])>10000 or not np.array_equal(t['skin'][t['neck_index']],b.rest[b.seam]):raise ValueError(k)
-        result.append([k,len(sig),len(bank)-1,round(rms,5),len(m),int(m['triangles']),int(t['triangles']),len(t['neck_index'])])
+        result.append([k,len(sig),len(bank)-1,round(rms,5),round(front,5),len(m),int(m['triangles']),int(t['triangles']),len(t['neck_index'])])
     with output.open('w',encoding='utf8',newline='') as fp:
         w=csv.writer(fp)
-        w.writerow(['id','landmarks','compared_to','nearest_mm','identical_far_arrays','far_triangles','tiny_triangles','exact_neck_points'])
+        w.writerow(['id','landmarks','compared_to','nearest_mm','min_front_mm','identical_far_arrays','far_triangles','tiny_triangles','exact_neck_points'])
         w.writerows(result)
     print(len(result),'roles verified')
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('--gnm',type=Path,default=HOME/'assets/gnm')
     ap.add_argument('--out',type=Path,default=Path('repeat.csv'))
+    ap.add_argument('--saved-only',action='store_true',help='validate the published rows without also drawing two new casts')
     a=ap.parse_args()
-    verify(a.gnm,a.out)
+    verify(a.gnm,a.out,a.saved_only)

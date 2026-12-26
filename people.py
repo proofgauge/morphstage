@@ -34,7 +34,8 @@ def sample(rng,index,female,age,style,beard):
         brow=r(.62,.86) if female else r(.76,1.25),skew=r(-.93,.93),vault=r(-7.7,9.2),
         occiput=r(-8.5,10.),ear=r(.85,1.13),chin_pad=r(-1.1,2.),rest_lid=r(.28,1.2),
         wrinkles=r(.72,1.29),forehead_w=r(-4.4,4.4),chin_w=r(-3.3,3.8),
-        ear_out=r(-3.,4.),vault_w=r(-3.,4.),nasion=r(-3.,3.),ramus=r(-4.,4.))
+        ear_out=r(-3.,4.),vault_w=r(-3.,4.),nasion=r(-3.,3.),ramus=r(-4.,4.),
+        face_depth=r(-4.7,4.7),rim_height=r(-3.8,3.4),temple_set=r(-3.,3.),ear_height=r(-4.,4.))
 
 def numeric(row):
     d=row.copy()
@@ -44,7 +45,7 @@ def numeric(row):
     for k in ('skin','dark','iris','beard_color'):d[k]=rgb(d[k])
     return d
 
-def signature(b,d,with_measures=False):
+def signature(b,d,with_measures=False,with_bounds=False):
     # Actual deformed 3D landmarks, sampled across the face and head. No
     # distance bonus for clothing, a different name, hair, pigment or seed.
     if not hasattr(b,'feature_ids'):
@@ -57,7 +58,11 @@ def signature(b,d,with_measures=False):
     if not with_measures:return sig
     lengths=[float(np.linalg.norm(v[l]-v[r])) for l,r in
              ((27247,20596),(26478,19822),(20914,27565),(21993,22187))]
-    return sig,np.array([*lengths,float(np.linalg.norm(c[0]-c[1]))])
+    from landmarks import sizes,points,stats,REFS
+    measurements=sizes(points(b,v,d))
+    worst=max(abs(measurements[key]-stats(d['sex'],key)[0])/stats(d['sex'],key)[1] for key in REFS)
+    values=np.array([*lengths,float(np.linalg.norm(c[0]-c[1]))])
+    return (sig,values,worst) if with_bounds else (sig,values)
 
 def plausible(metrics,female):
     # See SOURCES.md. Approximate landmark proxies in GNM, never population labels.
@@ -91,8 +96,8 @@ def generate(b,file,seed,avoid=(),men=16,women=8,minimum=3.6):
             for attempt in range(1,1001):
                 row=sample(rng,j,female,age,hair,beard)
                 if any(name==row['id'] for name,_ in bank):row['id']='P'+str(seed)+'_'+row['id']
-                sig,dim=signature(b,numeric(row),True)
-                if not plausible(dim,female):continue
+                sig,dim,worst=signature(b,numeric(row),True,with_bounds=True)
+                if worst>1.97 or not plausible(dim,female):continue
                 diff=previous-sig
                 distance=np.sqrt(np.mean(np.sum(diff**2,axis=2),axis=1))
                 best=int(distance.argmin())

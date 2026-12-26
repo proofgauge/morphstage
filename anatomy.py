@@ -38,7 +38,7 @@ def actor(key,table=HOME/'cast.csv',**options):
     row['skin']=measured(row['skin'])
     for k in ('skin','iris','dark'):row[k]=rgb(row[k])
     if row.get('beard_color'):row['beard_color']=rgb(row['beard_color'])
-    for name in ('forehead_w','chin_w','ear_out','vault_w','nasion','ramus'):
+    for name in ('forehead_w','chin_w','ear_out','vault_w','nasion','ramus','face_depth','rim_height','temple_set','ear_height'):
         row[name]=float(row.get(name) or 0.)
     row['sun']=float(row.get('sun') or .66)
     if not 0<=row['sun']<=1:raise ValueError('sun must be between 0 and 1')
@@ -140,7 +140,14 @@ def shape(base,d,values,look=(0,0),study=False):
     face=ease(-44.,-3.,z)
     def G(X,Y,W,H):
         return np.exp(-((a-X)/W)**2-((y-Y)/H)**2)*face
-    v=xyz.copy()
+    if d.get('_uncaged'):
+        v=xyz.copy()
+    else:
+        from scaffold import rest_cage
+        def raw():
+            options={k:t for k,t in d.items() if not k.startswith('_')}
+            return shape(base,dict(options,_uncaged=True),pose_values('quiet'))[0]
+        v=rest_cage(base,d,raw).copy()
     for k,c in [('weight',.39*fat),('age',.47*age),('gender',.34-.7*woman),
                 ('jaw_sharpness',.73*b-.38*woman),('cheek_prominence',.43*b),
                 ('brow_depth',.42*b),('nose_projection',.56*(d['bridge']-1))]:
@@ -422,6 +429,22 @@ def shape(base,d,values,look=(0,0),study=False):
             # it on the same sphere as the outer skin creates two visible rims.
             lining=(z[zone]<16.1)&(np.arange(len(y))[zone]>=25300)
             v[zone,2]-=cover*lining*ease(15.8,12.,z[zone])*1.86
+        if not d.get('_uncaged') and blink<1.:
+            # Conjunctival return. Only the external margin rides over the
+            # globe. Recess the internal wall behind its tangent continuously.
+            lining=ease(15.1,11.3,z)*ease(-3.,3.,z)*(x*side>0.)*ease(14.,6.,abs(y))
+            # GNM 4.0 has a reflected patch of lining vertices in each socket.
+            ids=np.arange(len(z))
+            inner=((ids>=25300)&(ids<25588))|((ids>=31424)&(ids<31712))
+            taper=ease(4.1,1.4,abs(y+1.25))*ease(31.,23.,a)
+            lining*=np.maximum(inner,taper)*ease(16.,10.,abs(u))*(1.-blink)**2
+            lining=np.maximum(lining,(x*side>0.)*ease(1.,10.,z)*ease(17.2,20.8,a)*ease(27.,22.,a)*
+                              ease(2.52,.38,abs(y+1.26))*ease(16.4,14.3,z)*(1.-blink)**2)
+            interior=centre[2]+np.sqrt(np.maximum(0.,14.82**2-h2))-1.65
+            v[:,2]-=lining*np.minimum(3.26,np.maximum(v[:,2]-interior,0.))
+        if not d.get('_uncaged'):
+            from optics import corners
+            v[:,0]+=corners(v-centre,side)*ease(-3.,4.,z)*(x*side>0.)
     w=ease(-150,-106,y)
     v=xyz+(v-xyz)*w[:,None]
     if woman:

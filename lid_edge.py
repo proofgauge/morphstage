@@ -55,10 +55,10 @@ def brow_surface(base,skin,out):
     spread=.82-.51*ease(31.,50.,np.abs(neutral[:,0]))
     trial=root[:,None]+(s-s[:,:1])*spread[:,None,None]
     tri=skin[base.f]
-    p=tri[(tri[:,:,1].min(1)<43)&(tri[:,:,1].max(1)>3)&(tri[:,:,2].min(1)>-42)]
+    p=tri[(tri[:,:,1].min(1)<65)&(tri[:,:,1].max(1)>-17)&(tri[:,:,2].min(1)>-42)]
     # Frontmost depth at 0.25 mm samples, with continuous bilinear interpolation.
-    a=p*4;lo=np.maximum(np.ceil(a[:,:,:2].min(1)).astype(int),[-290,0])
-    hi=np.minimum(np.floor(a[:,:,:2].max(1)).astype(int),[290,180])
+    a=p*4;lo=np.maximum(np.ceil(a[:,:,:2].min(1)).astype(int),[-290,-64])
+    hi=np.minimum(np.floor(a[:,:,:2].max(1)).astype(int),[290,256])
     w,h=np.maximum(hi-lo+1,0).T
     area=w*h
     i=np.repeat(np.arange(len(p)),area);k=np.arange(len(i))-np.repeat(area.cumsum()-area,area)
@@ -69,9 +69,9 @@ def brow_surface(base,skin,out):
     with np.errstate(invalid='ignore',divide='ignore'):
         m=(dx*c[i,1]-dy*c[i,0])/det[i];n=(dy*b[i,0]-dx*b[i,1])/det[i]
     ok=(m>=0)&(n>=0)&(m+n<=1)
-    buf=np.full((181,581),-500.)
-    j=i[ok];np.maximum.at(buf,(y[ok],x[ok]+290),a[j,2]+m[ok]*b[j,2]+n[ok]*c[j,2])
-    xx=np.clip(trial[:,:,0]*4+290,0.,579.99);yy=np.clip(trial[:,:,1]*4,0.,179.99)
+    buf=np.full((321,581),-500.)
+    j=i[ok];np.maximum.at(buf,(y[ok]+64,x[ok]+290),a[j,2]+m[ok]*b[j,2]+n[ok]*c[j,2])
+    xx=np.clip(trial[:,:,0]*4+290,0.,579.99);yy=np.clip(trial[:,:,1]*4+64,0.,319.99)
     i=xx.astype(int);j=yy.astype(int);u=xx-i;v=yy-j
     depth=(buf[j,i]*(1.-u)+buf[j,i+1]*u)*(1.-v)+(buf[j+1,i]*(1.-u)+buf[j+1,i+1]*u)*v
     t=q[0,:,0]
