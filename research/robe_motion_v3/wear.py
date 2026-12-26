@@ -142,7 +142,7 @@ def torso(form,d):
         z=.101+min(1.,j/4)*.022
         arc=1./np.hypot(XZ[:,0]/x,XZ[:,1]/z)
         rad[j]=np.maximum(arc,skin[j]+.007)
-    depth=.034*d['belt']*(1.+.116*np.cos(3*ANG-.48))
+    depth=(d.get('belt_width',.068)/2)*d['belt']*(1.+.116*np.cos(3*ANG-.48))
     shift=.008*np.sin(ANG-.4)+.004*np.sin(2*ANG+.2)
     wrap=(height-form.lift-shift)/depth
     inclusion=soft(2.05,1.14,abs(wrap))
@@ -178,7 +178,16 @@ def torso(form,d):
     if snug:radius-=.69*snug*(.0022+.0017*np.sin(9*v+.81*np.sin(ANG*3)))
     radius+=.005*np.exp(-((v-.30*np.sin(ANG+.43))/.16)**2)
     knot=(np.arange(N)-N+6.)
-    radius+=.015*np.exp(-((knot-.5*v)/1.85)**2)*(.85+.15*np.cos(7*v))
+    variant=int(d.get('knot',0))
+    if not variant:
+        radius+=.015*np.exp(-((knot-.5*v)/1.85)**2)*(.85+.15*np.cos(7*v))
+    else:
+        k0=(66.,66.,69.,63.)[variant]
+        knot=(np.arange(N)-k0+36)%72-36
+        ridge=np.exp(-((knot-1.14*v)/.81)**2)
+        cross=np.exp(-((knot+.78*v)/.65)**2)
+        radius+=.006*np.exp(-(knot/2.3)**2)+.010*ridge+.005*cross
+        y+=.004*np.exp(-(knot/2.4)**2)*np.sin(2*knot+.6*v)
     belt=radius[:,:,None]*DIR+y[:,:,None]*Y
     return suit,belt
 
@@ -410,16 +419,35 @@ def sew(form,d,floor,seat):
         idx=66+sign*1.35
         slide=np.linspace(0.,1.,length)[:,None]
         x=idx+sign*.52*slide+np.linspace(-1.,1.,5)[None,:]*(.82+.14*slide)
+        variant=int(d.get('knot',0))
+        if variant:
+            k0=(66.,66.,69.,63.)[variant]
+            edge=np.linspace(-1.,1.,5)[None,:]
+            s=soft(.0,.54,slide)
+            spread=.96+.56*s
+            if variant==2:spread=.97-2.88*s+.51*slide
+            if variant==3:spread=.94+(.47 if sign<0 else 3.74)*soft(.08,.86,slide)
+            x=k0+sign*spread+.4*slide*np.sin(4.*slide)+edge*(.62+.16*slide)
         a=np.floor(x).astype(int)
         u=(x-a)[:,:,None]
+        a%=N
         j=np.arange(length)[:,None]
-        gr=rows[j,a]*(1.-u)+rows[j,a+1]*u
-        n=((DIR[a]*(1-u)+DIR[a+1]*u) if seat else DIR[a])@form.yaw.T
+        gr=rows[j,a]*(1.-u)+rows[j,(a+1)%N]*u
+        n=((DIR[a]*(1-u)+DIR[(a+1)%N]*u) if seat else DIR[a])@form.yaw.T
         if lean:
             n=(1-lean)*n+lean*(DIR[a]@form.r.T)
         dist=.018+.027*soft(.76,.27,slide)+.003*np.cos(3.1*x+.24*j)
+        if variant:
+            n=(DIR[a]*(1-u)+DIR[(a+1)%N]*u)@form.r.T
+            dist+=.003*edge*np.sin(7*slide)
+            if variant==2 and sign==1:
+                dist+=.026*soft(.0,.16,slide)*soft(.88,.35,slide)
+            if variant==3 and sign==1:
+                dist+=.034*np.sin(np.pi*slide)
         tail=gr+n*dist[:,:,None]
-        start=sash[9,a[0]]*(1.-u[0])+sash[9,a[0]+1]*u[0]
+        if variant==3 and sign==1:
+            tail[:,:,1]+=.120*slide+.022*np.sin(2*np.pi*slide)
+        start=sash[9,a[0]]*(1.-u[0])+sash[9,(a[0]+1)%N]*u[0]
         if seat:
             tail[:,:,1]+=.009*soft(.0,.060,form.lift)
             tail+=n*.018*soft(.0,.060,form.lift)
@@ -429,6 +457,9 @@ def sew(form,d,floor,seat):
             tail[1:]=smooth(tail[1:],4,True)
             tail[1:]+=lean*n[1:]*.017
         knot.append(tail.reshape(-1,3))
+    if d.get('wrist',0.)>0.:
+        from sleeves import extend
+        robe=extend(form,robe,d['wrist'],d.get('cuff',1.))
     return robe,np.concatenate([sash.reshape(-1,3)]+knot)
 
 def surf(v,q):
@@ -450,7 +481,11 @@ def build(w,b,d,floor,seat):
         bf=np.vstack([bf,f.reshape(-1,4)[:,::-1]])
         bt=np.vstack([bt,t.reshape(-1,4,2)[:,::-1]])
         start+=length*5
-    return {'robe':(g,FACES,UV),'belt':(belt,bf,bt)}
+    rf,rt=FACES,UV
+    if d.get('wrist',0.)>0.:
+        from sleeves import layout
+        rf,rt=layout()
+    return {'robe':(g,rf,rt),'belt':(belt,bf,bt)}
 
 def put(path,data,**kw):
     for name,(v,q,t) in data.items():
