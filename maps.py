@@ -109,7 +109,7 @@ def detail(p,d):
     nasal=np.exp(-((a-(16-.49*(y+40))+.29*med)/1.)**2)*g(24,-54,11,16)
     lip=g(0,-69,20,8)
     mouth=line(-70.+1.42*np.sin(np.clip(a/23,0,1)*np.pi),.82)*g(0,-69,24,4)
-    facefold=(.32+age)*brow+(.31+age)*radial+(.52+age)*nasal+1.42*fold
+    facefold=((.32+age)*brow+(.31+age)*radial+(.52+age)*nasal+1.42*fold)*d.get('wrinkles',1.)
     skin-=(.076*facefold+.171*mouth)[:,None]*[1.,.85,.70]
     eye_rim=line(3.27-5.05*u*u+.57*u,1.09)*g(31,2.3,13,9)
     skin-=eye_rim[:,None]*[.176,.139,.094]

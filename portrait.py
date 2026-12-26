@@ -132,7 +132,9 @@ def setup(angle,mode,span=.331):
         add(.16,-.48,.38,6.4,.26,(1.,.774,.61))
         env=(.20,.23,.27)
     elif mode=='lamp':
-        add(-.305,.348,.054,3.38,.106,(1.,.498,.216))
+        # Still one small lamp. The shallower angle leaves a real catchlight
+        # under both upper lids without changing exposure or room fill.
+        add(-.178,.437,.074,3.18,.087,(1.,.542,.266))
         env=(.098,.113,.15)
     elif mode=='day':
         add(-.34,.72,.67,15.,.57,(1.,.958,.877))

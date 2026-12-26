@@ -3,7 +3,7 @@ import numpy as np
 from anatomy import ease,unit,linear
 from pigment import regions
 
-HAIR=('curl','straight','shoulder','thin','bald')
+HAIR=('coil','wreath','under','curl','straight','shoulder','thin','bald')
 BEARD=('none','short','regular','long','salt')
 LABELS=('scalp','jaw','moustache','brow','upper_lash','lower_lash')
 def distribution(p,n,d,kind):
@@ -82,7 +82,7 @@ def groom(base,d,face,far=False,study=False):
     clump=np.sin(geom@[3.1,8.5,7.1]+1.5)
     phase=clump*3.4+.67*cv[1]
     length=np.full(N,8.)
-    length[region]={'curl':31.,'straight':25.,'thin':24.,'bald':0.,'shoulder':61.}[d['hair']]
+    length[region]={'curl':31.,'straight':25.,'thin':24.,'bald':0.,'shoulder':61.,'coil':58.,'wreath':60.,'under':16.}[d['hair']]
     length[region]*=(.69+.42*ease(-18,65,y[region]))*(1.+.18*clump[region])
     length[kind==1]={'short':5.,'regular':19.,'long':53.,'salt':24.,'none':0.}[d['beard']]
     length[kind==1]*=(.48+.68*ease(-42,-111,y[kind==1]))
@@ -207,6 +207,10 @@ def groom(base,d,face,far=False,study=False):
         guide=np.stack([X,y1,Z],-1)
         path[ix]+=ease(.0,.49,U)*(guide-path[ix])
         path[ix,:,1]+=ease(.06,.61,u)*(y1-path[ix,:,1])
+    if d['hair'] in ('coil','wreath','under'):
+        from updo import route
+        ix=np.flatnonzero(region)
+        path[ix]=route(d['hair'],r[ix],face,cv[:,ix],U)
     # The fringe has short, narrow hairs between the regular locks.
     if d['hair'] not in ('thin','bald'):
         br=region&(density[0]<.75)
@@ -216,6 +220,7 @@ def groom(base,d,face,far=False,study=False):
     path[mask,:,1]+=np.where(kind[mask]==4,2.,-.48)[:,None]*U[0,:,0]**2
     path[:,0]=r
     hue=np.broadcast_to(d['dark'],(N,3)).copy()
+    if 'beard_color' in d:hue[(kind==1)|(kind==2)]=d['beard_color']
     hue[brow]*=.93
     hue[mask]=[.11,.064,.051]
     salt=(.41 if d['beard']=='salt' else np.clip((d['age']-40.)/49.,0,.77))
@@ -233,6 +238,7 @@ def groom(base,d,face,far=False,study=False):
     for k in (1,2):
         sel=kind==k
         w[sel]*=.57+.49*ease(.01,.72,density[k][sel])
+    if d['hair']=='under':w[region]*=.63
     if far:
         # Same guides at both distances. Use full-length sections rather than
         # randomly resampling the scalp, and keep both endpoints of every lock.

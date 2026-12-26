@@ -6,7 +6,7 @@ import bpy,numpy as np
 import portrait as P
 
 def draw(folder,out,task,cast,samples,level='near',size=None):
-    dims={'form':(258,302),'cast':(320,370),'match':(400,462),'front':(278,336),'profile':(300,350)}
+    dims={'women':(345,388),'form':(258,302),'cast':(320,370),'match':(400,462),'front':(278,336),'profile':(300,350)}
     w,h=size or dims[task]
     P.scene(w,h,samples)
     P.shawl()
@@ -25,7 +25,7 @@ def draw(folder,out,task,cast,samples,level='near',size=None):
                 node.inputs['Coat Weight'].default_value=0.
         else:items=P.install(obj,maps=folder/k)
         for mode in (('morning','day','lamp') if task=='cast' else ('morning',)):
-            angles={'match':[24],'cast':[0,37,90],'form':[0,37,90],'front':[0],'profile':[90]}[task]
+            angles={'women':[37,90,142],'match':[24],'cast':[0,37,90],'form':[0,37,90],'front':[0],'profile':[90]}[task]
             for angle in angles:
                 lights=P.setup(angle,mode,.363 if task!='form' else .33)
                 P.shot(out/(k+'_'+mode+'_'+str(angle)+'.png'))
@@ -34,7 +34,7 @@ def draw(folder,out,task,cast,samples,level='near',size=None):
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('folder',type=Path);ap.add_argument('out',type=Path)
-    ap.add_argument('task',choices=['form','cast','match','front','profile'])
+    ap.add_argument('task',choices=['women','form','cast','match','front','profile'])
     ap.add_argument('--cast',default='ABCDEFGH')
     ap.add_argument('--level',default='near',choices=['near','far'])
     ap.add_argument('--samples',type=int,default=8)
