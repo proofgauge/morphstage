@@ -7,27 +7,47 @@ def regions(p,d):
     front=ease(-45,6,z)
     # The hairline winds back around the temple leaving the ear clear.
     r=np.arctan2(a,z+76.)
-    recession=4.*max(0.,(d['age']-32)/30.)
-    line=62.+recession+6*np.sin(3.35*r-.45)+8.*np.exp(-((r-.51)/.18)**2)
-    line-=46*ease(.56,1.24,r)+25*ease(1.04,1.4,r)+58*ease(1.57,2.30,r)
-    line+=4.*np.sin(5*r+.43)+1.6*np.sin(x*.21)+1.1*np.sin(.45*x+z*.4)
-    line-=28*np.exp(-((r-1.05)/.115)**2)
-    ear=ease(74,84,a)*ease(0,-20,y)*ease(-82,-50,y)
-    scalp=ease(-6,5,y-line)*(1-ear)*ease(-88,-26,y)
-    scalp*=1.-ease(68,76,a)*ease(6,-16,y)*ease(-82,-49,z)
-    if d['hair']=='thin':scalp*=.87*ease(.57,1.5,r)*ease(106,64,y)+.076
+    # A low round arch and a straighter edge share a feathered temporal fringe.
+    age=np.clip((d['age']-25.)/45.,0.,1.)
+    q=d['seed']*.073
+    curve=float(d['roundness'])
+    arch=float(d['hairline'])+3.*age+np.sin(.117*x+.7*q)*1.24
+    arch-=curve*22.*np.clip(r/.96,0.,1.)**1.88
+    arch+=(float(d['temple'])+3.*age)*np.exp(-((r-.54)/.172)**2)
+    arch+=1.24*np.sin(.241*x+q)+.59*np.sin(.571*x-z*.18)+1.2*np.sin(x*.029+q)
+    arch-=ease(.59+.113*(1-curve),1.185,r)*(51.-15.*curve+age*4.)
+    arch-=ease(1.48,2.46,r)*67.
+    # Drop in front of the ear, leaving the ear itself bare.
+    drop=np.exp(-((r-1.132)/.128)**2)
+    arch-=drop*(28. if d['beard']!='none' else 12.)
+    fringe=y-arch
+    scalp=.183*ease(-6.,2.,fringe)+.817*ease(-1.,9.,fringe)
+    ear=ease(68,74,a)*ease(5,-12,y)*ease(-91,-59,z)*ease(-35,-50,z)
+    scalp*=(1-ear)*ease(-87,-37,y)
+    if d['hair']=='thin':scalp*=.84*ease(.42,1.51,r)*ease(105,61,y)+.052
     elif d['hair']=='bald':scalp*=0.
-    elif d['hair']=='shoulder':scalp=np.maximum(scalp,ease(58,68,y)*.94)
-    t=np.clip((a-14)/49,0,1)
-    line=-82.+51.*t**1.24-4.*np.sin(t*4)+2.6*np.sin(.14*x)
-    jaw=ease(-14,10,line-y)*ease(-132,-111,y)*ease(-88,-34,z)
-    jaw*=1-ease(66,78,a)
-    jaw=np.maximum(jaw,ease(48,62,a)*ease(75,68,a)*ease(-103,-56,y)*ease(-10,-30,y)*ease(-58,-32,z))
-    jaw*=1.-ease(30,17,a)*ease(-88,-76,y)
-    jaw=np.maximum(jaw,.8*ease(14,7,a)*ease(-79,-86,y)*front)
-    top=-47.4-.045*a-.014*a*a
-    bot=-55.1-.028*a-.015*a*a
-    lip=ease(3,-3,y-top)*ease(-2,2,y-bot)*ease(26,18,a)*ease(17,31,z)*(.51+.49*ease(.1,7,a))
+    sign=np.sign(x-.22)
+    phase=d['seed']*.161
+    path=np.clip((r-.208)/.965,0.,1.)
+    line=-70.7+50.8*path**1.37+float(d["cheekline"])+2.6*np.sin(phase)+2.2*np.sin(.18*x+phase)
+    line+=2.4*np.cos(6.*r+sign*phase)+.8*np.sin(.58*x+.21*y)
+    fall=ease(-15,14,line-y)
+    jaw=fall*ease(-135,-109,y)*ease(-71,-28,z)
+    # Keep the vermilion and a small uneven gap below the lower lip free.
+    gap=83.+3.7*np.sin(.24*a)+2.*np.cos(phase+sign)
+    jaw*=1.-ease(30.,18.,a)*ease(-gap-4.,-gap+6.,y)
+    jaw=np.maximum(jaw,ease(12.,4.,a)*ease(-80.,-90.,y)*ease(-114,-97,y)*front)
+    bridge=ease(19.,26.,a)*ease(35.,27.,a)*ease(-86.,-67.,y)*ease(-47.,-65.,y)*front
+    taper=np.clip(float(d["link"])+.217*np.sin(phase+sign*1.31),.04,.99)
+    jaw=np.maximum(jaw,taper*bridge)
+    jaw*=ease(1.53,1.19,r)
+    side=ease(.87,1.12,r)*ease(1.431,1.222,r)*ease(-82,-45,y)*ease(18,-11,y)*ease(80,73,a)
+    if d['hair']!='bald':jaw=np.maximum(jaw,.89*side)
+    top=-47.8+.061*a-.021*a*a+1.05*np.sin(phase+.32*x)
+    bot=-56.8-.005*a-.019*a*a+1.04*np.sin(phase+.36*x)
+    lip=ease(2.1,-3.1,y-top)*ease(-2.3,2.2,y-bot)*ease(30,22,a)*ease(13,24,z)
+    lip*=.4+.29*np.cos(phase)+(.6-.29*np.cos(phase))*ease(.41,7,a)
+    lip=np.maximum(lip,bridge*taper*.63)
     if d['beard']=='none':jaw*=0;lip*=0
     return scalp,jaw,lip
 def paint(p,d,study=False):
@@ -39,8 +59,8 @@ def paint(p,d,study=False):
     def tint(w,c):
         skin[:]+=w[:,None]*np.array(c)
     if not study:
-        tint(g(40,-27,27,19)+.74*g(4,-36,20,15)+1.1*ease(69,86,a)*ease(8,-14,y),(.063,-.031,-.018))
-        tint(g(25,39,45,18),(.018,.02,-.006))
+        tint(g(40,-27,27,19)+.74*g(4,-36,20,15)+1.1*ease(69,86,a)*ease(8,-14,y),(.0315,-.0155,-.009))
+        tint(g(25,39,45,18),(.022,.025,-.014))
         tint(g(31,3,18,10)+g(28,-9,16,5)*.6+g(16,-3,4,8),(-.11,-.108,-.075))
         tint(g(17,-43,6,8)+g(6,-48,6,4),(-.086,-.092,-.062))
         tint(ease(-5,8,z)*ease(22,15,a)*ease(-41,-45,y)*ease(-65,-60,y),(-.01,-.028,-.025))
@@ -54,21 +74,27 @@ def paint(p,d,study=False):
     w=(8.1+2*np.exp(-((a-5)/4)**2))*(1-.76*r**2)
     mouth=ease(-1.1,1.4,w-abs(dy))*ease(24,19,a)*ease(16,29,z)
     tint(mouth,(.009,-.065,-.017))
+    if d['sex']=='F':
+        tint(mouth,(.008,-.011,-.004))
+        tint(g(32,3,17,11),(.028,.018,.009))
     tint(mouth*(.34*ease(-1,3,dy)+np.exp(-(dy/1.48)**2)),(-.26,-.20,-.15))
     tint(g(10,-42,4,2.1),(-.12,-.10,-.06))
     scalp,beard,must=regions(p,d)
-    coverage=scalp*(.57+.29*ease(.0,.9,scalp))
+    coverage=scalp*(.24+.59*ease(.0,.92,scalp))
     if d['hair']=='thin':coverage*=.52
-    chin=.59*beard+.32*must
+    chin=.51*beard+.38*must
     if d['beard']=='short':chin*=.75
     shade=np.maximum(coverage,chin)
     hair=d['dark']*.62
     skin=skin*(1-shade[:,None])+hair*shade[:,None]
-    if d['beard']!='none':tint(g(47,-49,17,20),(-.037,-.019,-.007))
+    if d['beard']!='none':
+        stubble=.14*ease(.015,.27,beard)*ease(.79,.22,beard)
+        tint(stubble,(-.26,-.15,-.012))
+    if d['beard']!='none':tint(g(47,-49,17,20),(-.041,-.022,.004))
     # moist lip border, tear trough and shadow of upper lid
     tint(g(31,3.4,14,1.7),(-.108,-.095,-.071))
     tint(g(30,-5.5,11,1.4),(.047,-.057,-.031))
     inner=ease(23,10,z)*g(2,-69,28,9)+ease(-1,-18,z)*ease(-59,-37,z)*ease(30,12,a)*ease(-23,-57,y)*ease(-107,-85,y)
     tint(inner,(-.42,-.28,-.18))
-    rough=.52-.095*g(0,-25,16,29)-.062*g(0,28,40,24)+.056*chin-.105*mouth+age*.033
+    rough=.575-.057*g(0,-25,16,29)-.036*g(0,28,40,24)+.056*chin-.105*mouth+age*.033
     return np.clip(skin,.018,.94),rough

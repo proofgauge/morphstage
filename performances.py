@@ -18,7 +18,7 @@ def audit(source,folder,output):
         for key in 'ABCDEFGH':
             with np.load(folder/key/'near.npz',allow_pickle=False) as data:ref=dict(data)
             poses=[(m,dict(mood=m,talk=.77)) for m in EMOTIONS]
-            poses.extend([('turn_%02d'%f,script(f)) for f in (15,29,39,48,63)])
+            poses.extend([('turn_%02d'%f,script(f,key)) for f in (15,29,39,48,63)])
             for name,kw in poses:
                 q=make(base,actor(key),**kw)
                 stable=all(np.array_equal(ref[k],q[k]) for k in ('root_faces','root_bary','kind','hair_faces','skin_faces','fibre_color'))

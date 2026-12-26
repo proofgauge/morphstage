@@ -26,7 +26,7 @@ def actor(key,table=HOME/'cast.csv',**options):
     with open(table,encoding='utf-8-sig') as fp:
         row=next(x for x in csv.DictReader(fp) if x['id']==key)
     row.update({k:v for k,v in options.items() if v is not None})
-    for k in ('age','build','bone','wave','wide','bridge','chin','lip','spacing','tilt','wing','mouth','height'):row[k]=float(row[k])
+    for k in ('age','build','bone','wave','wide','bridge','chin','lip','spacing','tilt','wing','mouth','height','hairline','temple','roundness','link','cheekline','radix','hump','break_y','drop','tip_z','malar','gonion','slant','orbit','jut','neck','brow','skew','vault','occiput','ear','chin_pad','rest_lid'):row[k]=float(row[k])
     for k in ('skin','iris','dark'):row[k]=rgb(row[k])
     row['seed']=int(row['seed'])
     if not (20<=row['age']<=85 and -1<=row['build']<=1 and 0<=row['bone']<=1):raise ValueError('age/build/bone')
@@ -163,25 +163,115 @@ def shape(base,d,values,look=(0,0),study=False):
     v[:,1]+=float(d['height'])*(y+9.)*G(20,-41,65,81)
     v[:,2]-=age*1.25*G(35,-12,10,2.7)
     v[:,2]-=max(age,0)*1.35*G(24,-66,5,15)
+    # Silhouette decisions are independent of the hair, skin and lighting.
+    skull=ease(-88.,-39.,z)
+    v[:,2]+=d['slant']*ease(12,69,y)*ease(83,42,a)*skull
+    v[:,2]+=d['radix']*G(0,3.,10.8,14.2)
+    v[:,2]+=d['hump']*G(0,d['break_y'],8.2,9.65)
+    v[:,1]-=d['drop']*G(0,-37.,11.7,14.)
+    v[:,2]+=d['tip_z']*G(0,-34.,12.3,13.)
+    v[:,0]+=s*(.49*wing*G(10,-34,8,10)+.41*d['hump']*G(5,-9,4,13))
+    # The malar arch is above the masseter. Move the gonial angle as a separate bone.
+    arch=ease(28.,61.,a)*np.exp(-((y+21)/19.)**2)*skull
+    angle=ease(21.,54.,a)*np.exp(-((y+75)/31.)**2)*skull
+    v[:,0]+=s*((d['malar']-1.65)*arch+(d['gonion']-1.3*woman)*angle)
+    v[:,1]+=d['gonion']*(-.85)*angle
+    v[:,2]+=d['jut']*G(2,-99,29,14)
+    v[:,2]+=.48*d['malar']*G(39,-32,21,16)
+    v[:,2]-=d['orbit']*G(31,-.3,18,13)
+    v[:,2]-=woman*(3.75*G(25,17,27,10)+1.1*G(0,11,11,11))
+    v[:,2]+=woman*(1.6*G(31,-33,15,22)+.88*G(5,-75,13,6))
+    v[:,0]-=s*woman*(4.15*G(29,-97,21,23)+1.5*G(22,-65,24,32))
+    v[:,1]+=woman*(4.1*G(0,-100,32,18)+.85*G(32,17,23,10))
+    # Narrow the neck gradually. The original seam is preserved below the transition.
+    nw=ease(-52,-109,y)*ease(-10,-43,z)*(1.-ease(63,79,a))
+    v[:,0]*=1.+(d['neck']-1.)*nw
+    v[:,2]+=(z+76.)*(d['neck']-1.)*nw*.61
+    # Small resting differences. Expressions use shared bilateral muscle weights.
+    asym=d['skew']
+    v[:,0]+=asym*(1.64*G(0,-29,16,20)-.98*G(0,-93,33,21))
+    v[:,1]+=asym*s*(1.3*G(37,16,20,17)+.52*G(19,-69,14,10))
+    v[:,2]+=asym*s*(1.1*G(39,-23,22,24)-.57*G(32,-63,18,12))
+    # Vault, nuchal contour, pinna proportions and chin pad.
+    v[:,1]+=float(d['vault'])*ease(35.,102.,y)
+    v[:,2]-=float(d['occiput'])*ease(-91.,-168.,z)*ease(-100.,-31.,y)
+    pinna=ease(65.,76.,a)*ease(-37.,-54.,z)*ease(-119.,-89.,z)*ease(26.,4.,y)*ease(-76.,-48.,y)
+    v[:,1]+=(y+21.)*pinna*(d['ear']-1.)
+    v[:,0]+=s*pinna*15.*(d['ear']-1.)
+    v[:,2]+=(z+73.)*pinna*(d['ear']-1.)
+    pad=d['chin_pad']
+    v[:,0]+=pad*2.1*s*G(23.,-102.,19.,18.)
+    v[:,2]+=pad*.94*G(0,-104.,16.,11.)
+    v[:,2]+=1.12*G(12.,-39.,5.,5.)-1.42*G(7.,-44.,3.2,3.5)
+    v[:,1]+=1.36*G(12.,-42.,4.,5.)-1.21*G(0.,-43.,3.1,5.)
+    if woman:
+        # Keep a soft mass over the buccinator and an unbroken mandibular contour.
+        v[:,0]+=s*(.6*angle+2.76*G(44,-77,19,27)+2.2*G(48,-48,19,21))
+        v[:,2]+=2.38*G(40,-51,24,23)-1.32*G(1,-32,11,9)
+        v[:,0]+=s*1.86*G(37,-51,16,24)
+        v[:,1]+=3.9*G(11,-103,36,17)
+        v[:,2]+=.6*G(27,12,21,16)+3.14*G(43,-52,18,24)
+        v[:,2]+=2.7*G(29,-4,23,12)+2.12*G(27,-66,26,18)
+        v[:,1]+=3.55*G(5,-72,36,21)+.9*G(22,-69,11,9)
+        v[:,2]+=1.12*G(6,-69,23,14)-1.2*G(2,-98,23,9)
+        v[:,0]+=s*1.6*G(19,-69,13,11)
+        v[:,1]+=1.7*G(32,17,20,8)
+        v[:,2]+=1.02*G(40,-33,26,23)+1.53*G(2,-87,15,6)
+        v[:,1]+=1.05*G(43,2,8,8)+.75*G(21,-69,12,10)
+        v[:,2]-=1.48*G(3,-39,16,18)
+        v[:,1]+=1.23*G(0,-45,16,17)
+        # Fit a continuous sagittal profile through subnasale, vermilion,
+        # mental sulcus and pogonion. Translate each section as one unit
+        # so that a small jaw is not automatically a receding chin.
+        knots=[-136,-114,-103,-93,-84,-78,-70,-58,-49,-39,-27,-16]
+        offsets=[0.,4.,6.1,5.65,1.05,-2.25,-4.,-4.,-2.3,1.36,1.0,0.]
+        section=np.interp(y,knots,offsets)
+        v[:,2]+=section*ease(45.,8.,a)*ease(-16.,12.,z)
+        v[:,0]+=s*(1.1+ease(.99,.918,d['wide'])*3.65)*angle
+        v[:,1]-=.41*G(3,-70,13,11)
+        v[:,1]+=.4*G(24,-69,13,11)
+        v[:,2]+=1.42*G(27,-63,18,22)
+        v[:,0]-=s*(1.56*G(15,-40,9,8)+.91*G(16,-48,13,17))
+        v[:,1]-=1.58*G(11,-43,9,7)
+        v[:,2]+=1.42*G(25,-30,18,28)
+        v[:,2]-=.82*G(6,-58,23,11)+1.13*G(5,-87,12,5)
+        v[:,2]+=1.01*G(31,-54,24,20)
+        # Smooth the labiomental transition locally without crossing the lip seam.
+        j=base.ix
+        zone=G(10,-92,31,15)*ease(-80,-86,y)
+        links=base.faces
+        ia=links.ravel();ib=np.roll(links,-1,1).ravel()
+        cnt=np.bincount(ia,minlength=len(v))[j,None]
+        for _ in range(5):
+            avg=np.stack([np.bincount(ia,weights=c[ib],minlength=len(v))[j] for c in v.T],axis=1)/cnt
+            v[j]+=.62*zone[j,None]*(avg-v[j])
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
-    brow=(7.7*shock+4.3*fear-2*pray+1.7*speak+1.25*joy)*G(32,20,26,12)
-    brow+=(6.5*sad+4.2*fear)*G(16,18,12,13)-(2.6*sad+3*fear)*G(43,17,13,10)
+    brow=(8.8*shock+3.4*fear-1.45*pray+1.7*speak+1.3*joy)*G(32,20,26,12)
+    brow+=(6.27*sad+5.13*fear)*G(16,18,12,13)-(2.36*sad+3.75*fear)*G(43,17,13,10)
     v[:,1]+=brow
     v[:,0]-=s*G(17,17,16,12)*(2.6*sad+2.62*fear+2.4*pray)
     v[:,2]+=1.3*brow/5.
-    v[:,1]+=G(37,-28,17,15)*(6.6*joy+2*squint+2*fear)
-    v[:,2]+=G(34,-32,19,19)*(3.8*joy+2*squint)
-    part=13*shock+6*fear+11*talk*speak+3.1*joy
-    corner=G(24,-69,12,11)
-    v[:,1]+=(7.8*joy-4.35*sad-1.8*fear+1.6*speak)*corner
-    v[:,0]+=s*((6*joy+3.3*fear-2.8*shock)*G(20,-70,15,13)-speak*3.2*(1-talk)*G(15,-70,18,10))
-    v[:,2]-=corner*(5.*joy+1.4*fear)
-    aperture=part*(.34*G(0,-82,34,26)+.73*G(0,-70,22,17))*ease(25,16,a)
-    v[:,1]-=aperture*base.lower+part*.42*G(0,-102,38,22)
+    # Bilateral zygomatic pull and cheek-pad lift. Preserve a soft, curved
+    # commissure, with no time-dependent lateral offset in the mouth.
+    cheek=G(36,-29,23,19)
+    v[:,1]+=cheek*(6.15*joy+2*squint+1.8*fear-.81*sad)
+    v[:,2]+=G(35,-32,21,21)*(3.6*joy+2*squint-1.05*fear)
+    v[:,1]+=G(32,-12.,16.,8.)*(1.57*joy+1.16*squint)
+    v[:,2]+=G(35,-13.,18.,6.)*(1.94*joy+1.5*squint)
+    part=15.6*shock+5.7*fear+10.8*talk*speak+2.9*joy
+    corner=G(24,-69,13,13)
+    arch=G(20,-70,17,14)*ease(2.,23.,a)
+    v[:,1]+=(6.22*joy-5.05*sad-2.95*fear+.54*speak)*corner+2.25*joy*arch
+    v[:,1]+=sad*(1.72*G(3,-74,14,7)-.9*G(30,-59,15,12))
+    v[:,2]+=sad*(2.15*G(2,-75,15,6)+.97*G(14,-84,17,10))
+    v[:,0]+=s*((5.3*joy+5.2*fear-3.65*shock)*G(20,-70,17,15)-speak*(5.-2.2*talk)*G(18,-70,15,12))
+    v[:,2]-=corner*(3.94*joy+1.18*fear)
+    opening=part*(.34*G(0,-82,34,26)+.73*G(0,-70,22,17))*ease(25,16,a)
+    v[:,1]-=opening*base.lower+part*.42*G(0,-102,38,22)
     v[:,2]-=part*.165*base.lower*G(0,-89,27,27)
-    v[:,1]+=G(0,-66,19,8)*(3.05*joy+2.35*shock+2.3*fear+1.55*speak)*(1-base.lower)
-    v[:,2]+=G(0,-71,18,15)*(shock+2*speak*(1-talk))
-    v[:,0]+=speak*G(10,-70,18,11)*1.2
+    v[:,1]+=G(0,-66,19,8)*(3.6*joy+3.38*shock+2.3*fear+.72*speak)*(1-base.lower)
+    v[:,2]+=G(0,-71,18,15)*(1.7*shock+3.12*speak)
+    v[:,1]+=G(25,-67,16,18)*.64*pray
     # Lower teeth and tongue share a hinge, upper teeth stay put.
     ids=np.arange(32520,34893)
     h=part/92.
@@ -198,8 +288,8 @@ def shape(base,d,values,look=(0,0),study=False):
         u=a-31.
         lid=ease(17.,10.,abs(u))*ease(16.,5.,abs(y))*ease(-3.,8.,z)*(x*side>0)
         top=ease(-1.9,.1,y)
-        lift=(.10+2.5*shock+1.75*fear+look[int(side>0)]*.080-.7*sad-2.4*squint-1.4*joy)*top
-        lift+=(.32+min(0.,look[int(side>0)])*.05-.82*shock+.65*fear+2.9*squint+1.9*joy)*(1.-top)
+        lift=(.08-d["rest_lid"]+3.65*shock+2.85*fear+look[int(side>0)]*.074-.54*sad-1.84*squint-.45*joy)*top
+        lift+=(.32+min(0.,look[int(side>0)])*.05-1.04*shock+.96*fear+2.3*squint+1.37*joy)*(1.-top)
         v[:,1]+=lid*lift*(1-blink)
         v[:,1]+=lid*blink*(2.28-9.16*top)
         v[:,2]+=.79*lid*np.exp(-((y-4.66)/1.45)**2)-.67*lid*np.exp(-((y-7.12)/1.18)**2)

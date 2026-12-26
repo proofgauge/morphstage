@@ -24,9 +24,9 @@ def eyes(centres,d,target,far=False,study=False):
         hue=iris*np.where(r[:,:,None]>4.9,.59,1.12)
         hue+=np.exp(-((r-3.)/.46)**2)[:,:,None]*[.103,.067,.008]
         hue=np.where(r[:,:,None]<pupil+.03,[.042,.023,.021],hue)
-        eye=[.68,.64,.59] if not study else [.67,.61,.55]
+        eye=[.637,.606,.563] if not study else [.67,.61,.55]
         color=np.where(((R<5.97)&(theta[:,None]<.6))[:,:,None],hue,eye)
-        color*=np.clip(1.-.062*np.maximum(Y+.72,0),.45,1.)[:,:,None]
+        color*=np.clip(1.-.080*np.maximum(Y+1.22,0),.39,1.)[:,:,None]
         if study:color=np.where(((R<5.7)&(theta[:,None]<.6))[:,:,None],[.26,.17,.098],eye)
         ix=np.arange(R.size).reshape(R.shape)
         j=np.roll(ix,-1,1)

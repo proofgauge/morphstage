@@ -6,15 +6,23 @@ import numpy as np
 from anatomy import actor,Base,HOME,ease
 from head import make
 
-def script(i):
+def script(i,key="A"):
     def step(a,b):return float(ease(a,b,float(i)))
+    if key=='D':
+        look=step(2,12)-step(38,54)
+        turn=step(7,31)-step(38,69)
+        smile=step(19,38)-step(43,67)
+        blink=step(8,12)-step(14,18)+step(43,47)-step(49,55)
+        nod=step(23,35)-step(42,60)
+        return dict(mood='joy',amount=smile*.76,blink=blink,pitch=6.5*nod,
+                    yaw=-26*turn,roll=0.,target=(-.62*look,1.61-.28*nod,1.39))
     look=step(3,10)-step(42,57)
     turn=step(9,29)-step(42,66)
     smile=step(21,38)-step(40,62)
     blink=step(12,15)-step(16,20)+step(45,48)-step(49,54)
     nod=step(27,39)-step(45,57)
-    return dict(mood='joy',amount=smile*.71,blink=blink,pitch=10*nod,
-        yaw=25*turn,roll=3.8*smile,
+    return dict(mood='joy',amount=smile*.89,blink=blink,pitch=10*nod,
+        yaw=25*turn,roll=0.,
         target=(.53*look,1.61-.38*nod,1.31))
 def check_roots(obj):
     tri=obj['skin_faces'][obj['root_faces']]
@@ -25,7 +33,7 @@ def sequence(gnm,out,key='A',far=False,save=True):
     folder=Path(out)/key;folder.mkdir(parents=True,exist_ok=True)
     history=[];result=[]
     for i in range(72):
-        kwargs=script(i)
+        kwargs=script(i,key)
         obj=make(base,d,far=far,**kwargs)
         if not i:
             ids=obj['root_faces'];w=obj['root_bary'];first=obj['strands']
