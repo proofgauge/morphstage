@@ -6,6 +6,7 @@ import subprocess
 import numpy as np
 import bpy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from cloth import fabric
 from wardrobe import ac,style,check,read,clothes
 import cinema as c
 
@@ -32,7 +33,7 @@ def main(args):
             a=[13.,-12.,21.,-28.,11.][j]
             c.shape('Model',c.xyz(b[0],a,dx),w.faces,None,body)
             for k,(v,q,uv) in parts.items():
-                c.shape(k,c.xyz(v[0],a,dx),q,uv,c.fabric(k,d[k+'_rgb']),.0024,1)
+                c.shape(k,c.xyz(v[0],a,dx),q,uv,c.fabric(k,d[k+'_rgb']),fabric(d)[0],1)
             print('Checked look',ix,flush=True)
         out=args.output.with_name(args.output.stem+'-'+args.light+'.png')
         if out.exists():raise FileExistsError(out)

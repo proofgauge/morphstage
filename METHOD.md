@@ -1,68 +1,44 @@
-# How v4 works
+# Motion wardrobe v5
 
-## Dynamics
+## Fit and material controls
 
-The executable entry point is `wardrobe.py`. Run in a fresh Blender process. The renderer uses Cycles on CPU. The garment calculation uses NumPy and Blender's triangle trees directly, so it needs no cloth cache or viewport.
+Use GNM Body 4.0 point order. Each input is a finite floating array of shape (frames, 37105, 3), in metres, +Y up, facing +Z at rest, sampled at 24 Hz. The input body stays fixed during dressing. The optional `--lead 0.9` fits a separate articulated transition and checks its negative frame numbers before the requested clip. The bench spans X from −0.245 to +0.245 m and Z from −0.69 to −0.30 m. Give its top as a world height. The chair and bench have different heights and the same footprint.
 
-1. `wear.py` supplies moving reference coordinates, fixed connectivity and UVs. These serve as a fitting guide and bound the collision search. The simulator keeps displacements and velocities across frames. It warms up before the first pose, including the end of the clip for loops.
-2. `loom.py` takes a fixed reference length per edge and diagonal from the sequence. Each step includes gravity, tensile and compressive strain, bias shear, bending from the second graph Laplacian, and long-range warp tension along the surface. A small directional bending bias seeds the gathers. The elastic support to the reference surface varies across the panel and is strongest near the belt. Changes to the clip can affect the inferred rest metric. Fit one complete shot at a time.
-3. The belt has shorter rest lengths and applies inward pressure. At each relaxation step it exchanges normal impulses with the tunic on the same material columns. Its knot and tails have their own free vertices. The exposed sleeve is loaded across the measured shoulder–elbow axis. When a long warp reaches the floor, compressed yarn buckles and can return over the lower layer.
-4. `outer.py` routes the free-edged sheet. `sheet.py` carries warp, weft and bias strain over the solved tunic, shoulders and arms. The edges can roll under bending. When the lap takes the load, both branches of the large fold slide, exposing a different amount of tunic on either side. A final mean path-length constraint redistributes tension after contact.
-5. Contact uses local support planes, triangle overlap queries, spatially distributed step limits, and a time window across adjacent samples. New length or acceleration impulses must clear the surfaces again. The final audit is separate. The solver is a guided position-based approximation. It does not implement the Blender cloth modifier or a calibrated wool constitutive model.
+The table uses `belt_width` in metres, `knot` from 1 to 3, `wrist` from 0 to 1 and `cuff` as a scale. A zero width selects the legacy automatic size. Use rows 30 to 32 to change only the width. The measured distance from one lip to the other varies with local gathering. The path follows all thirteen rows, including the folded lips. See [nine poses and widths](widths.csv). `robe.py` exports the ties separately and accepts `--belt-width .06`.
 
-The following papers informed the use of separate internal and contact solves and the choice to examine time discretisation. The numerical scheme here is custom.
+| fabric | material | thickness in mm | g per square metre | relative bending resistance |
+|---|---|---:|---:|---:|
+| 1 | light linen | 0.72 | 155 | 0.43 |
+| 2 | everyday wool | 1.85 | 320 | 1.00 |
+| 3 | heavy wool | 2.85 | 490 | 1.82 |
 
-- [Bridson, Fedkiw and Anderson, Robust Treatment of Collisions, Contact and Friction for Cloth Animation](https://www.cs.ubc.ca/~rbridson/docs/cloth2002.pdf)
-- [Macklin and colleagues, Small Steps in Physics Simulation](https://diglib.eg.org/bitstream/handle/10.1145/3309486-3340247/02-14-macklin.pdf)
+Use the numeric `fabric` and `outer_fabric` columns. An outer code of zero inherits the base preset. Positive `mm`, `gsm` and `bend` override preset values for that layer. The corresponding outer columns start with `outer_`. Set those overrides to zero to use the whole preset. Look 11 uses a light 1.22 mm wool wrap at 236 g per square metre with 0.56 bending resistance. The legacy `weight` value still scales skirt loading relative to 0.32. The model uses effective artistic coefficients. The numbers do not constitute laboratory measurements. Both separate entry points accept `--fabric`, `--mm`, `--gsm` and `--bend`. Render thickness is read from the archive. The material checks report RMS vertex changes in mm relative to preset 2 on the same pose.
 
-## Recreate the comparisons
+## How the cloth moves
 
-Start in this directory with a local GNM 4.0 export and Blender on PATH. Use separate, trusted source folders for [delivery](https://github.com/proofgauge/morphstage/tree/ec11918422b811fec528cc0945d78aa90036131b) and [delivery-v3](https://github.com/proofgauge/morphstage/tree/205f5935187ac4b782bd128df3a633fba47ec0d6). The comparison script uses only the procedural examples. It takes no cast archive or existing scene as input.
+- `wear.py` and `contact.py` thread the garment around the moving skeleton, through the spaces on either side of a resting arm and over the top of the thigh. In the palm contact region solve first for a span between opposing surfaces, then permit slip around a thumb. Rethread a wide turn under a cuff when necessary.
+- `loom.py` integrates gravity, tension, compression, bending and reciprocal pressure at the sash. The pressure field stores extra length just above the upper turn. The crown of a heel spreads the reaction over several warp rows. Stride changes the shear of the pleats released under the band. The rear collar has a short free travel toward the neck. The final garment is dynamic, including when a single pose is settled.
+- `ties.py` releases two ribbons from the solved band. A downward path bends into a sliding path over the actual thigh. A second contact solve checks all affected triangles.
+- `mantling.py` traces the shoulder, forearm, chest, back and lap of the dressed figure. A folded rectangular grid takes its support from separate directions over the two knees. The left edge starts to travel outside the chair before the pelvis reaches the seat. The edge solve shares tension between the two runs at the loaded elbow and rechecks contact along the edge. `sheet.py` integrates the outer sheet with inertia, warp and weft strain, bias shear, contact, bending and friction between the two ends at the arm. `outer.py` registers the veil to the head axes, spreads the back turn over the neck and starts two long ridges below the crown. Four asymmetric fold loads continue down the back. The profile over each arm spreads support toward the wrist.
+- `checks.csv` uses the recorded samples before render subdivision and thickness. They include same-layer intersections, every clothing pair, body versus each layer, the bench and floor. They exclude intersections of the GNM body with itself. Triangle-pair counts refer to the tested mesh representation. These are discrete checks and cannot certify unsampled instants or unseen inputs.
+- The reversal limit is 30 mm times body scale. The metric is half the excess of the two-step path over its chord. The midpoint limit is 65 mm times scale. Loop tests include the seam. Mean warp and weft path lengths must each stay within 5 percent of the requested dimensions and the frontal width ratio must be below 1.35 for the mantle. Local stretch can differ from the mean.
 
-```
-python baselines.py all ../delivery ../delivery-v3 assets/gnm plates
-python examples.py all study --views --film
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P test_stop.py -- study assets/gnm
-blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P inspect_cloth.py -- study walk sit prayer clasp pick --frames study/audit.csv --summary study/summary.csv
-python inspect_film.py study/prayer.mp4=90
-```
+## Visible cloth
 
-`plates.py` exposes each panel separately at the same origin under the same lights and orthographic camera. It combines linear pixels before colour conversion. Three versions appear left to right in release order. Each comparison is 2560 pixels wide. For each direction and motion, the body array, frame, lighting, camera and dye are identical. The first release only offered elbow-length sleeves, including on the clasp pose. Movies use the selected row's colours. The dye override in each comparison gives the three geometries equal contrast.
+Rendering in Blender with subdivision and thickness can introduce new contacts. In the v5 previews, `facing.py` evaluates the one-level Catmull-Clark and centred Solidify modifiers. It tests the two-sided garment against the body, applies the same translation to the paired front and back vertices and spreads the impulse over nearby stitches. The separation of the two faces stays unchanged. Across a fingertip, opposing surface normals can separate a patch. In that case the previously fitted garment supplies a common direction for the contacting face. An unresolved contact stops the render.
 
-| Motion | Frame | Dye row | Initial release validation |
-|---|---:|---:|---|
-| Walk | 3 | 3 | Passed its original tests |
-| Sit | 33 | 3 | Body and belt, 13 pairs at frame 20 |
-| Prayer | 42 | 2 | Body and tunic, 8 pairs at frame 22 |
-| Clasp | 24 | 14 | Passed its original tests |
-| Pick up | 32 | 2 | Body and belt, 58 pairs at frame 25 |
+The [draw surface report](shells.csv) counts skin contacts before and after this step and the lowest point of each thickened layer. A blank field means that this layer is absent. The shift column is the maximum corrective motion in a single frame. Cloth against cloth, self-contact, seat contact and temporal validation use the exported mesh in [checks.csv](checks.csv). The additional draw surface report only covers skin and floor. The raw arrays remain reusable. Third-party renderers need their own contact pass if they smooth or thicken them. To repeat the Blender check use `-P inspect_render.py -- new visible.csv chair down stoop` or provide the full list of motions.
 
-The original validation stops at the first failure. A failed baseline is saved only as a diagnostic. Never use it as a certified garment. The v4 path stops before writing the requested costume on a failed check.
+The [timing log](timings.csv) separates an initial run under concurrent workloads from retests of slow clips while image rendering was idle. It includes body loading, fitting, contact, dynamics and the export gate divided by the frame count. It excludes disk compression, preview-only subdivision, the second inspection and image synthesis. Values are clip means on one CPU host. They are not maximums or a latency guarantee. The repeated archives are compared array by array, excluding only the timer.
 
-## Upper-arm clearance
+## Reproduction
 
-Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P arm_clearance.py -- plates` after the comparison above. Each value below is the median unsigned distance in millimetres from 2,108 GNM vertices assigned to upper-arm segments 9 and 33 to the nearest triangle on the tunic, before rendering. Walk pools all 28 samples. Other rows use the listed pose. A smaller distance indicates a closer fit, without assessing whether the folds look good. The independent intersection tests still apply.
+Use the tools listed in the [README](README.md) with the same local GNM assets for both versions. Run in the directory containing these scripts. Each output path must be new. The optional FFmpeg step is only needed for movies.
 
-| Motion | First release | v3 | v4 |
-|---|---:|---:|---:|
-| Walk | 41.0 | 50.7 | 11.6 |
-| Sit | 25.8 | 44.7 | 10.7 |
-| Prayer | 21.6 | 45.5 | 15.7 |
-| Clasp | 26.7 | 51.2 | 14.3 |
-| Pick up | 27.9 | 50.3 | 12.0 |
+1. Run `python examples.py all new` to generate and fit all 20 examples. Add `--film` for clips. Run the v4 examples in their own directory to produce a sibling folder called old. The three additional poses use the same v5-generated actor on both sides.
+2. Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P previous.py -- V4_SOURCE new diagnostic`. This records unapproved poses in a separate folder so a failed fit can still be compared. See diagnostic/original.csv before using a plate.
+3. Run `python comparison.py old new plates --extra diagnostic` for side-by-side 2560-pixel plates. Each pair shares the actor, frame, lighting, pose, dye and camera. For the walking and seated studies the plates use the blue dye, and for prayer the brown dye. Only the dyes change. V4 uses its original render thickness. The output of `compare.py -- --view four.png` shows four locally generated GNM bodies from the rear.
+4. Run `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P inspect_cloth.py -- new walk sit prayer lift offer pick turn mantle-walk mantle-sit mantle-kneel mantle-reach veil-walk veil-weep veil-kneel clasp lead breeze down chair stoop --frames all.csv --summary summary.csv`. The inspector reopens each archive and calculates the checks from the vertices. The timing column is the measured mean elapsed seconds per exported frame including preparation and QA, excluding image rendering.
+5. In the same Blender command replace the script and arguments with `-P test_stop.py -- new assets/gnm`, `-P materials_test.py -- new fibres.csv`, `-P compare.py -- --report bodies.csv` or `-P fit_review.py -- new --original new --clips new --widths spans.csv --measure fit.csv` for the separate rejection, material, cast and fit checks. The distance readings in [fit-review.csv](fit-review.csv) use the nearest undecorated mesh surface. A small gap alone does not establish that the cloth looks natural.
 
-## Run record
-
-The 17 generated clips contain 917 frames. The five three-version studies account for 303 frames. The outer-layer studies add 215 veil frames and 199 mantle frames. The remaining 200 frames cover raising an arm, presenting an object, turning and the articulated lead study. All archived clothing was re-opened with freshly generated, coordinate-identical bodies and tested in a separate Blender process.
-
-[The frame table](checks.csv) contains zero crossing pairs, zero floor violations and zero one-frame failures. The largest measured sheet errors are 1.052% across and 1.801% along the sheet, rounded up. The largest frontal ratio for the mantle is 1.089, rounded up. These results cover the listed fixtures only.
-
-[Clip averages](motion-results.csv) run from 0.534 to 2.843 seconds per frame, or 1.561 seconds weighted across samples. The timer starts before fitting and includes collision checks. Archive compression and Cycles rendering are separate. Timings depend on other CPU work. One concurrent run of the seated mantle took 3.090 seconds per frame. Without concurrent rendering the same shot took 1.453 seconds per frame with identical vertex arrays for all three layers. These are clip averages, not bounds on individual steps.
-
-## Limits of the checks
-
-- Values in `checks.csv` refer to the sampled meshes at 24 Hz before render-time subdivision and 2.4 mm solidification. Each wardrobe surface is tested against itself and the others, the body, the specified bench and the floor. Body self-contact is outside this audit. It does not guarantee continuous collision detection between samples or certify an arbitrary new movement.
-- A reversal is half the excess length of two consecutive displacements over their chord. The midpoint test measures distance to the midpoint of the neighbouring positions. Limits are 30 and 65 mm multiplied by body scale. The loop seam is included for a cyclic input. Motion refinement uses tighter internal thresholds.
-- Sheet size is estimated from the mean 3D path length along each material direction. Both errors must be strictly below 5 percent in magnitude. This measure does not certify local strain. The mantle silhouette includes the underlying body, tunic and belt and must be less than 1.35 times their frontal width.
-- The bench is fixed at x from −0.245 to 0.245 m and z from −0.690 to −0.300 m. Use a shot aligned to this convention. The optional lead-in checks an articulated transition and is excluded from the output timeline.
-- The folded edge can still look heavy at the back of the knees. A frontal seated mantle can still hide individual knees. Inspect the side profile and the shoulder silhouette in a new shot. The narrow end of the sash may sit slightly above a seated thigh. Face, hair, hands and skin styling are unchanged.
+The generated bodies, rendered media and comparison assets stay outside this source distribution.

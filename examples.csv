@@ -16,3 +16,6 @@ veil-kneel,kneel,12,55,54,--female,,--angle 40 --width 3.46 --mid .8 --samples 3
 clasp,clasp,14,49,24,1,,--angle 24 --width 3.02 --mid 1.21 --samples 4
 lead,lead,24,23,14,1,,--angle 23 --width 4.27 --mid 1.12 --samples 4
 breeze,breeze,21,72,18,8,,--angle 163 --width 3.34 --mid .793 --samples 4
+down,down,31,25,24,,,--angle -26 --mid .86 --width 3.58 --samples 3
+chair,chair,31,25,24,,--seat .44,--angle 51 --mid .71 --width 3.04 --seat .44 --samples 3
+stoop,stoop,31,28,3,,--loop,--angle 115 --mid .85 --width 3.59 --samples 3

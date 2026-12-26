@@ -1,0 +1,7 @@
+clip,frame,nape_mean_mm,nape_max_mm,long_tip_mean_mm,short_tip_mean_mm,right_hand_min_mm,right_within_10mm,left_hand_min_mm,left_within_10mm,mantle_above_robe_mm,low_left_corner_mm
+down,24,6.25,7.115,9.303,12.268,7.926,20.0,0.306,87.0,,
+chair,24,5.985,6.595,19.742,13.683,0.069,108.0,0.212,126.0,,
+stoop,3,4.337,5.547,8.215,14.74,102.826,0.0,51.253,0.0,,
+sit,33,5.995,6.648,5.138,5.862,84.078,0.0,86.213,0.0,,
+prayer,42,5.735,6.032,20.891,29.17,40.276,0.0,37.238,0.0,,
+mantle-sit,32,5.994,6.607,5.13,5.861,193.975,0.0,41.347,0.0,-9.484,56.797

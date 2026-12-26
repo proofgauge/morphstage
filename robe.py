@@ -3,6 +3,7 @@ import sys, time, argparse
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from cloth import switches,select,metadata
 from wardrobe import ac,read as read_body,solve,style,put,check
 from wear import N
 
@@ -20,10 +21,11 @@ def main(argv):
     p.add_argument('--gnm',type=Path,default=ac.GNM_DIR)
     p.add_argument('--loop',action='store_true')
     for k,val in [('width',None),('drop',None),('waist',None),('opening',.718),('weight',.32),
-                  ('scale',1.),('wrist',0.),('cuff',1.),('belt-width',.04),('pull',3.4),
+                  ('scale',1.),('wrist',0.),('cuff',1.),('belt-width',.06),('pull',3.4),
                   ('lead',.9),('floor',0.),('seat',None)]:
         p.add_argument('--'+k,type=float,default=val)
     p.add_argument('--knot',type=int,choices=(1,2,3),default=1)
+    switches(p)
     args=p.parse_args(argv)
     if args.output.exists():raise FileExistsError(args.output)
     started=time.perf_counter()
@@ -34,6 +36,7 @@ def main(argv):
     if not np.isfinite(s) or s<=0:raise ValueError('scale must be positive')
     seat=args.floor if args.seat is None else args.seat
     d=style(Path(__file__).with_name('wardrobe.csv'),13)
+    select(d,args,False)
     d.update(scale=s,width=.904*s if args.width is None else args.width,
              drop=.764*s if args.drop is None else args.drop,hem=.017*s,weight=args.weight,
              sleeve=args.opening/.718,cuff=args.cuff,wrist=args.wrist,
@@ -50,7 +53,7 @@ def main(argv):
     if errors:raise ValueError(f'{errors[0][1]} at frame {errors[0][0]}')
     skin=np.stack([tab[k+'_body_pairs'] for k in separated],1).astype(np.int32)
     secs=time.perf_counter()-started
-    put(args.output,separated,skin_hits=skin,loop=args.loop,fps=24,cpu_wall_seconds=secs,**tab)
+    put(args.output,separated,skin_hits=skin,loop=args.loop,fps=24,cpu_wall_seconds=secs,**metadata(d),**tab)
     print(args.output.name,len(b),'frames',round(secs/len(b),4),'seconds/frame including lead and checks')
 
 if __name__=='__main__':

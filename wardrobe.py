@@ -5,6 +5,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import actors as ac
 from wear import build,surf,put
+from cloth import fabric,metadata
 
 def style(sheet,k):
     with Path(sheet).open('r',encoding='utf-8-sig',newline='') as f:
@@ -20,6 +21,7 @@ def style(sheet,k):
     if not 0.<=a.get('wrist',0.)<=1. or a.get('cuff',1.)<=0:raise ValueError('wrist/cuff')
     if a.get('belt_width',0.)<0 or a.get('knot',0) not in (0,1,2,3):raise ValueError('belt_width/knot')
     if a['outer'] not in (0.,1.,2.):raise ValueError('unknown outer layer')
+    fabric(a);fabric(a,True)
     return a
 
 def read(source):
@@ -90,6 +92,8 @@ def clothes(w,b,d,floor,seat,loop):
     if dims.get('belt_width',0.)>0:dims['belt_width']/=scale
     else:dims.pop('belt_width',None)
     inner=build(w,local,dims,0.,(seat-floor)/scale if seat>floor else 0.)
+    from contact import fit
+    fit(w,local,inner,(seat-floor)/scale if seat>floor else 0.)
     parts={k:((v*scale+np.array([0.,floor,0.])).astype(np.float32),q,t) for k,(v,q,t) in inner.items()}
     from loom import Fabric
     guides=parts
@@ -149,7 +153,7 @@ def run(args):
         raise ValueError(f'{key} at frame {i} ({len(errors)} failed checks)')
     elapsed=time.perf_counter()-start
     colors={k+'_rgb':d['outer_rgb' if k in ('mantle','veil') else k+'_rgb'] for k in parts}
-    put(args.output,parts,**{**stats,**colors,**tab},fps=24,loop=args.loop,cpu_wall_seconds=elapsed)
+    put(args.output,parts,**{**stats,**colors,**tab,**metadata(d)},fps=24,loop=args.loop,cpu_wall_seconds=elapsed)
     print(args.output.name,len(b),'frames',round(elapsed/len(b),4),'seconds/frame')
 
 if __name__=='__main__':

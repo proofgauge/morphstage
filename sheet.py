@@ -2,6 +2,7 @@
 import numpy as np
 from loom import Fabric, ease, length, dot
 from wear import surf
+from cloth import fabric
 from outer import drape,dimensions,ROWS,COLS,FOLD
 
 def norm(v):
@@ -18,6 +19,8 @@ def diffuse(p,n):
 class Sheet:
     def __init__(self,seed,d):
         self.d=d
+        self.thick,self.gsm,self.bend=fabric(d,True)
+        self.stiff=np.clip(self.bend*(.32/self.gsm)**.5,.26,1.72)
         self.veil=d['outer']==2
         self.size=np.array([d['outer_width'],d['outer_drop']])
         self.seed=seed.reshape(-1,ROWS,COLS,3).astype(float)
@@ -35,27 +38,7 @@ class Sheet:
             left=np.s_[:ROWS-h,max(0,-k):COLS-max(0,k)]
             right=np.s_[h:,max(0,k):COLS-max(0,-k)]
             ref=np.median(norm(self.seed[(slice(None),*right)]-self.seed[(slice(None),*left)]),0)
-            self.links.append((left,right,stiff,.7*ref+.3*l))
-    def thread_lap(self,seat,floor):
-        # Re-thread the free lower warp over the bent support. Retain
-        # the innermost turn and the arm openings. This is a starting
-        # parameterisation for the subsequent elastic and contact solves.
-        if self.veil or seat<=floor:return
-        self.seed=self.seed.copy()
-        a=1.47+np.pi*(self.u[:,:,0]+1.)
-        t=self.v[:,:,0]
-        for g in self.seed:
-            depth=ease(.228,.062,np.mean(g[-1,69:80,1])-floor)
-            height=ease(.85,.29,g[-1,:,1]-floor)
-            origin=np.arange(ROWS)[:,None]
-            grip=ease(-.14,.74,np.cos(a-.29))
-            pull=depth*grip*height*(.48+.36*np.sin(a-.26)+.15*np.cos(4*a))
-            v=origin-11.2*pull*np.maximum(0.,(t-.38)/.62)
-            v+=4.25*pull*np.maximum(0.,1.-t*6.)
-            j=np.floor(v).astype(int).clip(0,ROWS-2)
-            f=(v-j)[:,:,None]
-            k=np.arange(COLS)
-            g[:]=(1.-f)*g[j,k]+f*g[j+1,k]
+            self.links.append((left,right,stiff,(.70*ref+.30*l if self.veil else .54*ref+.46*l)))
     def elastic(self,p):
         force=np.zeros_like(p)
         for a,b,stiff,rest in self.links:
@@ -63,7 +46,7 @@ class Sheet:
             f=stiff*np.clip(1.-rest/norm(d),-.63,.82)*d
             force[a]+=f;force[b]-=f
         lap=average(p)-p
-        return .37*force+.092*lap-.133*(average(lap)-lap)
+        return .37*force+.092*lap-.133*self.stiff*(average(lap)-lap)
     def tensile(self,p):
         # Project each mean geodesic length. Smoothed gradients spread
         # the force across the panel rather than stretching a corner.
@@ -73,7 +56,9 @@ class Sheet:
             error=desired-dist.sum(axis).mean()
             direction=tangent/dist
             grad=np.diff(-direction,axis=axis,prepend=0.,append=0.)
-            force=diffuse(grad,3)*self.free
+            force=diffuse(grad,3 if self.veil else 7)*self.free
+            if not self.veil and axis==0:
+                force*=.44+.72*ease(.32,.86,np.cos(1.50+(self.u+1.)*np.pi))
             work=(force*grad).sum()/p.shape[1-axis]
             p+=np.clip(.51*error/max(work,.0001),-.01,.01)*force
     def frame(self,g,delta,vel,surfaces,floor,seat):
@@ -104,10 +89,28 @@ class Sheet:
             load[:,:,2:]+=(.020*rim-.021*edge)*ease(.11,.55,abs(u))
             load[:,:,0:1]+=np.sign(u)*(.009*edge-.007*rim)
             load-=.014*n*ease(.148,.025,gap)
-            load[:,:,2:]+=.013*np.sin(18.*u+1.63*v)*ease(.16,.61,v)
+            # Trace four broad windings in material space. The folds
+            # differ in origin, curvature, depth and release point. This
+            # preserves a quiet section between two loaded warp lines.
+            bias=self.d.get('pin',0.)
+            trail=np.zeros_like(u)
+            for side,slip,radius,height,start,end in [
+                    (-.38,-.125,.065,.065,.35,1.14),
+                    (-.118,-.092,.047,.080,.24,.94),
+                    (.093,.138,.058,.069,.29,1.19),
+                    (.323,.172,.076,.071,.39,1.07)]:
+                mark=side+slip*(v-.5)+.11*bias*(v-.40)+.026*np.sin(v*5.+side*6.+bias)
+                t=(u-mark)/radius
+                lane=ease(start,start+.20,v)*ease(end,end-.24,v)
+                trail+=height*lane*(np.exp(-t*t)-.32*np.exp(-((t-1.47)/1.22)**2))
+            trail*=ease(.32,.60,v)*(.74+.21*np.sin(9*u+3.*bias+3*v))
+            load[:,:,2:]-=trail
+            load[:,:,1:2]-=.31*trail*ease(.35,.92,v)
             nape=np.exp(-((v-.40)/.127)**2-(u/.22)**2)
-            load[:,:,2:]+=.031*nape
-            load[:,:,1:2]+=.022*nape
+            load[:,:,2:]+=.002*nape
+            load[:,:,2:]-=.006*np.exp(-((v-.476)/.101)**2-((abs(u)-.164)/.077)**2)
+            load[:,:,1:2]+=.004*nape
+            load[:,:,2:]-=.021*nape*np.exp(-((abs(u)-.121)/.051)**2)
             # Gravity hangs material clear of the wrist after contact.
             # Penalise curvature along the long free side, not its cross fall.
             outer=ease(.50,.78,abs(u))*ease(.12,.37,v)
@@ -118,98 +121,94 @@ class Sheet:
             load[:,:,2:]+=.019*roll*ease(.34,.59,abs(u))
             load[:,:,0:1]+=.012*np.sign(u)*roll*ease(.34,.59,abs(u))
             strand=ease(.47,.79,abs(u))*ease(.07,.30,v)*ease(.88,.62,v)
-            load[:,:,0:1]-=.013*strand*np.sign(u)
+            load[:,:,0:1]-=.009*strand*np.sign(u)
+            # The arm bears the side panel. Spread the contact reaction
+            # toward shoulder and wrist and maintain a hanging tangent
+            # beyond the last point of support. Measure each side separately.
+            flank=ease(.31,.55,abs(u))*ease(.015,.21,v)*ease(1.0,.77,v)
+            fair=g[:,:,0:1].copy()
+            for sign in (-1.,1.):
+                ids=(sign*u[:,:,0]>.22)
+                y=g[ids][:,1]
+                x=g[ids][:,0]*sign
+                yy=np.linspace(y.min(),y.max(),48)
+                outline=np.array([np.max(x-1.4*abs(y-h)) for h in yy])
+                for j in range(46,0,-1):
+                    outline[j]=max(outline[j],outline[j+1]-.0028)
+                for _ in range(28):
+                    outline[1:-1]=.5*outline[1:-1]+.25*(outline[2:]+outline[:-2])
+                h=np.interp(y,yy,outline)
+                w=ease(.129,.021,abs(h-x))
+                fair[ids,0]=sign*(x+w*(h-x))
+            load[:,:,0:1]+=.74*flank*(fair-g[:,:,0:1])
+            load[:,:,2:]+=.021*roll*ease(.13,.48,abs(u))
             load[:,:,1:2]+=.006*np.cos(14.*u-.5)*ease(.61,1.,v)
         else:
-            # Slack under the forearm is drawn in against the tunic.
-            # The long sheet should fall around, rather than bridge over,
-            # the apex of the knees and the arm extending in front.
-            a=1.47+np.pi*(u+1.)
-            front=ease(-.32,.8,np.cos(a))
-            loaded=ease(.61,.19,gap)
-            load-=n*(.013+.013*front)*loaded
-            radial=np.concatenate((np.sin(a),0*a,np.cos(a)),axis=2)
-            load-=.018*radial*ease(.004,.21,gap)
-            crest=np.sin(8*a+3.1*v+.9*np.cos(3*a))+.36*np.sin(13*a-2*v)
-            load+=.017*radial*crest
+            a=1.50+(.5*u+.5)*(2*np.pi-.006)
+            a-=.34*(np.sin(a)-np.sin(1.50))
+            c=np.cos(a);s=np.sin(a)
+            front=ease(.45,.91,c)
+            radial=np.concatenate([s,0*c,c],axis=2)
+            fall=ease(.24,.55,v)
+            crest=9.*a+1.25*np.sin(3.*a+.55)+3.4*v
+            load-=.018*radial*ease(.014,.086,gap)
+            load-=.012*n*ease(.155,.029,gap)
+            load+=radial*(.014*np.sin(crest)+.006*np.sin(17.*a-4.1*v))*fall
+            arm=ease(.27,.83,s)*ease(.26,.51,v)*ease(.97,.71,v)
+            load[:,:,1:2]-=.017*arm
+            load-=radial*.016*arm
             if seat>floor:
-                seated=ease(.50,.095,float(g[:,:,1].min())-floor)
-                # As the lap shortens the available hanging length there
-                # is both transverse compression and longitudinal slip.
-                down=ease(.20,.55,v)
-                free_front=ease(.21,.73,np.cos(a))
-                load-=seated*(.009+.014*down)*n*front
-                load[:,:,1:2]-=.026*seated*front*ease(.9,.4,v)
-                load[:,:,2:]-=.026*seated*free_front*ease(.02,.125,gap)
-                phase=13*a+2.4*v+1.16*np.sin(3*a-2.6*v)
-                pleat=.019*np.sin(phase)+.013*np.sin(19*a-3.1*v)
-                load+=seated*radial*down*pleat
-                # The fold line follows the two supported thighs. Resolve
-                # contact along gravity, leaving slack in the middle.
-                throat=np.exp(-((g[:,:,0:1]+.013*(v-.59))/.054)**2)*free_front
-                lateral=free_front*np.sin(11*a+1.27*np.sin(2.1*a)+6*v+.97)
-                load[:,:,1:2]-=.032*throat*seated*ease(.34,.54,v)*ease(.86,.57,v)
-                load[:,:,2:]-=.020*throat*seated*ease(.31,.56,v)
-                load[:,:,2:]+=.022*lateral*down*seated
-                load[:,:,1:2]+=.010*seated*lateral*down
-                load[:,:,0:1]-=.014*np.sin(a)*down*seated
-                # Coarse warp bending between the arm and the table edge
-                # under asymmetric support. Compression at the lap buckles
-                # into oblique creases rather than a circular shell.
-                row=ease(.36,.59,v)*ease(1.03,.80,v)
-                load[:,:,2:]-=.003*row*seated*front
-                load[:,:,1:2]-=.018*seated*front*ease(.39,.55,v)*ease(.68,.57,v)
-                load[:,:,1:2]+=.019*seated*np.sin(7*a+5*v)*row
-                load+=seated*(.016*np.sin(14*a-5*v+.87*np.sin(3*a))+.009*np.cos(21*a+6*v))*radial*front*down
-                # The loaded shoulder takes up warp on the outer side.
-                load[:,:,1:2]+=.019*seated*ease(.64,.99,v)*(.5+.5*np.sin(3*a+1.))
-                # A long free warp can slide over the support, with
-                # more draw on the load-bearing side. Trace material
-                # distance up the sheet instead of lifting it vertically.
-                arc=norm(g[1:]-g[:-1])[:,:,0]
-                arc=np.vstack([np.zeros((1,COLS)),np.cumsum(arc,axis=0)])
-                excess=np.maximum(arc[-1]-self.size[1]*.58,0.)
-                tension=seated*ease(.28,.94,v)*(.13+.092*np.sin(2*a+.54)+.061*np.cos(5*a))
-                tension*=ease(-.61,.52,np.cos(a))*(.67+.33*ease(.0,.48,excess)[None,:,None])
-                slide=np.empty_like(g)
-                for col in range(COLS):
-                    dist=arc[:,col]
-                    target=dist-tension[:,col,0]
-                    for c in range(3):
-                        slide[:,col,c]=np.interp(target,dist,g[:,col,c])
-                load+=.11*(slide-g)
-                # Stress fans obliquely away from the support. Sharpen the
-                # leading ridge relative to the broad trailing valley.
-                phi=11*a-6.5*v+.8*np.sin(4*a+4*v)
-                q=np.maximum(0.,np.cos(phi))**3-.28
-                load+=.034*radial*q*seated*front*ease(.29,.62,v)
-        load*=weight
+                # Resolve the lap as two supports. Inside the gap the
+                # weft sags until contact, while the free warp falls.
+                level=g[:,:,1:2]-floor
+                seated=ease(1.37,1.07,g[:,:,1].max()-floor)
+                thigh=seated*front*ease(.69,.49,level)*ease(.16,.38,level)
+                valley=np.exp(-((a-2*np.pi)/.116)**2)
+                knees=np.exp(-((abs(a-2*np.pi)-.246)/.115)**2)
+                load[:,:,1:2]+=thigh*(.019*knees-.036*valley-.012)
+                load+=thigh*radial*(.014*knees-.021*valley)
+                load+=.016*radial*front*fall*np.sin(15*a+1.8*v+np.sin(5*a))
+                load-=.021*n*thigh*ease(.08,.022,gap)
+        load*=weight*(self.gsm/.32)**.24
         x=g+delta+.29*vel
         for j in range(16):
             x+=self.elastic(x)+load/13.+(.021+.125*(1-weight))*(g-x)
             if self.veil:
+                # Distributed bending through the nape avoids a horizontal
+                # shadow at the lower edge of a small contact patch.
+                z=x[:,:,2:3]
+                z[4:-4]+=.096*nape[4:-4]*(z[8:]+z[:-8]-2*z[4:-4])
                 side=x[:,:,0:1]
-                for band in (5,10):
+                for band in (4,8,13):
                     bend=side[2*band:]+side[:-2*band]-2*side[band:-band]
-                    side[band:-band]+=.028*outer[band:-band]*bend
-                side[:,5:-5]+=.022*outer[:,5:-5]*(side[:,10:]+side[:,:-10]-2*side[:,5:-5])
-            elif seat>floor:
-                # Transfer support between distant warp samples over a
-                # movable hinge. The lifted arm shortens the free drop.
-                dp=x[5:]-x[:-5]
-                hinge=ease(.35,.6,v[5:])*front[5:]*seated
-                upward=.0038*hinge*dp/(norm(dp)+.002)
-                x[5:]-=upward
-                x[:-5]+=.45*upward
+                    side[band:-band]+=.024*outer[band:-band]*bend
+                for band in (4,9,14):
+                    middle=side[:,band:-band]
+                    bow=side[:,2*band:]+side[:,:-2*band]-2*middle
+                    middle+=.016*outer[:,band:-band]*bow
+                # Couple the return over the triceps to the cloth before
+                # and after it, across the bias rather than across the neck.
+                margin=outer[6:-6,6:-6]
+                centre=side[6:-6,6:-6]
+                k=side[12:,12:]+side[:-12,:-12]+side[12:,:-12]+side[:-12,12:]
+                centre+=.021*margin*(k-4.*centre)
+                side+=.082*flank*ease(.17,.038,abs(fair-side))*(fair-side)
+            elif j%2:
+                x[2:-2]+=.10*(x[4:]+x[:-4]-2*x[2:-2])*ease(.04,.24,abs(v[2:-2]-.22))
             if j%2:self.tensile(x)
-            if seat>floor and not self.veil:
-                # The double fold below the supporting shoulder has two
-                # free branches. Open the inner return under compression.
-                fold=ease(.28,.04,v)
-                slack=np.maximum(0.,self.size[1]-norm(np.diff(x,axis=0)).sum(0).mean())
-                x[:,:,1:2]-=.048*slack*fold
-                x[:,:,2:]+=.045*slack*fold*np.cos(a)
-            step=np.minimum(0.,((x-g)*n).sum(2,keepdims=True)+np.maximum(gap-.005,0.))
+            if not self.veil and seat>floor:
+                x[:,:,1:2]+=.064*ease(.71,.97,v)*(np.pad(x[:,4:,1:2],((0,0),(0,4),(0,0)),mode='edge')+np.pad(x[:,:-4,1:2],((0,0),(4,0),(0,0)),mode='edge')-2*x[:,:,1:2])
+                x[1:-1]+=.16*(x[2:]+x[:-2]-2*x[1:-1])*ease(.037,.23,abs(v[1:-1]-.22))
+            if not self.veil:
+                # Sliding contact between the two ends on the supporting
+                # arm. Friction acts across the wrap, not along the warp.
+                seam=x[:,-1]-x[:,0]
+                pull=.39*np.maximum(0.,1.-.0027/norm(seam))*seam
+                for col,f in enumerate((1.,.64,.27,.09)):
+                    x[:,col]+=f*pull
+                    x[:,-col-1]-=f*pull
+                x[:,:,1]=np.minimum(x[:,:,1],g[:,:,1].max())
+            step=np.minimum(0.,((x-g)*n).sum(2,keepdims=True)+np.maximum(gap-.00315-self.thick,0.))
             x-=n*step
             x[:,:,1]=np.maximum(x[:,:,1],floor+.0022)
         return x
@@ -226,11 +225,50 @@ class Sheet:
             result[i]=x
         return result.reshape(len(b),-1,3)
 
+def close_turns(stack,result,sl,w,b,bench,scale,stiff):
+    # The shoulder carries both runs together. Couple their border
+    # tangents and allow a narrow frictional slip between the two lips.
+    # Project against the other run, the robe and the actual upper arm.
+    for i,p in enumerate(result):
+        x=p[sl].reshape(ROWS,COLS,3)
+        v=np.zeros_like(p)
+        y=v[sl].reshape(x.shape)
+        q=x.copy()
+        rows=np.arange(ROWS)[:,None]
+        weight=ease(FOLD-4,FOLD+4,rows)*ease(46.,31.,rows)
+        for j in range(10):
+            seam=q[:,-1]-q[:,0]
+            tangent=(q[:,1]-q[:,-2])
+            force=.46*weight*(seam+.0021*scale*tangent/norm(tangent))
+            for k,f in enumerate((1.,.74,.32,.095)):
+                q[:,k]+=f*force
+                q[:,-k-1]-=f*force
+            along=(np.roll(q,-1,axis=1)+np.roll(q,1,axis=1)-2*q)
+            lengthwise=(np.roll(q,-1,axis=0)+np.roll(q,1,axis=0)-2*q)
+            crease=ease(10.,.5,np.minimum(np.arange(COLS),np.arange(COLS)[::-1]))
+            q+=weight[:,:,None]*crease[None,:,None]*(.208*lengthwise+.146*along)*stiff
+        # Enforce separation after bending so that tension in the edge
+        # does not reopen a slit while the forearm takes its load.
+        seam=q[:,-1]-q[:,0]
+        tangent=q[:,1]-q[:,-2]
+        move=.488*weight*(seam+.00225*scale*tangent/norm(tangent))
+        q[:,0]+=move
+        q[:,-1]-=move
+        y[:]=q-x
+        g=stack.clear(p,v,np.ones(len(p)),surf(b[i],w.faces),bench)
+        p+=v*g[:,None]
+
 def wrap(w,b,guides,inner,d,floor,seat,loop):
     from wardrobe import slab
-    name,(raw,q,t),_=drape(w,b,guides,d,floor,seat,loop)
+    if d['outer']==1:
+        from mantling import mantle,Q
+        from outer import UV
+        name='mantle'
+        raw,q,t=mantle(w,b,inner,d,floor,seat,loop),Q,UV
+        guides=inner
+    else:
+        name,(raw,q,t),_=drape(w,b,guides,d,floor,seat,loop)
     solver=Sheet(raw,d)
-    solver.thread_lap(seat,floor)
     dynamic=solver.run(w,b,inner,floor,seat,loop)
     # The outer shell can also transfer contact back to an underlying
     # garment. Use a simultaneous feasibility solve for all moving layers.
@@ -252,7 +290,9 @@ def wrap(w,b,guides,inner,d,floor,seat,loop):
         passes=3 if seat>floor and not solver.veil else 1
         for iteration in range(passes):
             q=x.copy()
-            for j in range(7):solver.tensile(q)
+            for j in range(7):
+                solver.tensile(q)
+                if not solver.veil:q[:,:,1]=np.minimum(q[:,:,1],solver.seed[i,:,:,1].max())
             v=np.zeros_like(p)
             v[sl]=((q-x)*gain).reshape(-1,3)
             v[sl,1]=np.maximum(v[sl,1],floor+.0019-p[sl,1])
@@ -261,6 +301,8 @@ def wrap(w,b,guides,inner,d,floor,seat,loop):
             err=np.max(np.abs(dimensions(p[None,sl])[0]/solver.size-1.))
             gain=ease(.014,.037,err)
             if not gain:break
+    if not solver.veil and bench is not None:
+        close_turns(stack,result,sl,w,b,bench,d['scale'],solver.stiff)
     # The final length impulse can migrate to the adjacent row when the
     # support changes. Solve a local three-frame acceleration constraint,
     # backtracking the proposed step against all surfaces. The independent

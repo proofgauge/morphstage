@@ -17,7 +17,7 @@ def run(args):
         k,sep,file=token.partition('=')
         path=Path(file) if sep else args.folder/(k+'.npz')
         job=jobs[k]
-        b=w.read(args.folder/(k+'-body.npz'))
+        b=w.read((args.additional if args.additional and k in ('down','chair','stoop') else args.folder)/(k+'-body.npz'))
         d=w.style(HOME/'wardrobe.csv',job['look'])
         with np.load(path,allow_pickle=False) as z:
             loop=bool(z['loop'])
@@ -27,7 +27,7 @@ def run(args):
             if d['outer']:keys.append('veil' if d['outer']==2 else 'mantle')
             parts={key:tuple(z[key+'_'+suffix] for suffix in ('vertices','faces','uv')) for key in keys}
             elapsed=float(z['cpu_wall_seconds'])
-        seat=.309 if '--seat' in job['fit_flags'] else 0.
+        seat=float(job['fit_flags'].split('--seat ')[1].split()[0]) if '--seat' in job['fit_flags'] else 0.
         stats={}
         if d['outer']:
             x=parts[keys[-1]][0]
@@ -64,6 +64,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('folder',type=Path)
     p.add_argument('names',nargs='+',help='For example walk or walk=work/run.npz')
+    p.add_argument('--additional',type=Path)
     p.add_argument('--frames',type=Path,default=Path('checks.csv'))
     p.add_argument('--summary',type=Path,default=Path('motion-results.csv'))
     p.add_argument('--gnm',type=Path,default=w.ac.GNM_DIR)
