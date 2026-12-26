@@ -16,6 +16,12 @@
 |目視|喜びでは見せる歯を抑え、驚きでは口より眉と額、怖さでは寄せた眉と横へ引く唇を優先。0.4の驚きと怖さは小さく映すと見分けにくい。灯は一灯と環境光で、左右と正面の視線を比較。|
 |初見の判定|7人に7表情を一つずつ付けた無記名の試写を別送用に用意。7問中5問以上の人による判定は未実施。|
 
+### 歯と口の外側
+
+初期の歯列では、基本10人と追加24人のうち4人で、口の下や横に歯の一部が出ることがありました。上の前歯の中央を維持し、犬歯から奥と下の歯の根元を内側へ下げました。[検査表](dental.csv) は無表情34人、表情81件、発話72コマです。187件で正面の肌への露出候補は0でした。
+
+GNM の口の内側も肌と同じメッシュにあるため、まず歯と接する三角形をすべて数えます。次に顔の前方を向き、基準より前へ10 mm以上出た面の中心へ、顔の正面から光線を飛ばします。手前に別の肌がない面を候補にします。口の内側や歯肉に相当する面との接触を含む総数は0ではありません。小さな露出や斜めからだけ見える点はこの方向の標本検査で見落とし得ます。
+
 ## 着衣と毛
 
 [fit-results.csv](fit-results.csv) は各試験のゼロ始まりのコマ番号です。
@@ -37,15 +43,15 @@
 
 [people.csv](people.csv) は男性16、女性8の追加配役です。乱数の種5172、最短距離3.85 mmで、既存10人も比較に含めました。[候補記録](people.distances.csv) は計184候補から160人分を引き直した結果です。[再試験](repeat.csv) は同じ表を再現し、24人の遠景各42項目が2回の出力で一致したことを記録しました。最小距離は3.8532 mmでした。髪や肌の色を変えて差をかせぐ計算はありません。背景用は9,998三角形。接写すると細いひげ、白髪、まぶたの精度は下がります。
 
-[追加24人の計算時間](cost.csv) は出力先への圧縮保存を含む1人当たりの中央値です。起動、GNM 読み込み、肌の画像、描画は別です。CPUの使用状況で変動します。
+[追加24人の計算時間](cost.csv) は出力先への圧縮保存を含む1人当たりの中央値です。起動、GNM 読み込み、肌の画像、描画は別です。別の CPU 作業も動いているときの実測で、使用状況で変動します。
 
 |形|秒|NPZ の大きさの中央値|
 |---|---:|---:|
-|near|0.996|9.10 MB|
-|far|0.420|1.56 MB|
-|tiny|0.421|0.266 MB|
+|near|1.375|9.10 MB|
+|far|0.522|1.56 MB|
+|tiny|0.495|0.266 MB|
 
-tiny は far を作ってから減らすため、生成時間の節約は小さく、主な効果は描画の面数と保存容量です。[基本10人](build.csv) は3形と1536pxの画像3枚、材料値をまとめて作り、1人の中央値は8.64秒、17.75 MBでした。共通の下準備と描画時間は除いています。
+tiny は far を作ってから減らすため、生成時間の節約は小さく、主な効果は描画の面数と保存容量です。[基本10人](build.csv) は3形と1536pxの画像3枚、材料値をまとめて作り、1人の中央値は10.35秒、17.75 MBでした。共通の下準備と描画時間は除いています。
 
 ## 再検査の例
 
@@ -56,5 +62,8 @@ python inspect_heads.py Heads --cast ABCDEFGJHK --out geometry-new.csv
 python inspect_poses.py --out poses-new.csv
 python verify_cast.py --out repeat-new.csv
 python check_v2.py v2Kit Heads --out rest-new.csv
-python people.py newcast.csv --seed 5172 --minimum 3.85 --out Cast --level tiny
+python people.py newcast.csv --seed 5172 --minimum 3.85 --out Cast --level near
+python test_poses.py assets/gnm poses ABDE --blind
+python speak.py talk
+blender -b --factory-startup --python-exit-code 1 -P inspect_teeth.py -- Heads --cast Cast --poses poses --speech talk --out dental-new.csv
 ```

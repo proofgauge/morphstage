@@ -20,7 +20,7 @@ def sample(rng,index,female,age,style,beard):
     tone=tint(pick('774334 98573E 683C2D 8A543B A76547 BD7A55 C68B69 B2704B 905441 B7825F D2956D 68402F'))
     return dict(id=('W' if female else 'M')+str(index+1).zfill(2),sex=int(female),age=age,
         seed=int(rng.integers(10000,99999999)),skin=tone,hair=style,dark=hair,
-        beard=beard,beard_color=tint(hair),iris=pick('39251D 704222 594022 846232 543425 473D2A 392A1A'),
+        beard=beard,beard_color=tint(hair),iris=pick('39251D 704222 594022 593724 543425 473D2A 392A1A'),
         build=r(-.54,.49),bone=r(.18,.89),wave=r(.60,.98) if style==0 else r(.19,.63),
         wide=r(.916,1.032) if female else r(.917,1.08),bridge=r(.888,1.133),
         chin=r(.913,1.08),lip=r(.82,1.31),spacing=r(.92,1.084),tilt=r(-.077,.092),

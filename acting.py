@@ -51,6 +51,11 @@ def crowns(d,neutral,drop,far):
                         dz=1.8*thick*np.sign(z)*abs(z)**.6
                         px=sign*(cx+dx*np.cos(ang)+dz*np.sin(ang))
                         pz=cz-dx*np.sin(ang)+dz*np.cos(ang)-(1.75 if jaw<0 else 0.)
+                        # The crown roots recede inside the jaw. Keep central
+                        # incisal edges visible without exposing the canines
+                        # through a narrow cheek or a shallow lower lip.
+                        pz-=(0.,1.1,2.85,3.4,3.4,3.4)[i]
+                        if jaw<0:pz-=1.39+.41*dy
                         py=cy+dy*jaw+.033*dx*sign
                         if jaw<0:py-=.95*drop;pz-=.28*drop
                         pos.append(pivot+[px,py,pz])

@@ -21,3 +21,6 @@ if __name__=='__main__':
     for k in sys.argv[3]:
         save(base,sys.argv[2],k,EMOTIONS+('soft','strain'),[1.,.4])
         if k=='A':save(base,sys.argv[2],k,['lip_'+i for i in VISEMES],[1.])
+    if '--blind' in sys.argv[4:]:
+        for k,m in [('C','joy'),('F','surprise'),('H','speech')]:
+            save(base,sys.argv[2],k,[m],[1.])

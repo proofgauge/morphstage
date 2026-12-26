@@ -111,11 +111,11 @@ python head.py quiet-joy.npz --actor D --mood joy --amount .4 --soft
 python head.py trouble.npz --actor B --mood prayer --amount 1 --strain --pitch 16
 python head.py syllable.npz --actor C --mood speech --talk 1 --viseme seal --following open --blend .65
 python speak.py talk --actor A
-python test_poses.py assets/gnm poses ABDE
+python test_poses.py assets/gnm poses ABDE --blind
 blender -b --factory-startup -P stage.py -- poses Heads plates --cast ABDE --size 314 360 --samples 12
 ```
 
-喜びの --soft は口を閉じ、祈りの --strain は眉間と唇にも力を入れます。--amount は0〜1。祈りは0.4ですでに閉眼します。発話は rest 安静、seal 唇を合わせる、open 縦に開く、wide 横へ開く、round 丸める、teeth 前歯を下唇に近付ける、の6形です。--blend は次の形への進み具合です。acting.line は24 fps の時刻例です。音声や音素認識は使いません。夜は灯をカメラの左寄り、目に近い高さに寄せ、白目の上にまぶたの影を残します。光源位置と距離は portrait.setup の lamp を参照してください。
+--blind は試写に必要な別人3人の形も作ります。喜びの --soft は口を閉じ、祈りの --strain は眉間と唇にも力を入れます。--amount は0〜1。祈りは0.4ですでに閉眼します。発話は rest 安静、seal 唇を合わせる、open 縦に開く、wide 横へ開く、round 丸める、teeth 前歯を下唇に近付ける、の6形です。--blend は次の形への進み具合です。acting.line は24 fps の時刻例です。音声や音素認識は使いません。夜は灯をカメラの左寄り、目に近い高さに寄せ、白目の上にまぶたの影を残します。光源位置と距離は portrait.setup の lamp を参照してください。
 
 ## v5 の衣装に合わせる
 
