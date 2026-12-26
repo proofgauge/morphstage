@@ -1,6 +1,7 @@
 """Reference CPU renderer. Load NPZ data without a rig or add-on."""
 import argparse, sys, time, json
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import bpy, numpy as np
 from mathutils import Vector
 G=bpy.context.scene
