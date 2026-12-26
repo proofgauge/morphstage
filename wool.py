@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from wardrobe import ac,read,style,audit
-from outer import drape,IDS,ROWS,COLS
+from outer import IDS,ROWS,COLS
 
 def layers(path,n):
     with np.load(path,allow_pickle=False) as z:
@@ -39,7 +39,10 @@ def main(argv):
     if not np.isfinite([*size,args.floor,seat,args.scale,args.pin,args.offset,args.wind]).all() or min(*size,args.scale)<=0 or seat<args.floor:
         raise ValueError('Invalid measurements')
     d.update(scale=args.scale,outer_width=size[0],outer_drop=size[1],offset=args.offset,pin=args.pin,wind=args.wind)
-    name,layer,stats=drape(w,b,layers0,d,args.floor,seat,loop)
+    from sheet import wrap
+    fitted,stats=wrap(w,b,layers0,layers0,d,args.floor,seat,loop)
+    name='veil' if args.style=='veil' else 'mantle'
+    layer=fitted[name]
     tab,errors=audit(w,b,{**layers0,name:layer},d,args.floor,seat,loop,stats)
     if args.head:
         from wear import surf
