@@ -184,11 +184,12 @@ def groom(base,d,face,far=False,study=False):
         theta=np.arctan2(abs(x0-split)*1.15,z0+76.)
         phase=np.floor(theta*11.)*.832+np.floor(y0/26.)*.613+sign*1.23
         loose=(d['age']<35)
-        angle=np.maximum(theta,1.11 if loose else 1.49)+.058*np.sin(phase)
+        angle=np.maximum(theta,1.11 if loose else 1.36)+.058*np.sin(phase)
         angle-=.12*ease(2.5,3.14,angle)
         turns=ease(.01,.51,u)
         alpha=theta[:,None]*(1-turns)+angle[:,None]*turns
         end=-171.+13*np.sin(phase*3.5)+45*cv[3,ix]+(21 if not loose else 0.)+13.*np.sin(x0*.11+z0*.31)
+        end+=13.*np.cos(theta*3.56+sign*.74)+10.*np.sin(phase*5.2)+7.*np.sin(sign*1.24+theta*2.1)
         y1=y0[:,None]+(end-y0)[:,None]*(.55*u+.45*u**1.35)
         section=(5.+5.*ease(5,90,y0)+2.5*np.cos(phase)+2.*cv[1,ix])[:,None]
         span=np.sqrt(np.clip(1-((np.maximum(y1,0)-3)/114.)**2,.04,1.))
@@ -201,7 +202,7 @@ def groom(base,d,face,far=False,study=False):
         X+=flare*(5.*cv[8,ix,None]+3.8*np.sin(phase[:,None]*3.))
         X+=1.9*np.sin(phase[:,None]*5.4+u*19)*tuck
         Z=-75.+np.cos(alpha)*(span*99.+section-7*tuck)+1.1*wave
-        Z+=ease(1.54,.86,angle)[:,None]*tuck*39.
+        Z+=ease(1.64,.86,angle)[:,None]*tuck*39.
         Z+=5.6*flare*np.sin(phase[:,None]+u*12.5)
         guide=np.stack([X,y1,Z],-1)
         path[ix]+=ease(.0,.49,U)*(guide-path[ix])
@@ -226,7 +227,7 @@ def groom(base,d,face,far=False,study=False):
     if study:w*=2.3
     w*=.51+.86*rnd[10]
     w*=np.where(kind>2,1.,.78+.27*ease(-25.,-83.,y))
-    w[brow]*=float(d["brow"])
+    w[brow]*=float(d["brow"])**(.48 if d['sex']=='F' else 1.)
     w[fuzzy]*=.42
     if d['hair']!='thin':w[region]*=.36+.65*ease(.03,.88,density[0][region])
     for k in (1,2):
@@ -236,16 +237,34 @@ def groom(base,d,face,far=False,study=False):
         # Same guides at both distances. Use full-length sections rather than
         # randomly resampling the scalp, and keep both endpoints of every lock.
         take=[]
-        for k,limit in enumerate([880,615,215,206,78,42]):
+        # Spend the missing beard's budget on long hair. Preserve grey coverage
+        # in sparse styles. A guide now represents the mean light reflected
+        # by nearby roots of the same kind instead of one arbitrary white hair.
+        limits=[960,710,215,206,78,42]
+        if d['hair']=='thin':limits=[1152,1030,268,214,78,42]
+        if d['hair']=='bald':limits=[0,1440,348,249,78,42]
+        if d['beard']=='none':limits[0]=1860
+        for k,limit in enumerate(limits):
             subset=np.flatnonzero(kind==k)
             if not len(subset):continue
             if k==0 and d['hair']=='thin':limit//=2
             if study:limit=int(.38*limit)
             take.append(subset[np.linspace(0,len(subset)-1,limit,dtype=int)])
         chosen=np.concatenate(take)
+        local=np.floor(roots0/np.where((kind<1)[:,None],16.,10.)).astype(int)
+        _,label=np.unique(np.column_stack([kind,local]),axis=0,return_inverse=True)
+        label=label.ravel()
+        nlocal=np.bincount(label)
+        rgb=linear(hue)
+        bins=np.stack([np.bincount(label,weights=component) for component in rgb.T],axis=1)
+        mean=(bins/nlocal[:,None])[label]
+        approx=.76*mean+.24*rgb
+        group=kind<3
+        shade=np.where(approx<=.0031308,approx*12.92,1.055*(approx**(1/2.4))-.055)
+        hue[group]=shade[group]
         kind=kind[chosen];ids=ids[chosen];bc=bc[chosen]
         n=n[chosen];r=r[chosen];path=path[chosen,::2];hue=hue[chosen]
-        cv=cv[:,chosen];w=w[chosen]*np.array([7.1,5.48,4.2,3.24,2.35,1.86])[kind]
+        cv=cv[:,chosen];w=w[chosen]*np.array([6.7 if d['hair']=='shoulder' else 9.1,7.3 if d['hair']!='bald' else 4.1,5.4,4.1,2.56,1.86])[kind]
         L=6;N=len(r);U=U[:,::2]
     width=w[:,None]*(1.-.956*U[0,:,0]**1.72)
     along=unit(np.gradient(path,axis=1))

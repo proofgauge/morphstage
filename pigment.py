@@ -75,7 +75,7 @@ def paint(p,d,study=False):
     mouth=ease(-1.1,1.4,w-abs(dy))*ease(24,19,a)*ease(16,29,z)
     tint(mouth,(.009,-.065,-.017))
     if d['sex']=='F':
-        tint(mouth,(.011,-.036,-.008))
+        tint(mouth,(.008,-.011,-.004))
         tint(g(32,3,17,11),(.028,.018,.009))
     tint(mouth*(.34*ease(-1,3,dy)+np.exp(-(dy/1.48)**2)),(-.26,-.20,-.15))
     tint(g(10,-42,4,2.1),(-.12,-.10,-.06))

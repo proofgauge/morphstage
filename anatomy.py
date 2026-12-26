@@ -220,6 +220,22 @@ def shape(base,d,values,look=(0,0),study=False):
         v[:,1]+=1.05*G(43,2,8,8)+.75*G(21,-69,12,10)
         v[:,2]-=1.48*G(3,-39,16,18)
         v[:,1]+=1.23*G(0,-45,16,17)
+        # Fit a continuous sagittal profile through subnasale, vermilion,
+        # mental sulcus and pogonion. Translate each section as one unit
+        # so that a small jaw is not automatically a receding chin.
+        knots=[-136,-114,-103,-93,-84,-78,-70,-58,-49,-39,-27,-16]
+        offsets=[0.,4.,6.1,5.65,1.05,-2.25,-4.,-4.,-2.3,1.36,1.0,0.]
+        section=np.interp(y,knots,offsets)
+        v[:,2]+=section*ease(45.,8.,a)*ease(-16.,12.,z)
+        v[:,0]+=s*(1.1+ease(.99,.918,d['wide'])*3.65)*angle
+        v[:,1]-=.41*G(3,-70,13,11)
+        v[:,1]+=.4*G(24,-69,13,11)
+        v[:,2]+=1.42*G(27,-63,18,22)
+        v[:,0]-=s*(1.56*G(15,-40,9,8)+.91*G(16,-48,13,17))
+        v[:,1]-=1.58*G(11,-43,9,7)
+        v[:,2]+=1.42*G(25,-30,18,28)
+        v[:,2]-=.82*G(6,-58,23,11)+1.13*G(5,-87,12,5)
+        v[:,2]+=1.01*G(31,-54,24,20)
         # Smooth the labiomental transition locally without crossing the lip seam.
         j=base.ix
         zone=G(10,-92,31,15)*ease(-80,-86,y)
