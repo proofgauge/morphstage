@@ -25,9 +25,17 @@ def normal(v,f):
 def actor(key,table=HOME/'cast.csv',**options):
     with open(table,encoding='utf-8-sig') as fp:
         row=next(x for x in csv.DictReader(fp) if x['id']==key)
+    styles=('curl','straight','thin','bald','coil','wreath','under','shoulder')
+    beards=('none','short','regular','long','salt')
+    if row.get('hair','').isdigit():row['hair']=styles[int(row['hair'])]
+    if row.get('beard','').isdigit():row['beard']=beards[int(row['beard'])]
+    if row.get('sex') in ('0','1'):row['sex']=('M','F')[int(row['sex'])]
     row.update({k:v for k,v in options.items() if v is not None})
     for k in ('age','build','bone','wave','wide','bridge','chin','lip','spacing','tilt','wing','mouth','height','hairline','temple','roundness','link','cheekline','radix','hump','break_y','drop','tip_z','malar','gonion','slant','orbit','jut','neck','brow','skew','vault','occiput','ear','chin_pad','rest_lid'):row[k]=float(row[k])
     for k in ('skin','iris','dark'):row[k]=rgb(row[k])
+    if row.get('beard_color'):row['beard_color']=rgb(row['beard_color'])
+    row['wrinkles']=float(row.get('wrinkles',1.))
+    if not (row['sex'] in ('M','F') and 0.<=row['wrinkles']<=2.):raise ValueError('sex / wrinkles')
     row['seed']=int(row['seed'])
     if not (20<=row['age']<=85 and -1<=row['build']<=1 and 0<=row['bone']<=1):raise ValueError('age/build/bone')
     return row
@@ -100,7 +108,7 @@ def pose_values(mood,amount=1.,blink=0.,squint=0.,talk=.62):
     if mood not in EMOTIONS:raise ValueError(mood)
     if not all(0.<=a<=1. for a in (amount,blink,squint,talk)):raise ValueError('expression weights must lie in [0,1]')
     sad,shock,afraid,smile,pray,speak=[float(mood==h)*amount for h in EMOTIONS[1:]]
-    blink=max(blink,pray)
+    blink=max(blink,min(1.,pray*2.65))
     return np.array([sad,shock,afraid,smile,pray,speak,np.clip(blink,0,1),squint,talk])
 
 def shape(base,d,values,look=(0,0),study=False):
@@ -236,6 +244,14 @@ def shape(base,d,values,look=(0,0),study=False):
         v[:,2]+=1.42*G(25,-30,18,28)
         v[:,2]-=.82*G(6,-58,23,11)+1.13*G(5,-87,12,5)
         v[:,2]+=1.01*G(31,-54,24,20)
+        v[:,2]+=1.68*G(41,-26,22,15)-2.03*G(44,-48,19,18)
+        v[:,2]+=1.49*G(4,-13,13,23)-1.24*G(15,-18,8,19)
+        v[:,2]+=1.58*G(32,11,23,12)-1.41*G(31,5,15,5)
+        v[:,1]+=.7*G(32,17,18,9)
+        v[:,2]-=1.74*G(0,-37,16,14)
+        v[:,2]+=1.6*G(9,-69,19,16)
+        v[:,2]-=1.41*G(1,-102,22,18)
+        v[:,0]-=s*1.3*G(39,-85,21,24)
         # Smooth the labiomental transition locally without crossing the lip seam.
         j=base.ix
         zone=G(10,-92,31,15)*ease(-80,-86,y)
@@ -246,32 +262,45 @@ def shape(base,d,values,look=(0,0),study=False):
             avg=np.stack([np.bincount(ia,weights=c[ib],minlength=len(v))[j] for c in v.T],axis=1)/cnt
             v[j]+=.62*zone[j,None]*(avg-v[j])
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
-    brow=(8.8*shock+3.4*fear-1.45*pray+1.7*speak+1.3*joy)*G(32,20,26,12)
-    brow+=(6.27*sad+5.13*fear)*G(16,18,12,13)-(2.36*sad+3.75*fear)*G(43,17,13,10)
+    pain=pray*d.get('_strain',0.)
+    soft=joy*d.get('_soft',0.)
+    smile=(joy-soft*.37)*(1.+.39*(1.-joy))
+    from acting import mix
+    lower,wide,protrude,peel,tuck=d.get('_mouth',mix())*speak*talk
+    brow=(6.75*shock+6.28*fear-.92*pray+1.48*speak+.78*smile)*G(33,19,29,12)
+    brow+=(7.48*sad+2.96*fear+5.4*pain)*G(16,18,14,13)-(2.73*sad+1.8*pain)*G(43,17,14,11)
+    brow+=(2.18+4.22*(1.-shock))*shock*G(44,19,21,12)
+    brow-=fear*(2.99+1.08*(1-fear))*G(22,17,13,10)
     v[:,1]+=brow
-    v[:,0]-=s*G(17,17,16,12)*(2.6*sad+2.62*fear+2.4*pray)
-    v[:,2]+=1.3*brow/5.
-    # Bilateral zygomatic pull and cheek-pad lift. Preserve a soft, curved
-    # commissure, with no time-dependent lateral offset in the mouth.
+    v[:,0]-=s*G(17,17,16,12)*(2.87*sad+5.31*fear+.95*pray+3.24*pain)
+    v[:,2]+=.226*brow
+    for h,w in [(32,.46),(39,.34),(46,.215)]:
+        t=y-h+.0018*(a-20)**2-1.05*np.cos(.124*x)
+        v[:,2]-=w*(shock*(1.43+.44*(1.-shock))+.69*fear)*np.exp(-(t/1.55)**2)*G(15,h,34,8)
+    v[:,2]-=(.67*fear+1.1*pain+.53*sad)*G(6,21,2.86,10)
     cheek=G(36,-29,23,19)
-    v[:,1]+=cheek*(6.15*joy+2*squint+1.8*fear-.81*sad)
-    v[:,2]+=G(35,-32,21,21)*(3.6*joy+2*squint-1.05*fear)
-    v[:,1]+=G(32,-12.,16.,8.)*(1.57*joy+1.16*squint)
-    v[:,2]+=G(35,-13.,18.,6.)*(1.94*joy+1.5*squint)
-    part=15.6*shock+5.7*fear+10.8*talk*speak+2.9*joy
-    corner=G(24,-69,13,13)
-    arch=G(20,-70,17,14)*ease(2.,23.,a)
-    v[:,1]+=(6.22*joy-5.05*sad-2.95*fear+.54*speak)*corner+2.25*joy*arch
+    v[:,1]+=cheek*(5.48*smile+2*squint+.23*fear-.81*sad+1.92*pain)
+    v[:,2]+=G(35,-32,21,21)*(3.17*smile+2*squint-1.05*fear)
+    v[:,1]+=G(32,-12.,16.,8.)*(1.26*smile+1.16*squint)
+    v[:,2]+=G(35,-13.,18.,6.)*(1.51*smile+1.5*squint)
+    fold=a-16.5+.385*(y+40)+.0075*(y+51)**2
+    v[:,2]+=smile*G(26,-54,17,20)*(2.61*np.exp(-((fold-6)/6.0)**2)-1.19*np.exp(-(fold/2.48)**2))
+    part=5.28*shock+4.89*fear+lower+1.85*(joy-soft)+.81*pain
+    corner=G(24,-69,16,15)
+    arch=G(20,-70,19,16)*ease(1.,24.,a)
+    v[:,1]+=(5.02*smile-5.35*sad-1.62*fear-2.64*pain+.14*wide)*corner+.89*smile*arch
     v[:,1]+=sad*(1.72*G(3,-74,14,7)-.9*G(30,-59,15,12))
     v[:,2]+=sad*(2.15*G(2,-75,15,6)+.97*G(14,-84,17,10))
-    v[:,0]+=s*((5.3*joy+5.2*fear-3.65*shock)*G(20,-70,17,15)-speak*(5.-2.2*talk)*G(18,-70,15,12))
-    v[:,2]-=corner*(3.94*joy+1.18*fear)
+    v[:,0]+=s*((3.25*smile+(8.02+3.6*(1.-fear))*fear-2.5*shock+wide)*G(21,-69,17,15))
+    v[:,2]-=corner*(2.63*smile+1.88*fear)
     opening=part*(.34*G(0,-82,34,26)+.73*G(0,-70,22,17))*ease(25,16,a)
     v[:,1]-=opening*base.lower+part*.42*G(0,-102,38,22)
     v[:,2]-=part*.165*base.lower*G(0,-89,27,27)
-    v[:,1]+=G(0,-66,19,8)*(3.6*joy+3.38*shock+2.3*fear+.72*speak)*(1-base.lower)
-    v[:,2]+=G(0,-71,18,15)*(1.7*shock+3.12*speak)
-    v[:,1]+=G(25,-67,16,18)*.64*pray
+    v[:,1]+=G(0,-66,22,9)*(1.78*(joy-soft)+.76*shock+1.67*fear+peel)*(1-base.lower)
+    v[:,2]+=G(0,-71,18,15)*(.8*shock+protrude)
+    v[:,2]-=tuck*base.lower*G(4,-74,18,8)
+    v[:,1]+=tuck*.35*base.lower*G(4,-74,18,8)
+    v[:,1]+=G(25,-67,16,18)*.47*pray
     # Lower teeth and tongue share a hinge, upper teeth stay put.
     ids=np.arange(32520,34893)
     h=part/92.
@@ -288,8 +317,8 @@ def shape(base,d,values,look=(0,0),study=False):
         u=a-31.
         lid=ease(17.,10.,abs(u))*ease(16.,5.,abs(y))*ease(-3.,8.,z)*(x*side>0)
         top=ease(-1.9,.1,y)
-        lift=(.08-d["rest_lid"]+3.65*shock+2.85*fear+look[int(side>0)]*.074-.54*sad-1.84*squint-.45*joy)*top
-        lift+=(.32+min(0.,look[int(side>0)])*.05-1.04*shock+.96*fear+2.3*squint+1.37*joy)*(1.-top)
+        lift=(.08-d["rest_lid"]+2.02*shock+4.05*fear+look[int(side>0)]*.074-1.33*sad-1.84*squint-.53*smile)*top
+        lift+=(.32+min(0.,look[int(side>0)])*.05-.56*shock-.61*fear+2.3*squint+1.12*smile)*(1.-top)
         v[:,1]+=lid*lift*(1-blink)
         v[:,1]+=lid*blink*(2.28-9.16*top)
         v[:,2]+=.79*lid*np.exp(-((y-4.66)/1.45)**2)-.67*lid*np.exp(-((y-7.12)/1.18)**2)

@@ -8,6 +8,7 @@ from pigment import paint
 from maps import chart,bake
 from fibres import groom, HAIR, BEARD
 import numpy as np
+from acting import mix,VISEMES,crowns
 
 PIECES=('skin','eye','water','teeth','tongue','hair')
 def rot(yaw,pitch,roll=0):
@@ -31,13 +32,18 @@ def waterline(base,v):
                 water_uv=np.tile(np.stack(np.meshgrid(a/6.284,np.linspace(0.,1.,len(one))),-1).reshape(-1,2),(2,1)))
 
 def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=0.,roll=0.,
-         target=(.16,1.61,1.40),body=None,far=False,study=False):
+         target=None,body=None,far=False,study=False,soft=False,strain=False,viseme='open',following=None,blend=0.,neck_motion=False):
+    d=dict(d,_soft=float(soft),_strain=float(strain),_mouth=mix(viseme,following,blend))
+    if target is None and body is None:
+        target=(.16,1.61,1.40)
+        if mood=='sad':target=(.16-.20*amount,1.61-.32*amount,1.40)
+        if mood=='fear':target=(.16+.17*amount,1.61+.105*amount,1.40)
     body=base.rest if body is None else body
     if not np.isfinite([yaw,pitch,roll]).all():raise ValueError('non-finite rotation')
     R,scale,origin=base.body_pose(body)
     if scale<.01:raise ValueError('collapsed head')
     turn=rot(yaw,pitch,roll)
-    pivot=np.array([0.,-59.,-74.])
+    pivot=np.array([0.,-134.,-65.] if neck_motion else [0.,-59.,-74.])
     origin=origin+(pivot-pivot@turn)@R*(.001*scale)
     R=turn@R
     def world(v):return (v@R)*(.001*scale)+origin
@@ -56,13 +62,15 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     out.update(eyes(c,d,T,far,study))
     out.update(waterline(base,v))
     if not far:
-        for key,f,col in [('teeth',base.jaw,[.62,.54,.40]),('tongue',base.mouth,[.22,.04,.033])]:
-            sub,inv=np.unique(f.ravel(),return_inverse=True)
-            out.update({key:v[sub],key+'_faces':inv.reshape(-1,3),key+'_rgb':np.tile(col,(len(sub),1)),key+'_uv':base.read('uvs')[sub]})
+        sub,inv=np.unique(base.mouth.ravel(),return_inverse=True)
+        out.update(tongue=v[sub],tongue_faces=inv.reshape(-1,3),tongue_rgb=np.tile([.145,.026,.022],(len(sub),1)),tongue_uv=base.read('uvs')[sub])
     # Construct guide directions once in this actor's neutral space. Rearticulate
     # their roots on the deformed triangles below, including the neck transition.
     # Otherwise the spacing of two lifting brow/cheek anchors changes curl length.
     rest,_=shape(base,d,pose_values('quiet'),study=study)
+    sad,shock,fear,joy,pray,speak=values[:6]
+    drop=5.28*shock+4.89*fear+d['_mouth'][0]*speak*talk+1.85*joy*(1.-float(soft))+.81*pray*float(strain)
+    out.update(crowns(d,rest,drop,far))
     out.update(groom(base,d,rest[base.ix],far,study))
     for k in PIECES+('strands','centres'):
         if k in out:out[k]=world(out[k])
@@ -102,6 +110,11 @@ def cli():
     ap.add_argument('--mood',choices=EMOTIONS,default='quiet')
     for k,v in [('yaw',0.),('pitch',0.),('roll',0.),('blink',0.),('squint',0.),('talk',.62),('amount',1.)]:ap.add_argument('--'+k,type=float,default=v)
     ap.add_argument('--target',type=float,nargs=3)
+    ap.add_argument('--soft',action='store_true')
+    ap.add_argument('--strain',action='store_true')
+    ap.add_argument('--viseme',choices=VISEMES,default='open')
+    ap.add_argument('--following',choices=VISEMES)
+    ap.add_argument('--blend',type=float,default=0.)
     ap.add_argument('--far',action='store_true')
     ap.add_argument('--study',action='store_true')
     ap.add_argument('--maps',type=int,default=0)
@@ -113,8 +126,7 @@ def cli():
         with np.load(a.body,allow_pickle=False) as src:
             body=src['body']
             if body.ndim==3:body=body[a.frame]
-    if a.target is None and body is None:a.target=[.16,1.61,1.40]
-    obj=make(base,d,body=body,**{k:getattr(a,k) for k in ['mood','amount','blink','squint','talk','yaw','pitch','roll','target','far','study']})
+    obj=make(base,d,body=body,**{k:getattr(a,k) for k in ['mood','amount','blink','squint','talk','yaw','pitch','roll','target','far','study','soft','strain','viseme','following','blend']})
     a.out.parent.mkdir(exist_ok=True,parents=True)
     if a.maps:bake(base,d,a.out.parent,a.maps)
     np.savez(a.out,**obj)

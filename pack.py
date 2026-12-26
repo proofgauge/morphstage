@@ -1,17 +1,21 @@
-"""Build eight GNM heads, renderer-neutral materials and optional tests."""
-import json, sys, argparse
+"""Build selected GNM heads, renderer-neutral materials and optional tests."""
+import json, sys, argparse, time, csv
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from anatomy import HOME, Base, actor, EMOTIONS
 from head import make, PIECES
 from maps import bake,atlas
 from fibres import LABELS
+from people import keys
 import numpy as np
 
-def build(root,output,cast='ABCDEFGH',res=1536,tests=None,table=HOME/'cast.csv'):
+def build(root,output,cast='ABCDEFGJHK',res=1536,tests=None,table=HOME/'cast.csv'):
     base=Base(root)
     cache=atlas(base,res)
-    for key in cast:
+    stages=[]
+    for key in (cast.split(',') if ',' in cast else ([cast] if cast in keys(table) else cast)):
+        if not key or not key.replace('-','').replace('_','').isalnum():raise ValueError('unsafe actor name')
+        start=time.perf_counter()
         d=actor(key,table)
         folder=Path(output)/key;folder.mkdir(exist_ok=True,parents=True)
         bake(base,d,folder,res,cache)
@@ -25,7 +29,12 @@ def build(root,output,cast='ABCDEFGH',res=1536,tests=None,table=HOME/'cast.csv')
             obj=make(base,d,far=lod=='far')
             np.savez_compressed(folder/(lod+'.npz'),**obj)
             parameters['parts'][lod]=dict(triangles=int(obj['triangles']),strands=len(obj['strands']),parts=[k for k in PIECES if k in obj])
+        from tiny import reduce
+        small=reduce(base,obj,d)
+        np.savez_compressed(folder/'tiny.npz',**small)
+        parameters['parts']['tiny']=dict(triangles=int(small['triangles']),parts=['skin','eye','hair','teeth'],vertexColor=True)
         (folder/'materials.json').write_text(json.dumps(parameters,indent=2,default=lambda x:x.tolist())+'\n',encoding='utf8')
+        stages.append([key,round(time.perf_counter()-start,4),sum((folder/k).stat().st_size for k in ('near.npz','far.npz','tiny.npz','materials.json','skin_color.png','skin_height.png','skin_roughness.png'))])
         if tests:
             dest=Path(tests)/key;dest.mkdir(exist_ok=True,parents=True)
             np.savez(dest/'down.npz',**make(base,d,pitch=24,target=(.03,.73,1.13)))
@@ -36,12 +45,14 @@ def build(root,output,cast='ABCDEFGH',res=1536,tests=None,table=HOME/'cast.csv')
                         ('low',dict(target=(0,1.043,1.31))),('blink',dict(blink=1.)),('narrow',dict(squint=.86))]:
                     np.savez(dest/(name+'.npz'),**make(base,d,**kwargs))
         print(key,flush=True)
+    with (Path(output)/'build.csv').open('w',encoding='utf8',newline='') as f:
+        w=csv.writer(f);w.writerow(['id','build_with_maps_and_write_s','bytes']);w.writerows(stages)
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('out',type=Path)
     ap.add_argument('--gnm',type=Path,default=HOME/'assets/gnm')
     ap.add_argument('--table',type=Path,default=HOME/'cast.csv')
-    ap.add_argument('--cast',default='ABCDEFGH')
+    ap.add_argument('--cast',default='ABCDEFGJHK')
     ap.add_argument('--res',type=int,default=1536)
     ap.add_argument('--tests',type=Path)
     a=ap.parse_args()

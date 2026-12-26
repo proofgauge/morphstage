@@ -20,6 +20,8 @@ def regions(p,d):
     # Drop in front of the ear, leaving the ear itself bare.
     drop=np.exp(-((r-1.132)/.128)**2)
     arch-=drop*(28. if d['beard']!='none' else 12.)
+    if d['sex']=='F':
+        arch+=ease(.59,.93,r)*ease(1.47,1.28,r)*(2.*np.sin(y*.22+q)+2.7*np.sin(x*.59+z*.21))
     fringe=y-arch
     scalp=.183*ease(-6.,2.,fringe)+.817*ease(-1.,9.,fringe)
     ear=ease(68,74,a)*ease(5,-12,y)*ease(-91,-59,z)*ease(-35,-50,z)
