@@ -32,7 +32,8 @@ def waterline(base,v):
                 water_uv=np.tile(np.stack(np.meshgrid(a/6.284,np.linspace(0.,1.,len(one))),-1).reshape(-1,2),(2,1)))
 
 def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=0.,roll=0.,
-         target=None,body=None,far=False,study=False,soft=False,strain=False,viseme='open',following=None,blend=0.,neck_motion=False):
+         target=None,body=None,far=False,study=False,soft=False,strain=False,viseme='open',following=None,blend=0.,neck_motion=False,lid_follow=None):
+    if lid_follow is not None:d=dict(d,lid_follow=float(lid_follow))
     d=dict(d,_soft=float(soft),_strain=float(strain),_mouth=mix(viseme,following,blend))
     if target is None and body is None:
         target=(.16,1.61,1.40)
@@ -72,6 +73,9 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     drop=5.28*shock+4.89*fear+d['_mouth'][0]*speak*talk+1.85*joy*(1.-float(soft))+.81*pray*float(strain)
     out.update(crowns(d,rest,drop,far))
     out.update(groom(base,d,rest[base.ix],far,study))
+    if not far and not study:
+        from fringe import append
+        append(base,d,rest[base.ix],out)
     for k in PIECES+('strands','centres'):
         if k in out:out[k]=world(out[k])
     out['radii']*=.001*scale
@@ -110,6 +114,8 @@ def cli():
     ap.add_argument('--mood',choices=EMOTIONS,default='quiet')
     for k,v in [('yaw',0.),('pitch',0.),('roll',0.),('blink',0.),('squint',0.),('talk',.62),('amount',1.)]:ap.add_argument('--'+k,type=float,default=v)
     ap.add_argument('--target',type=float,nargs=3)
+    ap.add_argument('--lid-follow',type=float)
+    ap.add_argument('--classic',action='store_true')
     ap.add_argument('--soft',action='store_true')
     ap.add_argument('--strain',action='store_true')
     ap.add_argument('--viseme',choices=VISEMES,default='open')
@@ -120,13 +126,13 @@ def cli():
     ap.add_argument('--maps',type=int,default=0)
     a=ap.parse_args()
     base=Base(a.gnm)
-    d=actor(a.actor,a.table,**{k:getattr(a,k) for k in ['age','build','bone','skin','wave','hair','beard']})
+    d=actor(a.actor,a.table,classic=a.classic,**{k:getattr(a,k) for k in ['age','build','bone','skin','wave','hair','beard']})
     body=None
     if a.body:
         with np.load(a.body,allow_pickle=False) as src:
             body=src['body']
             if body.ndim==3:body=body[a.frame]
-    obj=make(base,d,body=body,**{k:getattr(a,k) for k in ['mood','amount','blink','squint','talk','yaw','pitch','roll','target','far','study','soft','strain','viseme','following','blend']})
+    obj=make(base,d,body=body,**{k:getattr(a,k) for k in ['mood','amount','blink','squint','talk','yaw','pitch','roll','target','far','study','soft','strain','viseme','following','blend','lid_follow']})
     a.out.parent.mkdir(exist_ok=True,parents=True)
     if a.maps:bake(base,d,a.out.parent,a.maps)
     np.savez(a.out,**obj)

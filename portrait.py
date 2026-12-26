@@ -61,7 +61,7 @@ def material(name,col=None,maps=None):
         val('Anisotropic',.57)
     if name=='teeth':val('Specular IOR Level',.22)
     if name in ('eye','water'):
-        val('Roughness',.09);val('Coat Weight',.26);val('Coat Roughness',.06);val('Specular IOR Level',.31)
+        val('Roughness',.109);val('Coat Weight',.022);val('Coat Roughness',.065);val('Specular IOR Level',.086)
     return m
 def model(name,p,f,tone=None,uv=None,col=None,maps=None):
     m=bpy.data.meshes.new(name)
@@ -132,10 +132,15 @@ def setup(angle,mode,span=.331):
         add(.46,.41,.26,2.11,.63,(.62,.768,1.))
         add(.16,-.48,.38,6.4,.26,(1.,.774,.61))
         env=(.20,.23,.27)
+    elif mode=='sky':
+        add(-.21,.83,.57,8.3,1.28,(.744,.853,1.))
+        # A small bright opening inside the same cool window.
+        add(-.15,.74,.043,1.03,.049,(.777,.871,1.))
+        env=(.135,.164,.203)
     elif mode=='lamp':
         # Still one small lamp. The shallower angle leaves a real catchlight
         # under both upper lids without changing exposure or room fill.
-        add(-.178,.437,.074,3.18,.087,(1.,.542,.266))
+        add(-.215,.453,.097,2.80,.071,(1.,.743,.509))
         env=(.098,.113,.15)
     elif mode=='day':
         add(-.34,.72,.67,15.,.57,(1.,.958,.877))

@@ -131,3 +131,22 @@ blender -b --factory-startup -t 8 --python-exit-code 1 -P clothed.py -- outfits/
 --frame なしでは全コマを順番に処理します。--turn は指定した1コマに72コマの頭の動きを加えます。--action には frame,pitch,yaw,roll,blink の列を持つ CSV も指定できます。frame は元の体と衣装の0始まりの番号です。--table と --actor で配役を替えられます。頭布の下は under を指定します。頭布そのものは v5 の入力を使います。
 
 出力は frame000.npz から始まり、元の体のコマ番号は body_frame です。fit.csv が検査表です。異常時にはコマ番号を示して止まります。--audit-only は検査だけを行います。--diagnose は原因調査時に最後のコマまで記録する指定です。異常のあるコマは使えません。新しい動きには新しい出力先を使います。
+
+## 視線とまぶた、空と灯
+
+```
+python head.py look/down.npz --actor A --target 0 1.07 1.30 --lid-follow .84 --maps 1536
+blender -b --factory-startup -P portrait.py -- look/down.npz proof.png --maps look --light sky,lamp
+python inspect_light.py Heads --examples gaze
+blender -b --factory-startup -P look.py -- gaze Heads close --poses up,level,down,down0
+python people.py people.csv --out Crowd --level near
+blender -b --factory-startup -P uncovered.py -- Crowd studies --angles 18 84
+```
+
+--lid-follow は0で連動を止め、1で最大、既定は0.84です。左右の眼球から目標への角度を頭の座標に戻し、眼球の縦方向の移動に合わせて上まぶたのふちを動かします。下まぶたも小さく追い、上を向くときの動きは弱くします。まばたきは最後に合成します。Python からは head.make の lid_follow、または表の追加列 lid_follow で同じ値を渡せます。down0 は従来の追従量で、連動を完全に止めた形とは別です。
+
+描画側では eye_rgb を線形の頂点色として使い、虹彩に空の色を上書きしないでください。白目の上側には形のデータに入れた影があります。眼球と涙のふちは materials.json の eye を参照します。Blender 4.5 の Principled BSDF では Specular IOR Level 0.086、Roughness 0.109、Coat Weight 0.022、Coat Roughness 0.065 です。元の大きな角膜を重ねると反射が増えます。
+
+試写の sky は広い青みのある窓と同じ方向の小さな明るい部分、lamp は左の小さな光源1個と弱い環境光です。影を持ち上げる補助灯は置いていません。色と位置は portrait.setup にあります。鼻先、頬、耳の赤みを狭く弱くし、50歳の男性 C、E の肌の基準色はそれぞれ A37355 と 704B39 に調整しました。skin 列を変えれば手元の照明に合わせられます。髪とひげから眉の色を混ぜ、年齢に応じて明るい毛を足します。側頭部の既存の毛根を保ち、境界の毛を短く細くします。巻き毛と短い直毛は、近景でのみ左右合わせて608本の産毛を表面に追加します。同じ動きの途中では near、far、tiny の解像度を固定してください。
+
+従来の基準に戻して比較する場合は pack.py と head.py に --classic を付けます。肌の基準色の旧値は skin_classic 列にあります。v3 の歯や演技は維持します。試写用の照明は両者に同じ設定を使います。uncovered.py はすべての毛を取り除き、肌と目の色、光、倍率をそろえます。首のつなぎ方は同じです。

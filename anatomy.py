@@ -30,6 +30,8 @@ def actor(key,table=HOME/'cast.csv',**options):
     if row.get('hair','').isdigit():row['hair']=styles[int(row['hair'])]
     if row.get('beard','').isdigit():row['beard']=beards[int(row['beard'])]
     if row.get('sex') in ('0','1'):row['sex']=('M','F')[int(row['sex'])]
+    if options.get('classic') and row.get('skin_classic'):row['skin']=row['skin_classic']
+    if row.get('lid_follow'):row['lid_follow']=float(row['lid_follow'])
     row.update({k:v for k,v in options.items() if v is not None})
     for k in ('age','build','bone','wave','wide','bridge','chin','lip','spacing','tilt','wing','mouth','height','hairline','temple','roundness','link','cheekline','radix','hump','break_y','drop','tip_z','malar','gonion','slant','orbit','jut','neck','brow','skew','vault','occiput','ear','chin_pad','rest_lid'):row[k]=float(row[k])
     for k in ('skin','iris','dark'):row[k]=rgb(row[k])
@@ -103,6 +105,16 @@ class Base:
         R=U@np.diag([1,1,np.linalg.det(U@V)])@V
         scale=np.sum(S)/np.sum((u-a)**2)
         return R,scale,b+(ZERO-a)@R*scale
+
+def follow_lid(theta,d):
+    if d.get('classic'):return theta*.074
+    gain=float(d.get('lid_follow',.84))
+    if not 0.<=gain<=1.:raise ValueError('lid_follow must be between zero and one')
+    # Central fixation retains the approved rest aperture. Track vertical
+    # limbus travel, rolling off before either lid compresses at the pole.
+    factor=ease(.65,4.,abs(theta))
+    arc=14.92*np.sin(np.deg2rad(theta))*(.91-.19*ease(-2.,9.,theta))
+    return gain*((1.-factor)*theta*(.074/.84)+factor*np.clip(arc,-7.35,5.1))
 
 def pose_values(mood,amount=1.,blink=0.,squint=0.,talk=.62):
     if mood not in EMOTIONS:raise ValueError(mood)
@@ -317,8 +329,12 @@ def shape(base,d,values,look=(0,0),study=False):
         u=a-31.
         lid=ease(17.,10.,abs(u))*ease(16.,5.,abs(y))*ease(-3.,8.,z)*(x*side>0)
         top=ease(-1.9,.1,y)
-        lift=(.08-d["rest_lid"]+2.02*shock+4.05*fear+look[int(side>0)]*.074-1.33*sad-1.84*squint-.53*smile)*top
-        lift+=(.32+min(0.,look[int(side>0)])*.05-.56*shock-.61*fear+2.3*squint+1.12*smile)*(1.-top)
+        lift=(.08-d["rest_lid"]+2.02*shock+4.05*fear+follow_lid(look[int(side>0)],d)-1.33*sad-1.84*squint-.53*smile)*top
+        lift+=(.32+min(0.,look[int(side>0)])*.05*(1. if d.get('classic') else float(d.get('lid_follow',.84))/.84)-.56*shock-.61*fear+2.3*squint+1.12*smile)*(1.-top)
+        if not d.get('classic'):
+            drive=float(d.get('lid_follow',.84))/.84
+            vertical=look[int(side>0)]
+            lift+=(1.-top)*drive*(.041*min(0.,vertical)+.051*max(0.,vertical))*ease(.65,5.,abs(vertical))
         v[:,1]+=lid*lift*(1-blink)
         v[:,1]+=lid*blink*(2.28-9.16*top)
         v[:,2]+=.79*lid*np.exp(-((y-4.66)/1.45)**2)-.67*lid*np.exp(-((y-7.12)/1.18)**2)
