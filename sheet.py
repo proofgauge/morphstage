@@ -172,7 +172,14 @@ class Sheet:
         load*=weight*(self.gsm/.32)**.24
         x=g+delta+.29*vel
         for j in range(16):
-            x+=self.elastic(x)+load/13.+(.021+.125*(1-weight))*(g-x)
+            # Substep the stronger bending impulse on heavy outer cloth.
+            # Otherwise alternating curvature at the elbow gets amplified.
+            count=2 if self.stiff>1.12 else 1
+            if count==1:
+                x+=self.elastic(x)+load/13.+(.021+.125*(1-weight))*(g-x)
+            else:
+                for _ in range(count):
+                    x+=(self.elastic(x)+load/13.+(.021+.125*(1-weight))*(g-x))/count
             if self.veil:
                 # Distributed bending through the nape avoids a horizontal
                 # shadow at the lower edge of a small contact patch.
