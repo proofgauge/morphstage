@@ -1,0 +1,36 @@
+"""A binocular target with spherical sclera, curved limbus and iris fibres."""
+import numpy as np
+from anatomy import unit,linear
+def eyes(centres,d,target,far=False,study=False):
+    seg=40 if far else 88
+    phi=np.linspace(0.,2*np.pi,seg,endpoint=False)
+    out=[]
+    for c in centres:
+        axis=unit(target-c)
+        side=unit(np.cross([0.,1.,0.],axis))
+        up=np.cross(axis,side)
+        radius=14.92
+        pupil=2.64
+        polar=np.arcsin(np.array([.035,pupil*.86,pupil,pupil+.068,2.97,4.09,5.01,5.39,5.75,5.93,6.095,6.47,7.1])/radius)
+        theta=np.r_[polar,np.linspace(.56,2.96,9 if far else 19),np.pi-.003]
+        r=radius*np.sin(theta[:,None])
+        depth=radius*np.cos(theta[:,None])
+        R=r+phi[None]*0
+        wet=(theta[:,None]<.48)*1.02*np.maximum(0,1-(r/6.7)**2)**1.35
+        X=R*np.cos(phi);Y=R*np.sin(phi)
+        v=c+(depth+wet)[:,:,None]*axis+X[:,:,None]*side+Y[:,:,None]*up
+        fiber=1+.18*np.sin(48*phi+.74*r)+.17*np.cos(33*phi-.42*r)+.095*np.sin(25*phi+r*.24)
+        iris=.81*d['iris']*fiber[:,:,None]
+        hue=iris*np.where(r[:,:,None]>4.9,.59,1.12)
+        hue+=np.exp(-((r-3.)/.46)**2)[:,:,None]*[.103,.067,.008]
+        hue=np.where(r[:,:,None]<pupil+.03,[.042,.023,.021],hue)
+        eye=[.68,.64,.59] if not study else [.67,.61,.55]
+        color=np.where(((R<5.97)&(theta[:,None]<.6))[:,:,None],hue,eye)
+        color*=np.clip(1.-.062*np.maximum(Y+.72,0),.45,1.)[:,:,None]
+        if study:color=np.where(((R<5.7)&(theta[:,None]<.6))[:,:,None],[.26,.17,.098],eye)
+        ix=np.arange(R.size).reshape(R.shape)
+        j=np.roll(ix,-1,1)
+        q=np.stack([ix[:-1],ix[1:],j[1:],j[:-1]],-1).reshape(-1,4)
+        uv=np.stack([X/31+.5,Y/31+.5],-1).reshape(-1,2)
+        out.append((v.reshape(-1,3),q,linear(color.reshape(-1,3)),uv))
+    return dict(eye=np.vstack([i[0] for i in out]),eye_faces=np.vstack([out[0][1],out[1][1]+len(out[0][0])]),eye_rgb=np.vstack([i[2] for i in out]),eye_uv=np.vstack([i[3] for i in out]))

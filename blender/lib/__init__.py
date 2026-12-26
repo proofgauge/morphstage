@@ -1,1 +1,0 @@
-"""morphstage Blender engine libraries."""
