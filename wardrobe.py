@@ -91,6 +91,8 @@ def clothes(w,b,d,floor,seat,loop):
     else:dims.pop('belt_width',None)
     inner=build(w,local,dims,0.,(seat-floor)/scale if seat>floor else 0.)
     parts={k:((v*scale+np.array([0.,floor,0.])).astype(np.float32),q,t) for k,(v,q,t) in inner.items()}
+    from loom import Fabric
+    parts=Fabric(parts,d).integrate(w,b,parts,floor,seat,loop)
     stats={}
     if d['outer']:
         from outer import drape
