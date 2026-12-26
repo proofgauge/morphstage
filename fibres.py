@@ -9,12 +9,13 @@ LABELS=('scalp','jaw','moustache','brow','upper_lash','lower_lash')
 def distribution(p,n,d,kind):
     x,y,z=p.T;a=abs(x-.2)
     scalp,beard,must=regions(p,d)
-    if kind==0:return scalp*ease(-.47,.05,n[:,1])*ease(.9,.32,abs(n[:,0])*(a>76))
-    if kind==1:return beard*ease(-.45,.09,n[:,2])*ease(.58,.21,n[:,1])
-    if kind==2:return must*ease(.1,.55,n[:,2])
+    if kind==0:return (scalp**.71)*ease(-.52,.02,n[:,1])*ease(.99,.47,abs(n[:,0])*(a>79))
+    if kind==1:return (beard**.72)*ease(-.7,-.1,n[:,2])*ease(.64,.2,n[:,1])
+    if kind==2:return must*ease(-.13,.48,n[:,2])
     if kind==3:
         arch=14+4.6*np.cos((a-33)*.064)-.044*(a-30)
-        thick=3.55 if d['sex']=='M' else 2.65
+        thick=3.1*float(d['brow'])
+        if d['sex']=='F':arch+=2.2+2.25*np.exp(-((a-41)/11)**2)
         return np.exp(-((y-arch)/thick)**2)*ease(9,16,a)*ease(56,43,a)*ease(1,10,z)*ease(-.2,.4,n[:,2])
     u=(a-31)/13.3
     target=(3.7-5.4*u*u+.42*u) if kind==4 else (-5.5+3.2*u*u+.41*u)
@@ -42,6 +43,7 @@ def groom(base,d,face,far=False,study=False):
     L=11
     counts=[11850,6890,1580,1390,440,158]
     if d['hair']=='bald':counts[0]=0
+    if d['sex']=='F':counts[3]=810
     if d['hair']=='thin':counts[0]//=2
     if d['beard']=='none':counts[1:3]=[0,0]
     if study:counts=[int(i*.38) for i in counts]
@@ -68,7 +70,7 @@ def groom(base,d,face,far=False,study=False):
     region=kind==0
     t[region]=flow[region]
     lip=kind==2
-    t[lip]=unit(xyz((.59+.62*ease(4,14,a))*s,-.92-.42*ease(10,21,a),.63))[lip]
+    t[lip]=unit(xyz((1.08+.69*ease(4,13,a)-1.35*ease(15,27,a))*s,-.81-.95*ease(10,24,a),.49))[lip]
     brow=kind==3
     t[brow]=unit(xyz(s,.53-.026*(a-17)+cv[3]*.44,.18))[brow]
     mask=kind>=4
@@ -84,10 +86,12 @@ def groom(base,d,face,far=False,study=False):
     length[region]*=(.69+.42*ease(-18,65,y[region]))*(1.+.18*clump[region])
     length[kind==1]={'short':5.,'regular':19.,'long':53.,'salt':24.,'none':0.}[d['beard']]
     length[kind==1]*=(.48+.68*ease(-42,-111,y[kind==1]))
-    length[lip]=(4.75 if d['beard']=='short' else 7.65)*(.76+.54*ease(5,18,a[lip]))
+    length[lip]=(6.2 if d['beard']=='short' else 10.4)*(.76+.54*ease(5,18,a[lip]))
     length[lip]*=1.+.088*np.sin(.38*x[lip]+d['seed']*.17)+.045*s[lip]
     length[brow]=7.6
+    length[region]*=.6+.41*ease(-16.,44.,y[region])
     length[mask]=np.where(kind[mask]==4,5.35,3.2)
+    if d['sex']=='F':length[kind==4]*=1.25
     length*=.67+.62*rnd[0]
     density=regions(roots0,d)
     for kk in range(3):
@@ -109,6 +113,29 @@ def groom(base,d,face,far=False,study=False):
     path=r[:,None,:]+col(length)*axis+curl*wind*np.minimum(1.,U*3.7)
     path+=col(length*.032)*side[:,None,:]*np.sin(U*col(4.+rnd[2]*4))*U
     path[:,:,1]-=(length*length/155.)[:,None]*U[0,:,0]**2*(kind[:,None]<3)
+    # Mandibular locks: the cheek sweeps inward, the chin projects and the
+    # submental region descends. Small children orbit shared, irregular guides.
+    j=np.flatnonzero(kind==1)
+    if len(j):
+        chin=ease(-76,-105,y)*ease(-5,20,z)
+        cheek=ease(27.,60.,a)*ease(-108,-62,y)
+        jawline=ease(-64,-100,y)
+        guides=unit(xyz(-s*(.34*cheek+.12*jawline),-1.,.14+.47*chin+.14*cheek-.15*ease(4,-28,z)))
+        curliness=(.29+.76*d['wave'])*(.73 if d['hair']=='straight' else 1.)
+        frizz=np.sin(np.floor((x+1.35*np.sin(y*.21))/6.)*3.2+np.floor((y+z*.29)/7.)*7.71)
+        var=np.sin(x*.19+y*.15+z*.08)+.36*frizz
+        guides=unit(guides+side*(.165*var+.25*cv[8])[:,None])
+        root=col(length[j]*(.65+.36*ease(-50,-109,y[j])))
+        flow=guides[j,None,:]*U+n[j,None,:]*(.22*ease(.0,.35,U)+.113*U)
+        locks=unit(np.cross(guides[j],n[j]))
+        lift=unit(np.cross(locks,guides[j]))
+        phi=col(3.1*frizz[j]+.36*cv[6,j])+U*col(4.21+2.48*var[j]+1.85*rnd[4,j])
+        spiral=np.sin(phi)*locks[:,None,:]+np.cos(phi)*lift[:,None,:]
+        wave=(.138*curliness*ease(.0,.33,U))*spiral
+        wave+=col(.082*var[j])*locks[:,None,:]*np.sin(U*4.25)
+        path[j]=r[j,None,:]+root*(flow+wave)
+        thin=ease(.51,.01,density[1][j])
+        path[j]=r[j,None,:]+(path[j]-r[j,None,:])*col(1.-.77*thin)
     if d['beard']=='long':
         # Let the ends hang from the chin rather than continuing along its normal.
         jaw=kind==1
@@ -179,6 +206,12 @@ def groom(base,d,face,far=False,study=False):
         guide=np.stack([X,y1,Z],-1)
         path[ix]+=ease(.0,.49,U)*(guide-path[ix])
         path[ix,:,1]+=ease(.06,.61,u)*(y1-path[ix,:,1])
+    # The fringe has short, narrow hairs between the regular locks.
+    if d['hair'] not in ('thin','bald'):
+        br=region&(density[0]<.75)
+        tip=col(.25+.75*ease(.0,.68,density[0][br]))
+        baby=r[br,None,:]+col(4.+7.*rnd[8,br])*(t[br,None,:]*U+n[br,None,:]*(.28*U+.14*np.sin(3.14*U)))
+        path[br]=tip*path[br]+(1-tip)*baby
     path[mask,:,1]+=np.where(kind[mask]==4,2.,-.48)[:,None]*U[0,:,0]**2
     path[:,0]=r
     hue=np.broadcast_to(d['dark'],(N,3)).copy()
@@ -193,7 +226,12 @@ def groom(base,d,face,far=False,study=False):
     if study:w*=2.3
     w*=.51+.86*rnd[10]
     w*=np.where(kind>2,1.,.78+.27*ease(-25.,-83.,y))
+    w[brow]*=float(d["brow"])
     w[fuzzy]*=.42
+    if d['hair']!='thin':w[region]*=.36+.65*ease(.03,.88,density[0][region])
+    for k in (1,2):
+        sel=kind==k
+        w[sel]*=.57+.49*ease(.01,.72,density[k][sel])
     if far:
         # Same guides at both distances. Use full-length sections rather than
         # randomly resampling the scalp, and keep both endpoints of every lock.

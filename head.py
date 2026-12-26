@@ -59,7 +59,11 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
         for key,f,col in [('teeth',base.jaw,[.62,.54,.40]),('tongue',base.mouth,[.22,.04,.033])]:
             sub,inv=np.unique(f.ravel(),return_inverse=True)
             out.update({key:v[sub],key+'_faces':inv.reshape(-1,3),key+'_rgb':np.tile(col,(len(sub),1)),key+'_uv':base.read('uvs')[sub]})
-    out.update(groom(base,d,skin,far,study))
+    # Construct guide directions once in this actor's neutral space. Rearticulate
+    # their roots on the deformed triangles below, including the neck transition.
+    # Otherwise the spacing of two lifting brow/cheek anchors changes curl length.
+    rest,_=shape(base,d,pose_values('quiet'),study=study)
+    out.update(groom(base,d,rest[base.ix],far,study))
     for k in PIECES+('strands','centres'):
         if k in out:out[k]=world(out[k])
     out['radii']*=.001*scale

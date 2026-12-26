@@ -41,7 +41,7 @@ def material(name,col=None,maps=None):
     else:val('Base Color',(*col,1))
     val('Roughness',.56)
     if name=='skin' and col is None:
-        val('Roughness',.5);val('Specular IOR Level',.32)
+        val('Roughness',.5);val('Specular IOR Level',.26)
         val('Subsurface Weight',.105);val('Subsurface Scale',.00125)
         val('Subsurface Radius',(1.,.46,.27))
         if maps:
@@ -61,7 +61,7 @@ def material(name,col=None,maps=None):
         val('Anisotropic',.57)
     if name=='teeth':val('Specular IOR Level',.22)
     if name in ('eye','water'):
-        val('Roughness',.123);val('Coat Weight',.45);val('Coat Roughness',.084)
+        val('Roughness',.09);val('Coat Weight',.26);val('Coat Roughness',.06);val('Specular IOR Level',.31)
     return m
 def model(name,p,f,tone=None,uv=None,col=None,maps=None):
     m=bpy.data.meshes.new(name)
@@ -134,6 +134,10 @@ def setup(angle,mode,span=.331):
     elif mode=='lamp':
         add(-.305,.348,.054,3.38,.106,(1.,.498,.216))
         env=(.098,.113,.15)
+    elif mode=='day':
+        add(-.34,.72,.67,15.,.57,(1.,.958,.877))
+        add(.52,-.33,.49,4.3,.57,(.92,.953,1.))
+        env=(.261,.29,.326)
     elif mode=='shade':
         add(.17,.5,.65,13.,.95,(.81,.866,1.))
         env=(.356,.392,.43)

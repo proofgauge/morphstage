@@ -92,7 +92,9 @@ def detail(p,d):
     discoloration=med*.008+big*.013+wide*.014
     skin+=discoloration[:,None]*[.62,1.,.96]+(pores*.012+grain*.013-pits*.036-specks*(.053+age*.073))[:,None]
     skin+=(big*.014+med*.009)[:,None]*[1.,-.33,-.39]
-    skin-=(ease(.58,1.54,grain)*chin)[:,None]*.125
+    # Sparse shaved follicles scatter above the denser cheek locks.
+    edge=ease(.002,.19,chin)*ease(.75,.14,chin)
+    skin-=(ease(.65,1.56,grain)*(chin*.115+edge*.16))[:,None]
     u=(a-31)/14.
     fold=line(7.4-4.88*u**2+.53*u,.61)*g(31,5,14,8)
     fold+=.48*line(-10.4+4.2*u**2-.49*u,.60)*g(31,-8,13,6)
