@@ -1,9 +1,0 @@
-# Blender garment topology update regression
-
-2026-12-25 JST, production baseline bd97aae1537e3a8d0f2148bd6bfaa051378fae8f. The official GNM pack was locally prepared from the pinned source and checksum, with the complete upstream license. It is not committed here.
-
-Using the existing athletic walk scene with a fixed side camera (8 fps, 1.25 s, 640x360, Cycles CPU, 12 samples), the original renderer produced ten genuine frames. After the first frame, the body moved while the two garment meshes stayed at their initial world-space positions. The renderer previously skipped a layer when the evaluated vertex count changed, and did not compare triangle indices when the count matched.
-
-The isolated renderer fix keeps the object, transformation, and material, updates coordinates for matching topology, and replaces the mesh for changed vertex counts or triangle indices. It rejects invalid indices rather than silently reusing stale geometry. It does not modify garment patterns, skinning, collision, motion, wardrobe source selection, or Studio. Topology changes remain a separate temporal-quality concern; this change does not make the garment simulation physically realistic.
-
-Local tests: 3/3 mocked control-flow tests (no bpy dependency in the existing CI); separately, actual bpy 5.3.1 synthetic mesh test passed coordinate updates, same-size reindexing, vertex-count and triangle-count changes, smooth/material retention, and invalid-index rejection. The system Blender 4.3.2 was compiled without OpenImageDenoise and failed to render; the approved existing bpy distribution rendered correctly without disabling denoising. Actual matched candidate render at frame 2 visibly keeps the shirt and shorts on the moving body. Full sequence and independent evaluator/renderer review remain pending at this commit; no commercial or anatomical quality claim.

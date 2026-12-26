@@ -1,9 +1,0 @@
-# Existing hair/beard renderer topology regression – 2026-12-25 JST
-
-The actual 24 fps fixed-world weighted gait comparison exposed a floating hair mesh. At frame 20 (t=19/24 s), the evaluated hair vertex count changed from the initial 10,272 to 10,268. The previously adopted garment refresh did not cover the hair/beard update guards. This is renderer stale geometry, separate from improving the hair groom or the experimental gait itself.
-
-This isolated change gives the existing topology-aware mesh refresh a general evaluated-surface name and calls it for existing hair and beard objects as well as clothing. It preserves object, parent, transforms, color/material, and exact evaluated positions and triangle indices; invalid indices fail explicitly. It does not change scalp masks, hair count, styles, garment solver, body motion, Studio, or dynamic creation/removal of new object types. Existing beard absence/presence lifecycle and rain remain distinct. Future native hair curve rendering will need its own stable topology/update contract.
-
-Local test: 4/4 `tests/test_render_mesh_updates.py`, including regression that the outer update path forwards changed hair and beard topology. Real official GNM weighted preview at the original failure time, same fixed world camera: initial hair vertex count 10272, evaluated 10268, actual bpy render mesh 10268, max coordinate difference 0 m, exact triangle index equality, actual matched frame rendered with the hair now on the head. This is a single failed-frame regression, not proof of all-scene hair motion, grooming realism, or gait acceptance.
-
-The parent is the separately verified development-dependency security candidate, so this PR's existing public CI uses the updated test dependencies if its parent is accepted. No new package or package lock changes in this change.
