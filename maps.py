@@ -1,0 +1,129 @@
+"""Generate three ordinary PNG texture maps in neutral head UV space."""
+import struct, zlib
+from pathlib import Path
+import numpy as np
+from anatomy import ease
+from pigment import paint, regions
+
+def png(path,data):
+    def chunk(k,b):
+        return struct.pack('>I',len(b))+k+b+struct.pack('>I',zlib.crc32(k+b)&0xffffffff)
+    n,m=data.shape[:2]
+    mode=2 if data.ndim==3 else 0
+    rows=np.clip(255*data+.5,0,255).astype('u1').reshape(n,-1)
+    pixels=np.pad(rows,((0,0),(1,0))).tobytes()
+    b=bytes.fromhex('89504e470d0a1a0a')+chunk(b'IHDR',struct.pack('>IIBBBBB',m,n,8,mode,0,0,0))
+    path.write_bytes(b+chunk(b'IDAT',zlib.compress(pixels,4))+chunk(b'IEND',b''))
+
+def chart(base):
+    # The source OBJ-equivalent point UV folds across the inner lip and occipital seam.
+    # Put straddling triangles into a private strip using loop UVs, keeping welds intact.
+    uv=base.uv[base.f].copy()
+    uv[:,:,0]*=.855
+    du=uv[:,1]-uv[:,0];dv=uv[:,2]-uv[:,0]
+    mask=(np.ptp(uv,axis=1)>.096).any(1)|(abs(du[:,0]*dv[:,1]-du[:,1]*dv[:,0])<1e-10)
+    index=np.arange(mask.sum())
+    cols=9
+    step=min(.0148,.99/(1+np.ceil(len(index)/cols)))
+    corner=np.stack([.858+step*(index%cols),.003+step*(index//cols)],1)
+    uv[mask]=corner[:,None,:]+step*np.array([[.12,.12],[.88,.13],[.13,.88]])
+    return uv
+
+def atlas(base,res):
+    tri=chart(base)*[res,-res]+[-.5,res-.5]
+    lo=np.maximum(0,np.ceil(tri.min(1))).astype(int)
+    hi=np.minimum(res-1,np.floor(tri.max(1))).astype(int)
+    w,h=np.maximum(hi-lo+1,0).T
+    sz=w*h
+    ij=np.flatnonzero(sz)
+    a=tri[:,0];b=tri[:,1]-a;c=tri[:,2]-a
+    det=b[:,0]*c[:,1]-b[:,1]*c[:,0]
+    pos=np.zeros((res,res,3),np.float32);ok=np.zeros((res,res),bool)
+    for ix in np.array_split(ij,1+sz.sum()//260000):
+        if not len(ix):continue
+        q=sz[ix]
+        idx=np.repeat(ix,q)
+        loc=np.arange(q.sum())-np.repeat(np.cumsum(q)-q,q)
+        x=lo[idx,0]+loc%w[idx];y=lo[idx,1]+loc//w[idx]
+        du=x-a[idx,0];dv=y-a[idx,1]
+        m=(du*c[idx,1]-dv*c[idx,0])/det[idx]
+        n=(dv*b[idx,0]-du*b[idx,1])/det[idx]
+        mask=(m>=-1e-6)&(n>=-1e-6)&(m+n<=1.000001)
+        x=x[mask];y=y[mask];ix=idx[mask]
+        m=m[mask,None];n=n[mask,None]
+        p,r,s=base.canonical[base.f[ix]].transpose(1,0,2)
+        pos[y,x]=p+m*(r-p)+n*(s-p)
+        ok[y,x]=True
+    for k in range(5):
+        for off,axis in ((1,0),(-1,0),(1,1),(-1,1)):
+            add=np.roll(ok,off,axis)&~ok
+            y,x=np.where(add)
+            pos[y,x]=pos[(y-off*(axis==0))%res,(x-off*(axis==1))%res]
+            ok[y,x]=True
+    return pos,ok
+
+def noise(p,w,seed):
+    # Continuous value noise, so folds and the back seam share the same freckles.
+    a=p/w+[seed*.747,seed*.719,seed*.051]
+    i=np.floor(a)
+    t=a-i;t=t*t*(3-2*t)
+    f=i[:,0]*173+i[:,1]*73+i[:,2]*367
+    val=0.
+    for u in range(8):
+        x,y,z=u%2,u//2%2,u//4
+        q=np.sin((f+173*x+73*y+367*z)*.1761+seed*3.1)*43758.5453
+        s=q-np.floor(q)-.5
+        val+=s*(t[:,0] if x else 1-t[:,0])*(t[:,1] if y else 1-t[:,1])*(t[:,2] if z else 1-t[:,2])
+    return val*5.
+def detail(p,d):
+    x,y,z=p.T;a=abs(x-.2)
+    skin,rough=paint(p,d)
+    age=np.clip((d['age']-19)/50,0,1)
+    seed=d['seed']
+    grain,pores,med,big,wide=[noise(p,w,seed+i*3) for i,w in enumerate([.35,.88,2.2,5.7,14.])]
+    front=ease(-22,10,z)
+    def g(X,Y,W,H):return np.exp(-((a-X)/W)**2-((y-Y)/H)**2)*front
+    def line(centre,width):return np.exp(-((y-centre+.105*pores+.155*med)/width)**2)
+    soft=1.-.5*g(31,0,13,7)
+    nose=g(5,-27,16,21)+g(25,-23,14,14)
+    chin=regions(p,d)[1]
+    pits=ease(.62,1.93,pores+grain*.45)*soft
+    specks=ease(1.78,2.61,med+.44*pores+.27*big)*front
+    discoloration=med*.008+big*.013+wide*.014
+    skin+=discoloration[:,None]*[.62,1.,.96]+(pores*.012+grain*.013-pits*.036-specks*(.053+age*.073))[:,None]
+    skin+=(big*.014+med*.009)[:,None]*[1.,-.33,-.39]
+    skin-=(ease(.58,1.54,grain)*chin)[:,None]*.125
+    u=(a-31)/14.
+    fold=line(7.4-4.88*u**2+.53*u,.61)*g(31,5,14,8)
+    fold+=.48*line(-10.4+4.2*u**2-.49*u,.60)*g(31,-8,13,6)
+    fold+=.37*line(-13.5+6.65*u**2,.56)*g(31,-11,14,7)
+    # Fine breaks in the forehead, lateral canthus and nasolabial fold.
+    brow=0
+    for j in range(4):
+        brow+=line(24+j*6.4-2.6*np.cos(.089*x+.4*j)+.54*np.sin(x*.32+j),.42+.38*age)*g(9.,29.+j*5,31,10)
+    radial=0
+    for j in range(3):
+        radial+=line(-2.5-.71*j+(a-44)*(.29-.38*j),.52)*g(49,-4,7,9)*ease(43,48,a)
+    nasal=np.exp(-((a-(16-.49*(y+40))+.29*med)/1.)**2)*g(24,-54,11,16)
+    lip=g(0,-69,20,8)
+    mouth=line(-70.+1.42*np.sin(np.clip(a/23,0,1)*np.pi),.82)*g(0,-69,24,4)
+    facefold=(.32+age)*brow+(.31+age)*radial+(.52+age)*nasal+1.42*fold
+    skin-=(.076*facefold+.171*mouth)[:,None]*[1.,.85,.70]
+    eye_rim=line(3.27-5.05*u*u+.57*u,1.09)*g(31,2.3,13,9)
+    skin-=eye_rim[:,None]*[.176,.139,.094]
+    skin+=lip[:,None]*np.sin(x*3.34+med*.65)[:,None]*.022
+    rough+=.045*pores+.032*grain+.018*big+.023*med+.045*facefold-.032*nose
+    depth=.5+.029*med+.032*big+.042*pores+.036*grain-.124*pits*(1.+nose*.3)
+    depth-=.166*facefold+lip*.07*np.cos(x*3.34+.67*med)+.19*mouth
+    return np.column_stack([skin,np.clip(rough,.2,.84),depth])
+def bake(base,d,folder,res=1536,cache=None):
+    folder=Path(folder);folder.mkdir(exist_ok=True,parents=True)
+    pos,ok=atlas(base,res) if cache is None else cache
+    maps=np.empty((res,res,5),np.float32)
+    maps[:]=[*d['skin'],.51,.5]
+    y,x=np.where(ok)
+    for i in range(0,len(x),90000):
+        u,v=y[i:i+90000],x[i:i+90000]
+        maps[u,v]=detail(pos[u,v].astype(float),d)
+    for channel,name in [(slice(3),'color'),(3,'roughness'),(4,'height')]:
+        png(folder/('skin_'+name+'.png'),maps[:,:,channel])

@@ -1,5 +1,0 @@
-GNM Body mesh data exported from google/GNM.
-Copyright Google LLC.
-Licensed under the Apache License, Version 2.0.
-https://github.com/google/GNM
-https://www.apache.org/licenses/LICENSE-2.0
