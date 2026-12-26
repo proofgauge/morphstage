@@ -219,6 +219,18 @@ def groom(base,d,face,far=False,study=False):
         path[br]=tip*path[br]+(1-tip)*baby
     path[mask,:,1]+=np.where(kind[mask]==4,2.,-.48)[:,None]*U[0,:,0]**2
     path[:,0]=r
+    # Reuse the same root and random streams. Only low-coverage, lateral
+    # scalp locks are softened, with a separate length for each fine hair.
+    fine=np.zeros(N)
+    if not d.get('classic') and d['hair'] in ('curl','straight'):
+        az=np.arctan2(a,z+76.)
+        fine=region*ease(.41,.67,az)*ease(1.53,1.19,az)*ease(-22,3,y)
+        fine*=ease(1.,.27,density[0]+.24*cv[12])
+        short=xyz(.17*s,-.4+cv[15],.62+.45*cv[2])
+        tangent=unit(tang(short,n))
+        arc=n[:,None,:]*(1.36+cv[8])[:,None,None]*np.sin(2.13*U)
+        tip=tangent[:,None,:]*(2.8+8.9*rnd[15])[:,None,None]*U
+        path+=col(fine)*(r[:,None,:]+arc+tip-path)
     hue=np.broadcast_to(d['dark'],(N,3)).copy()
     if 'beard_color' in d:hue[(kind==1)|(kind==2)]=d['beard_color']
     hue[brow]*=.93
@@ -226,6 +238,15 @@ def groom(base,d,face,far=False,study=False):
     salt=(.41 if d['beard']=='salt' else np.clip((d['age']-40.)/49.,0,.77))
     grey=rnd[4]<(salt*(.8+.45*clump))*(kind<3)
     hue[grey]=np.array([.68,.631,.559])*(.73+rnd[7,grey,None]*.64)
+    if not d.get('classic'):
+        # Colour is inherited independently of the hairline and root count.
+        base_tint=.57*d['dark']+.43*d.get('beard_color',d['dark'])
+        light=float(ease(.39,.69,np.mean(base_tint)))
+        share=np.clip(.86*salt+.33*light+.09*ease(45,75,d['age']),0.,.94)
+        hue[brow]=base_tint*.89
+        mixed=brow&(rnd[7]<share)
+        hue[mixed]=np.array([.60,.574,.53])*(.80+.38*rnd[9,mixed,None])
+        hue[region]+=(.085*fine[region])[:,None]
     hue*=np.exp(cv[6,:,None]*1.08+.243*clump[:,None])
     hue=np.clip(hue,.023,.88)
     w=np.array([.221,.123,.077,.074,.062,.04])[kind]
@@ -234,6 +255,7 @@ def groom(base,d,face,far=False,study=False):
     w*=np.where(kind>2,1.,.78+.27*ease(-25.,-83.,y))
     w[brow]*=float(d["brow"])**(.48 if d['sex']=='F' else 1.)
     w[fuzzy]*=.42
+    w*=1.-fine*(.61+.285*rnd[9])
     if d['hair']!='thin':w[region]*=.36+.65*ease(.03,.88,density[0][region])
     for k in (1,2):
         sel=kind==k

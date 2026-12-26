@@ -61,7 +61,11 @@ def paint(p,d,study=False):
     def tint(w,c):
         skin[:]+=w[:,None]*np.array(c)
     if not study:
-        tint(g(40,-27,27,19)+.74*g(4,-36,20,15)+1.1*ease(69,86,a)*ease(8,-14,y),(.0315,-.0155,-.009))
+        if d.get('classic'):
+            tint(g(40,-27,27,19)+.74*g(4,-36,20,15)+1.1*ease(69,86,a)*ease(8,-14,y),(.0315,-.0155,-.009))
+        else:
+            blood=.81*g(41,-28,19,12)+.76*g(3,-37,9,7)+.93*ease(68,81,a)*ease(10,-7,y)*ease(-60,-45,y)
+            tint(blood,(.017,-.003,-.002))
         tint(g(25,39,45,18),(.022,.025,-.014))
         tint(g(31,3,18,10)+g(28,-9,16,5)*.6+g(16,-3,4,8),(-.11,-.108,-.075))
         tint(g(17,-43,6,8)+g(6,-48,6,4),(-.086,-.092,-.062))
@@ -84,6 +88,10 @@ def paint(p,d,study=False):
     scalp,beard,must=regions(p,d)
     coverage=scalp*(.24+.59*ease(.0,.92,scalp))
     if d['hair']=='thin':coverage*=.52
+    if not d.get('classic') and d['hair'] in ('curl','straight'):
+        az=np.arctan2(a,z+76.)
+        temple=ease(.42,.73,az)*ease(1.54,1.15,az)*ease(-19,2,y)
+        coverage*=1.-.83*temple*ease(.96,.1,scalp)
     chin=.51*beard+.38*must
     if d['beard']=='short':chin*=.75
     shade=np.maximum(coverage,chin)

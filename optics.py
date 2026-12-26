@@ -1,6 +1,6 @@
 """A binocular target with spherical sclera, curved limbus and iris fibres."""
 import numpy as np
-from anatomy import unit,linear
+from anatomy import unit,linear,ease,follow_lid
 def eyes(centres,d,target,far=False,study=False):
     seg=40 if far else 88
     phi=np.linspace(0.,2*np.pi,seg,endpoint=False)
@@ -28,6 +28,19 @@ def eyes(centres,d,target,far=False,study=False):
         color=np.where(((R<5.97)&(theta[:,None]<.6))[:,:,None],hue,eye)
         color*=np.clip(1.-.080*np.maximum(Y+1.22,0),.39,1.)[:,:,None]
         if study:color=np.where(((R<5.7)&(theta[:,None]<.6))[:,:,None],[.26,.17,.098],eye)
+        if not study and not d.get('classic'):
+            # Use actual height in the skull, not just latitude on a rotating eye.
+            tilt=np.rad2deg(np.arcsin(axis[1]))
+            level=follow_lid(tilt,d)
+            H=v[:,:,1]-c[1]
+            shadow=ease(-1.25,5.4,H-.81*level)
+            iris_mask=(R<5.97)&(theta[:,None]<.6)
+            warm=hue.copy()
+            pigmented=(R>pupil+.03)&iris_mask
+            warm[pigmented]=np.clip(warm[pigmented]*[1.15,1.055,.945]+[.048,.018,.009],0.,.78)
+            white=np.array([.532,.505,.469])
+            color=np.where(iris_mask[:,:,None],warm,white)
+            color*=1.-np.where(iris_mask,.39,.55)[:,:,None]*shadow[:,:,None]
         ix=np.arange(R.size).reshape(R.shape)
         j=np.roll(ix,-1,1)
         q=np.stack([ix[:-1],ix[1:],j[1:],j[:-1]],-1).reshape(-1,4)

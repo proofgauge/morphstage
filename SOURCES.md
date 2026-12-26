@@ -2,7 +2,7 @@
 
 - [morphstage](https://github.com/proofgauge/morphstage/tree/b33712c8facedd6fec6c865a086f899a95612d4a) and these source files use the included MIT license. Preserve the copyright and license notice with substantial copies.
 - [Google GNM Body 4.0](https://github.com/google/GNM/blob/main/gnm/shape/README_BODY.md) uses the head topology shared with GNM Head. These scripts read its local morphstage export, select the face, cranium and neck, change shapes, add expressions, meshes, loop UVs and new procedural maps. No GNM weights, vertex arrays or portraits are in this source branch. [Apache-2.0](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE) applies to GNM. For redistribution of derived model data, include the license, retain relevant copyright, attribution and NOTICE text if supplied, and mark changed files. No endorsement or trademark rights.
-- NumPy (BSD-3-Clause) provides array math. Blender 4.5.9 with Cycles (Blender GPL, Cycles Apache-2.0) runs separately for CPU proofs. Blender scripts portrait.py, gallery.py, stage.py, strandfit.py, fit_hair.py and clothed.py may also be used under GPL-3.0-or-later. No third-party binaries are bundled. FFmpeg assembled local proofs only.
+- NumPy (BSD-3-Clause) provides array math. Blender 4.5.9 with Cycles (Blender GPL, Cycles Apache-2.0) runs separately for CPU proofs. Blender scripts portrait.py, gallery.py, stage.py, strandfit.py, fit_hair.py, look.py, temple.py, uncovered.py, inspect_teeth.py and clothed.py may also be used under GPL-3.0-or-later. No third-party binaries are bundled. FFmpeg assembled local proofs only.
 
 ## Reading used for the base system
 
