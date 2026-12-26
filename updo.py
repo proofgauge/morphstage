@@ -91,5 +91,23 @@ def route(style,r,face,variates,U):
         tucked=unit(np.stack([course*np.sin(phi),-32.+course*np.cos(phi),-99.+cv[0,m2,None]*t],2))
         base=surface(tucked,2.4+2.3*np.cos(phi*2.+.68))
         result[m2]+=ease(.08,.51,t)[...,None]*(base-result[m2])
+    # Feed a veil of locks over the upper helix. Lower roots turn up
+    # toward the bun, rather than stopping behind the ear on a hard line.
+    az=np.arctan2(abs(x),z+75.)
+    m=(az>.85)&(az<1.82)&(y<34.)&(y>-40.)&(cv[4]<.34)
+    if np.any(m):
+        ang=az[m,None]+t*(1.73+cv[1,m,None]*.35)
+        down=16.5+13.*cv[3,m,None]
+        h=y[m,None]*(1-t)-41.*t-down*np.sin(np.pi*t)
+        direction=np.stack([sign[m,None]*np.sin(ang),h/96.,np.cos(ang)],2)
+        pass_ear=np.exp(-((ang-1.47)/.27)**2)
+        lock=surface(direction,3.8+cv[5,m,None]*3.+pass_ear*(6.9+cv[6,m,None]*3.7))
+        result[m]+=ease(0.,.19,t)[...,None]*(lock-result[m])
+    m=(az>1.72)&(y<-19.)
+    ang=az[m,None]+(3.07-az[m,None])*t
+    h=y[m,None]*(1.-t)+t*(-34.+cv[3,m,None]*21.)-7.*np.sin(t*np.pi)
+    direction=np.stack([sign[m,None]*np.sin(ang),h/88.,np.cos(ang)],2)
+    feed=surface(direction,2.8+cv[4,m,None]*2.8+2.1*np.sin(t*3.7))
+    result[m]+=ease(0.,.18,t)[...,None]*(feed-result[m])
     result[:,0]=r
     return result

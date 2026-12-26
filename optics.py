@@ -1,6 +1,13 @@
 """A binocular target with spherical sclera, curved limbus and iris fibres."""
 import numpy as np
 from anatomy import unit,linear,ease,follow_lid
+def corners(offset,side):
+    # Small additional reach beyond the optical disc. Rotate the eye
+    # within a fixed socket without shearing the pupil or iris.
+    x=offset[...,0]
+    reach=np.where(side*x<0.,1.68,.83)
+    return np.sign(x)*reach*ease(6.85,11.6,abs(x))*ease(17.,12.,abs(x))*ease(12.2,4.5,abs(offset[...,1]))
+
 def eyes(centres,d,target,far=False,study=False):
     seg=40 if far else 88
     phi=np.linspace(0.,2*np.pi,seg,endpoint=False)
@@ -16,9 +23,13 @@ def eyes(centres,d,target,far=False,study=False):
         r=radius*np.sin(theta[:,None])
         depth=radius*np.cos(theta[:,None])
         R=r+phi[None]*0
-        wet=(theta[:,None]<.48)*1.02*np.maximum(0,1-(r/6.7)**2)**1.35
+        # Keep the corneal apex behind the resting eyelid carrier, even
+        # on the lower upper lid of older actors. No blink-dependent scaling.
+        wet=(theta[:,None]<.48)*.46*np.maximum(0,1-(r/6.7)**2)**1.35
         X=R*np.cos(phi);Y=R*np.sin(phi)
         v=c+(depth+wet)[:,:,None]*axis+X[:,:,None]*side+Y[:,:,None]*up
+        extension=corners(v-c,np.sign(c[0]))*ease(-3.,4.,v[:,:,2]-c[2])
+        v[:,:,0]+=extension*ease(.411,.55,theta[:,None])
         fiber=1+.18*np.sin(48*phi+.74*r)+.17*np.cos(33*phi-.42*r)+.095*np.sin(25*phi+r*.24)
         iris=.81*d['iris']*fiber[:,:,None]
         hue=iris*np.where(r[:,:,None]>4.9,.59,1.12)

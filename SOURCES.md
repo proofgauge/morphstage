@@ -41,3 +41,16 @@ The hairstyles, eyelid and cheek changes, and animated folds are procedural. No 
 ## Head v5
 
 The same measured triplets supply the starting swatches. The sun parameter, spatial absorption, small pigment and perfusion variations, stubble, age-dependent relief, and cast balance are original art direction. They are not measured facial reflectances, medical findings, or a historical survey. All characters are fictional. The eyelid lining, dental arch, wet tissue, strand fits and local skin refinement are procedural modifications of the original head pipeline. No new third-party images, models, or personal comparison material are distributed.
+
+## Head v6 · 立体点の比較資料
+
+[norms.csv](norms.csv) では集計された平均値と標準偏差だけを使用しました。出典を以下の記号で記録しています。各資料の著作権と利用条件は各著者・刊行元に帰属します。この枝ではスキャン、個人記録、写真や図表の複製を配布しません。
+
+- **EG3** [Facial Anthropometry and Analysis in Egyptian Women](https://pmc.ncbi.nlm.nih.gov/articles/PMC9116947/)。表3。エジプトの女性300人、18〜50歳。顔幅、下顎幅、眼、口、鼻、下顔面高、左右の下顎角。
+- **TR3** [Face anthropometry of Turkish population](https://dergipark.org.tr/tr/download/article-file/1130896#page=4)。表3。トルコの若年成人、男性54人、女性39人。男女の上・中顔面高、男性の下顔面高と鼻幅、口幅。
+- **TRorbit** [Measurements of soft tissue orbits in Turkish young adults](https://pubmed.ncbi.nlm.nih.gov/12819951/)。男性228人、18〜25歳。男性の目頭間と目尻間、右眼の長さ。左眼にも同じ基準を使った。
+- **US1** [An Assessment of Critical Anthropometric Dimensions for Predicting the Fit of a Half-Mask Respirator](https://stacks.cdc.gov/view/cdc/204122/cdc_204122_DS1.pdf#page=3)。Oestenstad & Perkins、表I。男性38人の頬骨幅と下顎幅。cm 表記を10倍し mm に換算。
+- **SA** [Cephalometric measurements of a Saudi adult sample according to Jarabak’s analysis](https://faculty.ksu.edu.sa/sites/default/files/cephalometric_measurements_of_a_saudi_adult_sample_accordingto_jarabaks_analysis_0.pdf#page=3)。男性31人、側面X線の Ar–Go–Me。表面の近似点との差が大きくなりうる項目。
+- **SP1 / SP2** [Spradley et al. · Anteroposterior soft-tissue contour of the lower face](https://www.learncco.com/wp-content/uploads/2022/01/Asessment-or-the-anterioposterior-soft-tissue-contour-Spradley.pdf#page=8)。Spradley ほか。表Iは男性25人、表IIは女性25人。自然頭位の鼻下点を通る鉛直線から上唇、下唇、あご先まで。前方が正。
+
+異なる現代の標本を組み合わせた造形上の目安です。対象年代の人口推計や医学的診断には使えません。特に高齢者、薄毛の生え際、頬骨・下顎角の触診位置、下顎の関節位置、姿勢の個人差には誤差が伴います。角度の基準線や撮影法は論文ごとに異なります。女性のエジプト測定は論文の左右の下顎角に、男性は側面X線の下顎角に照らしていますが、どちらもモデル上では耳前・下顎角・あご下端の表面近似点で統一しました。

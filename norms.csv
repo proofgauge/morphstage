@@ -1,0 +1,17 @@
+metric,unit,F_mean,F_sd,F_source,M_mean,M_sd,M_source
+zy_zy,mm,119.21,8.15,EG3,139,8,US1
+go_go,mm,103.94,8.90,EG3,114,10,US1
+en_en,mm,31.91,2.47,EG3,30.7,3,TRorbit
+en_ex_R,mm,30.24,1.96,EG3,32.6,2.4,TRorbit
+en_ex_L,mm,30.24,1.96,EG3,32.6,2.4,TRorbit
+ex_ex,mm,89.74,5.32,EG3,95.9,6,TRorbit
+ch_ch,mm,44.99,4.28,EG3,48.73,3.91,TR3
+al_al,mm,39.07,3.84,EG3,35.46,2.48,TR3
+tr_g,mm,59.95,7.40,TR3,59.37,6.94,TR3
+g_sn,mm,56.87,3.43,TR3,58.89,4.17,TR3
+sn_gn,mm,68.06,3.41,EG3,70.49,6.64,TR3
+ar_go_me_R,deg,122,1.76,EG3,127.28,6.58,SA
+ar_go_me_L,deg,121.82,1.93,EG3,127.28,6.58,SA
+pg_sn,mm,-2.9,1.85,SP2,-3.48,2.80,SP1
+ls_sn,mm,2.1,1.25,SP2,1.60,1.68,SP1
+li_sn,mm,0.42,1.64,SP2,-0.22,1.92,SP1
