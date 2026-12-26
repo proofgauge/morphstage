@@ -7,6 +7,7 @@ from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import actors
 from actors import ry
+from facing import Facing,skin
 
 def fabric(key,col,wool=True):
     mat=bpy.data.materials.new(key)
@@ -192,7 +193,8 @@ def render(args):
         def item(key,v,q,t=None):
             points=xyz(v[i],angle,dx)
             m=shape(key,points,q,t,paints[key],0 if key in ('body','vessel') else float(g.get('outer_thickness_m' if key in ('veil','mantle') else 'thickness_m',.0024)),int(key!='body'))
-            items.append((v,m))
+            face=Facing(m) if key not in ('body','vessel') and 'thickness_m' in g else None
+            items.append((v,m,face))
         if prop is not None:item('vessel',*prop)
         if args.seat:
             v=np.array([[x,y,z] for y in (0.,args.seat) for x,z in
@@ -203,6 +205,10 @@ def render(args):
         item('body',b,faces)
         for k in ('robe','belt','tails','mantle','veil'):
             if k+'_vertices' in g:item(k,g[k+'_vertices'],g[k+'_faces'],g[k+'_uv'])
+        if not movie:
+            actor=skin(xyz(b[i],angle,dx),faces)
+            for v,m,face in items:
+                if face:face.apply(actor,i)
         return items
     def expose(f):
         scene.render.filepath=str(f.resolve())
@@ -215,9 +221,12 @@ def render(args):
     directory.mkdir()
     objs=add(0,args.angle,0.)
     for f in range(len(b)):
-        for v,m in objs:
+        for v,m,face in objs:
             m.vertices.foreach_set('co',xyz(v[f],args.angle,0.).ravel())
             m.update()
+        actor=skin(xyz(b[f],args.angle,0.),faces)
+        for v,m,face in objs:
+            if face:face.apply(actor,f)
         expose(directory/f'{f:04}.png')
     subprocess.run(['ffmpeg','-n','-nostdin','-loglevel','error','-framerate','24','-i',str(directory/'%04d.png'),'-map_metadata','-1','-an','-c:v','libx264','-threads','4','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',str(path)],check=True)
 

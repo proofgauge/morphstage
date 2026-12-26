@@ -46,10 +46,15 @@ def panel(a):
             if a.seat and abs(angle)==90:center=-.18*np.sign(angle)
             for obj in objects:obj.hide_render=True
             objects=[]
+            actor=c.skin(c.xyz(b,angle,-center),faces)
             def add(k,p,q,t=None):
                 fabric=k not in ('seat','body')
                 m=c.shape(k,c.xyz(p,angle,-center),q,t,mat[k],float(g.get('outer_thickness_m' if k in ('veil','mantle') else 'thickness_m',.0024)) if fabric else 0,int(fabric))
                 objects.append(next(o for o in scene.objects if o.data==m))
+                if fabric and 'thickness_m' in g:
+                    shell=c.Facing(m)
+                    shell.apply(actor,a.frame)
+                    objects.append(shell.obj)
             add('body',b,faces)
             if a.seat:
                 v=np.array([[x,y,z] for y in (0.,a.seat) for x,z in ((-.245,-.69),(.245,-.69),(.245,-.300),(-.245,-.300))])

@@ -32,7 +32,11 @@ def main():
         else:
             first=a.v4/(key+'.npz')
             with np.load(a.v4/body,allow_pickle=False) as old,np.load(a.v5/body,allow_pickle=False) as new:
-                if not np.array_equal(old['body'],new['body']):raise ValueError(key+' actors differ')
+                # Float32 skinning can vary by one ULP across CPU builds.
+                # Reject differences over one quarter of a micrometre.
+                a0,b0=old['body'],new['body']
+                if a0.shape!=b0.shape or not np.allclose(a0,b0,rtol=0.,atol=2.5e-7):
+                    raise ValueError(key+' actors differ')
         views=[(0,'front'),(90,'side'),(180,'back')]
         if angle is not None:views.append((angle,'angle'))
         for direction,label in views:

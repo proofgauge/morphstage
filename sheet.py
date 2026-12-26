@@ -225,6 +225,39 @@ class Sheet:
             result[i]=x
         return result.reshape(len(b),-1,3)
 
+def close_turns(stack,result,sl,w,b,bench,scale,stiff):
+    # The shoulder carries both runs together. Couple their border
+    # tangents and allow a narrow frictional slip between the two lips.
+    # Project against the other run, the robe and the actual upper arm.
+    for i,p in enumerate(result):
+        x=p[sl].reshape(ROWS,COLS,3)
+        v=np.zeros_like(p)
+        y=v[sl].reshape(x.shape)
+        q=x.copy()
+        rows=np.arange(ROWS)[:,None]
+        weight=ease(FOLD-4,FOLD+4,rows)*ease(46.,31.,rows)
+        for j in range(10):
+            seam=q[:,-1]-q[:,0]
+            tangent=(q[:,1]-q[:,-2])
+            force=.46*weight*(seam+.0021*scale*tangent/norm(tangent))
+            for k,f in enumerate((1.,.74,.32,.095)):
+                q[:,k]+=f*force
+                q[:,-k-1]-=f*force
+            along=(np.roll(q,-1,axis=1)+np.roll(q,1,axis=1)-2*q)
+            lengthwise=(np.roll(q,-1,axis=0)+np.roll(q,1,axis=0)-2*q)
+            crease=ease(10.,.5,np.minimum(np.arange(COLS),np.arange(COLS)[::-1]))
+            q+=weight[:,:,None]*crease[None,:,None]*(.208*lengthwise+.146*along)*stiff
+        # Enforce separation after bending so that tension in the edge
+        # does not reopen a slit while the forearm takes its load.
+        seam=q[:,-1]-q[:,0]
+        tangent=q[:,1]-q[:,-2]
+        move=.488*weight*(seam+.00225*scale*tangent/norm(tangent))
+        q[:,0]+=move
+        q[:,-1]-=move
+        y[:]=q-x
+        g=stack.clear(p,v,np.ones(len(p)),surf(b[i],w.faces),bench)
+        p+=v*g[:,None]
+
 def wrap(w,b,guides,inner,d,floor,seat,loop):
     from wardrobe import slab
     if d['outer']==1:
@@ -268,6 +301,8 @@ def wrap(w,b,guides,inner,d,floor,seat,loop):
             err=np.max(np.abs(dimensions(p[None,sl])[0]/solver.size-1.))
             gain=ease(.014,.037,err)
             if not gain:break
+    if not solver.veil and bench is not None:
+        close_turns(stack,result,sl,w,b,bench,d['scale'],solver.stiff)
     # The final length impulse can migrate to the adjacent row when the
     # support changes. Solve a local three-frame acceleration constraint,
     # backtracking the proposed step against all surfaces. The independent

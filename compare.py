@@ -37,9 +37,11 @@ def main(args):
             dx=(j-1.5)*(1.048 if args.men else 1.115)
             def rotate(v):return c.xyz(v,args.angle,dx)
             c.shape('Model',rotate(b[0]),w.faces,None,body)
+            actor=c.skin(rotate(b[0]),w.faces)
             for name,(v,q,t) in parts.items():
                 key='outer' if name=='veil' else name
-                c.shape(name,rotate(v[0]),q,t,c.fabric(name,d[key+'_rgb']),fabric(d,key=='outer')[0],1)
+                mesh=c.shape(name,rotate(v[0]),q,t,c.fabric(name,d[key+'_rgb']),fabric(d,key=='outer')[0],1)
+                c.Facing(mesh).apply(actor,0)
     if args.view:
         if args.view.exists():raise FileExistsError(args.view)
         scene.render.filepath=str(args.view.resolve())
