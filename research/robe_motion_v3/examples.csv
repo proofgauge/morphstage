@@ -1,5 +1,5 @@
 clip,motion,look,frames,pose,body_flags,fit_flags,render_flags
-pray,pray,1,90,44,,,--angle 31 --width 3.57 --samples 3
+prayer,pray,13,90,42,,,--angle 31 --width 3.57 --samples 3
 sit,sit,1,68,33,,--seat .309,--angle 58 --mid .842 --width 3.66 --seat .309 --samples 3
 lift,lift,1,58,27,,,--angle 42 --mid .922 --width 3.72 --light lamp --samples 3
 offer,offer,3,55,51,,,--prop jar --angle 35 --width 3.6 --mid .834 --samples 3

@@ -34,7 +34,7 @@ def main():
             blender('cinema.py',body,cloth,args.output/(k+'.png'),'--frame',d['pose'],*d['render_flags'].split())
         if args.film:
             blender('cinema.py',body,cloth,args.output/(k+'.mp4'),*d['render_flags'].split())
-        if args.chart and k=='pray':
+        if args.chart and k=='prayer':
             blender('looks.py',body,sheet,args.output/'ten.png','--samples',8)
 if __name__=='__main__':
     main()

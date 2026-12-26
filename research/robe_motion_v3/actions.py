@@ -199,12 +199,25 @@ def sample(kind,female=False,support=False):
             swivel(p,r,9,32,rz(-.203*work))
             if kind=='sit':
                 swivel(p,r,10,32,ry(-.21*soft(.05,.37,min(h,1.-h))))
+                swivel(p,r,34,56,rx(.207*soft(.12,.42,min(h,1.-h))))
             if kind!='sit':
                 blend_arm(p,r,33,(.395,-1.,-.085),.80)
                 blend_arm(p,r,34,(-.145,-.682,.686),.92)
                 r[35]=rx(-.735)@r0[35]
             hand(w,p,r,32,.88)
         v=w.skin(p,r)
+        if kind=='pray':
+            # Normal compliance on the two facing palms. The wrist moves
+            # in IK, then soft tissue yields near the contact plane.
+            close=soft(.305,.365,min(i,n-1-i)/(n-1))
+            for side,_,arm in SIDES:
+                wrist=p[arm+3]
+                mask=(w.labels>=arm+2)&(w.labels<arm+24)
+                h=side*v[mask,0]
+                weight=close*soft(.26,.18,np.linalg.norm(v[mask]-wrist,axis=1))
+                approach=h-.0074*soft(.155,.043,h)
+                gap=.00010+np.logaddexp(0.,(approach-.00010)*980.)/980.
+                v[mask,0]+=side*weight*(gap-h)
         v[:,1]-=v[:,1].min()-.0009
         if female:
             v*=V([.946,.946,.946])

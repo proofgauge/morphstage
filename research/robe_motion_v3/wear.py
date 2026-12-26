@@ -109,6 +109,7 @@ def pressure(skin,wide,pull,folds,h):
     cloth=skin+wide+folds
     band=skin+wide+.018
     local=.005+.0015*(1+np.sin(8*ANG+.31))
+    local*=1.-.49*soft(2.61,3.25,pull)
     slack=skin+wide+folds
     for step in range(22):
         force=.0008*pull*soft(0,12,step)
@@ -172,7 +173,9 @@ def torso(form,d):
     y=shift+depth*v+form.lift
     def interp(a):
         return np.stack([np.interp(y[:,j],h[::-1],a[::-1,j]) for j in range(N)],1)
+    snug=soft(2.61,3.25,d['pull'])
     radius=interp(band)+.0022+.0017*np.sin(9*v+.81*np.sin(ANG*3))
+    if snug:radius-=.69*snug*(.0022+.0017*np.sin(9*v+.81*np.sin(ANG*3)))
     radius+=.005*np.exp(-((v-.30*np.sin(ANG+.43))/.16)**2)
     knot=(np.arange(N)-N+6.)
     radius+=.015*np.exp(-((knot-.5*v)/1.85)**2)*(.85+.15*np.cos(7*v))

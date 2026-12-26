@@ -201,7 +201,7 @@ def drape(w,b,parts,d,floor,seat,loop):
     x1=np.stack([v[:,:,0].max(1) for v in [b,parts['robe'][0],parts['belt'][0]]]).max(0)
     ratio=(np.maximum(x1,g[:,:,0].max(1))-np.minimum(x0,g[:,:,0].min(1)))/(x1-x0)
     return ('veil' if is_veil else 'mantle'),(g,Q,UV),dict(flat_metres=flat,flat_error_percent=error,width_ratio=ratio)
-def hull(points):
+def hull(points,bend=0.):
     # Bound the hanging cloth by support planes through each body slice.
     # Intersect the planes with rays, then let neighbouring slices share load.
     a=np.arange(32)*TWOPI/32
@@ -219,7 +219,7 @@ def hull(points):
     for i in range(len(cells)-2,-1,-1):
         cells[i]=np.maximum(cells[i],cells[i+1]-.0035)
     for i in range(1,len(cells)):
-        cells[i]=np.maximum(cells[i],cells[i-1]-.009)
+        cells[i]=np.maximum(cells[i],cells[i-1]-(.009+.005*bend))
     radius=np.min(cells[:,None,:]/np.maximum(proj,.001),axis=2)
     for _ in range(3):
         radius=.5*radius+.25*(np.roll(radius,1,axis=1)+np.roll(radius,-1,axis=1))
@@ -245,7 +245,7 @@ def mantle(b,w,parts,dims,floor,seat,loop):
         sheet=sheet[(sheet[:,0]>-.162)|(sheet[:,1]<.996)]
         if seat>floor:
             sheet=np.vstack([sheet,parts["belt"][0][i]-c,top_for_sit(parts["robe"][0][i]-c)])
-        field=hull(sheet)
+        field=hull(sheet,soft(-.07,-.40,c[1]) if seat>floor else 0.)
         crest=1.202+.269*side+.035*front+.013*np.sin(3*a-.2)
         # Round the fold over the load-bearing shoulder.
         high=soft(.53,.95,side)
@@ -279,6 +279,12 @@ def mantle(b,w,parts,dims,floor,seat,loop):
                 flat=lookup(field,y,a)+.007+.023*soft(0,.074,return_fold)
                 r+=hand_load*(flat-r)*.92
             if seat>floor:
+                # The lap takes the load in a seated pose. Tension dissipates
+                # below the knees into several offset pleats along the warp.
+                ridge=0.
+                for az,sw,q,h0 in [(5.74,.35,.102,.029),(6.085,.020,.067,.040),(6.45,-.206,.079,.049),(6.785,-.29,.077,.034),(7.28,-.112,.101,.029)]:
+                    ridge+=h0*np.exp(-((a-az-sw*d)/q)**2)
+                r+=sit*ridge*soft(.05,.29,d)*1.32
                 tray=.273/np.maximum(.16,np.abs(side))
                 avoid=soft(seat+.157,seat+.008,y+c[1])*soft(.54,.14,front)*soft(-.69,-.51,front)
                 r+=np.maximum(0.,tray+.03*layer-r)*avoid
