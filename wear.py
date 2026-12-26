@@ -143,6 +143,8 @@ def torso(form,d):
         arc=1./np.hypot(XZ[:,0]/x,XZ[:,1]/z)
         rad[j]=np.maximum(arc,skin[j]+.007)
     depth=(d.get('belt_width',.068)/2)*d['belt']*(1.+.116*np.cos(3*ANG-.48))
+    # Wider sashes accumulate slack at the gathered upper turn.
+    woven=soft(.033,.058,d.get('belt_width',.060))
     shift=.008*np.sin(ANG-.4)+.004*np.sin(2*ANG+.2)
     wrap=(height-form.lift-shift)/depth
     inclusion=soft(2.05,1.14,abs(wrap))
@@ -155,7 +157,14 @@ def torso(form,d):
         for _ in range(8):
             rad+=.24*fade*(np.roll(rad,-1,0)+np.roll(rad,1,0)-2*rad)
             rad=np.maximum(rad,skin+.0035)
+    # Reserve additional warp above the upper edge. The belt presses
+    # against the underside of the overhang during integration.
+    extra=height-form.lift-shift-depth
+    roll=soft(-.002,.026,extra)*soft(.099,.029,extra)
+    volume=woven*roll*(.013+.006*np.sin(8.*ANG+11.*height)+.004*np.sin(13.*ANG))
+    rad+=volume
     suit=rad[:,:,None]*DIR+height[:,:,None]*Y
+    suit[:,:,1]-=.52*volume
     # Cut a shallow slit at the front of the two panels. Its centre
     # drops with flexion to clear the underside of the chin.
     head=form.v[form.w.labels==5]
@@ -193,6 +202,14 @@ def torso(form,d):
     radius=interp(band)+.0022+.0017*np.sin(9*v+.81*np.sin(ANG*3))
     if snug:radius-=.69*snug*(.0022+.0017*np.sin(9*v+.81*np.sin(ANG*3)))
     radius+=.005*np.exp(-((v-.30*np.sin(ANG+.43))/.16)**2)
+    # A bias fold and two asymmetric lips move with the wrapped cloth.
+    if woven:
+        slip=.17*np.sin(3*ANG+.67)+.11*np.sin(5*ANG+.4*v)
+        rib=np.exp(-((v+.39-slip)/.21)**2)
+        lip=np.exp(-((v-.46+.23*np.cos(ANG-.85))/.186)**2)
+        ridge=.0098*rib+.0078*lip+.0022*(1.+np.sin(9*v-2.7*ANG))
+        y+=woven*(.0018*np.sin(5*ANG+2.4*v)+.0027*np.sin(3*ANG-.6*v))
+        radius=np.maximum(radius,interp(rad)+.0032)+woven*ridge
     knot=(np.arange(N)-N+6.)
     variant=int(d.get('knot',0))
     if not variant:
@@ -294,6 +311,24 @@ def skirt(form,d,base,floor,seat):
     for i in range(len(shell)-2,-1,-1):
         shell[i]=np.maximum(shell[i],shell[i+1]-1.27*(levels[i+1]-levels[i]))
     shell=np.maximum(shell,smooth(shell,3,True)+.002)
+    if not seat and y0<.83:
+        # A hanging span touches the calf before it reaches the heel.
+        # Compute a one-sided rolling envelope of the actual leg support
+        # in the lumbar frame. Carry the tangent toward the ground rather
+        # than tucking the hem back underneath the raised foot.
+        depth=soft(.79,.665,y0)*soft(.26,.356,-form.legs[:,2].min())
+        reach=soft(.48,.90,-np.cos(ANG))*depth
+        high=levels[:,None]+y0
+        delta=levels[:,None]-levels[None,:]
+        turn=np.sqrt(delta**2+.105**2)-.105
+        loss=np.where(delta>=0,.87*turn,.085*turn)
+        foot=shell.copy()
+        foot*=soft(.345,.269,levels[:,None]+y0)
+        bridge=np.max(foot[None,:,:]-loss[:,:,None],axis=1)
+        for _ in range(3):
+            bridge=.58*bridge+.21*(np.roll(bridge,-1,1)+np.roll(bridge,1,1))
+        extra=.014-.017*soft(.20,.018,high)
+        shell+=reach*soft(.51,.31,high)*np.maximum(0.,bridge+extra-shell)
     radius=np.stack([np.interp(y[:,j],levels,shell[:,j]) for j in range(N)],1)
     standing=.182+.058*soft(0.,.69,u)+.124*(d['width']-.90)
     ripple=(.010*np.cos(7*ANG-.48*u)+.007*np.sin(11*ANG+1.22*u)+.004*np.cos(4*ANG+.8*u))

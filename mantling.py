@@ -3,7 +3,6 @@ import numpy as np
 from loom import ease
 from wear import surf,KEEP,Form
 from outer import ROWS,COLS,FOLD,dimensions,Q
-from cloth import fabric
 
 TAU=np.pi*2
 def smooth(x,r=1,axis=0):
@@ -33,7 +32,7 @@ def route(w,body,parts,i,d,floor,seat):
     base=1.50+(TAU-.006)*u
     phi=base-.34*(np.sin(base)-np.sin(1.50))
     sin,cos=np.sin(phi),np.cos(phi)
-    sit=ease(.80,.631,-floor) if sitting else 0.
+    sit=ease(.497,.339,-bench) if sitting else 0.
     # Samples are cast from the outside. Omit the free arm that lies
     # over the wrap. Include the real robe, belt, supporting arm and hand.
     torso=(w.labels<=4)|(w.labels>=32)
@@ -91,20 +90,30 @@ def route(w,body,parts,i,d,floor,seat):
     shoulder=crown[:,1].max()
     load=ease(.52,.985,sin)
     top=.157+.205*sin+.022*cos-.016*np.cos(3*phi-.68)
-    top+=sit*.038*ease(.7,-.8,sin)
+    top+=sit*.043*ease(.7,-.8,sin)-sit*.052*ease(.72,.98,cos)
     top=top*(1.-load)+load*(shoulder+.006-.133*cos**2)
     # Keep the free arm opening below the armpit.
     opening=ease(-.53,-.91,sin)
     top+=(1.-load)*(opening*(.029+.026*sit)+.093*ease(.05,-.81,cos))
+    # Seated: feed surplus length into the inner fold across the
+    # shoulder blades. The bench stops the rear edge from descending.
+    top+=sit*(1.-load)*(.065*ease(-.055,-.78,cos)+.001*ease(-.71,-.95,sin))
+    top=np.minimum(top,shoulder+.006-.035*ease(.36,-.43,sin))
     length=d['outer_drop']/S
     end=floor+.202-.071*sin+.061*np.cos(2*phi-.73)
     end-=.69*(length-1.60)+.143*ease(.94,.60,-floor)*(1-sit)
     end=np.maximum(floor+.026,end)
     front=ease(.0,.79,cos)
     if sitting:
-        end=end*(1-sit)+sit*(floor+.104+.121*sin+.045*np.sin(3*phi+.37))
-        end=np.maximum(floor+.034,end)
-        end=np.maximum(end,bench+.022-.43*ease(-.17,.43,cos))
+        # Lift the front edge onto the knees and leave the free
+        # corners hanging beside the chair, particularly on the left.
+        wing=ease(.63,.96,sin)
+        leg=ease(.26,.872,cos)
+        hem=.219+.056*leg-.118*wing+.013*np.sin(4.*phi+.82)
+        hem-=.033*wing*ease(.41,-.20,cos)
+        end=end*(1.-sit)+sit*(floor+hem)
+        end=np.maximum(floor+.023,end)
+        end=np.maximum(end,bench+.024-.45*np.maximum(wing,ease(-.14,.53,cos)))
     else:
         end=np.maximum(end,floor+.028+.025*(1.-cos))
     span=np.maximum(.11,top-end)
@@ -133,7 +142,19 @@ def route(w,body,parts,i,d,floor,seat):
         folds*=1.-.78*lap*front
         radius+=folds+.012*ease(.005,.10,drop)
         radius+=lap*(.028*knees-.008*middle)
-        radius+=.038*ease(.0,.037,drop)*ease(-.1,0.,v)
+        radius+=(.038-.009*sit*ease(.018,.156,drop))*ease(.0,.037,drop)*ease(-.1,0.,v)
+        if sitting:
+            # The edge passes outside the actual box instead of resting
+            # on its top. A soft contact reaches the edge before the hem.
+            take=wing*ease(bench+.173,bench+.028,y)
+            limit=(.272+.014*np.sin(6*phi+3*full))/np.maximum(.54,sin)
+            radius+=take*np.maximum(0.,limit-radius)
+            # Fan diagonally downhill from the loaded shoulder, with a
+            # deeper return along the crook of the supporting arm.
+            weight=sit*ease(.03,.37,cos)*ease(-.57,.28,sin)
+            for seam,spread,rise,width in [(.96,.20,.041,.044),(.53,.17,.026,.028),(.19,.11,.020,.021)]:
+                line=drop-(.073+.20*(1.-sin))*seam-.050*(1.-sin)
+                radius+=weight*rise*np.exp(-(line/width)**2)*ease(.036,spread,drop)
         y+=lap*(.010*knees-.007*middle)
         y+=.006*np.sin(4*phi-.32+2*drop)*full
         return np.stack([sin*radius,y,cos*radius+axis(y)],2)
@@ -159,9 +180,18 @@ def route(w,body,parts,i,d,floor,seat):
         miss=np.maximum(0.,z[ix]-support-.014)
         between=np.exp(-((x[ix]+.012)/.065)**2)
         above=np.exp(-((abs(x[ix])-.115)/.060)**2)
-        gap=miss*(.63+.29*between-.29*above)*(.72+.28*ease(.19,.08,reverse[ix]))
+        gap=miss*(.63+.29*between-.39*above)*(.72+.28*ease(.19,.08,reverse[ix]))
         z[ix]-=gap*patch[ix]
         y[ix]+=patch[ix]*(.014*above-.017*between)
+    # Release the lower lap over the outside of the knees. Warp
+    # curvature resists the short waves from the support samples.
+    if sit>0.:
+        weight=sit*ease(.0,.16,full)*(1.-.35*ease(.64,.95,cos))
+        for _ in range(3):
+            prior=smooth(smooth(g,1,1),2)
+            g+=.54*weight[:,:,None]*(prior-g)
+        g[:,:,1]+=sit*.83*ease(.66,.99,full)*(smooth(g[:,:,1],12,1)-g[:,:,1])
+
     return g@yaw.T*S+origin,direction@yaw.T
 
 def separate(p,direction,w,body,parts,i,seat,floor,scale):
@@ -213,5 +243,13 @@ def mantle(w,b,parts,d,floor,seat,loop=False):
         if not loop:q[[0,-1]]=(delta[[0,-1]]+q[[0,-1]])*.5 if len(b)==1 else .75*delta[[0,-1]]+.25*delta[[1,-2]]
         delta=q
     g=delta+origin
+    if seat>floor:
+        # Continue the free wing around the front corner before the
+        # pelvis reaches the seat. Carry slip along the outside wall,
+        # not vertically through the return. Work in bench coordinates.
+        x,y,z=g.transpose(3,0,1,2)
+        contact=ease(seat+.143,seat+.061,y)*ease(-.077,-.222,z)*ease(.043,.126,x)
+        edge=.277+.27*(x-.205)
+        x+=contact*np.logaddexp(0.,140.*(edge-x))/140.
     out=[separate(v,axes[i],w,b[i],parts,i,seat,floor,d['scale']) for i,v in enumerate(g)]
     return np.array(out).reshape(len(b),-1,3).astype(np.float32)

@@ -92,6 +92,8 @@ def clothes(w,b,d,floor,seat,loop):
     if dims.get('belt_width',0.)>0:dims['belt_width']/=scale
     else:dims.pop('belt_width',None)
     inner=build(w,local,dims,0.,(seat-floor)/scale if seat>floor else 0.)
+    from contact import fit
+    fit(w,local,inner,(seat-floor)/scale if seat>floor else 0.)
     parts={k:((v*scale+np.array([0.,floor,0.])).astype(np.float32),q,t) for k,(v,q,t) in inner.items()}
     from loom import Fabric
     guides=parts

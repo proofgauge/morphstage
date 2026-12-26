@@ -21,6 +21,14 @@ def panel(a):
     if a.seat:width=max(1.24,width)
     if d['outer']:width=max(width,1.45 if a.seat else 1.18)
     if cols==2:width=max(width,.90*ht)
+    if a.detail=='belt':
+        mid=float(np.mean(b[actors.Playback().labels==1,1]))+.005
+        ht=.50
+        width=.663
+    if a.detail=='neck':
+        mid=float(b[:,1].max())-.279
+        ht=.641
+        width=.798
     h=int(px*ht/width)
     scene=c.studio(a,px,h,max(ht,width),mid)
     mat={'body':c.fabric('Body',(.33,.211,.153),False),'seat':c.fabric('Clay',(.235,.163,.108),False)}
@@ -77,6 +85,7 @@ if __name__=='__main__':
     p.add_argument('--look',type=int,default=1)
     p.add_argument('--seat',type=float,default=0)
     p.add_argument('--size',type=int,default=1281)
+    p.add_argument('--detail',choices=['belt','neck'])
     p.add_argument('--light',default='sun')
     p.add_argument('--samples',type=int,default=4)
     p.add_argument('--sheet',type=Path,default=Path('wardrobe.csv'))

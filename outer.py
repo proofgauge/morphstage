@@ -185,8 +185,8 @@ def veil(b,w,parts,scale,dims,d):
         # Warp threads go straight down once they clear the wrists.
         free*=soft(.78,.47,y)+.32*soft(.47,.78,y)
         # The neck takes up the excess before it reaches the acromion.
-        x[:,0]*=1.-.145*tuck-.235*free
-        x[:,2]+=.016*tuck*soft(.025,-.088,z)
+        x[:,0]*=1.-.079*tuck-.235*free
+        x[:,2]+=.003*tuck*soft(.025,-.088,z)
         x[:,1]+=.025*soft(1.27,1.426,y)*soft(1.51,1.406,y)*soft(.08,.17,abs(xx))
         # Differential shoulder fall, lateral bias and delayed air pressure.
         phase=TWOPI*f/72.-1.8*free+1.55*col
@@ -255,12 +255,12 @@ def veil(b,w,parts,scale,dims,d):
             pos[:,2]-=.022*np.sin(17.*px+pin-2.1*py)*soft(-.03,-.16,pz)*soft(1.41,1.09,py)
             # Pinch the hood immediately under the occipital ridge.
             nip=np.exp(-((py-1.497)/.057)**2)*soft(.165,.06,np.abs(px))
-            pos[:,0]-=px*.103*nip
+            pos[:,0]-=px*.046*nip
             px,py,pz=(pos-c).T
         # A hollow below the occiput seats the cloth on the shoulder line.
         nape=soft(-.012,-.088,pz)*np.exp(-((py-1.498)/.052)**2)
-        pos[:,2]+=.020*nape*soft(.165,.06,abs(px))
-        pos[:,2]-=.013*np.exp(-((py-1.428)/.053)**2)*soft(-.02,-.094,pz)*soft(.215,.102,abs(px))
+        pos[:,2]+=.004*nape*soft(.165,.06,abs(px))
+        pos[:,2]-=.005*np.exp(-((py-1.428)/.085)**2)*soft(-.02,-.094,pz)*soft(.215,.102,abs(px))
         # A small number of pleats originate at the shoulder blades.
         # Make the crest narrower than the quiet interval between crests.
         depth=soft(-.025,-.115,pz)*soft(1.486,1.28,y)
@@ -282,8 +282,8 @@ def veil(b,w,parts,scale,dims,d):
             neck=np.exp(-((py-hinge)/.038)**2)
             drape=np.exp(-((py-hinge+.065)/.052)**2)
             excess=np.exp(-((py-hinge-.052)/.057)**2)
-            pos[:,2]+=hood*(.022*neck-.011*excess-.017*drape)
-            pos[:,0]-=.117*across*neck*hood
+            pos[:,2]+=hood*(.002*neck-.006*excess-.004*drape)
+            pos[:,0]-=.045*across*neck*hood
             # Two irregular shoulder folds turn into the longitudinal falls.
             x0=px-.24*pin*(1.41-py)
             relief=np.exp(-((x0-.129-.044*pin)/.025)**2)+.85*np.exp(-((x0+.14-.049*pin)/.019)**2)
@@ -340,7 +340,7 @@ def veil(b,w,parts,scale,dims,d):
             under=soft(.065,-.08,pz)*soft(.164,.070,abs(across))
             arc=py-hinge+.018*pin*np.sin(px*16.)
             pos[:,2]+=under*(.004*np.exp(-(arc/.043)**2)-.012*np.exp(-((arc-.068)/.063)**2))
-            pos[:,0]-=.122*across*under*np.exp(-(arc/.051)**2)
+            pos[:,0]-=.031*across*under*np.exp(-(arc/.051)**2)
             distance=px-.10*pin*(1.44-py)
             gather=.045+.107*soft(1.51,.78,py)
             streak=np.exp(-((distance-.90*gather)/.018)**2)+.74*np.exp(-((distance+gather)/.026)**2)
@@ -366,6 +366,16 @@ def veil(b,w,parts,scale,dims,d):
                 shift=np.linalg.lstsq(jac,dims/scale-length,rcond=.01)[0]
                 delta=.72*(np.clip(shift,-.044,.044)@basis)
                 pos[:,1]=home_y+np.clip(pos[:,1]+delta-home_y,-.075,.075)
+        # Carry two broad warp lines over the occiput and down the
+        # shoulder blades. Fit a long, shallow turn without a hard lip.
+        g=pos.reshape(ROWS,COLS,3)
+        nape=soft(.166,.285,v)*soft(.655,.464,v)*soft(.42,.23,a)
+        for _ in range(12):
+            z=g[:,:,2]
+            z[3:-3]+=.171*nape[3:-3]*(z[6:]+z[:-6]-2*z[3:-3])
+        phase=u-.09*pin*(v-.34)
+        relief=np.exp(-((phase+.113+.112*(v-.48))/.056)**2)+.76*np.exp(-((phase-.121-.15*(v-.48))/.062)**2)
+        g[:,:,2]-=(.011+.009*relief)*nape
         out.append(pos*scale)
     return np.array(out)
 

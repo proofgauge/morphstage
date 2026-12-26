@@ -46,7 +46,8 @@ class Fabric:
         m[r]=.64+.36*ease(0.,5.,row[r])
         m[r]*=1.-.94*ease(16.,26.,row[r])*ease(37.,30.,row[r])
         m[self.sleeve]=1.
-        m[b]=.055
+        self.fullness=ease(.033,.058,d.get('belt_width',0.) or .060)
+        m[b]=.055+.045*self.fullness
         m[self.tie]=.27
         m[o]=.85
         self.sk=np.searchsorted(KEEP,np.arange(28*N,ROWS*N)).reshape(-1,N)
@@ -156,6 +157,15 @@ class Fabric:
         collar=np.where((row>=0)&(row<=6))[0]
         dr[collar,1]-=.021*ease(7.,0.,row[collar])
         dr[collar]-=.016*normal[collar]
+        # Back neck follows the actual cervical surface, with the rear
+        # seam drawing forward as the spine tilts. Keep the front slit.
+        rear=ease(.18,.86,-np.cos(self.col[collar]*np.pi/36))
+        travel=rear*ease(6.,.3,row[collar])*np.maximum(0.,gap[collar]-.0015)
+        dr[collar]-=1.27*travel[:,None]*normal[collar]
+        dr[collar,1]-=.32*travel
+        lip=np.where((row>11)&(row<28))[0]
+        h=g[lip,1]-g[self.band[-1],1][self.col[lip].astype(int)]
+        dr[lip,1]-=.025*self.fullness*ease(.006,.032,h)*ease(.08,.038,h)
         dr[self.sk,:]*=self.mass**.25
         # Re-distribute circumferential surplus along the warp from
         # the pressure band. The stride shears the ridges at their feet.
@@ -184,7 +194,7 @@ class Fabric:
             crown=np.exp(-((h-.294)/.090)**2)
             fall=np.exp(-((h-.112)/.080)**2)
             split=np.exp(-((abs(theta-np.pi)-.36)/.237)**2)
-            dr[ids]+=radial*(heel*rear*((.062*crown+.047*fall)*(.55+.58*split)+.013*np.cos(12.*theta-5.*h)))[:,:,None]
+            dr[ids]+=radial*(heel*rear*((.020*crown+.024*fall)*(.55+.58*split)+.013*np.cos(12.*theta-5.*h)))[:,:,None]
             dr[ids,1]-=.024*rear*heel*ease(.18,.028,h)
         return m[:,None]*dr
     def warp(self,x):
@@ -231,9 +241,46 @@ class Fabric:
         counts=np.bincount(robe.ravel(),minlength=self.size).clip(1)
         for j in range(3):
             x[:,j]-=.56*np.bincount(robe.ravel(),move[:,:,j].ravel(),self.size)/counts
+    def heel_support(self,g,body,floor):
+        scale=self.scale
+        base=g[self.band[6]].mean(0)
+        high=(base[1]-floor)/scale
+        if self.seated or high>.82:return None
+        back=g[self.band[6,36]]-g[self.band[6,0]]
+        back[1]=0.
+        back/=np.linalg.norm(back)
+        side=np.cross(back,[0.,1.,0.])
+        foot=(body[(body[:,1]-floor)<.30*scale]-base)/scale
+        if not len(foot):return None
+        aft=foot@back
+        peak=aft.max()
+        load=ease(.81,.68,high)*ease(.25,.372,peak)
+        if not load:return None
+        weight=np.exp((aft-peak)/.006)
+        height=(high+np.average(foot[:,1],weights=weight))
+        centre=np.average(abs(foot@side),weights=weight)
+        return scale,base,back,side,height,peak,centre,load
+    def rocker(self,x,support,floor):
+        scale,base,back,side,top,peak,centre,load=support
+        ids=self.sk[-34:]
+        p=x[ids]
+        y=(p[:,:,1]-floor)/scale
+        d=(p-base)@back/scale
+        r=abs((p-base)@side/scale)
+        # Match a vertical hanging tangent to a sloping contact span.
+        # A smooth hinge spreads the heel load across neighbouring
+        # rows. The space between feet and the return are free.
+        limit=peak+.026-1.16*.038*np.logaddexp(0.,(y-top-.037)/.038)
+        limit-=2.25*(r-centre)**2
+        w=load*ease(.09,.247,d)*ease(.014,.081,y)*ease(.475,.333,y)
+        w*=np.exp(-((r-centre)/.135)**2)
+        pressure=.265*w*np.maximum(0.,limit-d)
+        for _ in range(4):pressure=.5*pressure+.25*(np.roll(pressure,-1,1)+np.roll(pressure,1,1))
+        x[ids]+=scale*pressure[:,:,None]*back
     def frame(self,g,skin,floor,seat,delta,velocity,w,body):
         normal,gap=self.planes(g,skin)
         load=self.loads(g,normal,gap,floor,w,body)
+        support=self.heel_support(g,body,floor)
         m=self.mobility[:,None]
         x=g+delta+.32*velocity
         for j in range(18):
@@ -247,6 +294,7 @@ class Fabric:
             # the floor. Phase changes with the depth of the pile.
             x[:,1]=np.maximum(x[:,1],floor+.002)
             self.ground(x,g,floor,seat)
+            if support is not None:self.rocker(x,support,floor)
         return x
     def ground(self,x,g,floor,seat):
         ids=self.sk[-18:]
@@ -292,7 +340,7 @@ class Fabric:
         for span in (3,6):
             centre=r[span:-span]
             mean=.5*(r[2*span:]+r[:-2*span])
-            f=(gate*.14*rear*near[span:-span])[:,:,None]*(mean-centre)
+            f=(gate*.052*rear*near[span:-span])[:,:,None]*(mean-centre)
             centre+=f
         r[-1,:,1]+=gate*rear[0]*.36*(floor+.003-r[-1,:,1])
         x[strip]=r

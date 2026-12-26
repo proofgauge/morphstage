@@ -21,7 +21,7 @@ def main(argv):
     p.add_argument('--gnm',type=Path,default=ac.GNM_DIR)
     p.add_argument('--loop',action='store_true')
     for k,val in [('width',None),('drop',None),('waist',None),('opening',.718),('weight',.32),
-                  ('scale',1.),('wrist',0.),('cuff',1.),('belt-width',.04),('pull',3.4),
+                  ('scale',1.),('wrist',0.),('cuff',1.),('belt-width',.06),('pull',3.4),
                   ('lead',.9),('floor',0.),('seat',None)]:
         p.add_argument('--'+k,type=float,default=val)
     p.add_argument('--knot',type=int,choices=(1,2,3),default=1)

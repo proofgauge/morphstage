@@ -29,7 +29,9 @@ def main():
         cloth=args.output/(k+'.npz')
         sheet=HOME/'wardrobe.csv'
         python=[sys.executable,'-I','-B','-X','utf8']
-        if d['motion'] in ('clasp','lead','breeze'):
+        if k in ('chair','down','stoop'):
+            call([*python,HOME/'stress.py',k,body])
+        elif d['motion'] in ('clasp','lead','breeze'):
             call([*python,HOME/'cast.py',d['body_flags'],d['motion'],body])
         else:
             call([*python,HOME/'actions.py',d['motion'],body,*d['body_flags'].split()])

@@ -38,7 +38,7 @@ class Sheet:
             left=np.s_[:ROWS-h,max(0,-k):COLS-max(0,k)]
             right=np.s_[h:,max(0,k):COLS-max(0,-k)]
             ref=np.median(norm(self.seed[(slice(None),*right)]-self.seed[(slice(None),*left)]),0)
-            self.links.append((left,right,stiff,(.70*ref+.30*l if self.veil else .39*ref+.61*l)))
+            self.links.append((left,right,stiff,(.70*ref+.30*l if self.veil else .54*ref+.46*l)))
     def elastic(self,p):
         force=np.zeros_like(p)
         for a,b,stiff,rest in self.links:
@@ -56,9 +56,9 @@ class Sheet:
             error=desired-dist.sum(axis).mean()
             direction=tangent/dist
             grad=np.diff(-direction,axis=axis,prepend=0.,append=0.)
-            force=diffuse(grad,3 if self.veil else 6)*self.free
+            force=diffuse(grad,3 if self.veil else 7)*self.free
             if not self.veil and axis==0:
-                force*=.33+.9*ease(.32,.86,np.cos(1.50+(self.u+1.)*np.pi))
+                force*=.44+.72*ease(.32,.86,np.cos(1.50+(self.u+1.)*np.pi))
             work=(force*grad).sum()/p.shape[1-axis]
             p+=np.clip(.51*error/max(work,.0001),-.01,.01)*force
     def frame(self,g,delta,vel,surfaces,floor,seat):
@@ -107,9 +107,10 @@ class Sheet:
             load[:,:,2:]-=trail
             load[:,:,1:2]-=.31*trail*ease(.35,.92,v)
             nape=np.exp(-((v-.40)/.127)**2-(u/.22)**2)
-            load[:,:,2:]+=.039*nape
-            load[:,:,2:]-=.015*np.exp(-((v-.476)/.062)**2-((abs(u)-.164)/.077)**2)
-            load[:,:,1:2]+=.022*nape
+            load[:,:,2:]+=.002*nape
+            load[:,:,2:]-=.006*np.exp(-((v-.476)/.101)**2-((abs(u)-.164)/.077)**2)
+            load[:,:,1:2]+=.004*nape
+            load[:,:,2:]-=.021*nape*np.exp(-((abs(u)-.121)/.051)**2)
             # Gravity hangs material clear of the wrist after contact.
             # Penalise curvature along the long free side, not its cross fall.
             outer=ease(.50,.78,abs(u))*ease(.12,.37,v)
@@ -173,6 +174,10 @@ class Sheet:
         for j in range(16):
             x+=self.elastic(x)+load/13.+(.021+.125*(1-weight))*(g-x)
             if self.veil:
+                # Distributed bending through the nape avoids a horizontal
+                # shadow at the lower edge of a small contact patch.
+                z=x[:,:,2:3]
+                z[4:-4]+=.096*nape[4:-4]*(z[8:]+z[:-8]-2*z[4:-4])
                 side=x[:,:,0:1]
                 for band in (4,8,13):
                     bend=side[2*band:]+side[:-2*band]-2*side[band:-band]
@@ -189,9 +194,20 @@ class Sheet:
                 centre+=.021*margin*(k-4.*centre)
                 side+=.082*flank*ease(.17,.038,abs(fair-side))*(fair-side)
             elif j%2:
-                x[2:-2]+=.072*(x[4:]+x[:-4]-2*x[2:-2])*ease(.04,.24,abs(v[2:-2]-.22))
+                x[2:-2]+=.10*(x[4:]+x[:-4]-2*x[2:-2])*ease(.04,.24,abs(v[2:-2]-.22))
             if j%2:self.tensile(x)
-            if not self.veil:x[:,:,1]=np.minimum(x[:,:,1],g[:,:,1].max())
+            if not self.veil and seat>floor:
+                x[:,:,1:2]+=.064*ease(.71,.97,v)*(np.pad(x[:,4:,1:2],((0,0),(0,4),(0,0)),mode='edge')+np.pad(x[:,:-4,1:2],((0,0),(4,0),(0,0)),mode='edge')-2*x[:,:,1:2])
+                x[1:-1]+=.16*(x[2:]+x[:-2]-2*x[1:-1])*ease(.037,.23,abs(v[1:-1]-.22))
+            if not self.veil:
+                # Sliding contact between the two ends on the supporting
+                # arm. Friction acts across the wrap, not along the warp.
+                seam=x[:,-1]-x[:,0]
+                pull=.39*np.maximum(0.,1.-.0027/norm(seam))*seam
+                for col,f in enumerate((1.,.64,.27,.09)):
+                    x[:,col]+=f*pull
+                    x[:,-col-1]-=f*pull
+                x[:,:,1]=np.minimum(x[:,:,1],g[:,:,1].max())
             step=np.minimum(0.,((x-g)*n).sum(2,keepdims=True)+np.maximum(gap-.00315-self.thick,0.))
             x-=n*step
             x[:,:,1]=np.maximum(x[:,:,1],floor+.0022)
