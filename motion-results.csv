@@ -1,17 +1,18 @@
-clip,frames,pose_frame,geometry,pairs,negative_floor,spikes,floor_min_mm,max_reversal_mm,max_midpoint_mm,max_width_error_pct,max_height_error_pct,max_frontal_ratio,CPU_wall_s_frame,review
-prayer,90,42,PASS,0,0,0,0.9,8.641,27.487,,,,0.1326,Palm contact during bow. Small hollow between palms.
-sit,68,33,PASS,0,0,0,0.9,5.457,18.274,,,,0.1807,Lap and hanging folds read separately. The turn below the knee is angular.
-lift,58,27,PASS,0,0,0,0.9,0.651,13.378,,,,0.2571,Cuff settles over the upper arm. A wide opening remains at full elevation.
-offer,55,51,PASS,0,0,0,0.9,0.068,0.357,,,,0.2821,The jar follows the hands. Vessel contact is not included in the garment test.
-pick,68,32,PASS,0,0,0,0.9,12.313,36.153,,,,0.2819,Bends at the waist and knees. Vessel contact is not included in the garment test.
-turn,64,39,PASS,0,0,0,0.9,12.484,32.957,,,,0.2759,Pivot and two steps. Foot slip is not part of the crossover test.
-mantle-walk,28,0,PASS,0,0,0,0.9,11.213,34.893,0.1836,0.0484,1.07311,0.3682,Free right arm. Left forearm supports the fold.
-mantle-sit,68,32,PASS,0,0,0,0.9,14.909,32.889,0.1638,3.3715,1.07594,0.35,Three lap folds descend to the hem. The far rear fold turns around the bench.
-mantle-kneel,55,52,PASS,0,0,0,0.9,7.079,25.476,0.164,0.3381,1.07298,0.3563,The double return follows the torso to the floor.
-mantle-reach,48,39,PASS,0,0,0,0.9,0.264,3.541,0.1527,0.0405,1.15499,0.3368,Right arm advances outside the wrap.
-veil-walk,28,0,PASS,0,0,0,0.8514,19.896,44.4,1.9413,1.2612,1.23566,0.2841,Two steps with a covered head.
-veil-weep,60,45,PASS,0,0,0,0.8514,4.19,4.685,2.0595,4.4829,1.14645,0.237,Chin drops and shoulders pulse. No tear particles or facial acting.
-veil-kneel,55,54,PASS,0,0,0,0.8514,7.211,23.589,3.4802,4.4741,1.19583,0.2463,The rear veil hangs just above the tunic over the heels.
-clasp,49,24,PASS,0,0,0,1.0201,9.172,39.105,,,,0.1859,Two forearms pass over the fitted sash. Hands approach without crossing.
-lead,23,14,PASS,0,0,0,1.0201,0.547,8.647,,,,0.1515,22 prep frames and the exact raised pose. Articulated arm rotations.
-breeze,72,18,PASS,0,0,0,0.8446,0.765,1.846,0.0252,0.1227,1.15362,0.1225,"Rear three-quarter view, weight transfer, head turn and delayed hem motion."
+motion,frames,look,sample_frame,seconds_per_frame,intersection_pairs,floor_min_mm,reversal_max_mm,midpoint_max_mm,max_abs_width_error_percent,max_abs_drop_error_percent,max_abs_width_ratio
+walk,28,1,3,1.16301,0,0.9,13.12,32.653,,,
+sit,68,1,33,0.59769,0,0.9,10.695,15.441,,,
+prayer,90,13,42,0.80449,0,0.9,15.542,29.25,,,
+clasp,49,14,24,1.15521,0,1.0201,9.172,39.105,,,
+pick,68,1,32,0.97842,0,0.9,22.331,34.759,,,
+veil-walk,28,12,0,2.34747,0,0.8514,19.073,42.405,0.8691,1.0395,1.1089
+veil-kneel,55,12,54,2.23226,0,0.8514,17.592,34.889,0.6771,1.0411,1.2107
+veil-weep,60,12,45,2.25474,0,0.8514,11.544,11.954,0.7906,1.0313,1.0672
+breeze,72,21,18,2.58795,0,0.8446,17.237,26.71,0.7392,1.0345,1.0671
+mantle-sit,68,11,32,1.45281,0,0.9,24.676,38.619,0.6894,1.8001,1.0741
+mantle-walk,28,11,0,2.84315,0,0.9,18.353,33.766,0.7466,0.192,1.0783
+mantle-reach,48,11,39,2.60125,0,0.9,20.261,24.166,1.0518,0.7326,1.0882
+mantle-kneel,55,11,52,2.82392,0,0.9,18.555,25.882,1.049,0.8103,1.0802
+lead,23,24,14,1.43442,0,1.0201,3.122,8.647,,,
+turn,64,2,39,0.53425,0,0.9,10.249,32.957,,,
+lift,58,1,27,1.19707,0,0.9,6.723,13.378,,,
+offer,55,3,51,1.04478,0,0.9,6.741,7.711,,,
