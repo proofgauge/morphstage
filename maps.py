@@ -89,9 +89,9 @@ def detail(p,d):
     chin=regions(p,d)[1]
     pits=ease(.62,1.93,pores+grain*.45)*soft
     specks=ease(1.78,2.61,med+.44*pores+.27*big)*front
-    discoloration=med*.008+big*.013+wide*.014
-    skin+=discoloration[:,None]*[.62,1.,.96]+(pores*.012+grain*.013-pits*.036-specks*(.053+age*.073))[:,None]
-    skin+=(big*.014+med*.009)[:,None]*[1.,-.33,-.39]
+    discoloration=med*.004+big*.006+wide*.007
+    skin+=discoloration[:,None]*[.62,1.,.96]+(pores*.012+grain*.013-pits*.036-specks*(.028+age*.049))[:,None]
+    skin+=(big*.005+med*.004)[:,None]*[1.,-.33,-.39]
     # Sparse shaved follicles scatter above the denser cheek locks.
     edge=ease(.002,.19,chin)*ease(.75,.14,chin)
     skin-=(ease(.65,1.56,grain)*(chin*.115+edge*.16))[:,None]
@@ -110,13 +110,14 @@ def detail(p,d):
     lip=g(0,-69,20,8)
     mouth=line(-70.+1.42*np.sin(np.clip(a/23,0,1)*np.pi),.82)*g(0,-69,24,4)
     facefold=((.32+age)*brow+(.31+age)*radial+(.52+age)*nasal+1.42*fold)*d.get('wrinkles',1.)
-    skin-=(.076*facefold+.171*mouth)[:,None]*[1.,.85,.70]
+    skin-=(.027*(nasal+fold)+.165*mouth)[:,None]*[1.,.85,.70]
     eye_rim=line(3.27-5.05*u*u+.57*u,1.09)*g(31,2.3,13,9)
     skin-=eye_rim[:,None]*[.176,.139,.094]
     skin+=lip[:,None]*np.sin(x*3.34+med*.65)[:,None]*.022
-    rough+=.045*pores+.032*grain+.018*big+.023*med+.045*facefold-.032*nose
+    rough+=.045*pores+.032*grain+.018*big+.023*med+.012*(fold+nasal)-.032*nose
     depth=.5+.029*med+.032*big+.042*pores+.036*grain-.124*pits*(1.+nose*.3)
-    depth-=.166*facefold+lip*.07*np.cos(x*3.34+.67*med)+.19*mouth
+    relief=((.068+.159*age)*brow+(.044+.103*age)*radial+.094*nasal+.115*fold)*d.get('wrinkles',1.)
+    depth-=relief+lip*.07*np.cos(x*3.34+.67*med)+.19*mouth
     return np.column_stack([skin,np.clip(rough,.2,.84),depth])
 def bake(base,d,folder,res=1536,cache=None):
     folder=Path(folder);folder.mkdir(exist_ok=True,parents=True)

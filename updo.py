@@ -58,17 +58,30 @@ def route(style,r,face,variates,U):
                        -169.-19.6*np.sin(wind)+5.6*cv[6,m,None]],2)
         result[m]+=ease(.02,.44,t)[...,None]*(coil-result[m])
     else:
-        # Three phase-shifted plaits cross over and under a swept band.
-        m=(cv[5]>.06)
-        theta=np.arctan2(x[m],z[m]+75.)
-        side=np.where(cv[7,m]>0,1.,-1.)
-        travel=theta[:,None]+side[:,None]*(.98+.32*cv[0,m,None])*t
-        course=(np.floor(3*(cv[1,m,None]+.5))*(2*np.pi/3))
-        twist=travel*8.+course
-        lat=.50+.331*np.cos(travel)+(.066*np.sin(twist)+.072*cv[6,m,None])
-        direction=np.stack([np.sin(travel)*np.cos(lat),np.sin(lat),np.cos(travel)*np.cos(lat)],2)
-        over=9.8+4.3*np.cos(2*twist)+5.65*cv[4,m,None]
-        thread=surface(direction,over)
-        result[m]+=ease(.0,.32,t)[...,None]*(thread-result[m])
+        # Locks from both temples join a sloping plait. End it in the nape,
+        # taper its height towards the part and tuck the ends into the sweep.
+        theta=np.arctan2(x,z+75.)
+        m=(cv[5]>.04)&(abs(theta)<2.68)&(y>-8.)
+        az=theta[m,None]
+        side=np.where(az<0,-1.,1.)
+        travel=az+side*(1.31+.44*cv[0,m,None])*t
+        bend=np.minimum(3.12,abs(travel))
+        course=np.floor(3*(cv[1,m,None]+.5))*(2*np.pi/3)
+        twist=bend*8.4+course+.28*np.sin(bend*4.)
+        section=ease(.06,.88,bend)*ease(3.18,2.37,bend)
+        lat=.46+.42*np.cos(bend)+.09*np.sin(2.6*bend)+.08*side*np.sin(bend)
+        lat+=section*(.074*np.sin(twist)+.088*cv[6,m,None])
+        lat-=ease(2.2,3.12,bend)*.31
+        direction=np.stack([side*np.sin(bend)*np.cos(lat),np.sin(lat),np.cos(bend)*np.cos(lat)],2)
+        over=3.8+section*(7.15+4.53*np.cos(2*twist)+5.1*cv[4,m,None])
+        thread=surface(direction,over-6.*ease(2.68,3.12,bend))
+        result[m]+=ease(.0,.46,t)[...,None]*(thread-result[m])
+        # Return the ends under the occipital sweep, with no separate ring.
+        m2=(z<-103)&(y<20.)
+        phi=2*np.pi*cv[2,m2,None]+t*3.74
+        course=17.+6.*np.cos(2*np.pi*cv[3,m2,None]+t*5.8)
+        tucked=unit(np.stack([course*np.sin(phi),-32.+course*np.cos(phi),-99.+cv[0,m2,None]*t],2))
+        base=surface(tucked,2.4+2.3*np.cos(phi*2.+.68))
+        result[m2]+=ease(.08,.51,t)[...,None]*(base-result[m2])
     result[:,0]=r
     return result

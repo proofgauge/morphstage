@@ -22,8 +22,13 @@ def regions(p,d):
     arch-=drop*(28. if d['beard']!='none' else 12.)
     if d['sex']=='F':
         arch+=ease(.59,.93,r)*ease(1.47,1.28,r)*(2.*np.sin(y*.22+q)+2.7*np.sin(x*.59+z*.21))
+    if d["hair"] in ("coil","wreath"):
+        arch+=np.sin(7.1*r+np.sign(x)*.5+q)*3.7+np.sin(y*.34+x*.29+q)*1.87
+        arch-=ease(1.61,2.28,r)*8.
     fringe=y-arch
     scalp=.183*ease(-6.,2.,fringe)+.817*ease(-1.,9.,fringe)
+    if d['hair'] in ('coil','wreath'):
+        scalp=.18*ease(-12.,6.,fringe)+.82*ease(-2.,14.,fringe)
     ear=ease(68,74,a)*ease(5,-12,y)*ease(-91,-59,z)*ease(-35,-50,z)
     scalp*=(1-ear)*ease(-87,-37,y)
     if d['hair']=='thin':scalp*=.84*ease(.42,1.51,r)*ease(105,61,y)+.052
@@ -66,7 +71,7 @@ def paint(p,d,study=False):
         else:
             blood=.81*g(41,-28,19,12)+.76*g(3,-37,9,7)+.93*ease(68,81,a)*ease(10,-7,y)*ease(-60,-45,y)
             tint(blood,(.017,-.003,-.002))
-        tint(g(25,39,45,18),(.022,.025,-.014))
+        tint(g(25,39,45,18),(.017,.015,-.009))
         tint(g(31,3,18,10)+g(28,-9,16,5)*.6+g(16,-3,4,8),(-.11,-.108,-.075))
         tint(g(17,-43,6,8)+g(6,-48,6,4),(-.086,-.092,-.062))
         tint(ease(-5,8,z)*ease(22,15,a)*ease(-41,-45,y)*ease(-65,-60,y),(-.01,-.028,-.025))
@@ -92,6 +97,8 @@ def paint(p,d,study=False):
         az=np.arctan2(a,z+76.)
         temple=ease(.42,.73,az)*ease(1.54,1.15,az)*ease(-19,2,y)
         coverage*=1.-.83*temple*ease(.96,.1,scalp)
+    if d['hair'] in ('coil','wreath'):
+        coverage*=ease(.11,.96,scalp)
     chin=.51*beard+.38*must
     if d['beard']=='short':chin*=.75
     shade=np.maximum(coverage,chin)
@@ -99,8 +106,8 @@ def paint(p,d,study=False):
     skin=skin*(1-shade[:,None])+hair*shade[:,None]
     if d['beard']!='none':
         stubble=.14*ease(.015,.27,beard)*ease(.79,.22,beard)
-        tint(stubble,(-.26,-.15,-.012))
-    if d['beard']!='none':tint(g(47,-49,17,20),(-.041,-.022,.004))
+        tint(stubble,(-.19,-.13,-.066))
+    if d['beard']!='none':tint(g(47,-49,17,20),(-.026,-.018,-.009))
     # moist lip border, tear trough and shadow of upper lid
     tint(g(31,3.4,14,1.7),(-.108,-.095,-.071))
     tint(g(30,-5.5,11,1.4),(.047,-.057,-.031))

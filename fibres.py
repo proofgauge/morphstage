@@ -15,7 +15,9 @@ def distribution(p,n,d,kind):
     if kind==3:
         arch=14+4.6*np.cos((a-33)*.064)-.044*(a-30)
         thick=3.1*float(d['brow'])
-        if d['sex']=='F':arch+=2.2+2.25*np.exp(-((a-41)/11)**2)
+        if d['sex']=='F':
+            arch+=.09+.68*np.exp(-((a-40)/12)**2)+.65*np.sin(.34*x)
+            thick=4.18*float(d['brow'])*(.79+.35*ease(54.,25.,a))
         return np.exp(-((y-arch)/thick)**2)*ease(9,16,a)*ease(56,43,a)*ease(1,10,z)*ease(-.2,.4,n[:,2])
     u=(a-31)/13.3
     target=(3.7-5.4*u*u+.42*u) if kind==4 else (-5.5+3.2*u*u+.41*u)
@@ -43,7 +45,7 @@ def groom(base,d,face,far=False,study=False):
     L=11
     counts=[11850,6890,1580,1390,440,158]
     if d['hair']=='bald':counts[0]=0
-    if d['sex']=='F':counts[3]=810
+    if d['sex']=='F':counts[3]=1320
     if d['hair']=='thin':counts[0]//=2
     if d['beard']=='none':counts[1:3]=[0,0]
     if study:counts=[int(i*.38) for i in counts]
@@ -89,6 +91,9 @@ def groom(base,d,face,far=False,study=False):
     length[lip]=(6.2 if d['beard']=='short' else 10.4)*(.76+.54*ease(5,18,a[lip]))
     length[lip]*=1.+.088*np.sin(.38*x[lip]+d['seed']*.17)+.045*s[lip]
     length[brow]=7.6
+    if d['sex']=='F':
+        length[brow]=7.04+2.*cv[3,brow]
+        t[brow]=tang(xyz(s*(.89+.66*cv[2]),.84-.037*(a-17)+cv[3]*1.21,.14),n)[brow]
     length[region]*=.6+.41*ease(-16.,44.,y[region])
     length[mask]=np.where(kind[mask]==4,5.35,3.2)
     if d['sex']=='F':length[kind==4]*=1.25
@@ -231,6 +236,24 @@ def groom(base,d,face,far=False,study=False):
         arc=n[:,None,:]*(1.36+cv[8])[:,None,None]*np.sin(2.13*U)
         tip=tangent[:,None,:]*(2.8+8.9*rnd[15])[:,None,None]*U
         path+=col(fine)*(r[:,None,:]+arc+tip-path)
+    # Feather the part, temples and nape separately. Keep the roots attached even
+    # when the moving head is fitted to a different GNM body.
+    if d['hair'] in ('coil','wreath'):
+        angle=np.arctan2(a,z+76.)
+        edge=ease(.99,.02,density[0]+.29*cv[8])*region
+        nape=ease(1.33,1.94,angle)*ease(-21.,-59.,y)
+        ear=ease(.76,1.06,angle)*ease(1.475,1.25,angle)*ease(24.,2.,y)
+        loose=np.maximum(edge,.89*nape+ear*ease(.45,.06,rnd[13]))*region
+        pull=ease(.25,.84,loose+cv[7]*.36)
+        drop=np.maximum(nape,ear)
+        vec=tang(xyz(s*(.41+cv[11]*.74),1.02-2.93*drop+.65*cv[7],-.98+.53*cv[10]),n)
+        length=(4.+14.*rnd[6])*(.7+1.3*drop)+(rnd[11]>.88)*7.
+        arc=(.72+2.*rnd[9]+2.*drop)
+        drift=np.cross(vec,n)[:,None,:]*np.sin(5.1*U+col(cv[3]*5.3))*col(1.+drop)*U
+        end=r[:,None]+col(length)*vec[:,None]*U+col(arc)*n[:,None]*np.sin(2.49*U)+drift
+        end[:,:,1]-=col(drop*8.)[:,:,0]*U[0,:,0]**2
+        path+=col(pull)*(end-path)
+        fine=np.maximum(fine,loose*.91)
     hue=np.broadcast_to(d['dark'],(N,3)).copy()
     if 'beard_color' in d:hue[(kind==1)|(kind==2)]=d['beard_color']
     hue[brow]*=.93

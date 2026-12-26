@@ -1,4 +1,4 @@
-# Head v3 の使い方
+# Head v4 の使い方
 
 ## 用意するもの
 
@@ -14,7 +14,7 @@ python tools/export_gnm.py --weights /path/to/gnm_body.npz --license-file /path/
 
 ```
 python pack.py Heads --gnm /path/to/assets/gnm --tests poses
-python head.py one/head.npz --gnm /path/to/assets/gnm --actor A --age 35 --build -0.12 --bone 0.76 --skin B77955 --hair curl --beard regular --target -0.279 1.595 1.259 --maps 1536
+python head.py one/head.npz --gnm /path/to/assets/gnm --actor A --age 35 --build -0.12 --bone 0.76 --skin B18769 --hair curl --beard regular --target -0.279 1.595 1.259 --maps 1536
 blender -b -t 12 -P portrait.py -- one/head.npz one/portrait.png --maps one --light morning,lamp --samples 12
 ```
 
@@ -22,7 +22,7 @@ pack.py の --cast AD なら2人だけを作ります。--tests は省けます�
 
 ## 役と芝居
 
-cast.csv の1行が1人です。A、B、C、D、E、F は男性、G、J、H、K は順に20、35、50、70歳の女性です。skin、iris、dark は6桁の sRGB です。age は20〜85、build は −1〜1、bone は0〜1で、骨と皮下組織の見え方を調整します。wide、bridge、chin、lip、spacing は1前後の倍率です。tilt は眉の傾き、wing、mouth は小鼻と口の広がりを mm 単位で、height は顔の縦の比率を変えます。wave は巻きの強さです。seed を固定すると同じ人の毛と色むらが再現できます。
+cast.csv の1行が1人です。A、B、C、D、E、F は男性、G、L、J、N、H、K は順に20、20、35、35、50、70歳の女性です。skin、iris、dark は6桁の sRGB です。age は20〜85、build は −1〜1、bone は0〜1で、骨と皮下組織の見え方を調整します。wide、bridge、chin、lip、spacing は1前後の倍率です。tilt は眉の傾き、wing、mouth は小鼻と口の広がりを mm 単位で、height は顔の縦の比率を変えます。wave は巻きの強さです。seed を固定すると同じ人の毛と色むらが再現できます。
 
 |指定|値と動き|
 |---|---|
@@ -35,7 +35,7 @@ cast.csv の1行が1人です。A、B、C、D、E、F は男性、G、J、H、K 
 
 ## 顔を作り分ける列
 
-表の1行を複製して id と seed を変え、--table で渡せます。元の10人の値付近から動かすのが目安です。外見が変わる列を変更したら、近景、遠景と肌の画像をまとめて作り直します。v1 の配役表には以下の列がありません。
+表の1行を複製して id と seed を変え、--table で渡せます。基本12人の値付近から動かすのが目安です。外見が変わる列を変更したら、近景、遠景と肌の画像をまとめて作り直します。v1 の配役表には以下の列がありません。
 
 |場所|指定方法|
 |---|---|
@@ -92,15 +92,15 @@ with np.load(path, allow_pickle=False) as h:
 |dark、beard_color、skin、iris|髪、ひげ、肌、虹彩の色。白髪は年と種類に応じてここから変化|
 |wrinkles、skew|しわの重みは0〜2。左右差の符号で側を変え、絶対値で量を調整|
 
-age だけを変えると骨の設定、髪型、色むらの起点を保ったまま年を取ります。seed を変えると別の配役になります。女性用の髪を単体の --hair で変えた場合も、対応する肌の画像を更新できます。初期の10人用の cast.csv は文字の指定に対応します。
+age だけを変えると骨の設定、髪型、色むらの起点を保ったまま年を取ります。seed を変えると別の配役になります。女性用の髪を単体の --hair で変えた場合も、対応する肌の画像を更新できます。基本12人用の cast.csv は文字の指定に対応します。
 
 ```
 python pack.py One --table people.csv --cast M02 --res 1536
 python head.py aged/head.npz --table people.csv --actor M02 --age 70 --maps 1536
-python people.py stage.csv --seed 989 --men 5 --women 3 --minimum 3.85 --avoid people.csv --out Background --level tiny
+python people.py stage.csv --seed 989 --men 5 --women 3 --minimum 4.15 --avoid people.csv --out Background --level tiny
 ```
 
---seed を付けると新しい表を作ります。既存ファイルへの上書きはしません。付けなければ既存の表を読みます。--avoid は繰り返し指定できます。既存10人、追加指定の表、新しい表で先に採った人と、無表情の頭の27点と眼球の中心2点を比較します。色、髪、名前は距離に加えません。--minimum は対応点間の距離の二乗平均平方根で、単位は mm です。1000候補を選び直しても指定距離に届かなければ例外になります。値を変えずに別の seed で再試行できます。形の距離では人が見分けられるかを確定できません。
+--seed を付けると新しい表を作ります。既存ファイルへの上書きはしません。付けなければ既存の表を読みます。--avoid は繰り返し指定できます。既存12人、追加指定の表、新しい表で先に採った人と、無表情の頭の27点と眼球の中心2点を比較します。色、髪、名前は距離に加えません。--minimum は対応点間の距離の二乗平均平方根で、単位は mm です。1人につき1000候補を選び直しても指定距離に届かなければ例外になります。値を変えずに別の seed で再試行できます。形の距離では人が見分けられるかを確定できません。
 
 tiny.npz は背景用です。肌は頂点色を使い、肌の画像と近景用の毛の線は読みません。skin_cluster は元の頭から縮小後の点への対応で、元の頭の面は残しません。元の胴体の頭を外し、neck_source_index に neck_index の点を合わせます。約70〜110画素の顔を想定しました。近づく場合は far、near に切り替えます。
 
@@ -132,21 +132,50 @@ blender -b --factory-startup -t 8 --python-exit-code 1 -P clothed.py -- outfits/
 
 出力は frame000.npz から始まり、元の体のコマ番号は body_frame です。fit.csv が検査表です。異常時にはコマ番号を示して止まります。--audit-only は検査だけを行います。--diagnose は原因調査時に最後のコマまで記録する指定です。異常のあるコマは使えません。新しい動きには新しい出力先を使います。
 
-## 視線とまぶた、空と灯
+## v4 の配役と色
+
+基本の表には12人、people.csv には追加24人がいます。配役表は1行につき1人です。数値の列を増やすときは空欄を避け、全員に値を入れてください。追加の列を省略した場合は0を使います。
+
+|場所|追加列と単位|
+|---|---|
+|額と頭|forehead_w は額の左右、vault_w は頭頂近くの幅、ear_out は耳の張り出し。いずれも片側の変形量を mm で指定|
+|鼻とあご|nasion は鼻根の上下、ramus はあごの角の上下、chin_w はあご先の幅。いずれも mm|
+
+追加配役では鼻や目を含む29点の立体距離、頭頂と後頭部などを除いた正面方向の距離、目頭間、鼻幅、口幅、耳の高さ、両目の中心間を調べます。顔の横幅だけで差を稼がないようにしています。条件に合う候補を最大7個集め、正面の差と立体距離を合わせて選びます。今回の再現には次を使います。形の範囲の根拠と限界は [出典](SOURCES.md) にあります。
 
 ```
-python head.py look/down.npz --actor A --target 0 1.07 1.30 --lid-follow .84 --maps 1536
-blender -b --factory-startup -P portrait.py -- look/down.npz proof.png --maps look --light sky,lamp
-python inspect_light.py Heads --examples gaze
-blender -b --factory-startup -P look.py -- gaze Heads close --poses up,level,down,down0
+python people.py cast24.csv --seed 5172 --minimum 4.15
 python people.py people.csv --out Crowd --level near
-blender -b --factory-startup -P uncovered.py -- Crowd studies --angles 18 84
+python people.py people.csv --out Extras --level tiny
+blender -b --factory-startup -P uncovered.py -- Crowd studies --angles 0 37
 ```
 
---lid-follow は0で連動を止め、1で最大、既定は0.84です。左右の眼球から目標への角度を頭の座標に戻し、眼球の縦方向の移動に合わせて上まぶたのふちを動かします。下まぶたも小さく追い、上を向くときの動きは弱くします。まばたきは最後に合成します。Python からは head.make の lid_follow、または表の追加列 lid_follow で同じ値を渡せます。down0 は従来の追従量で、連動を完全に止めた形とは別です。
+肌の基準色は measured.csv の sRGB 欄から丸ごと選びます。表に無い6桁の skin を渡すと、sRGB の3成分の差の二乗和が最小の実測色を使います。ランダム配役でも成分ごとの抽選はしません。肌の場所による局所差、ひげ跡と光によって最終の画素は変わります。24人の例は測定値の全域を均等に選んだ統計標本ではありません。年齢や地域から色を推定していません。
 
-描画側では eye_rgb を線形の頂点色として使い、虹彩に空の色を上書きしないでください。白目の上側には形のデータに入れた影があります。眼球と涙のふちは materials.json の eye を参照します。Blender 4.5 の Principled BSDF では Specular IOR Level 0.086、Roughness 0.109、Coat Weight 0.022、Coat Roughness 0.065 です。元の大きな角膜を重ねると反射が増えます。
+女性の首の長さは体側とのつなぎ目を残して調整しました。頭布用の under では v5 の頭布との接触を保つため、頭の位置を持ち上げる処理を省きます。髪型と head の形を決めてから、それに合う頭布を使います。頭布との組み合わせを変えたら必ず fit_hair.py で調べます。額と目じりのしわは顔の点の浅い溝です。動かすときは skin を更新し、面の向きと法線を計算し直してください。肌の色だけを貼り替えても表情に伴う影は変わりません。
 
-試写の sky は広い青みのある窓と同じ方向の小さな明るい部分、lamp は左の小さな光源1個と弱い環境光です。影を持ち上げる補助灯は置いていません。色と位置は portrait.setup にあります。鼻先、頬、耳の赤みを狭く弱くし、50歳の男性 C、E の肌の基準色はそれぞれ A37355 と 704B39 に調整しました。skin 列を変えれば手元の照明に合わせられます。髪とひげから眉の色を混ぜ、年齢に応じて明るい毛を足します。側頭部の既存の毛根を保ち、境界の毛を短く細くします。巻き毛と短い直毛は、近景でのみ左右合わせて608本の産毛を表面に追加します。同じ動きの途中では near、far、tiny の解像度を固定してください。
+## 喜びの動きと遠景
 
-従来の基準に戻して比較する場合は pack.py と head.py に --classic を付けます。肌の基準色の旧値は skin_classic 列にあります。v3 の歯や演技は維持します。試写用の照明は両者に同じ設定を使います。uncovered.py はすべての毛を取り除き、肌と目の色、光、倍率をそろえます。首のつなぎ方は同じです。
+```
+python head.py subtle/head.npz --actor A --mood joy --soft --amount 1 --maps 1024
+python head.py small/head.npz --actor B --mood surprise --amount .4 --small 1 --far
+python smile.py joy --actor A
+blender -b --factory-startup -t 8 --python-exit-code 1 -P stage.py -- joy Heads frames --cast A --size 600 672 --samples 12
+blender -b --factory-startup -t 8 --python-exit-code 1 -P distance_study.py -- Heads distant
+```
+
+smile.py は24コマ毎秒で3秒間、頬と口を別の時刻から動かします。smile.csv にそれぞれの値を残します。直接動かすときは head.make の cheek_lead を0〜1で指定し、口が開く数コマ前から増やします。口角には左右の変位の平均を使い、元々の顔の傾きは一部残します。
+
+--small は0〜1。既定は0で、大きい顔には0のまま使います。60画素の見本は1。強さが0と1のときは補正しません。弱い表情の眉、まぶた、口の差を出すため、感情ごとに中間の強さを変えます。強さ0.4では驚きがおよそ0.61、恐怖がおよそ0.69になります。祈りと静かな顔は変えません。far と tiny は面数の選択で、補正とは独立です。60画素は目と歯を保った far で試しました。
+
+## 視線と照明
+
+```
+python head.py look/down.npz --actor A --target 0 1.07 1.30 --lid-follow .84 --maps 1024
+blender -b --factory-startup -P portrait.py -- look/down.npz proof.png --maps look --light sky,lamp
+blender -b --factory-startup -P illumination.py -- Heads eyes --samples 20
+```
+
+--lid-follow は0で連動を止め、1で最大、既定は0.84です。Python からは head.make の lid_follow、または表の追加列 lid_follow で同じ値を渡せます。視線に合わせて上まぶたのふちを動かし、最後にまばたきを合成します。eye_rgb を線形の頂点色として使い、眼球の上に元の角膜を重ねないでください。虹彩の外側は暗く、白目の上にまぶたの影を含みます。光の反射は描画側で小さく抑えます。空の色を虹彩に直接足したり、黒目に発光を足したりすると暗い茶が失われます。
+
+sky は大きな空の光、day は日なた、lamp は1灯と弱い環境光です。位置と光量は portrait.setup、目と肌の描画条件は portrait.py と materials.json にあります。--classic は診断用の一部切り替えです。v3 と比較する場合は、別の場所に置いた delivery-head-v3 のプログラムと配役表で同じ姿勢を作り、同じカメラと光で描きます。

@@ -32,7 +32,11 @@ def waterline(base,v):
                 water_uv=np.tile(np.stack(np.meshgrid(a/6.284,np.linspace(0.,1.,len(one))),-1).reshape(-1,2),(2,1)))
 
 def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=0.,roll=0.,
-         target=None,body=None,far=False,study=False,soft=False,strain=False,viseme='open',following=None,blend=0.,neck_motion=False,lid_follow=None):
+         target=None,body=None,far=False,study=False,soft=False,strain=False,viseme='open',following=None,blend=0.,neck_motion=False,lid_follow=None,cheek_lead=0.,small=0.):
+    if not 0<=small<=1 or not 0<=cheek_lead<=1:raise ValueError("small / cheek_lead")
+    if mood=="joy":d=dict(d,_cheek_lead=cheek_lead)
+    if not 0.<=amount<=1.:raise ValueError('amount')
+    if small:amount=min(1.,amount+small*amount*(1.-amount)*dict(fear=1.20,surprise=.89,sad=.78,joy=.91,speech=.91).get(mood,0.))
     if lid_follow is not None:d=dict(d,lid_follow=float(lid_follow))
     d=dict(d,_soft=float(soft),_strain=float(strain),_mouth=mix(viseme,following,blend))
     if target is None and body is None:
@@ -47,6 +51,9 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     pivot=np.array([0.,-134.,-65.] if neck_motion else [0.,-59.,-74.])
     origin=origin+(pivot-pivot@turn)@R*(.001*scale)
     R=turn@R
+    # Translate the cranium relative to the seam, not relative to the camera.
+    if d['sex']=='F' and d['hair']!='under':
+        origin=origin+np.array([0.,.0135-.005*ease(33.,78.,d['age']),0.])@R*scale
     def world(v):return (v@R)*(.001*scale)+origin
     if target is None:target=world(np.array([160.,6.,1288.]))
     T=(np.asarray(target)-origin)@R.T*1000./scale
@@ -68,7 +75,7 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     # Construct guide directions once in this actor's neutral space. Rearticulate
     # their roots on the deformed triangles below, including the neck transition.
     # Otherwise the spacing of two lifting brow/cheek anchors changes curl length.
-    rest,_=shape(base,d,pose_values('quiet'),study=study)
+    rest,_=shape(base,dict(d,_cheek_lead=0.),pose_values('quiet'),study=study)
     sad,shock,fear,joy,pray,speak=values[:6]
     drop=5.28*shock+4.89*fear+d['_mouth'][0]*speak*talk+1.85*joy*(1.-float(soft))+.81*pray*float(strain)
     out.update(crowns(d,rest,drop,far))
@@ -86,6 +93,7 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     out['strand_radii']=width/width[:,:1]*(physical[:,None]*(scale*.001))
     out['axes']=unit(out['target']-out['centres'])
     w=ease(-150,-106,base.canonical[:,1])[:,None]
+    if d['sex']=='F':w=ease(-163,-116,base.canonical[:,1])[:,None]
     out['skin']=w*out['skin']+(1.-w)*body[base.ix]
     out['skin'][out['neck_index']]=body[base.seam]
     # The lower beard may attach in the deforming neck band during a turn.
@@ -114,6 +122,7 @@ def cli():
     ap.add_argument('--mood',choices=EMOTIONS,default='quiet')
     for k,v in [('yaw',0.),('pitch',0.),('roll',0.),('blink',0.),('squint',0.),('talk',.62),('amount',1.)]:ap.add_argument('--'+k,type=float,default=v)
     ap.add_argument('--target',type=float,nargs=3)
+    ap.add_argument('--small',type=float,default=0.)
     ap.add_argument('--lid-follow',type=float)
     ap.add_argument('--classic',action='store_true')
     ap.add_argument('--soft',action='store_true')
@@ -132,7 +141,7 @@ def cli():
         with np.load(a.body,allow_pickle=False) as src:
             body=src['body']
             if body.ndim==3:body=body[a.frame]
-    obj=make(base,d,body=body,**{k:getattr(a,k) for k in ['mood','amount','blink','squint','talk','yaw','pitch','roll','target','far','study','soft','strain','viseme','following','blend','lid_follow']})
+    obj=make(base,d,body=body,**{k:getattr(a,k) for k in ['mood','amount','blink','squint','talk','yaw','pitch','roll','target','far','study','soft','strain','viseme','following','blend','lid_follow','small']})
     a.out.parent.mkdir(exist_ok=True,parents=True)
     if a.maps:bake(base,d,a.out.parent,a.maps)
     np.savez(a.out,**obj)

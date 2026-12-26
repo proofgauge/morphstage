@@ -17,22 +17,24 @@ def sample(rng,index,female,age,style,beard):
         values=np.clip(np.round(255*rgb(c))+rng.integers(-6,7,3),8,246)
         return bytes(values.astype('uint8')).hex().upper()
     hair=tint(pick('231917 35211A 472D1F 36211B 5D3928 201A16 271D1B'))
-    tone=tint(pick('774334 98573E 683C2D 8A543B A76547 BD7A55 C68B69 B2704B 905441 B7825F D2956D 68402F'))
+    from swatches import SWATCHES
+    tone=SWATCHES[int(rng.choice([0,1,2,3,4,5,6,7,9,11,15,19,21,36,37,50,66,81]))]
     return dict(id=('W' if female else 'M')+str(index+1).zfill(2),sex=int(female),age=age,
         seed=int(rng.integers(10000,99999999)),skin=tone,hair=style,dark=hair,
         beard=beard,beard_color=tint(hair),iris=pick('39251D 704222 594022 593724 543425 473D2A 392A1A'),
         build=r(-.54,.49),bone=r(.18,.89),wave=r(.60,.98) if style==0 else r(.19,.63),
-        wide=r(.916,1.032) if female else r(.917,1.08),bridge=r(.888,1.133),
-        chin=r(.913,1.08),lip=r(.82,1.31),spacing=r(.92,1.084),tilt=r(-.077,.092),
-        wing=r(-1.25,2.9),mouth=r(-2.2,2.95),height=r(-.041,.049),
+        wide=r(.914,1.058) if female else r(.911,1.093),bridge=r(.866,1.144),
+        chin=r(.877,1.135),lip=r(.84,1.23),spacing=r(.903,1.108),tilt=r(-.077,.092),
+        wing=r(-1.95,2.06),mouth=r(-2.2,2.95),height=r(-.041,.049),
         hairline=r(54,62) if female else r(47,65),temple=r(.5,4.5) if female else r(.72,7.),
         roundness=r(.15,.86),link=r(.29,.97),cheekline=r(-3.,4.),radix=r(1.,7.3),
-        hump=r(-2.41,4.5),break_y=r(-22,-10),drop=r(-3.1,4.6),tip_z=r(-3.5,1.83),
-        malar=r(-3.1,2.32),gonion=r(-3.8,1.7) if female else r(-5.,5.2),slant=r(-8.,4.),
-        orbit=r(-.8,3.73),jut=r(-2.1,3.71),neck=r(.78,.918) if female else r(.9,1.056),
-        brow=r(.62,.86) if female else r(.76,1.25),skew=r(-.93,.93),vault=r(-5.8,7.9),
-        occiput=r(-7,9.),ear=r(.89,1.14),chin_pad=r(-1.1,2.),rest_lid=r(.28,1.2),
-        wrinkles=r(.72,1.29))
+        hump=r(-3.05,5.2),break_y=r(-22,-10),drop=r(-3.1,4.6),tip_z=r(-3.85,3.08),
+        malar=r(-4.2,3.87),gonion=r(-4.4,2.6) if female else r(-6.4,5.2),slant=r(-9.,5.3),
+        orbit=r(-.8,3.73),jut=r(-3.8,5.1),neck=r(.78,.918) if female else r(.9,1.056),
+        brow=r(.62,.86) if female else r(.76,1.25),skew=r(-.93,.93),vault=r(-7.7,9.2),
+        occiput=r(-8.5,10.),ear=r(.85,1.13),chin_pad=r(-1.1,2.),rest_lid=r(.28,1.2),
+        wrinkles=r(.72,1.29),forehead_w=r(-4.4,4.4),chin_w=r(-3.3,3.8),
+        ear_out=r(-3.,4.),vault_w=r(-3.,4.),nasion=r(-3.,3.),ramus=r(-4.,4.))
 
 def numeric(row):
     d=row.copy()
@@ -42,7 +44,7 @@ def numeric(row):
     for k in ('skin','dark','iris','beard_color'):d[k]=rgb(d[k])
     return d
 
-def signature(b,d):
+def signature(b,d,with_measures=False):
     # Actual deformed 3D landmarks, sampled across the face and head. No
     # distance bonus for clothing, a different name, hair, pigment or seed.
     if not hasattr(b,'feature_ids'):
@@ -51,7 +53,25 @@ def signature(b,d):
              (21,-68,23),(0,-75,35),(2,-103,31),(38,-88,9),(52,-70,-31),(77,-15,-60)]
         b.feature_ids=[b.ix[np.argmin(np.linalg.norm(b.canonical-[s*x,y,z],axis=1))] for x,y,z in pts for s in ((-1,1) if x else (1,))]
     v,c=shape(b,d,pose_values('quiet'))
-    return np.concatenate([v[b.feature_ids],c])
+    sig=np.concatenate([v[b.feature_ids],c])
+    if not with_measures:return sig
+    lengths=[float(np.linalg.norm(v[l]-v[r])) for l,r in
+             ((27247,20596),(26478,19822),(20914,27565),(21993,22187))]
+    return sig,np.array([*lengths,float(np.linalg.norm(c[0]-c[1]))])
+
+def plausible(metrics,female):
+    # See SOURCES.md. Approximate landmark proxies in GNM, never population labels.
+    mean=np.array([31.83,32.40,45.86,58.84] if female else [33.16,35.46,48.73,61.65])
+    sd=np.array([4.17,2.04,3.56,4.03] if female else [3.,2.48,3.91,3.85])
+    return np.max(abs(metrics[:4]-mean)/sd)<=2.45 and 54.<=metrics[4]<=71.5
+
+def front_separation(sig,others):
+    # Front projection at eye level. Weight pairs equally, remove common translation.
+    def project(points):
+        pts=points[...,3:,:2]
+        return pts-pts.mean(axis=-2,keepdims=True)
+    return np.sqrt(np.mean(np.sum((project(others)-project(sig))**2,axis=-1),axis=1))
+
 
 def generate(b,file,seed,avoid=(),men=16,women=8,minimum=3.6):
     rng=np.random.default_rng(seed)
@@ -66,24 +86,38 @@ def generate(b,file,seed,avoid=(),men=16,women=8,minimum=3.6):
             if men==16 and not female:
                 hair=[0,1,3,2,1,0,1,0,0,1,0,2,1,3,2,1][j]
                 beard=[0,2,4,3,1,3,1,2,2,0,4,1,0,2,3,4][j]
+            best_set=None;eligible=0
+            previous=np.stack([other for _,other in bank])
             for attempt in range(1,1001):
                 row=sample(rng,j,female,age,hair,beard)
                 if any(name==row['id'] for name,_ in bank):row['id']='P'+str(seed)+'_'+row['id']
-                sig=signature(b,numeric(row))
-                diff=np.stack([v for k,v in bank])-sig
+                sig,dim=signature(b,numeric(row),True)
+                if not plausible(dim,female):continue
+                diff=previous-sig
                 distance=np.sqrt(np.mean(np.sum(diff**2,axis=2),axis=1))
                 best=int(distance.argmin())
-                if distance[best]>=minimum:break
-            else:raise ValueError('No distinct face found. Try a different seed.')
+                front=float(front_separation(sig,previous).min())
+                if distance[best]<minimum or front<2.41:continue
+                eligible+=1
+                score=front+.37*distance[best]
+                if best_set is None or score>best_set[0]:
+                    best_set=score,row,sig,best,distance,front,dim
+                if eligible>=7:break
+            if best_set is None:raise ValueError('No distinct face found. Try a different seed.')
+            _,row,sig,best,distance,front,dim=best_set
+            from swatches import SWATCHES
+            ring=[9,2,6,19,0,37,4,11,5,1,21,18,15,3,7,50,36,6,0,25,3,81,9,5]
+            row['skin']=SWATCHES[ring[(len(rows)+int(seed))%len(ring)]] if men==16 and women==8 else row['skin']
+            print(row['id'],attempt,round(front,2),flush=True)
             if any(name==row['id'] for name,_ in bank):raise ValueError('identifier collision')
             rows.append(row)
-            stats.append([row['id'],attempt,bank[best][0],round(distance[best],4)])
+            stats.append([row['id'],attempt,bank[best][0],round(distance[best],4),round(front,4),*np.round(dim,3)])
             bank.append((row['id'],sig))
     with file.open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
     with file.with_suffix('.distances.csv').open('w',encoding='utf8',newline='') as f:
-        w=csv.writer(f);w.writerow(['id','candidates','nearest_prior','rms_mm']);w.writerows(stats)
-    print(len(rows),'accepted,',sum(q[1]-1 for q in stats),'resampled, minimum mm',min(q[-1] for q in stats),flush=True)
+        w=csv.writer(f);w.writerow(['id','candidates','nearest_prior','rms_mm','min_front_mm','inner_eye','alar','lip_span','pinna','eye_centres']);w.writerows(stats)
+    print(len(rows),'accepted,',sum(q[1]-1 for q in stats),'resampled, minimum mm',min(q[3] for q in stats),flush=True)
 
 def export(b,table,root,cast,level):
     root.mkdir(parents=True,exist_ok=True)

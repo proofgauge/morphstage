@@ -98,7 +98,7 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('folder',type=Path)
     ap.add_argument('--gnm',type=Path,default=HOME/'assets/gnm')
-    ap.add_argument('--cast',default='ABCDEFGH')
+    ap.add_argument('--cast',default='ABCDEFGLJNHK')
     ap.add_argument('--out',type=Path,default=Path('geometry.csv'))
     a=ap.parse_args()
     check(a.gnm,a.folder,a.cast,a.out)

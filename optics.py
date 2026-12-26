@@ -35,9 +35,13 @@ def eyes(centres,d,target,far=False,study=False):
             H=v[:,:,1]-c[1]
             shadow=ease(-1.25,5.4,H-.81*level)
             iris_mask=(R<5.97)&(theta[:,None]<.6)
-            warm=hue.copy()
-            pigmented=(R>pupil+.03)&iris_mask
-            warm[pigmented]=np.clip(warm[pigmented]*[1.15,1.055,.945]+[.048,.018,.009],0.,.78)
+            # Pigment only. Soft radial gradient, dark limbus and subtle inner fibres.
+            tea=np.clip((float(np.mean(d['iris']))-.11)/.27,0,1)
+            base=np.array([.134,.089,.063])+np.array([.186,.119,.082])*tea
+            spokes=.043*np.cos(33*phi-.23*r)+.054*np.sin(46*phi+.71*r)+.037*np.cos(23*phi+r)
+            fall=1.05-.23*ease(2.66,5.47,R)-.38*ease(4.67,6.,R)
+            warm=base*(fall*(1.+spokes))[:,:,None]
+            warm=np.where((R<=pupil+.03)[:,:,None],[.033,.026,.024],warm)
             white=np.array([.532,.505,.469])
             color=np.where(iris_mask[:,:,None],warm,white)
             color*=1.-np.where(iris_mask,.39,.55)[:,:,None]*shadow[:,:,None]

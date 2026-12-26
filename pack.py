@@ -9,7 +9,7 @@ from fibres import LABELS
 from people import keys
 import numpy as np
 
-def build(root,output,cast='ABCDEFGJHK',res=1536,tests=None,table=HOME/'cast.csv',classic=False):
+def build(root,output,cast='ABCDEFGLJNHK',res=1536,tests=None,table=HOME/'cast.csv',classic=False):
     base=Base(root)
     cache=atlas(base,res)
     stages=[]
@@ -52,7 +52,7 @@ if __name__=='__main__':
     ap.add_argument('out',type=Path)
     ap.add_argument('--gnm',type=Path,default=HOME/'assets/gnm')
     ap.add_argument('--table',type=Path,default=HOME/'cast.csv')
-    ap.add_argument('--cast',default='ABCDEFGJHK')
+    ap.add_argument('--cast',default='ABCDEFGLJNHK')
     ap.add_argument('--res',type=int,default=1536)
     ap.add_argument('--tests',type=Path)
     ap.add_argument('--classic',action='store_true')

@@ -1,5 +1,5 @@
 """Repeatability, duplicate rejection, seams and the three mesh budgets."""
-import sys,csv,argparse,tempfile
+import sys,csv,argparse
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from people import Base,actor,keys,generate,signature,HOME
@@ -10,17 +10,16 @@ def verify(gnm,output):
     b=Base(gnm)
     table=HOME/'people.csv'
     ids=keys(table)
-    with tempfile.TemporaryDirectory() as tmp:
-        fn=Path(tmp)/'new.csv'
-        generate(b,fn,5172,minimum=3.85)
-        if table.read_text()!=fn.read_text():raise ValueError('replay with the original seed failed')
+    fn=output.with_suffix('.replayed.csv')
+    generate(b,fn,5172,minimum=4.15)
+    if table.read_text()!=fn.read_text():raise ValueError('replay with the original seed failed')
     bank=[signature(b,actor(k)) for k in keys(HOME/'cast.csv')]
     result=[]
     for k in ids:
         d=actor(k,table)
         sig=signature(b,d)
         rms=np.sqrt(np.mean(((np.array(bank)-sig)**2).sum(2),axis=1)).min()
-        if rms<3.85:raise ValueError(('similar',k,rms))
+        if rms<4.15:raise ValueError(('similar',k,rms))
         bank.append(sig)
         m=make(b,d,far=True)
         other=make(b,actor(k,table),far=True)
