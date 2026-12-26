@@ -10,7 +10,7 @@ import math
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import actors
-from actors import ry, FPS, PICKS
+from actors import ry, PICKS
 from weave import edges, pattern, Dimensions
 
 AZ = math.radians(21.)
@@ -32,10 +32,10 @@ def clay(name, value, wool=False):
         shader.inputs['Sheen Weight'].default_value=.18
         tex = nodes.new('ShaderNodeTexCoord')
         noise = nodes.new('ShaderNodeTexNoise')
-        noise.inputs['Scale'].default_value = 390
+        noise.inputs['Scale'].default_value = 238
         noise.inputs['Detail'].default_value = 2
         bump = nodes.new('ShaderNodeBump')
-        bump.inputs['Strength'].default_value=.22
+        bump.inputs['Strength'].default_value=.32
         bump.inputs['Distance'].default_value=.00068
         links.new(tex.outputs['Object'],noise.inputs['Vector'])
         links.new(noise.outputs['Fac'],bump.inputs['Height'])
@@ -61,7 +61,7 @@ def mesh(name, coords, faces, mat, offset, smooth=0, depth=0.):
         shell.offset = -.12
         shell.use_rim = True
         bevel = obj.modifiers.new('Folded edges','BEVEL')
-        bevel.width = .00155
+        bevel.width = min(.00155,.38*depth)
         bevel.segments = 2
         bevel.angle_limit = .91
     return obj
@@ -107,7 +107,7 @@ def stage(movie,proof):
         item.hide_render=True
     scene.render.engine='CYCLES'
     scene.cycles.device='CPU'
-    scene.cycles.samples=4 if proof else (9 if movie else 27)
+    scene.cycles.samples=4 if proof else (6 if movie else 27)
     scene.cycles.use_denoising=True
     scene.cycles.max_bounces=4
     scene.cycles.diffuse_bounces=2
@@ -127,7 +127,7 @@ def stage(movie,proof):
     world=bpy.data.worlds.new('Studio')
     scene.world=world
     world.use_nodes=True
-    world.node_tree.nodes['Background'].inputs['Color'].default_value=(.44,.44,.44,1)
+    world.node_tree.nodes['Background'].inputs['Color'].default_value=(.335,.335,.335,1)
     world.node_tree.nodes['Background'].inputs['Strength'].default_value=.48
     skin=clay('Clay',.32)
     wool=clay('Wool',.32,True)
@@ -152,11 +152,11 @@ def stage(movie,proof):
     obj.location=MID+FRONT*9+Vector((0,0,.66))
     aim(obj,MID)
     scene.camera=obj
-    light('Window',3.2,3.15,4.9,570,3.1)
-    light('Ceiling',-.7,-1.5,4.15,390,3.6)
-    light('Bounce',-4,1.6,2.3,105,3.4)
+    light('Window',3.2,3.15,4.9,610,2.5)
+    light('Ceiling',-.7,-1.5,4.15,325,3.6)
+    light('Bounce',-4,1.6,2.3,69,3.4)
     light('High rim',-2.4,-1.9,3.8,225,2.1)
-    return scene,skin,wool,clay('Sash fabric',.25,True),clay('Mantle wool',.235,True)
+    return scene,skin,wool,clay('Sash fabric',.25,True),clay('Mantle wool',.155,True)
 
 
 def draw(body,faces,garment,extra,f,offset,angle,materials):
@@ -176,14 +176,28 @@ def draw(body,faces,garment,extra,f,offset,angle,materials):
                 binding('Woven edge',ends,.0019,sash,offset,False)
     if extra is not None:
         v=extra['vertices'][f]@transform
-        mesh('Mantle',v,extra['faces'].tolist(),mantle,offset,1,.005)
+        mesh('Mantle',v,extra['faces'].tolist(),mantle,offset,1,.0025)
         for path in extra['selvedges']:
-            binding('Edge',v[path[path>=0]],.004,mantle,offset,False)
+            binding('Edge',v[path[path>=0]],.00123,mantle,offset,False)
 
 
 def load(path):
     with np.load(path,allow_pickle=False) as data:
         return {key:data[key] for key in data.files}
+
+
+def stool(angle,mat):
+    # One low stone slab, in the same world coordinates as the actor.
+    transform=ry(math.radians(21.-angle)).T
+    coords=np.array([[x,y,z] for y in (0.,.309) for x,z in
+                     ((-.247,-.70),(.247,-.70),(.247,-.300),(-.247,-.300))])
+    faces=[(0,1,2,3),(7,6,5,4)]+[(i,i+4,(i+1)%4+4,(i+1)%4) for i in range(4)]
+    ob=mesh('Seat',coords@transform,faces,mat,Vector((0,0,0)))
+    for p in ob.data.polygons:
+        p.use_smooth=False
+    bevel=ob.modifiers.new('Stone edge','BEVEL')
+    bevel.width=.010
+    bevel.segments=4
 
 
 def render(args):
@@ -197,6 +211,11 @@ def render(args):
     faces=np.concatenate([faces[key].reshape(-1,3) for key in ('skin','eye','teeth','tongue')]).tolist()
     movie=dest.suffix.lower()=='.mp4'
     scene,*mats=stage(movie,args.proof)
+    if args.action=='sit':
+        stool(args.angle,clay('Stone',.24))
+    if args.action=='lift':
+        scene.camera.data.ortho_scale=3.69
+        scene.camera.location.z+=.096
     def expose(file):
         scene.render.filepath=str(file.resolve())
         bpy.ops.render.render(write_still=True)
@@ -232,6 +251,7 @@ if __name__=='__main__':
     p.add_argument('--angle',type=float,default=21.)
     p.add_argument('--outer',type=Path)
     p.add_argument('--repeat',type=int,choices=[1,2],default=1)
+    p.add_argument('--action',choices=('wrap','sit','lift','pray'),default='wrap')
     p.add_argument('--views',action='store_true')
     p.add_argument('--proof',action='store_true')
     render(p.parse_args(sys.argv[sys.argv.index('--')+1:]))
