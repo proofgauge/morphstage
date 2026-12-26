@@ -19,11 +19,11 @@ def build(root,output,cast='ABCDEFGH',res=1536,tests=None,table=HOME/'cast.csv')
             surface=dict(baseColor='skin_color.png',space='sRGB',roughness='skin_roughness.png',
                 height='skin_height.png',dataSpace='linear',heightMidlevel=.5,heightScale=.00043,
                 bumpStrength=.72,subsurfaceWeight=.105,subsurfaceScale=.00125,radius=[1.,.46,.27]),
-            strands=dict(kind=LABELS,color='linear RGB',roughness=.525,anisotropy=.57,rootShade=.65,tipShade=1.19),
+            strands=dict(curveRadius='strand_radii',stripHalfWidth='radii',kind=LABELS,color='linear RGB',roughness=.525,anisotropy=.57,rootShade=.65,tipShade=1.19),
             eye=dict(roughness=.123,coat=.45,coatRoughness=.084),parts={})
         for lod in ('near','far'):
             obj=make(base,d,far=lod=='far')
-            np.savez(folder/(lod+'.npz'),**obj)
+            np.savez_compressed(folder/(lod+'.npz'),**obj)
             parameters['parts'][lod]=dict(triangles=int(obj['triangles']),strands=len(obj['strands']),parts=[k for k in PIECES if k in obj])
         (folder/'materials.json').write_text(json.dumps(parameters,indent=2,default=lambda x:x.tolist())+'\n',encoding='utf8')
         if tests:

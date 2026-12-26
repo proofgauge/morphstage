@@ -39,8 +39,8 @@ def roots(base,d,kind,count):
     return ids,bc
 def groom(base,d,face,far=False,study=False):
     if d['hair'] not in HAIR or d['beard'] not in BEARD:raise ValueError('hair or beard style')
-    L=6 if far else 11
-    counts=[880,615,215,206,78,42] if far else [11850,6890,1580,1390,440,158]
+    L=11
+    counts=[11850,6890,1580,1390,440,158]
     if d['hair']=='bald':counts[0]=0
     if d['hair']=='thin':counts[0]//=2
     if d['beard']=='none':counts[1:3]=[0,0]
@@ -85,6 +85,7 @@ def groom(base,d,face,far=False,study=False):
     length[kind==1]={'short':5.,'regular':19.,'long':53.,'salt':24.,'none':0.}[d['beard']]
     length[kind==1]*=(.48+.68*ease(-42,-111,y[kind==1]))
     length[lip]=(4.75 if d['beard']=='short' else 7.65)*(.76+.54*ease(5,18,a[lip]))
+    length[lip]*=1.+.088*np.sin(.38*x[lip]+d['seed']*.17)+.045*s[lip]
     length[brow]=7.6
     length[mask]=np.where(kind[mask]==4,5.35,3.2)
     length*=.67+.62*rnd[0]
@@ -108,6 +109,13 @@ def groom(base,d,face,far=False,study=False):
     path=r[:,None,:]+col(length)*axis+curl*wind*np.minimum(1.,U*3.7)
     path+=col(length*.032)*side[:,None,:]*np.sin(U*col(4.+rnd[2]*4))*U
     path[:,:,1]-=(length*length/155.)[:,None]*U[0,:,0]**2*(kind[:,None]<3)
+    if d['beard']=='long':
+        # Let the ends hang from the chin rather than continuing along its normal.
+        jaw=kind==1
+        dist=(path[jaw,:,2]-r[jaw,2,None])
+        path[jaw,:,2]-=dist*.53*U[0,:,0]**1.4
+        path[jaw,:,0]-=.124*r[jaw,0,None]*U[0,:,0]**2
+        path[jaw,:,1]-=6.5*U[0,:,0]**2
     if d['hair']=='curl':
         # Cluster the roots around guide helices on the skull. Vary both the turn
         # and the pitch of each lock, with an unbound halo of short fine hairs.
@@ -153,17 +161,21 @@ def groom(base,d,face,far=False,study=False):
         angle-=.12*ease(2.5,3.14,angle)
         turns=ease(.01,.51,u)
         alpha=theta[:,None]*(1-turns)+angle[:,None]*turns
-        end=-166.+15*np.sin(phase*3.5)+13*cv[3,ix]+(21 if not loose else 0.)
+        end=-171.+13*np.sin(phase*3.5)+45*cv[3,ix]+(21 if not loose else 0.)+13.*np.sin(x0*.11+z0*.31)
         y1=y0[:,None]+(end-y0)[:,None]*(.55*u+.45*u**1.35)
         section=(5.+5.*ease(5,90,y0)+2.5*np.cos(phase)+2.*cv[1,ix])[:,None]
         span=np.sqrt(np.clip(1-((np.maximum(y1,0)-3)/114.)**2,.04,1.))
         tuck=ease(-12,-127,y1)
         flare=ease(-97,-156,y1)
         radial=section+span*83.-(6 if loose else 14)*tuck+12.*flare
-        wave=(3.3 if loose else 2.45)*np.sin(u*12.+phase[:,None]*2.3)*ease(.16,.75,u)
-        X=sign[:,None]*np.sin(alpha)*radial+wave
+        wave=(6.9 if loose else 4.75)*np.sin(u*12.+phase[:,None]*2.3)*ease(.16,.75,u)
+        wave+=3.1*np.sin(u*16.+alpha*5.3+sign[:,None])
+        X=sign[:,None]*np.sin(alpha)*radial+wave+(2. if loose else 6.)*tuck
+        X+=flare*(5.*cv[8,ix,None]+3.8*np.sin(phase[:,None]*3.))
+        X+=1.9*np.sin(phase[:,None]*5.4+u*19)*tuck
         Z=-75.+np.cos(alpha)*(span*99.+section-7*tuck)+1.1*wave
         Z+=ease(1.54,.86,angle)[:,None]*tuck*39.
+        Z+=5.6*flare*np.sin(phase[:,None]+u*12.5)
         guide=np.stack([X,y1,Z],-1)
         path[ix]+=ease(.0,.49,U)*(guide-path[ix])
         path[ix,:,1]+=ease(.06,.61,u)*(y1-path[ix,:,1])
@@ -178,11 +190,25 @@ def groom(base,d,face,far=False,study=False):
     hue*=np.exp(cv[6,:,None]*1.08+.243*clump[:,None])
     hue=np.clip(hue,.023,.88)
     w=np.array([.221,.123,.077,.074,.062,.04])[kind]
-    if far:w*=np.array([4.9,4.35,3.4,2.6,2.,1.55])[kind]
     if study:w*=2.3
     w*=.51+.86*rnd[10]
     w*=np.where(kind>2,1.,.78+.27*ease(-25.,-83.,y))
     w[fuzzy]*=.42
+    if far:
+        # Same guides at both distances. Use full-length sections rather than
+        # randomly resampling the scalp, and keep both endpoints of every lock.
+        take=[]
+        for k,limit in enumerate([880,615,215,206,78,42]):
+            subset=np.flatnonzero(kind==k)
+            if not len(subset):continue
+            if k==0 and d['hair']=='thin':limit//=2
+            if study:limit=int(.38*limit)
+            take.append(subset[np.linspace(0,len(subset)-1,limit,dtype=int)])
+        chosen=np.concatenate(take)
+        kind=kind[chosen];ids=ids[chosen];bc=bc[chosen]
+        n=n[chosen];r=r[chosen];path=path[chosen,::2];hue=hue[chosen]
+        cv=cv[:,chosen];w=w[chosen]*np.array([7.1,5.48,4.2,3.24,2.35,1.86])[kind]
+        L=6;N=len(r);U=U[:,::2]
     width=w[:,None]*(1.-.956*U[0,:,0]**1.72)
     along=unit(np.gradient(path,axis=1))
     cross=unit(np.cross(along,n[:,None,:]))

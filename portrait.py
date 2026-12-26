@@ -40,7 +40,7 @@ def material(name,col=None,maps=None):
         connect(v.outputs[0],bs.inputs[0])
     else:val('Base Color',(*col,1))
     val('Roughness',.56)
-    if name=='skin':
+    if name=='skin' and col is None:
         val('Roughness',.5);val('Specular IOR Level',.32)
         val('Subsurface Weight',.105);val('Subsurface Scale',.00125)
         val('Subsurface Radius',(1.,.46,.27))
@@ -59,6 +59,7 @@ def material(name,col=None,maps=None):
     if name=='hair':
         val('Roughness',.525);val('Specular IOR Level',.16)
         val('Anisotropic',.57)
+    if name=='teeth':val('Specular IOR Level',.22)
     if name in ('eye','water'):
         val('Roughness',.123);val('Coat Weight',.45);val('Coat Roughness',.084)
     return m
@@ -79,18 +80,26 @@ def model(name,p,f,tone=None,uv=None,col=None,maps=None):
         attr.data.foreach_set('uv',np.ascontiguousarray(uv if uv.ndim==3 else uv[f],dtype='f').ravel())
     m.materials.append(material(name,col,maps))
     return link(m)
-def shawl():
+def shawl(bust=False):
     n=96
     q=np.linspace(0.,np.pi*2,n,endpoint=False)[None]
-    ring=np.array([[.040,.046,-.120],[.070,.071,-.111],[.106,.107,-.138],[.139,.121,-.146],[.200,.137,-.172],[.229,.143,-.193],[.257,.149,-.246],[.274,.16,-.449],[.247,.14,-.702]])
+    ring=np.array([[.040,.046,-.120],[.070,.071,-.111],[.106,.107,-.138],[.139,.121,-.146],[.200,.137,-.172],[.229,.143,-.193],[.257,.149,-.246],[.274,.16,-.449],[.247,.14,-.702],[.272,.164,-1.1],[.30,.188,-1.8]])
+    if bust:
+        ring=np.vstack([ring[:7],[.226,.138,-.31],[.19,.125,-.36],[.124,.10,-.40],[.117,.094,-.409],[.113,.09,-.414]])
     A,B,Z=np.split(ring,3,axis=1)
     fold=.008*np.sin(6*q+Z*19)+.003*np.cos(17*q+Z*29)+.01*np.cos(4*q)
-    z=Z-.017*np.cos(q)+.005*np.cos(3*q-.2)+.003*np.sin(q*7)
+    z=Z+(-.017*np.cos(q)+.005*np.cos(3*q-.2)+.003*np.sin(q*7))*np.clip((Z+.403)/.122,0,1)
     p=np.stack([(A+fold)*np.sin(q),.076-(B+fold)*np.cos(q),z],2)
     a=np.arange(len(ring)*n).reshape(-1,n);b=np.roll(a,-1,1)
     f=np.stack([a[:-1],a[1:],b[1:],b[:-1]],2).reshape(-1,4)
     o=model('wool',p.reshape(-1,3),f,col=(.071,.093,.097))
     mod=o.modifiers.new('weave','SUBSURF');mod.levels=1;mod.render_levels=2
+    if bust:
+        for rad,z0,z1,col in [(.149,-.45,-.397,(.066,.049,.032)),(.159,-.468,-.449,(.22,.133,.068)),(.134,-1.86,-.466,(.049,.056,.06))]:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=96,radius=rad,depth=z1-z0,location=(0.,.076,.5*(z0+z1)))
+            obj=bpy.context.object
+            obj.data.materials.append(material('plinth',col))
+            bevel=obj.modifiers.new('rim','BEVEL');bevel.width=.004;bevel.segments=3
     return o
 def install(d,bare=False,maps=None):
     objects=[]
@@ -109,9 +118,12 @@ def setup(angle,mode,span=.331):
     a=np.radians(angle)
     u=np.array([np.sin(a),-np.cos(a),0.]);v=np.array([np.cos(a),np.sin(a),0.])
     at=np.array([0.,.071,-.017-.28*max(span-.34,0.)])
-    G.camera.location=at+u*1.05+[0.,0.,.035]
+    distance=max(1.05,span*2.4)
+    at[2]=-.017
+    G.camera.location=at+u*distance+[0.,0.,.035]
     point(G.camera,at)
-    G.camera.data.lens=24*1.05/span
+    G.camera.data.shift_y=-.27*max(span-.34,0.)/span
+    G.camera.data.lens=24*distance/span
     L=[]
     def add(x,y,z,E,s,c):L.append(light('source',x*v+y*u+[0.,.071,z],E,s,c))
     if mode=='morning':
@@ -121,7 +133,7 @@ def setup(angle,mode,span=.331):
         env=(.20,.23,.27)
     elif mode=='lamp':
         add(-.305,.348,.054,3.38,.106,(1.,.498,.216))
-        env=(.08,.085,.115)
+        env=(.098,.113,.15)
     elif mode=='shade':
         add(.17,.5,.65,13.,.95,(.81,.866,1.))
         env=(.356,.392,.43)
@@ -152,7 +164,7 @@ def setup(angle,mode,span=.331):
         wire(nodes['Background'].outputs[0],choose.inputs[1]);wire(bg.outputs[0],choose.inputs[2])
         wire(choose.outputs[0],nodes.get('World Output').inputs[0])
     r=nodes['Sweep'].color_ramp.elements
-    r[0].color=(.137,.157,.16,1.) if mode!='lamp' else (.043,.032,.027,1.)
+    r[0].color=(.137,.157,.16,1.) if mode!='lamp' else (.063,.047,.034,1.)
     r[1].color=(.024,.035,.045,1.) if mode!='lamp' else (.004,.006,.011,1.)
     return L
 def clear(objects):

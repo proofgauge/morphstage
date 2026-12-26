@@ -11,7 +11,7 @@ def render(data,tiles,out,task,cast,samples):
     dims={'line':(300,360),'turntable':(224,270),'mood':(326,384),'eye':(326,384),'scale':(640,720),'movie':(512,576)}
     width,height=dims[task]
     P.scene(width,height,samples)
-    P.shawl()
+    P.shawl(bust=task=='scale')
     def shot(d,maps,views):
         with np.load(d,allow_pickle=False) as a: objects=P.install(dict(a),maps=maps)
         for tag,light,angle,span in views:

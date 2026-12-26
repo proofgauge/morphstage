@@ -57,9 +57,9 @@ def paint(p,d,study=False):
     tint(mouth*(.34*ease(-1,3,dy)+np.exp(-(dy/1.48)**2)),(-.26,-.20,-.15))
     tint(g(10,-42,4,2.1),(-.12,-.10,-.06))
     scalp,beard,must=regions(p,d)
-    coverage=scalp*.86
+    coverage=scalp*(.57+.29*ease(.0,.9,scalp))
     if d['hair']=='thin':coverage*=.52
-    chin=.63*beard+.32*must
+    chin=.59*beard+.32*must
     if d['beard']=='short':chin*=.75
     shade=np.maximum(coverage,chin)
     hair=d['dark']*.62
@@ -68,7 +68,7 @@ def paint(p,d,study=False):
     # moist lip border, tear trough and shadow of upper lid
     tint(g(31,3.4,14,1.7),(-.108,-.095,-.071))
     tint(g(30,-5.5,11,1.4),(.047,-.057,-.031))
-    inner=ease(23,10,z)*g(2,-69,28,9)+ease(-1,-18,z)*ease(30,12,a)*ease(-23,-57,y)*ease(-107,-85,y)
+    inner=ease(23,10,z)*g(2,-69,28,9)+ease(-1,-18,z)*ease(-59,-37,z)*ease(30,12,a)*ease(-23,-57,y)*ease(-107,-85,y)
     tint(inner,(-.42,-.28,-.18))
     rough=.52-.095*g(0,-25,16,29)-.062*g(0,28,40,24)+.056*chin-.105*mouth+age*.033
     return np.clip(skin,.018,.94),rough

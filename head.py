@@ -33,15 +33,18 @@ def waterline(base,v):
 def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=0.,roll=0.,
          target=(.16,1.61,1.40),body=None,far=False,study=False):
     body=base.rest if body is None else body
+    if not np.isfinite([yaw,pitch,roll]).all():raise ValueError('non-finite rotation')
     R,scale,origin=base.body_pose(body)
+    if scale<.01:raise ValueError('collapsed head')
     turn=rot(yaw,pitch,roll)
     pivot=np.array([0.,-59.,-74.])
     origin=origin+(pivot-pivot@turn)@R*(.001*scale)
     R=turn@R
     def world(v):return (v@R)*(.001*scale)+origin
+    if target is None:target=world(np.array([160.,6.,1288.]))
     T=(np.asarray(target)-origin)@R.T*1000./scale
     look=unit(T-base.centres)
-    if np.min(look[:,2])<.54:raise ValueError('Target outside forward field. Turn the head first.')
+    if not np.isfinite(look).all() or np.min(look[:,2])<.54:raise ValueError('Target outside forward field. Turn the head first.')
     values=pose_values(mood,amount,blink,squint,talk)
     v,c=shape(base,d,values,np.degrees(np.arcsin(look[:,1])),study)
     skin=v[base.ix]
@@ -60,10 +63,21 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     for k in PIECES+('strands','centres'):
         if k in out:out[k]=world(out[k])
     out['radii']*=.001*scale
+    # Narrow curve radii for renderers with real filament primitives.
+    # The strip half-widths include the optical coverage of each guide's bundle.
+    width=out['radii']
+    physical=np.array([.041,.046,.041,.036,.028,.022])[out['kind']]
+    out['strand_radii']=width/width[:,:1]*(physical[:,None]*(scale*.001))
     out['axes']=unit(out['target']-out['centres'])
     w=ease(-150,-106,base.canonical[:,1])[:,None]
     out['skin']=w*out['skin']+(1.-w)*body[base.ix]
     out['skin'][out['neck_index']]=body[base.seam]
+    # The lower beard may attach in the deforming neck band during a turn.
+    tri=base.f[out['root_faces']]
+    root=np.einsum('nij,ni->nj',out['skin'][tri],out['root_bary'])
+    move=root-out['strands'][:,0]
+    out['strands']+=move[:,None,:]
+    out['hair'].reshape(len(root),-1,3)[:]+=move[:,None,:]
     n=sum((out[k+'_faces'].shape[1]-2)*len(out[k+'_faces']) for k in PIECES if k in out)
     if n>(50000 if far else 500000):raise ValueError('LOD budget')
     out['triangles']=np.array(n)
@@ -83,7 +97,7 @@ def cli():
     ap.add_argument('--beard',choices=BEARD)
     ap.add_argument('--mood',choices=EMOTIONS,default='quiet')
     for k,v in [('yaw',0.),('pitch',0.),('roll',0.),('blink',0.),('squint',0.),('talk',.62),('amount',1.)]:ap.add_argument('--'+k,type=float,default=v)
-    ap.add_argument('--target',type=float,nargs=3,default=[.16,1.61,1.40])
+    ap.add_argument('--target',type=float,nargs=3)
     ap.add_argument('--far',action='store_true')
     ap.add_argument('--study',action='store_true')
     ap.add_argument('--maps',type=int,default=0)
@@ -95,6 +109,7 @@ def cli():
         with np.load(a.body,allow_pickle=False) as src:
             body=src['body']
             if body.ndim==3:body=body[a.frame]
+    if a.target is None and body is None:a.target=[.16,1.61,1.40]
     obj=make(base,d,body=body,**{k:getattr(a,k) for k in ['mood','amount','blink','squint','talk','yaw','pitch','roll','target','far','study']})
     a.out.parent.mkdir(exist_ok=True,parents=True)
     if a.maps:bake(base,d,a.out.parent,a.maps)

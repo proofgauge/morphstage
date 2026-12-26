@@ -26,7 +26,7 @@ def actor(key,table=HOME/'cast.csv',**options):
     with open(table,encoding='utf-8-sig') as fp:
         row=next(x for x in csv.DictReader(fp) if x['id']==key)
     row.update({k:v for k,v in options.items() if v is not None})
-    for k in ('age','build','bone','wave','wide','bridge','chin','lip','spacing'):row[k]=float(row[k])
+    for k in ('age','build','bone','wave','wide','bridge','chin','lip','spacing','tilt','wing','mouth','height'):row[k]=float(row[k])
     for k in ('skin','iris','dark'):row[k]=rgb(row[k])
     row['seed']=int(row['seed'])
     if not (20<=row['age']<=85 and -1<=row['build']<=1 and 0<=row['bone']<=1):raise ValueError('age/build/bone')
@@ -98,6 +98,7 @@ class Base:
 
 def pose_values(mood,amount=1.,blink=0.,squint=0.,talk=.62):
     if mood not in EMOTIONS:raise ValueError(mood)
+    if not all(0.<=a<=1. for a in (amount,blink,squint,talk)):raise ValueError('expression weights must lie in [0,1]')
     sad,shock,afraid,smile,pray,speak=[float(mood==h)*amount for h in EMOTIONS[1:]]
     blink=max(blink,pray)
     return np.array([sad,shock,afraid,smile,pray,speak,np.clip(blink,0,1),squint,talk])
@@ -153,20 +154,29 @@ def shape(base,d,values,look=(0,0),study=False):
     v[:,2]-=woman*(3.6*G(1,-99,28,17)+1.3*G(12,-31,10,17))
     v[:,1]+=woman*(4.6*G(0,-102,31,19)+1.25*G(34,18,24,12))
     v[:,2]+=(1.55*woman+.83*fat)*G(8,-68,19,10)+1.55*fat*G(32,-49,24,32)
+    # Alter brow pitch, alar width, mouth span and jaw profile independently.
+    tilt=float(d['tilt']);wing=float(d['wing']);span=float(d['mouth'])
+    v[:,1]+=(a-30.)*tilt*G(30,8,23,23)
+    v[:,0]+=s*wing*G(13,-38,8,12)+s*span*G(21,-69,13,13)
+    v[:,2]+=(2.1*tilt+wing*.45)*G(13,-41,6,7)
+    v[:,2]-=(.72+max(age,0)*1.32)*G(11,-46,7,2.7)
+    v[:,1]+=float(d['height'])*(y+9.)*G(20,-41,65,81)
+    v[:,2]-=age*1.25*G(35,-12,10,2.7)
+    v[:,2]-=max(age,0)*1.35*G(24,-66,5,15)
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
     brow=(7.7*shock+4.3*fear-2*pray+1.7*speak+1.25*joy)*G(32,20,26,12)
-    brow+=(7.7*sad+4.2*fear)*G(16,18,12,13)-(2.6*sad+3*fear)*G(43,17,13,10)
+    brow+=(6.5*sad+4.2*fear)*G(16,18,12,13)-(2.6*sad+3*fear)*G(43,17,13,10)
     v[:,1]+=brow
-    v[:,0]-=s*G(17,17,16,12)*(2.6*sad+2.95*fear+2.4*pray)
+    v[:,0]-=s*G(17,17,16,12)*(2.6*sad+2.62*fear+2.4*pray)
     v[:,2]+=1.3*brow/5.
     v[:,1]+=G(37,-28,17,15)*(6.6*joy+2*squint+2*fear)
     v[:,2]+=G(34,-32,19,19)*(3.8*joy+2*squint)
-    part=13*shock+6*fear+11*talk*speak+2.8*joy
+    part=13*shock+6*fear+11*talk*speak+3.1*joy
     corner=G(24,-69,12,11)
-    v[:,1]+=(9.8*joy-5.5*sad-1.8*fear+1.6*speak)*corner
+    v[:,1]+=(7.8*joy-4.35*sad-1.8*fear+1.6*speak)*corner
     v[:,0]+=s*((6*joy+3.3*fear-2.8*shock)*G(20,-70,15,13)-speak*3.2*(1-talk)*G(15,-70,18,10))
     v[:,2]-=corner*(5.*joy+1.4*fear)
-    aperture=part*(.38*G(0,-82,34,26)+.68*G(0,-70,18,17))
+    aperture=part*(.34*G(0,-82,34,26)+.73*G(0,-70,22,17))*ease(25,16,a)
     v[:,1]-=aperture*base.lower+part*.42*G(0,-102,38,22)
     v[:,2]-=part*.165*base.lower*G(0,-89,27,27)
     v[:,1]+=G(0,-66,19,8)*(3.05*joy+2.35*shock+2.3*fear+1.55*speak)*(1-base.lower)
@@ -188,8 +198,8 @@ def shape(base,d,values,look=(0,0),study=False):
         u=a-31.
         lid=ease(17.,10.,abs(u))*ease(16.,5.,abs(y))*ease(-3.,8.,z)*(x*side>0)
         top=ease(-1.9,.1,y)
-        lift=(.10+2.5*shock+1.75*fear+look[int(side>0)]*.115-.7*sad-2.4*squint-1.4*joy)*top
-        lift+=(.32-.82*shock+.65*fear+2.9*squint+1.9*joy)*(1.-top)
+        lift=(.10+2.5*shock+1.75*fear+look[int(side>0)]*.080-.7*sad-2.4*squint-1.4*joy)*top
+        lift+=(.32+min(0.,look[int(side>0)])*.05-.82*shock+.65*fear+2.9*squint+1.9*joy)*(1.-top)
         v[:,1]+=lid*lift*(1-blink)
         v[:,1]+=lid*blink*(2.28-9.16*top)
         v[:,2]+=.79*lid*np.exp(-((y-4.66)/1.45)**2)-.67*lid*np.exp(-((y-7.12)/1.18)**2)
