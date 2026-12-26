@@ -266,12 +266,18 @@ def mantle(b,w,parts,dims,floor,seat,loop):
             d=crest-y
             phase=a+(.72*front-.12)*d +.048*np.sin(5*a-.55+5*d)
             rhythm=np.zeros_like(d)
-            for az,w0,strength in [(2.22,.166,.94),(2.92,.16,.84),(3.56,.136,.84),(5.42,.21,.93),(6.18,.17,1.),(7.01,.14,1.1)]:
+            for az,w0,strength in [(2.22,.166,.94),(2.92,.16,.84),(3.56,.136,.84),(5.42,.21,.93),(6.18,.17,1.),((7.01,.14,1.1) if seat>floor else (6.761,.115,.93))]:
                 rhythm+=np.exp(-((phase-az)/w0)**2)*strength
             r=lookup(field,y,a)+.008+.030*soft(0,.074,return_fold)+amplitude*rhythm*(.16+.84*soft(.0,.28,d))
             # Alternating narrow pressure ridges in the doubled layer.
             edge_fold=np.exp(-((a-6.58-.66*d)/.118)**2)+np.exp(-((a-2.61-.78*d)/.156)**2)
             r+=.021*edge_fold*soft(.072,.39,d)
+            # A fold over the knuckles exaggerates the apparent arm span.
+            # Carry this fullness into the two diagonal chest folds instead.
+            hand_load=soft(.19,.48,side)*soft(.30,.66,front)*soft(.13,.40,d)
+            if seat<=floor:
+                flat=lookup(field,y,a)+.007+.023*soft(0,.074,return_fold)
+                r+=hand_load*(flat-r)*.92
             if seat>floor:
                 tray=.273/np.maximum(.16,np.abs(side))
                 avoid=soft(seat+.157,seat+.008,y+c[1])*soft(.54,.14,front)*soft(-.69,-.51,front)
