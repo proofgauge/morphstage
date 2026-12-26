@@ -1,10 +1,9 @@
-# Wool mantle and head covering · CPU Blender 4.5.9 · 24 fps · metres
-Build assets/gnm locally using the [pinned exporter](https://github.com/proofgauge/morphstage/tree/b33712c8facedd6fec6c865a086f899a95612d4a#readme) and [Google GNM](https://github.com/google/GNM) Body 4.0. All commands accept --gnm DIR. Model weights and body arrays are excluded.
-Use a floating body[T,37105,3] in GNM order, +Y up, +Z forward, and a matching tunic NPZ from [delivery](https://github.com/proofgauge/morphstage/tree/ec11918422b811fec528cc0945d78aa90036131b). Generate an example with `python poses.py worker body.npz` (NumPy).
-`blender -b --factory-startup --disable-autoexec -t 10 --python-exit-code 1 -P wool.py -- body.npz worker-cloth.npz result.npz --width 2.6 --drop 1.6`
-Match worker, elder, reach or veil to its *-cloth.npz. Use the dimensions and flags in [samples.csv](samples.csv). Walk cycles use the tunic loop flag. Use fresh output names.
-Each mantle NPZ contains vertices[T,5335,3], faces[5184,4], corner uv[5184,4,2], selvedges and per-frame measurements. Surface crossings and abrupt reversals abort export with a zero-based frame. The sash includes both ties.
-`blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P show.py -- body.npz worker-cloth.npz view.mp4 --outer result.npz --angle 45 --repeat 2` uses FFmpeg. For the single veil pose use view.png --views.
-CPU seconds/frame including validation and excluding tunic generation and rendering are 0.103 worker, 0.108 elder, 0.086 reach and 0.087 veil. Flat size estimates average the lengths of mesh rows and columns. See [per-sample errors](samples.csv).
-The separate robe_motion.py accepts robe.py arguments plus --action wrap, reach, sit, lift or pray. See [trial limits](motion-trials.csv) before use. Sit and lift still intersect the sash. Prayer stops at frame 30.
-Code [MIT](LICENSE) © 2026 proofgauge. Body 4.0 [Apache-2.0](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE). Retain applicable notices when redistributing.
+# Morphstage motion wardrobe · CPU · 24 fps · metres
+Build [GNM Body 4.0](https://github.com/google/GNM) locally with the [pinned exporter](https://github.com/proofgauge/morphstage/tree/b33712c8facedd6fec6c865a086f899a95612d4a#readme). Use Blender 4.5.9, Python with NumPy and FFmpeg on PATH.
+Pass body.npz with float body[T,37105,3] in GNM order, +Y up, +Z forward. Put the export in assets/gnm or add `--gnm DIR`. Use new output paths.
+`blender -b --factory-startup --disable-autoexec -t 10 --python-exit-code 1 -P wardrobe.py -- body.npz wardrobe.csv clothes.npz --look 13 --floor 0 --report frames.csv`
+Choose rows 1–10 for tunics, 11 for a 2.6 × 1.6 m mantle, 12 for a 2 × 1.1 m veil, or 13 for a tighter sash. [14–29](wardrobe.csv) include [sleeve and knot variants](men-ten.png) and [four veils](four.png). Add `--seat .309` for the fixed bench, `--loop` for cycles or `--lead .9` for arm preparation.
+Outputs include robe, belt with ties and optional mantle or veil. Each has _vertices[T,N,3], _faces[F,4] and _uv[F,4,2]. Errors report the first bad frame, starting at zero.
+`python examples.py prayer work --views --film --chart` recreates the prayer and [ten looks](ten.png). Use `all` with a fresh directory for all [16 samples](examples.csv).
+See [motion results](motion-results.csv), [every frame](checks.csv), [film checks](films.csv) and [reproduction notes and limits](NEXT.md). Wall time includes checks and excludes rendering.
+[MIT](LICENSE) © 2026 proofgauge. [Google GNM Body 4.0 license](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE) Apache-2.0. Retain applicable notices. Model weights and body arrays are excluded.

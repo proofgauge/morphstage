@@ -1,4 +1,0 @@
-action,frames,original_first_frame_zero_based,original_first_error,other_original_findings,one_retry,first_retry_stop_frame,postcheck_on_retained_result,retry_wall_s_per_frame,diagnostic_clip_on_research
-sit,40,28,thigh crosses belt (13 face pairs),body-belt 28-39 and hem below floor 22-39,body and motion checks passed,,tunic-belt 21-39 and hem below floor 27-39 up to 9.36 mm at 36,0.858,08-sit.mp4
-pray,48,15,hand crosses sash ends (36 face pairs),body-ties 15-16 and arm-cloth 32-47 and hem below floor 27-47,tunic one-frame reversal 36.41 mm and midpoint residual 62.74 mm,30,no validated output,,none
-lift,40,16,arm crosses sleeve (13 face pairs),body-cloth 16-39,body and motion checks passed,,tunic-belt 0-33 with 154 face pairs across 34 frames,1.491,08-lift.mp4
