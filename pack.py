@@ -21,8 +21,8 @@ def build(root,output,cast='ABCDEFGLJNHK',res=1536,tests=None,table=HOME/'cast.c
         bake(base,d,folder,res,cache)
         parameters=dict(units='m',up='+Y',forward='+Z',actor=d,source='GNM Body 4.0 shared head, modified',
             surface=dict(baseColor='skin_color.png',space='sRGB',roughness='skin_roughness.png',
-                height='skin_height.png',dataSpace='linear',heightMidlevel=.5,heightScale=.00043,
-                bumpStrength=.72,specularLevel=.26,subsurfaceWeight=.105,subsurfaceScale=.00125,radius=[1.,.46,.27]),
+                height='skin_height.png',dataSpace='linear',heightMidlevel=.5,heightScale=.00072,
+                bumpStrength=.83,specularLevel=.219,subsurfaceWeight=.082,subsurfaceScale=.001,radius=[1.,.46,.27]),
             strands=dict(curveRadius='strand_radii',stripHalfWidth='radii',kind=LABELS,color='linear RGB',roughness=.525,anisotropy=.57,rootShade=.65,tipShade=1.19),
             eye=dict(roughness=.109,coat=.022,coatRoughness=.065,specularLevel=.086,lidFollow=float(d.get("lid_follow",.84)),scleraSRGB=[.532,.505,.469]) if not classic else dict(roughness=.09,coat=.26,coatRoughness=.06,specularLevel=.31),parts={})
         for lod in ('near','far'):

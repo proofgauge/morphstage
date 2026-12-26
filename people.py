@@ -106,8 +106,14 @@ def generate(b,file,seed,avoid=(),men=16,women=8,minimum=3.6):
             if best_set is None:raise ValueError('No distinct face found. Try a different seed.')
             _,row,sig,best,distance,front,dim=best_set
             from swatches import SWATCHES
-            ring=[9,2,6,19,0,37,4,11,5,1,21,18,15,3,7,50,36,6,0,25,3,81,9,5]
-            row['skin']=SWATCHES[ring[(len(rows)+int(seed))%len(ring)]] if men==16 and women==8 else row['skin']
+            if men==16 and women==8:
+                # 18 outdoor roles, 6 lighter complexions. Only rotate whole measured samples.
+                ring=[5,1,3,21,0,6,1,7,4,11,2,5,6,0,15,4,2,25,3,6,1,20,19,7]
+                exposure=[0.85,0.72,0.94,0.35,0.82,0.94,0.89,0.93,0.86,0.33,0.69,0.82,0.85,0.93,0.31,0.7,0.67,0.25,0.78,0.7,0.94,0.32,0.36,0.74]
+                jx=(len(rows)+int(seed)-5172)%len(ring)
+                row['skin']=SWATCHES[ring[jx]]
+                row['sun']=exposure[jx]
+            else:row['sun']=round(.42+.53*((row['seed']%97)/96.),3)
             print(row['id'],attempt,round(front,2),flush=True)
             if any(name==row['id'] for name,_ in bank):raise ValueError('identifier collision')
             rows.append(row)

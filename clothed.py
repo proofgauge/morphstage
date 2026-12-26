@@ -1,4 +1,4 @@
-"""Render the supplied v5 wardrobe on its own body with fitted v3 hair."""
+"""Render the supplied v5 wardrobe on its own body with fitted head hair."""
 import sys,argparse
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -13,7 +13,8 @@ def run(a):
     with np.load(a.cloth,allow_pickle=False) as f:
         cloth={k:f[k] for k in f.files if k.endswith(('_vertices','_faces','_rgb'))}
     files=sorted(a.poses.glob('frame*.npz'))
-    if a.frames:files=[files[j] for j in a.frames]
+    if a.frames:files=[a.poses/('frame%03d.npz'%j) for j in a.frames]
+    if not files:raise FileNotFoundError(a.poses)
     a.out.mkdir(parents=True,exist_ok=True)
     P.scene(*a.size,a.samples)
     P.setup(a.angle,a.light,a.span)

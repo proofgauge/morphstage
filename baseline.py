@@ -1,4 +1,4 @@
-"""Build numeric baselines twice, once with v3's modules and once with v4's.
+"""Build numeric baselines twice, once with v4's modules and once with v5's.
 Only point --source at your trusted local copy of the relevant head branch.
 """
 import sys,csv,argparse

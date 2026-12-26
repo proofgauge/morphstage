@@ -29,7 +29,7 @@ def solve(base,d,poses,clothes,idx,angles,out,strict=True,save=True):
     inertia={};past=None;speed=None;active=None;original=None
     with (out/'fit.csv').open('w',newline='',encoding='utf8') as fp:
         w=csv.writer(fp)
-        w.writerow(['id','frame','body_frame','pitch','yaw','bent_guides','lag_mm','root_error_mm','robe_pairs','torso_pairs','neck_pairs','veil_pairs','belt_pairs','mantle_pairs','skin_veil_pairs','jaw_nape_pairs','speed_mm','second_diff_mm','reversal_mm'])
+        w.writerow(['id','frame','body_frame','pitch','yaw','bent_guides','lag_mm','root_error_mm','robe_pairs','torso_pairs','neck_pairs','veil_pairs','belt_pairs','mantle_pairs','skin_veil_pairs','jaw_nape_pairs','draw_neck_pairs','draw_jaw_pairs','draw_veil_pairs','speed_mm','second_diff_mm','reversal_mm'])
         for i,j in enumerate(idx):
             body=poses[j]
             kw=angles[i]
@@ -53,12 +53,27 @@ def solve(base,d,poses,clothes,idx,angles,out,strict=True,save=True):
             err=check_roots(m)
             if err>.001:raise ValueError((i,'attachment',err))
             trees['neck']=tree(m['skin'],neck)
+            from folds import refined
+            draw=refined(m)
+            if original is not None and i==0:
+                p=base.canonical
+                par=m['fold_parent']
+                u=len(p);level1=np.flatnonzero((par>=u).any(1))
+                lim=int(level1[0]) if len(level1) else len(par)
+                for e in (par[:lim],par[lim:]):p=np.vstack([p,p[e].mean(1)])
+                f=draw['skin_faces']
+                throat=f[p[f,1].max(1)<-141]
+                lining=f[p[f,1].min(1)<-96]
+            trees['draw_neck']=tree(draw['skin'],throat)
             hair=tree(m['hair'],m['hair_faces'])
             counts=[len(hair.overlap(trees[key])) if key in trees else 0 for key in ('robe','torso','neck','veil','belt','mantle')]
             counts.append(len(tree(m['skin'],m['skin_faces']).overlap(trees['veil'])) if 'veil' in trees else 0)
             # Full uncut strips still tested against all clothing, lower neck and trunk.
             free=tree(*free_strip(m))
             counts.append(len(free.overlap(tree(m['skin'],extended))))
+            counts.extend([len(hair.overlap(trees['draw_neck'])),
+                           len(free.overlap(tree(draw['skin'],lining))),
+                           len(tree(draw['skin'],draw['skin_faces']).overlap(trees['veil'])) if 'veil' in trees else 0])
             velocity=0.;accel=0.;reverse=0.
             if past is not None:
                 v=(now-past)*1000.
@@ -72,7 +87,7 @@ def solve(base,d,poses,clothes,idx,angles,out,strict=True,save=True):
             w.writerow([d['id'],i,j,round(kw.get('pitch',0),3),round(kw.get('yaw',0),3),int(m['contacts']),round(float(m['lag_mm']),4),round(float(err),7),*counts,round(float(velocity),4),round(float(accel),4),round(float(reverse),4)])
             fp.flush()
             if strict and (sum(counts) or reverse>3.):raise ValueError(('frame',i,'source',j,'intersections',counts,'reversal mm',reverse))
-            if save:
+            if save is True or (isinstance(save,set) and i in save):
                 m['body_frame']=np.array(j)
                 np.savez(out/('frame%03d.npz'%i),**m)
 def run(a):
@@ -94,7 +109,8 @@ def run(a):
         angles=[dict(pitch=a.pitch,yaw=a.yaw,neck_motion=True)]*len(idx)
     if any(j is None or not 0<=j<len(poses) for j in idx):raise ValueError('check body frame number')
     d=actor(a.actor,a.table,hair=a.hair)
-    solve(b,d,poses,clothes,idx,angles,a.out,not a.diagnose,not a.audit_only)
+    if a.keep and any(k<0 or k>=len(idx) for k in a.keep):raise IndexError("output frame")
+    solve(b,d,poses,clothes,idx,angles,a.out,not a.diagnose,set(a.keep) if a.keep else not a.audit_only)
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     for name in ['body','cloth','out']:ap.add_argument(name,type=Path)
@@ -106,5 +122,7 @@ if __name__=='__main__':
     ap.add_argument('--turn',action='store_true');ap.add_argument('--pitch',type=float,default=0.)
     ap.add_argument('--yaw',type=float,default=0.)
     ap.add_argument('--diagnose',action='store_true',help='report every failure in an investigation')
-    ap.add_argument('--audit-only',action='store_true')
+    output=ap.add_mutually_exclusive_group()
+    output.add_argument('--audit-only',action='store_true')
+    output.add_argument('--keep',type=int,nargs='+',help='save only selected output frames, still solve and check every frame')
     run(ap.parse_args(sys.argv[sys.argv.index('--')+1:]))

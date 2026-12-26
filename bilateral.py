@@ -12,6 +12,10 @@ def pairs(b):
     d=sum((l[:,None,k]-r[None,:,k])**2 for k in range(3))
     a=np.argmin(d,1);c=np.argmin(d,0)
     good=(c[a]==np.arange(len(l)))&(d[np.arange(len(l)),a]<.65**2)
+    # Two central seam samples are closer to one another than to a lateral
+    # partner. They belong to opposing lips and cannot share a displacement.
+    good &= (abs(b.lower[left]-b.lower[right[a]])<.16)
+    good &= abs(b.p[left,0]-.25)>.5
     b.lip_pairs=left[good],right[a[good]]
     return b.lip_pairs
 

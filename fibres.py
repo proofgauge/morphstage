@@ -18,13 +18,16 @@ def distribution(p,n,d,kind):
         if d['sex']=='F':
             arch+=.09+.68*np.exp(-((a-40)/12)**2)+.65*np.sin(.34*x)
             thick=4.18*float(d['brow'])*(.79+.35*ease(54.,25.,a))
-        return np.exp(-((y-arch)/thick)**2)*ease(9,16,a)*ease(56,43,a)*ease(1,10,z)*ease(-.2,.4,n[:,2])
+        return np.exp(-((y-arch)/(.93*thick))**2)*ease(2.18,1.28,abs(y-arch)/thick)*ease(9,16,a)*ease(56,43,a)*ease(1,10,z)*ease(-.2,.4,n[:,2])
     u=(a-31)/13.3
     target=(3.7-5.4*u*u+.42*u) if kind==4 else (-5.5+3.2*u*u+.41*u)
     cutoff=14.-6.6*u*u
     return np.exp(-((y-target)/.92)**2)*ease(.99,.72,abs(u))*ease(cutoff,cutoff+1.7,z)*ease(0,.64,n[:,2]+.36)
 
 def roots(base,d,kind,count):
+    if kind>=4:
+        from lid_edge import margin
+        return margin(base,d,kind,count)
     # A material triangle and barycentric coordinate remain stable for every shot.
     f=base.f
     a,b,c=base.canonical[f].transpose(1,0,2)
@@ -148,6 +151,42 @@ def groom(base,d,face,far=False,study=False):
         path[jaw,:,2]-=dist*.53*U[0,:,0]**1.4
         path[jaw,:,0]-=.124*r[jaw,0,None]*U[0,:,0]**2
         path[jaw,:,1]-=6.5*U[0,:,0]**2
+        # Weight and curl converge into irregular locks below the jaw. Use the
+        # identical trajectories for near and distant views, including turns.
+        side0=r[jaw,0];end=path[jaw,-1]
+        phase0=(d['seed']%97)*.18
+        u_beard=U[0,:,0]
+        fall=ease(-75.,-117.,end[:,1])
+        key=side0+.7*np.sin(.38*r[jaw,1])+.025*r[jaw,2]
+        tips=np.array([-38.,-30.,-21.,-14.,-6.,1.7,10.,20.5,26.,35.,42.])
+        tips+=1.32*np.sin(.31*tips+phase0)
+        idx=np.argmin(abs(key[:,None]-tips),axis=1)
+        centre=tips[idx]
+        lift=np.sin(idx*4.72+phase0)+.54*np.cos(idx*2.3-phase0)
+        # Shorter sides and sparse, separated, gently hooked terminal points.
+        height=(.25*abs(centre)+.009*centre**2+3.3+5.9*lift+1.86*np.sin(.13*centre+phase0))
+        goal=-173.+height+4.3*cv[13,jaw]+2.87*np.sin(key*.54)
+        arc=ease(.06,1.,u_beard)[None,:]*fall[:,None]
+        final=.73*centre+1.9*np.sin(phase0+.23*centre)+.69*cv[6,jaw]
+        flow=2.0*np.sin(phase0+idx[:,None]*.82+5.14*u_beard)*np.sin(np.pi*u_beard)
+        path[jaw,:,0]+=arc*(.86*(final-end[:,0])[:,None]+flow)
+        path[jaw,:,1]+=arc*.86*np.clip(goal-end[:,1],-18.,34.)[:,None]
+        path[jaw,:,2]+=arc*(2.6*lift[:,None]+1.6*np.sin(5.*u_beard+phase0))
+        # Comb the very long submental guides too. Otherwise their ends can
+        # fill all the space behind the smaller locks at screen resolution.
+        line=path[jaw]
+        trim_level=-172.+.018*centre**2+.14*abs(centre)+7.1*lift
+        trim_level+=4.7*np.sin(phase0+centre*.168)+7.3*cv[1,jaw]+4.9*np.abs(cv[2,jaw])
+        split=ease(1.,7.,d['seed']%11)
+        trim_level+=split*(12.*np.exp(-(centre/6.)**2)-6.*np.exp(-((abs(centre)-15.)/10.)**2))
+        trim_level=np.minimum(trim_level,r[jaw,1]-15.)
+        z0=line[:,-1,1]
+        line[:,:,1]+=np.minimum(1.,u_beard[None,:]**1.4)*np.maximum(0.,trim_level-z0)[:,None]
+        q=ease(-96.,-159.,line[:,:,1])
+        x0=(.626+.105*split)*centre+1.47*np.sin(phase0+.23*centre)+.85*cv[8,jaw]
+        drift=1.24*np.sin(phase0+u_beard*7.+idx[:,None]*.87)
+        line[:,:,0]+=q*(x0[:,None]+drift-line[:,:,0])*.88
+        path[jaw]=line
     if d['hair']=='curl':
         # Cluster the roots around guide helices on the skull. Vary both the turn
         # and the pitch of each lock, with an unbound halo of short fine hairs.
@@ -243,17 +282,21 @@ def groom(base,d,face,far=False,study=False):
         edge=ease(.99,.02,density[0]+.29*cv[8])*region
         nape=ease(1.33,1.94,angle)*ease(-21.,-59.,y)
         ear=ease(.76,1.06,angle)*ease(1.475,1.25,angle)*ease(24.,2.,y)
-        loose=np.maximum(edge,.89*nape+ear*ease(.45,.06,rnd[13]))*region
+        loose=np.maximum(edge,.93*nape+ear*ease(.77,.19,rnd[13]))*region
+        loose=np.maximum(loose,.91*region*ease(.95,.04,density[0])*ease(32,48,y))
         pull=ease(.25,.84,loose+cv[7]*.36)
         drop=np.maximum(nape,ear)
         vec=tang(xyz(s*(.41+cv[11]*.74),1.02-2.93*drop+.65*cv[7],-.98+.53*cv[10]),n)
-        length=(4.+14.*rnd[6])*(.7+1.3*drop)+(rnd[11]>.88)*7.
-        arc=(.72+2.*rnd[9]+2.*drop)
+        length=(3.5+11.*rnd[6])*(.74+1.17*drop)+(rnd[11]>.88)*7.
+        arc=(.58+1.41*rnd[9]+1.44*drop)
         drift=np.cross(vec,n)[:,None,:]*np.sin(5.1*U+col(cv[3]*5.3))*col(1.+drop)*U
         end=r[:,None]+col(length)*vec[:,None]*U+col(arc)*n[:,None]*np.sin(2.49*U)+drift
         end[:,:,1]-=col(drop*8.)[:,:,0]*U[0,:,0]**2
         path+=col(pull)*(end-path)
-        fine=np.maximum(fine,loose*.91)
+        fine=np.maximum(fine,loose*.95)
+        # Lift the middle part off the forehead gradually over a broad span.
+        front=region*ease(20,58,y)*ease(-39,-8,z)
+        path[:,:,1]+=col(front*ease(30,3,a)*3.5)[:,:,0]*np.sin(U[0,:,0]*np.pi)**1.32
     hue=np.broadcast_to(d['dark'],(N,3)).copy()
     if 'beard_color' in d:hue[(kind==1)|(kind==2)]=d['beard_color']
     hue[brow]*=.93
@@ -270,6 +313,10 @@ def groom(base,d,face,far=False,study=False):
         mixed=brow&(rnd[7]<share)
         hue[mixed]=np.array([.60,.574,.53])*(.80+.38*rnd[9,mixed,None])
         hue[region]+=(.085*fine[region])[:,None]
+    if d['beard']=='long':
+        ix=np.flatnonzero(kind==1)
+        valley=np.cos(.62*(x[ix]-.04*y[ix])+d['seed']*.076)
+        hue[ix]*=(.91+.19*valley)[:,None]
     hue*=np.exp(cv[6,:,None]*1.08+.243*clump[:,None])
     hue=np.clip(hue,.023,.88)
     w=np.array([.221,.123,.077,.074,.062,.04])[kind]
@@ -283,7 +330,17 @@ def groom(base,d,face,far=False,study=False):
     for k in (1,2):
         sel=kind==k
         w[sel]*=.57+.49*ease(.01,.72,density[k][sel])
-    if d['hair']=='under':w[region]*=.63
+    if d['hair']=='under':w[region]*=.77
+    from lid_edge import fan
+    fan(kind,r,path,cv,U,d)
+    w[kind==4]*=.91
+    w[kind==5]*=.25
+    hue[mask]=[.159,.101,.071]
+    # Thin the lash rows before selecting the far subset. Scalp and beard seeds
+    # are independent of this change. Use a single row of fine lashes.
+    selected=np.r_[np.flatnonzero(kind<4),np.flatnonzero(kind==4)[:162],np.flatnonzero(kind==5)[:29]]
+    kind=kind[selected];ids=ids[selected];bc=bc[selected];n=n[selected];roots0=roots0[selected]
+    r=r[selected];path=path[selected];hue=hue[selected];cv=cv[:,selected];w=w[selected];N=len(r)
     if far:
         # Same guides at both distances. Use full-length sections rather than
         # randomly resampling the scalp, and keep both endpoints of every lock.
@@ -291,9 +348,9 @@ def groom(base,d,face,far=False,study=False):
         # Spend the missing beard's budget on long hair. Preserve grey coverage
         # in sparse styles. A guide now represents the mean light reflected
         # by nearby roots of the same kind instead of one arbitrary white hair.
-        limits=[960,710,215,206,78,42]
-        if d['hair']=='thin':limits=[1152,1030,268,214,78,42]
-        if d['hair']=='bald':limits=[0,1440,348,249,78,42]
+        limits=[960,710,215,206,78,22]
+        if d['hair']=='thin':limits=[1152,1030,268,214,78,22]
+        if d['hair']=='bald':limits=[0,1440,348,249,78,22]
         if d['beard']=='none':limits[0]=1860
         for k,limit in enumerate(limits):
             subset=np.flatnonzero(kind==k)
@@ -313,11 +370,16 @@ def groom(base,d,face,far=False,study=False):
         group=kind<3
         shade=np.where(approx<=.0031308,approx*12.92,1.055*(approx**(1/2.4))-.055)
         hue[group]=shade[group]
+        if d['beard']=='long':
+            sel=kind==1
+            hue[sel]*=(.96+.135*np.sin(.67*roots0[sel,0]+d['seed']))[:,None]
         kind=kind[chosen];ids=ids[chosen];bc=bc[chosen]
         n=n[chosen];r=r[chosen];path=path[chosen,::2];hue=hue[chosen]
         cv=cv[:,chosen];w=w[chosen]*np.array([6.7 if d['hair']=='shoulder' else 9.1,7.3 if d['hair']!='bald' else 4.1,5.4,4.1,2.56,1.86])[kind]
         L=6;N=len(r);U=U[:,::2]
     width=w[:,None]*(1.-.956*U[0,:,0]**1.72)
+    if d['beard']=='long':
+        width[kind==1]*=(1.-.62*ease(.4,.94,U[0,:,0]))*(.82 if far else 1.)
     along=unit(np.gradient(path,axis=1))
     cross=unit(np.cross(along,n[:,None,:]))
     across=unit(cross*np.cos(col(cv[9]*2.2))+np.cross(cross,along)*np.sin(col(cv[9]*2.2)))

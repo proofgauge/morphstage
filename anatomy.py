@@ -40,6 +40,8 @@ def actor(key,table=HOME/'cast.csv',**options):
     if row.get('beard_color'):row['beard_color']=rgb(row['beard_color'])
     for name in ('forehead_w','chin_w','ear_out','vault_w','nasion','ramus'):
         row[name]=float(row.get(name) or 0.)
+    row['sun']=float(row.get('sun') or .66)
+    if not 0<=row['sun']<=1:raise ValueError('sun must be between 0 and 1')
     row['wrinkles']=float(row.get('wrinkles',1.))
     if not (row['sex'] in ('M','F') and 0.<=row['wrinkles']<=2.):raise ValueError('sex / wrinkles')
     row['seed']=int(row['seed'])
@@ -270,6 +272,23 @@ def shape(base,d,values,look=(0,0),study=False):
              +d.get('ear_out',0.)*pinna+d.get('vault_w',0.)*ease(32,74,a)*ease(6,46,y)
              +.38*d.get('ramus',0.)*angle)
     v[:,1]+=d.get('ramus',0.)*angle+d.get('nasion',0.)*G(0.,-8,11,19)
+    if not woman:
+        # Limit the *combined* lateral bulge of bone, masseter and lower cheek.
+        # Work in 3D before posing. Never edit a projected silhouette per view.
+        xx,yy,zz=v[base.ix].T
+        for sign in (-1,1):
+            mask=(sign*xx>18)&(zz>-41)
+            high=mask&(yy<-41)&(yy>-54)
+            low=mask&(yy<-69)&(yy>-86)
+            extra=0.
+            for theta in (.13,.35,.55):
+                w=sign*xx*np.cos(theta)+zz*np.sin(theta)
+                extra=max(extra,w[low].max()-w[high].max()+2.35)
+            excess=min(extra,7.3)
+            mask=(s==sign)*ease(20,46,a)*ease(-68,-16,z)*np.exp(-((y+79.)/23.5)**2)
+            v[:,0]-=sign*mask*excess*1.31
+            v[:,1]+=mask*excess*.43
+            v[:,2]-=mask*excess*.24
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
     pain=pray*d.get('_strain',0.)
     soft=joy*d.get('_soft',0.)
@@ -296,10 +315,26 @@ def shape(base,d,values,look=(0,0),study=False):
     for h,w in [(29,.39),(37,.32),(45,.21)]:
         t=y-h+.0018*(a-20)**2-1.05*np.cos(.124*x)
         f=t/(1.85+age*.21)
-        v[:,2]-=w*furrow*(drive+.10*max(age,0))*(np.exp(-f*f)-.3*np.exp(-((abs(f)-1.45)/.92)**2))*G(15,h,34,9)
+        v[:,2]-=w*furrow*(drive+.70*max(age,0)**1.15)*(np.exp(-f*f)-.3*np.exp(-((abs(f)-1.45)/.92)**2))*G(15,h,34,9)
     for i in range(3):
         f=(y+1.8+i*2.8-(a-45)*(.25-i*.26))/1.4
-        v[:,2]-=.196*furrow*(pad+.53*squint+.09*max(age,0))*np.exp(-f*f)*G(49,-4,8.,9.)
+        v[:,2]-=.196*furrow*(pad+.53*squint+.71*max(age,0))*np.exp(-f*f)*G(49,-4,8.,9.)
+    # The ageing cheek loses high support. Nasolabial folds deepen as its mass descends.
+    # A fuller high cheek in young men supports the orbital margin.
+    # Fade it before the broader downward migration of the older cheek.
+    young=(1.-woman)*ease(31.,20.,d['age'])
+    v[:,1]+=young*(1.89*G(36,-33,21,18)+.69*G(30,-13,14,5))
+    v[:,2]+=young*(2.45*G(36,-28,19,14)+1.41*G(27,-15,14,5)
+                   -.84*G(32,-9,11,3)+1.27*G(46,6,10,9))
+    v[:,0]+=s*young*1.86*G(46,-31,15,23)
+    mature=ease(24.,74.,d['age'])
+    v[:,1]-=mature*(2.1*G(39,-47,15,18)+1.14*G(29,-12,15,6))
+    v[:,2]+=mature*(1.39*G(34,-55,10,14)-1.33*G(42,-31,17,15)-.78*G(21,-20,13,6))
+    v[:,2]-=mature*.74*G(25,-55,16,22)*np.exp(-((a-16+.49*(y+40))/3.1)**2)
+    v[:,2]+=mature*(1.11*G(35,-9,11,4)-.75*G(34,-15,15,3))
+    for h in (-124.,-134.,-146.):
+        groove=(y-h-.0029*a*a+.82*np.sin(.163*x+d['seed']))/2.03
+        v[:,2]-=.73*mature*(np.exp(-groove**2)-.32*np.exp(-((abs(groove)-1.63)/.86)**2))*ease(-72,-25,z)*ease(52,29,a)
     v[:,2]-=(.67*fear+1.1*pain+.53*sad)*G(6,21,2.86,10)
     cheek=G(36,-29,23,19)
     v[:,1]+=cheek*(5.74*pad+2*squint+.23*fear-.81*sad+1.92*pain)
@@ -310,7 +345,7 @@ def shape(base,d,values,look=(0,0),study=False):
     v[:,2]+=pad*(1.75*G(41,-19,16,13)-.72*G(38,-10,12,2.8))
     fold=a-17.6+.43*(y+39)+.010*(y+48)**2
     v[:,2]+=pad*G(28,-53,21,21)*(3.14*np.exp(-((fold-7.)/8.5)**2)-.46*np.exp(-(fold/3.8)**2))
-    part=5.28*shock+4.89*fear+lower+1.85*(joy-soft)+.81*pain
+    part=5.28*shock+4.89*fear+lower+5.65*(joy-soft)+.81*pain
     corner=G(24,-69,16,15)
     arch=G(20,-70,19,16)*ease(1.,24.,a)
     v[:,1]+=(5.53*smile-5.35*sad-1.62*fear-2.64*pain+.14*wide)*corner+.89*smile*arch
@@ -321,7 +356,8 @@ def shape(base,d,values,look=(0,0),study=False):
     opening=part*(.34*G(0,-82,34,26)+.73*G(0,-70,22,17))*ease(25,16,a)
     v[:,1]-=opening*base.lower+part*.42*G(0,-102,38,22)
     v[:,2]-=part*.165*base.lower*G(0,-89,27,27)
-    v[:,1]+=G(0,-66,22,9)*(1.78*(joy-soft)+.76*shock+1.67*fear+peel)*(1-base.lower)
+    v[:,1]+=G(0,-66,22,9)*(3.05*(joy-soft)+.76*shock+1.67*fear+peel)*(1-base.lower)
+    v[:,1]+=(joy-soft)*G(14,-70,8.7,10)*ease(22,16,a)*(1.04-2.16*base.lower)
     v[:,2]+=G(0,-71,18,15)*(.8*shock+protrude)
     v[:,2]-=tuck*base.lower*G(4,-74,18,8)
     v[:,1]+=tuck*.35*base.lower*G(4,-74,18,8)
@@ -334,6 +370,9 @@ def shape(base,d,values,look=(0,0),study=False):
         # Never mirror the neutral face or smooth through the lip opening.
         from bilateral import balance
         balance(base,neutral_mouth,v,smile)
+        centre=ease(3.6,.54,a)*G(0,-70,6.,15.)
+        v[:,0]-=(v[:,0]-neutral_mouth[:,0])*centre
+        v[:,1]+=centre*(joy-soft)*(.37+.24*base.lower)
     # Lower teeth and tongue share a hinge, upper teeth stay put.
     ids=np.arange(32520,34893)
     h=part/92.
@@ -346,6 +385,7 @@ def shape(base,d,values,look=(0,0),study=False):
         near=(np.abs(x-.2-side*31)<17)&(np.abs(y)<13)&(z>1)&(np.arange(len(x))<31750)
         delta=np.average(v[near]-xyz[near],axis=0,weights=np.exp(-((a[near]-31)/10)**2-(y[near]/6)**2))
         centre=base.centres[int(side>0)]+delta+[0,-.5,.15]
+        if '_sockets' in d:centre=d['_sockets'][int(side>0)]
         centres.append(centre)
         u=a-31.
         lid=ease(17.,10.,abs(u))*ease(16.,5.,abs(y))*ease(-3.,8.,z)*(x*side>0)
@@ -356,15 +396,32 @@ def shape(base,d,values,look=(0,0),study=False):
             drive=float(d.get('lid_follow',.84))/.84
             vertical=look[int(side>0)]
             lift+=(1.-top)*drive*(.041*min(0.,vertical)+.051*max(0.,vertical))*ease(.65,5.,abs(vertical))
-        v[:,1]+=lid*lift*(1-blink)
-        v[:,1]+=lid*blink*(2.28-9.16*top)
+        # Preserve both canthi while the mobile upper margin rolls down.
+        lateral=np.clip((u/11.)**2,0.,1.)
+        v[:,1]+=lid*lift*(1-blink)*(1.-.52*lateral*top*ease(-2.,-18.,look[int(side>0)]))
+        v[:,1]+=lid*blink*(2.47-9.90*top+3.48*lateral*top-.47*lateral*(1.-top))
         v[:,2]+=.79*lid*np.exp(-((y-4.66)/1.45)**2)-.67*lid*np.exp(-((y-7.12)/1.18)**2)
         # Conform the front of both lid rims to the cornea.
         gap=v-centre
         h2=(gap[:,:2]**2).sum(1)
-        radius=15.70+.75*blink
+        # Both lids run over the same globe. A smooth, slightly thicker closed
+        # lid covers the cornea, with a shallow curved seam under its equator.
+        radius=15.70+.94*blink
+        cover=max(float(blink),.57*float(ease(-5.,-27.,look[int(side>0)])))
+        if cover>0:
+            lateral=ease(16.,9.,abs(u))*ease(15.,7.,abs(y))*ease(4.,11.,z)*(x*side>0.)
+            v[:,2]+=cover*lateral*(.74*np.exp(-((y-6.2)/4.4)**2)-.26*np.exp(-((y-3.)/1.15)**2))
         mask=(np.abs(u)<16)&(abs(y)<12)&(z>5.8)&(x*side>0)&(h2<radius**2)
         v[mask,2]=np.maximum(v[mask,2],centre[2]+np.sqrt(radius**2-h2[mask]))
+        if cover>0:
+            zone=(h2<15.2**2)&(abs(u)<16)&(z>7.)&(x*side>0)&(abs(y)<13)
+            hull=centre[2]+np.sqrt(16.52**2-h2[zone])
+            arc=ease(14.8,9.3,np.sqrt(h2[zone]))*cover
+            v[zone,2]+=arc*(hull+.22+.47*np.exp(-((y[zone]-6.7)/3.55)**2)+.32*top[zone]-v[zone,2])
+            # The palpebral lining folds inward behind the eyelashes. Flattening
+            # it on the same sphere as the outer skin creates two visible rims.
+            lining=(z[zone]<16.1)&(np.arange(len(y))[zone]>=25300)
+            v[zone,2]-=cover*lining*ease(15.8,12.,z[zone])*1.86
     w=ease(-150,-106,y)
     v=xyz+(v-xyz)*w[:,None]
     if woman:

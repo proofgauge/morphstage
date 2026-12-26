@@ -41,8 +41,11 @@ def material(name,col=None,maps=None):
     else:val('Base Color',(*col,1))
     val('Roughness',.56)
     if name=='skin' and col is None:
-        val('Roughness',.5);val('Specular IOR Level',.26)
-        val('Subsurface Weight',.105);val('Subsurface Scale',.00125)
+        cfg={}
+        if maps and (Path(maps)/'materials.json').is_file():
+            cfg=json.loads((Path(maps)/'materials.json').read_text(encoding='utf8')).get('surface',{})
+        val('Roughness',.62);val('Specular IOR Level',cfg.get('specularLevel',.219))
+        val('Subsurface Weight',cfg.get('subsurfaceWeight',.082));val('Subsurface Scale',cfg.get('subsurfaceScale',.001))
         val('Subsurface Radius',(1.,.46,.27))
         if maps:
             def sample(channel):
@@ -52,8 +55,8 @@ def material(name,col=None,maps=None):
                 return tex.outputs[0]
             connect(sample('color'),bs.inputs[0])
             connect(sample('roughness'),bs.inputs['Roughness'])
-            relief=nodes.new('ShaderNodeBump');relief.inputs['Distance'].default_value=.00043
-            relief.inputs['Strength'].default_value=.72
+            relief=nodes.new('ShaderNodeBump');relief.inputs['Distance'].default_value=cfg.get('heightScale',.00072)
+            relief.inputs['Strength'].default_value=cfg.get('bumpStrength',.83)
             connect(sample('height'),relief.inputs['Height'])
             connect(relief.outputs[0],bs.inputs['Normal'])
     if name=='hair':
@@ -102,6 +105,9 @@ def shawl(bust=False):
             bevel=obj.modifiers.new('rim','BEVEL');bevel.width=.004;bevel.segments=3
     return o
 def install(d,bare=False,maps=None):
+    if 'fold_tri' in d:
+        from folds import refined
+        d=refined(d)
     objects=[]
     if bool(d.get('tiny',False)):maps=None
     centre=np.array([0.,1.604,.112])

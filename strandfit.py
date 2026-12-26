@@ -52,8 +52,12 @@ def lift(base,m):
     w=m['radii'][use]
     s=np.cumsum(np.linalg.norm(np.diff(p,axis=1,prepend=p[:,:1]),axis=2),axis=1)
     n=unit(np.einsum('nij,ni->nj',vertex_n[base.f[m['root_faces'][use]]],m['root_bary'][use]))
+    # Match the actual moving root facet where the under-jaw is highly curved.
+    a,b,c=skin[face[m["root_faces"][use]]].transpose(1,0,2)
+    raw=unit(np.cross(b-a,c-a))
+    n=unit(n+ease(-.092,-.12,y[use,:1])*1.6*raw)
     align=(p-p[:,:1])*n[:,None]
-    root=np.maximum(0.,np.minimum(s*.73,.003)-align.sum(2))*ease(.023,.009,s)
+    root=np.maximum(0.,np.minimum(s*.93,.0036)-align.sum(2))*ease(.023,.009,s)
     root*=ease(-.071,-.090,y[use,:1])
     p+=root[:,:,None]*n[:,None]
     def delta(q,r,length):
@@ -72,7 +76,7 @@ def lift(base,m):
         depth=(v*n).sum(1)
         # A separate collar test handles the lower boundary of the open mesh.
         u=ease(-.068,-.091,sub[a,b])*ease(.029,.016,np.linalg.norm(v,axis=1))
-        clearance=(r[a,b]+.00168)*np.minimum(1.,length[a,b]/.0042)
+        clearance=(r[a,b]+.00205)*np.minimum(1.,length[a,b]/.0031)
         out[a,b]=n*(u*np.maximum(0.,clearance-depth))[:,None]
         return out
     shift=delta(p,w,s)
@@ -89,6 +93,34 @@ def lift(base,m):
         avg=.47*(shift[:,2:]+shift[:,:-2])
         core=shift[:,1:-1]
         core[:]=np.where(np.sum(core*core,2,keepdims=True)<np.sum(avg*avg,2,keepdims=True),avg,core)
+    # At an obtuse turn the next facet can overhang an otherwise clean
+    # root. Direct the first few millimetres through the exterior wedge.
+    ids=np.flatnonzero(y[use,0]<-.103)
+    if len(ids):
+        local=face[m['root_faces'][use[ids]]]
+        origins=p[ids,0]
+        q=p[ids]+shift[ids]
+        # Sample the incident facets as planes, independently of strand length.
+        tris=skin[face]
+        fn=unit(np.cross(tris[:,1]-tris[:,0],tris[:,2]-tris[:,0]))
+        lookup={}
+        for j in np.flatnonzero(lo<-95.):
+            for vi in face[j]:lookup.setdefault(int(vi),[]).append(j)
+        for ix,vertices in enumerate(local):
+            ns=np.unique([j for v in vertices for j in lookup.get(int(v),())])
+            normals=fn[ns]
+            h=np.sum(normals*(origins[ix]-tris[ns,0]),axis=1)
+            cosine=normals@raw[ids[ix]]
+            ok=(h>=-.00015)&(h<.0022)&(cosine>-.38)
+            if not np.any(ok):continue
+            active=normals[ok];h=h[ok]
+            u=ids[ix]
+            v=q[ix]-origins[ix]
+            for _ in range(2):
+                diff=np.minimum(.003,s[u]*.32)[:,None]-h[None]-v@active.T
+                j=diff.argmax(1)
+                v+=active[j]*(np.maximum(0.,diff.max(1))*ease(.022,.006,s[u]))[:,None]
+            shift[u,1:]=v[1:]+origins[ix]-p[u,1:]
     shift+=p-original[use]
     m['hair'].reshape(*original.shape[:2],2,3)[use]+=shift[:,:,None,:]
     original[use]+=shift

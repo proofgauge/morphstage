@@ -46,9 +46,16 @@ def run(args):
             final=distance()
             if abs(final-60.)>.01:raise ValueError((k,final))
             wr.writerow([k,tag,angle,amt,small,round(dep*.35/136*1000,3),round(final,4),int(m['triangles'])])
-            head=P.install(m,maps=folder/k)
+            head=P.install(m,maps=(folder/k) if (folder/k/'skin_color.png').exists() else None)
             P.shot(out/(k+'_'+tag+'_'+str(angle)+'.png'))
             P.clear(head);P.clear(lights)
+        if args.beards:
+            for k in ['D','M04','M06','M15']:
+                path=folder/k if k=='D' else args.beards/k
+                with np.load(path/'far.npz',allow_pickle=False) as a:m=dict(a)
+                for angle in (0,33):
+                    shoot(m,actor(k,HOME/('cast.csv' if k=='D' else 'people.csv')),angle,'beard')
+            return
         for k in 'GLJNHKABCDEF':
             with np.load(folder/k/'far.npz',allow_pickle=False) as a:m=dict(a)
             for angle in (90,37,142):shoot(m,actor(k),angle,'far')
@@ -62,5 +69,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('folder',type=Path);p.add_argument('out',type=Path)
     p.add_argument('--gnm',type=Path,default=HOME/'assets/gnm')
+    p.add_argument('--beards',type=Path,help='alternate crowd folder for long beards')
     p.add_argument('--samples',type=int,default=12)
     run(p.parse_args(sys.argv[sys.argv.index('--')+1:]))

@@ -37,3 +37,7 @@ The source license covers our software. The following data attributions and term
 - I. Tuncer, [Face anthropometry of Turkish population](https://dergipark.org.tr/tr/download/article-file/1130896), sex-specific statistics on PDF page 4. We used descriptive statistics for inner eye spacing, nose breadth, mouth width and vertical ear length to screen extreme proposals for the additional cast. This is a modern, young adult sample of 54 men and 39 women. The four GNM landmark pairs are approximations. The 2.45 standard deviation cutoff, 54–71.5 mm eye-centre bounds and separation tests are production choices. The study does not establish historical or individual appearance. We include no scans, images or reproduced tables.
 
 The hairstyles, eyelid and cheek changes, and animated folds are procedural. No generated images or private comparison files were used as assets. The actor codes are fictional. The review images and interactive trial remain outside the source branches.
+
+## Head v5
+
+The same measured triplets supply the starting swatches. The sun parameter, spatial absorption, small pigment and perfusion variations, stubble, age-dependent relief, and cast balance are original art direction. They are not measured facial reflectances, medical findings, or a historical survey. All characters are fictional. The eyelid lining, dental arch, wet tissue, strand fits and local skin refinement are procedural modifications of the original head pipeline. No new third-party images, models, or personal comparison material are distributed.

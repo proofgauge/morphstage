@@ -36,9 +36,17 @@ def route(style,r,face,variates,U):
     t=U.reshape(1,-1)
     if style=='under':
         # Low-profile parting, omit the chignon under a veil.
-        v=unit(from0[:,None,:]*.96+(via-from0)[:,None,:]*(t*.19)[...,None])
-        bundle=surface(v,.36+1.06*ease(0.,.33,t))
-        return r[:,None,:]+(bundle-r[:,None,:])*ease(0,.57,t)[...,None]
+        # Work in the scalp tangent plane as the part turns into two swept
+        # sections. Keep a fine filament silhouette within the veil clearance.
+        dis=sign[:,None]
+        exposed=ease(34,65,y)[:,None]*ease(-59,4,z)[:,None]
+        reach=(.176+.09*cv[1,:,None]+.094*exposed)
+        v=unit(from0[:,None,:]*.96+(via-from0)[:,None,:]*(t*reach)[...,None])
+        v[:,:,1]+=.023*exposed*np.sin(3.15*t)*(.88+.39*np.cos(phase[:,None]))
+        v[:,:,0]+=.017*np.sin(5.7*t+phase[:,None])*(t**2)*dis
+        h=.24+.81*ease(0.,.31,t)+exposed*(.84+.55*cv[5,:,None])*np.sin(np.pi*t)
+        bundle=surface(v,h)
+        return r[:,None,:]+(bundle-r[:,None,:])*ease(0,.42,t)[...,None]
     u=(t*(.805+.18*cv[6,:,None]))[...,None]
     u*=1.-.37*ease(-97.,-159.,z)[:,None,None]
     u=np.clip(u,0.,1.)

@@ -8,12 +8,12 @@ from head import make, PIECES, rot
 from motion import check_roots
 from pigment import paint
 
-def depth(v,f,c):
+def depth(v,f,c,rx=58,ry=36):
     # Crop a front orthographic view around each eye. Pixel pitch 0.2 mm.
     if f.shape[1]==4:f=np.vstack((f[:,[0,1,2]],f[:,[0,2,3]]))
     p=(v-c)*5000.
     spans=p[f]
-    a=np.array([58,36])
+    a=np.array([rx,ry])
     lo=np.maximum(-a,np.ceil(spans[:,:,:2].min(1))).astype(int)
     hi=np.minimum(a,np.floor(spans[:,:,:2].max(1))).astype(int)
     w,h=np.maximum(hi-lo+1,0).T
@@ -28,10 +28,10 @@ def depth(v,f,c):
         m=(dx*r[idx,1]-dy*r[idx,0])/det[idx]
         n=(dy*b[idx,0]-dx*b[idx,1])/det[idx]
     valid=(m>=-1e-5)&(n>=-1e-5)&(m+n<=1.00001)&np.isfinite(m+n)
-    res=np.full((73,117),-np.inf)
+    res=np.full((2*ry+1,2*rx+1),-np.inf)
     ii=idx[valid]
     z=q[ii,2]+b[ii,2]*m[valid]+r[ii,2]*n[valid]
-    np.maximum.at(res,(y[valid]+36,x[valid]+58),z)
+    np.maximum.at(res,(y[valid]+ry,x[valid]+rx),z)
     return res
 def visible(o):
     out=[]
@@ -48,6 +48,11 @@ def geometry(obj,b):
         if f.min()<0 or f.max()>=len(p) or uv.shape!=(len(p),2) or rgb.shape!=p.shape:raise ValueError(name)
         if not all(np.isfinite(a).all() for a in (p,uv,rgb)):raise ValueError('non-finite '+name)
         tri+=len(f)*(f.shape[1]-2)
+    if 'fold_tri' in obj:
+        from folds import refined
+        m=refined(obj)
+        if not np.isfinite(m['skin']).all() or m['skin_faces'].max()>=len(m['skin']):raise ValueError('fine skin')
+        tri+=len(m['skin_faces'])-len(b.f)
     if tri!=int(obj['triangles']) or tri>(50000 if obj['far'] else 500000):raise ValueError('LOD')
     if not np.array_equal(obj['skin'][obj['neck_index']],b.rest[b.seam]):raise ValueError('neck')
     u=obj['skin_corner_uv']

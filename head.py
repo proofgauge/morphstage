@@ -17,18 +17,18 @@ def rot(yaw,pitch,roll=0):
     return (np.array([[1.,0.,0.],[0.,C(b),S(b)],[0.,-S(b),C(b)]])
           @np.array([[C(a),0.,-S(a)],[0.,1.,0.],[S(a),0.,C(a)]])
           @np.array([[C(c),S(c),0.],[-S(c),C(c),0.],[0.,0.,1.]]))
-def waterline(base,v):
+def waterline(base,v,blink=0.):
     one=np.arange(20366,20377)
     p=base.p[one]*[-1,1,1]+[.5,0,0]
     other=base.ix[np.argmin(((p[:,None,:]-base.canonical[None])**2).sum(2),1)]
     p=v[np.stack([one,other])].copy()
-    p[:,:,2]+=.59
+    p[:,:,2]+=.26-.89*blink
     a=np.linspace(0.,np.pi*2,6,endpoint=False)
-    ring=np.stack([a*0,.195*np.sin(a),.19*np.cos(a)],1)
+    ring=np.stack([a*0,.116*np.sin(a),.122*np.cos(a)],1)
     w=p[:,:,None,:]+ring
     f=np.arange(w.size//3).reshape(w.shape[:-1]);g=np.roll(f,-1,-1)
     q=np.stack([f[:,:-1],f[:,1:],g[:,1:],g[:,:-1]],-1).reshape(-1,4)
-    return dict(water=w.reshape(-1,3),water_faces=q,water_rgb=np.tile([.32,.155,.117],(w.size//3,1)),
+    return dict(water=w.reshape(-1,3),water_faces=q,water_rgb=np.tile([.195,.137,.103],(w.size//3,1)),
                 water_uv=np.tile(np.stack(np.meshgrid(a/6.284,np.linspace(0.,1.,len(one))),-1).reshape(-1,2),(2,1)))
 
 def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=0.,roll=0.,
@@ -57,7 +57,11 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     def world(v):return (v@R)*(.001*scale)+origin
     if target is None:target=world(np.array([160.,6.,1288.]))
     T=(np.asarray(target)-origin)@R.T*1000./scale
-    look=unit(T-base.centres)
+    # The orbital centres stay in the skull when the eyebrows rise. Use them
+    # for lid travel as well as for the two separate lines of fixation.
+    rest,sockets=shape(base,dict(d,_cheek_lead=0.),pose_values('quiet'),study=study)
+    if mood in ('fear','surprise'):d=dict(d,_sockets=sockets)
+    look=unit(T-(sockets if '_sockets' in d else base.centres))
     if not np.isfinite(look).all() or np.min(look[:,2])<.54:raise ValueError('Target outside forward field. Turn the head first.')
     values=pose_values(mood,amount,blink,squint,talk)
     v,c=shape(base,d,values,np.degrees(np.arcsin(look[:,1])),study)
@@ -68,21 +72,26 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
         replace_skin_faces=np.flatnonzero(base.keep),centres=c,origin=origin,rotation=R,scale=np.asarray(scale),
         target=np.asarray(target),expression=values,actor=np.array(d['id']),far=np.array(far))
     out.update(eyes(c,d,T,far,study))
-    out.update(waterline(base,v))
+    out.update(waterline(base,v,values[6]))
     if not far:
         sub,inv=np.unique(base.mouth.ravel(),return_inverse=True)
         out.update(tongue=v[sub],tongue_faces=inv.reshape(-1,3),tongue_rgb=np.tile([.145,.026,.022],(len(sub),1)),tongue_uv=base.read('uvs')[sub])
     # Construct guide directions once in this actor's neutral space. Rearticulate
     # their roots on the deformed triangles below, including the neck transition.
     # Otherwise the spacing of two lifting brow/cheek anchors changes curl length.
-    rest,_=shape(base,dict(d,_cheek_lead=0.),pose_values('quiet'),study=study)
     sad,shock,fear,joy,pray,speak=values[:6]
-    drop=5.28*shock+4.89*fear+d['_mouth'][0]*speak*talk+1.85*joy*(1.-float(soft))+.81*pray*float(strain)
+    drop=5.28*shock+4.89*fear+d['_mouth'][0]*speak*talk+5.65*joy*(1.-float(soft))+.81*pray*float(strain)
     out.update(crowns(d,rest,drop,far))
+    if not far:
+        from acting import wet_tissue
+        wet_tissue(out,rest,drop)
+    d=dict(d,_blink=float(values[6]),_lowering=float(ease(.06,.47,-look[:,1].mean())))
     out.update(groom(base,d,rest[base.ix],far,study))
     if not far and not study:
         from fringe import append
         append(base,d,rest[base.ix],out)
+    from lid_edge import brow_surface
+    brow_surface(base,skin,out)
     for k in PIECES+('strands','centres'):
         if k in out:out[k]=world(out[k])
     out['radii']*=.001*scale
@@ -102,7 +111,13 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     move=root-out['strands'][:,0]
     out['strands']+=move[:,None,:]
     out['hair'].reshape(len(root),-1,3)[:]+=move[:,None,:]
+    if not far:
+        from folds import build
+        fine=build(base,d,skin,values)
+        fine['fold_offset']=fine['fold_offset']@R*(.001*scale)
+        out.update(fine)
     n=sum((out[k+'_faces'].shape[1]-2)*len(out[k+'_faces']) for k in PIECES if k in out)
+    if not far:n+=len(out["fold_tri"])-len(out["fold_replace"])
     if n>(50000 if far else 500000):raise ValueError('LOD budget')
     out['triangles']=np.array(n)
     return {k:np.asarray(x,dtype={'i':np.int32,'f':np.float32}.get(x.dtype.kind,x.dtype)) for k,x in out.items()}

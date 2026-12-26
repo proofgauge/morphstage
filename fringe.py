@@ -6,7 +6,7 @@ from pigment import regions
 def append(base,d,face,out):
     # The narrow transition often lies BETWEEN two vertices. Sample inside
     # the triangles, then evaluate the distance to the boundary per candidate.
-    swept=d['hair'] in ('coil','wreath')
+    swept=d['hair'] in ('coil','wreath','under')
     if d.get('classic') or (not swept and d['hair'] not in ('curl','straight')):return
     rng=np.random.default_rng(87011+d['seed'])
     f=base.f
@@ -37,9 +37,11 @@ def append(base,d,face,out):
         ribbon=(.62*toward(7.)+.31*toward(13.)+.07*toward(19.))*(1.-now)**1.43
         temple=ease(.68,.96,t)*ease(1.28,1.14,t)*ease(-27.,-7.,y)*ease(38.,9.,y)
         border=ease(27,49,y)*ease(1.17,.8,t)
-        nape=ease(1.62,2.1,t)*np.exp(-((y+51.)/13.)**2)
-        band=(ribbon*(border+temple*1.3)+.18*nape+.12*temple)*(1+.38*np.sin(.57*x+.29*y))
+        nape=ease(1.62,2.1,t)*np.exp(-((y+34.)/16.)**2)
+        band=(ribbon*(border+temple*1.55)+.31*nape+.115*temple)*(1+.38*np.sin(.57*x+.29*y))
         band*=ease(75,67,abs(x))
+        band*=ease(1.,6.,abs(x))+.05
+        if d['hair']=='under':band*=ease(-3,38,y)*ease(1.36,.8,t)
     pick=rng.choice(len(p),1740 if swept else 608,replace=False,p=band/band.sum())
     ix=ix[pick];bary=bary[pick]
     root=at(face);n=unit(at(base.norm));x,y,z=p[pick].T
@@ -57,14 +59,18 @@ def append(base,d,face,out):
     def col(a):return a[:,None,None]
     length=(2.55+7.3*noise[3])*(.48+.40*closeness[pick])
     if swept:
-        length=(5.+8.6*noise[3])*(.55+.58*closeness[pick])*(1.+1.58*low)
+        length=(4.25+8.5*noise[3])*(.59+.54*closeness[pick])*(1.+1.14*low)
     wave=q*np.sin(col(noise[4])*4.+q*4.7)
     path=root[:,None,:]+col(length)*(tangent[:,None,:]*q+.27*side[:,None,:]*wave)
     path+=n[:,None,:]*((.45+col(noise[5]))*np.sin(2.46*q)+.31*q)
     widths=((.028+.055*noise[6])*(.69+.31*closeness[pick]))[:,None]*(1.-.955*q[0,:,0]**1.4)
     if swept:
         path+=n[:,None,:]*col(.8+1.7*low)*np.sin(2.83*q)
-        widths*=1.25
+        widths*=1.05
+        if d['hair']=='under':
+            widthcap=.51+.36*noise[1]
+            path=root[:,None,:]+(path-root[:,None,:])*col(widthcap)
+            widths*=.92
     axis=unit(np.cross(n[:,None,:],unit(np.gradient(path,axis=1))))
     strip=np.stack([path-widths[:,:,None]*axis,path+widths[:,:,None]*axis],2)
     idx=np.arange(N*22).reshape(N,11,2)+len(out['hair'])

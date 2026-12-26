@@ -1,4 +1,4 @@
-# Head v4 の使い方
+# Head v5 の使い方
 
 ## 用意するもの
 
@@ -47,6 +47,37 @@ cast.csv の1行が1人です。A、B、C、D、E、F は男性、G、L、J、N�
 
 単位が mm の数は、元の形に加える変形の重みや基準位置です。他の変形も重なるため、完成した頭の寸法は出力した点から測ります。単独の頭を画面越しに正面の観客へ向ける場合は、--target にカメラの位置を渡してください。
 
+## v5 の肌としわを描く
+
+肌の表に sun 列を用意し、0〜1で日焼けの強さを指定します。列がない場合は0.66です。測定色を出発点に、場所ごとに日焼け、赤み、目の周囲の暗さとひげの青みを変えます。追加配役では18人が0.67〜0.94、6人が0.25〜0.36です。これは演出用の値です。毛穴は高さ画像、しみや小さな色むらは色画像に含みます。別の描画系でも画像と数値を使えます。
+
+近景には毛根を結ぶ元の皮膚と、しわを細かく描く追加情報があります。顔を単独で描くなら次の手順を使います。
+
+```python
+from folds import refined
+import numpy as np
+with np.load('Heads/A/near.npz', allow_pickle=False) as f:
+    raw = dict(f)
+draw = refined(raw)
+points, faces, uv = draw['skin'], draw['skin_faces'], draw['skin_corner_uv']
+```
+
+点と面と面ごとの UV はまとめて切り替え、法線は各コマで計算し直します。処理は各 fold_parent の2点の平均を順に追加し、fold_index の点にワールド座標の fold_offset を m 単位で加え、fold_replace の面を fold_tri と fold_uv に置き換えます。近景以外はそのまま返ります。元の面と二重に描かないでください。root_faces は常に raw の三角形を参照します。
+
+体と一続きのメッシュが必要な場合は次のように読みます。frame は頭の作成に使った体の同じコマです。
+
+```python
+from attach import join
+from anatomy import Base
+base = Base(gnm_folder)
+mesh = join(frame, base.skin, raw)
+xyz = mesh['points']
+body_faces, head_faces = mesh['body_faces'], mesh['head_faces']
+head_uv = mesh['head_uv']
+```
+
+body_face_ids で胴体の面の元番号を取得します。頭の色や粗さの頂点値を使うなら head_index で xyz に対応させます。目、口、毛は別部品です。join は near と far に対応します。tiny は独自の面構成です。
+
 ## 体に合わせる
 
 ```
@@ -55,7 +86,7 @@ python head.py one/shot.npz --actor A --body motion.npz --frame 10 --gnm /path/t
 
 motion.npz は body に GNM Body 4.0 の点を元の順番で保存します。形は [T,37105,3] か [37105,3]、単位は m、上は +Y、顔の正面は +Z です。--frame は0始まりです。頭蓋の点から向き、位置、倍率を合わせ、首の境界を元の体に戻します。体を渡して --target を省くと、視線はその頭の前方を向きます。長い連続動作は Python の Base を一度だけ作り、各コマで head.make(base, actor, body=frame, target=point) を呼びます。motion.py に連続動作の例があります。
 
-同じ体の皮膚メッシュを残し、source_index に対応する頂点を skin へ置き換えます。元の idx_skin のうち replace_skin_faces に並ぶ面に頭用のマテリアルと skin_corner_uv を割り当てます。元の目、角膜、歯、舌は描画から外し、新しい部品を追加します。首の136点は source_index[neck_index] です。下記のように接合面の順番も照合できます。
+以下は接合用の元形状を確認する例です。近景の仕上げには上の join を使ってください。同じ体の皮膚メッシュを残し、source_index に対応する頂点を skin へ置き換えます。元の idx_skin のうち replace_skin_faces に並ぶ面に頭用のマテリアルと skin_corner_uv を割り当てます。元の目、角膜、歯、舌は描画から外し、新しい部品を追加します。首の136点は source_index[neck_index] です。下記のように接合面の順番も照合できます。
 
 ```python
 import numpy as np
@@ -74,8 +105,8 @@ with np.load(path, allow_pickle=False) as h:
 ## 別の描画道具へ渡すデータ
 
 - near.npz は近景、far.npz は遠景です。1コマずつ保存します。座標は世界座標で回転済みです。origin、rotation、scale を重ねて適用しません。Blender の軸に変換する場合は (x, -z, y) です。
-- skin、eye、water、teeth、tongue、hair に各部の点があります。各部の末尾に _faces を付けると0始まりの三角形または四角形、_uv で点の UV、_rgb で線形 RGB です。皮膚には面の角ごとの skin_corner_uv を優先します。近景の歯は上12本と下12本に分かれます。遠景は上の前歯6本だけ残し、舌を省きます。眼球は虹彩、瞳孔、白目と角膜のふくらみをまとめた表面です。water は下まぶたの細い水の縁です。
-- skin_color.png は sRGB、skin_roughness.png と skin_height.png は線形の8ビットです。高さは中間値0.5、差1で0.43mm、見本の強さ0.72です。materials.json は色、拡散、光沢、毛の幅と材料値の説明です。画像を読めないときは skin_rgb、skin_rough も使えます。
+- skin、eye、water、teeth、tongue、hair に各部の点があります。各部の末尾に _faces を付けると0始まりの三角形または四角形、_uv で点の UV、_rgb で線形 RGB です。皮膚には面の角ごとの skin_corner_uv を優先します。近景の歯は上12本と下12本に分かれます。遠景は上の前歯8本だけ残し、舌を省きます。眼球は虹彩、瞳孔、白目と角膜のふくらみをまとめた表面です。water は下まぶたの細い水の縁です。
+- skin_color.png は sRGB、skin_roughness.png と skin_height.png は線形の8ビットです。高さは中間値0.5、差1で0.72mm、見本の強さ0.83です。materials.json は色、拡散、光沢、毛の幅と材料値の説明です。画像を読めないときは skin_rgb、skin_rough も使えます。
 - 毛は二通りあります。線を使う場合は strands[本,点,3]、strand_radii[本,点]、fibre_color[本,3] を使います。束の見え方に合わせて子の毛を足せます。帯状の形を使う場合は hair、hair_faces、hair_uv、hair_rgb を両面で描きます。radii はその半幅です。両方同時に描くと濃くなります。遠景では同系統の近くの毛の色を線形空間で混ぜ、代表する毛束の太さを変えています。近景の毛の色をそのまま間引くと白髪が明滅しやすくなります。
 - kind の0〜5は髪、あごひげ、口ひげ、眉、上まつ毛、下まつ毛です。root_faces は skin_faces に対する番号、root_bary はその三角形の3点の重みです。髪の形は頭や毛根に追従します。単体の head.py は接触を解きません。衣装との接触と慣性を加える手順は下記です。
 - 付属の portrait.py は標準位置の見本専用です。台、背景、肩の布は確認用の小道具です。別の場所に立つ人を描くときは使う側のカメラと光を合わせてください。
@@ -130,9 +161,9 @@ blender -b --factory-startup -t 8 --python-exit-code 1 -P clothed.py -- outfits/
 
 --frame なしでは全コマを順番に処理します。--turn は指定した1コマに72コマの頭の動きを加えます。--action には frame,pitch,yaw,roll,blink の列を持つ CSV も指定できます。frame は元の体と衣装の0始まりの番号です。--table と --actor で配役を替えられます。頭布の下は under を指定します。頭布そのものは v5 の入力を使います。
 
-出力は frame000.npz から始まり、元の体のコマ番号は body_frame です。fit.csv が検査表です。異常時にはコマ番号を示して止まります。--audit-only は検査だけを行います。--diagnose は原因調査時に最後のコマまで記録する指定です。異常のあるコマは使えません。新しい動きには新しい出力先を使います。
+--keep 0 26 52 68 を加えると全コマの計算と検査は変えず、その4コマだけを書き出します。標準の出力は frame000.npz から始まり、元の体のコマ番号は body_frame です。fit.csv が検査表です。異常時にはコマ番号を示して止まります。--audit-only は検査だけを行います。--diagnose は原因調査時に最後のコマまで記録する指定です。異常のあるコマは使えません。新しい動きには新しい出力先を使います。
 
-## v4 の配役と色
+## v5 の配役と色
 
 基本の表には12人、people.csv には追加24人がいます。配役表は1行につき1人です。数値の列を増やすときは空欄を避け、全員に値を入れてください。追加の列を省略した場合は0を使います。
 
@@ -141,7 +172,7 @@ blender -b --factory-startup -t 8 --python-exit-code 1 -P clothed.py -- outfits/
 |額と頭|forehead_w は額の左右、vault_w は頭頂近くの幅、ear_out は耳の張り出し。いずれも片側の変形量を mm で指定|
 |鼻とあご|nasion は鼻根の上下、ramus はあごの角の上下、chin_w はあご先の幅。いずれも mm|
 
-追加配役では鼻や目を含む29点の立体距離、頭頂と後頭部などを除いた正面方向の距離、目頭間、鼻幅、口幅、耳の高さ、両目の中心間を調べます。顔の横幅だけで差を稼がないようにしています。条件に合う候補を最大7個集め、正面の差と立体距離を合わせて選びます。今回の再現には次を使います。形の範囲の根拠と限界は [出典](SOURCES.md) にあります。
+追加配役では鼻や目を含む29点の立体距離、頭頂と後頭部などを除いた正面方向の距離、目頭間、鼻幅、口幅、耳の高さ、両目の中心間を調べます。顔の横幅だけで差を稼がないようにしています。条件に合う候補を最大7個集め、正面の差と立体距離を合わせて選びます。今回の配役は people.csv です。v4 から顎や日焼けを個別に調整しています。以下の最初の行は別の表を作る例です。乱数を同じにしても、個別に調整した値は people.csv からのみ再現できます。形の範囲の根拠と限界は [出典](SOURCES.md) にあります。
 
 ```
 python people.py cast24.csv --seed 5172 --minimum 4.15
@@ -178,4 +209,4 @@ blender -b --factory-startup -P illumination.py -- Heads eyes --samples 20
 
 --lid-follow は0で連動を止め、1で最大、既定は0.84です。Python からは head.make の lid_follow、または表の追加列 lid_follow で同じ値を渡せます。視線に合わせて上まぶたのふちを動かし、最後にまばたきを合成します。eye_rgb を線形の頂点色として使い、眼球の上に元の角膜を重ねないでください。虹彩の外側は暗く、白目の上にまぶたの影を含みます。光の反射は描画側で小さく抑えます。空の色を虹彩に直接足したり、黒目に発光を足したりすると暗い茶が失われます。
 
-sky は大きな空の光、day は日なた、lamp は1灯と弱い環境光です。位置と光量は portrait.setup、目と肌の描画条件は portrait.py と materials.json にあります。--classic は診断用の一部切り替えです。v3 と比較する場合は、別の場所に置いた delivery-head-v3 のプログラムと配役表で同じ姿勢を作り、同じカメラと光で描きます。
+sky は大きな空の光、day は日なた、lamp は1灯と弱い環境光です。位置と光量は portrait.setup、目と肌の描画条件は portrait.py と materials.json にあります。--classic は診断用の一部切り替えです。v4 と比較する場合は、別の場所に置いた delivery-head-v4 のプログラムと配役表で同じ姿勢を作り、同じカメラと光で描きます。
