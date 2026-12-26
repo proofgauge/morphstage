@@ -1,5 +1,6 @@
 """Dynamics for a fitted pattern, SI units, Y up. No Blender scene or cache."""
 import numpy as np
+from cloth import fabric
 from wear import KEEP,ROWS,N,surf
 
 def length(v):
@@ -38,10 +39,12 @@ class Fabric:
         col[:self.sleeve.start]=KEEP[:self.sleeve.start]%N
         # Garment mass per unit area. Reduce free travel at the neck seam,
         # tied ends and waistband. The loose warp carries the load below it.
-        self.mass=d['weight']/.32
+        self.thick,mass,bend=fabric(d)
+        self.mass=d['weight']/.32*mass/.32
+        self.stiff=np.clip(bend*(.32/mass)**.5,.22,1.72)
         self.mobility=m=np.ones(i)
         m[r]=.64+.36*ease(0.,5.,row[r])
-        m[r]*=1.-.94*ease(16.,26.,row[r])*ease(41.,31.,row[r])
+        m[r]*=1.-.94*ease(16.,26.,row[r])*ease(37.,30.,row[r])
         m[self.sleeve]=1.
         m[b]=.055
         m[self.tie]=.27
@@ -84,12 +87,12 @@ class Fabric:
         strain=self.gather(self.a,self.b,f[:,None]*dv)/self.denom[:,None]
         lap=self.laplace(x)
         bend=-self.laplace(lap)
-        return .88*strain+.095*bend+.056*lap
+        return .88*strain+.095*self.stiff*bend+.056*lap
     def planes(self,g,skin):
         points=np.array([skin.find_nearest(tuple(p))[0] for p in g])
         normal=g-points
         gap=length(normal)
-        return normal/gap[:,None],np.maximum(0.,gap-.004*self.scale)
+        return normal/gap[:,None],np.maximum(0.,gap-.00215*self.scale-self.thick)
     def loads(self,g,normal,gap,floor,w,body):
         row=self.row
         m=self.mobility
@@ -154,6 +157,35 @@ class Fabric:
         dr[collar,1]-=.021*ease(7.,0.,row[collar])
         dr[collar]-=.016*normal[collar]
         dr[self.sk,:]*=self.mass**.25
+        # Re-distribute circumferential surplus along the warp from
+        # the pressure band. The stride shears the ridges at their feet.
+        stand=ease(.74,1.,(g[self.band[6],1].mean()-floor)/self.scale)
+        ids=self.sk
+        theta=np.arange(N)[None,:]*(np.pi/36.)
+        u=np.linspace(0.,1.,len(ids))[:,None]
+        skirt=g[ids]
+        radial=skirt-skirt.mean(1,keepdims=True)
+        radial[:,:,1]=0.
+        radial/=np.maximum(1.e-6,np.linalg.norm(radial,axis=2,keepdims=True))
+        advance=np.mean(skirt[-7:,[5,6,7],2]-skirt[-7:,[-5,-6,-7],2])/self.scale
+        phase=theta+u*(.17*np.sin(theta*2.-.48)+.56*advance)
+        phase+=.076*np.sin(3.*theta+.55+.82*u)+.042*np.cos(theta*5.-1.1)
+        ridge=np.maximum(0.,np.cos(10.*phase+.49))**1.5-.25
+        ripple=.38*np.sin(6.*phase-.78)+.17*np.sin(14.*phase+.32)
+        gather=ease(.012,.165,u)*(1.-.26*u)*stand*min(1.34,self.d['pull']/2.)
+        dr[ids]+=(.066*gather*(ridge+ripple))[:,:,None]*radial
+        if stand<1. and not self.seated:
+            # At low pelvis height take up the spare warp above each
+            # heel. Bend over a broad contact arc and pool the return
+            # at floor level, leaving a shallow trough between the feet.
+            h=(skirt[:,:,1]-floor)/self.scale
+            heel=ease(.054,.006,np.min(h))*(1.-stand)
+            rear=ease(.49,.95,-np.cos(theta))
+            crown=np.exp(-((h-.294)/.090)**2)
+            fall=np.exp(-((h-.112)/.080)**2)
+            split=np.exp(-((abs(theta-np.pi)-.36)/.237)**2)
+            dr[ids]+=radial*(heel*rear*((.062*crown+.047*fall)*(.55+.58*split)+.013*np.cos(12.*theta-5.*h)))[:,:,None]
+            dr[ids,1]-=.024*rear*heel*ease(.18,.028,h)
         return m[:,None]*dr
     def warp(self,x):
         ids=self.sk
@@ -239,26 +271,47 @@ class Fabric:
         fall=.003+.018*ease(2.,.8,u)+.032*ease(.82,-.26,u)
         fall+=.003*(1.+np.sin(7*a+u))+.016*np.cos(4*a-.46)*ease(1.,-.21,u)
         width=ease(.025,.16,z[-1])*(.71+.20*np.sin(3*a-.46)+.088*np.cos(5*a))
+        rear=ease(.39,.89,-np.cos(a))
         force=onset*width
+        fall+=rear*(.019*np.exp(-((u+.35)/.98)**2)-.009*ease(1.34,2.18,u))
         q=p-g[ids]
         outward=np.sum(q*normal,axis=2)
         # Friction resists both downslip and lateral spreading of the return.
-        roll=radius*fold-.054-.043*ease(.0,.21,z)
+        roll=radius*fold-.054-.043*ease(.0,.21,z)+rear*(.037+.015*np.sin(8*a+u*.5))
         p+=normal*(.17*force*(roll-outward))[:,:,None]
         p[:,:,1]+=.29*force*(floor+fall-p[:,:,1])
         p[:,:,1]=np.maximum(floor+.002,p[:,:,1])
         x[ids]=p
+        # Transfer the reaction at the heel to adjacent warp samples.
+        # Enforce a soft vertical turning radius where the upper foot
+        # projects past the shins. Below it the yarn is free to buckle.
+        strip=self.sk[-32:]
+        r=x[strip]
+        gate=ease(.19,.035,h[-1].min())*ease(.83,.655,(g[self.band[6],1].mean()-floor)/self.scale)
+        near=ease(.04,.14,r[:,:,1]-floor)*ease(.45,.29,r[:,:,1]-floor)
+        for span in (3,6):
+            centre=r[span:-span]
+            mean=.5*(r[2*span:]+r[:-2*span])
+            f=(gate*.14*rear*near[span:-span])[:,:,None]*(mean-centre)
+            centre+=f
+        r[-1,:,1]+=gate*rear[0]*.36*(floor+.003-r[-1,:,1])
+        x[strip]=r
         return x
     def clear(self,g,v,gain,skin,bench):
         # Collision line search in the local displacement field. Limit
         # only impacted triangles and their immediate supporting warp.
         from mathutils.bvhtree import BVHTree
         x=g+v*gain[:,None]
+        fixed={'body':skin}
+        if bench:fixed['seat']=bench
+        moving=[]
+        for key,sl in self.sheet.items():
+            if not np.any(v[sl]):fixed[key]=surf(x[sl],self.faces[key])
+            else:moving.append((key,sl))
         for it in range(14):
-            trees={'body':skin}
-            if bench:trees['seat']=bench
+            trees=fixed.copy()
             adjust=np.zeros(self.size)
-            for key,sl in self.sheet.items():
+            for key,sl in moving:
                 q=self.faces[key]
                 tree=BVHTree.FromPolygons(x[sl].astype(np.float32).tolist(),self.topologies[key],all_triangles=False)
                 trees[key]=tree
@@ -329,6 +382,7 @@ class Fabric:
     def integrate(self,w,b,parts,floor,seat,loop):
         from wardrobe import slab
         bench=slab(floor,seat) if seat>floor else None
+        self.seated=seat>floor
         result=np.empty_like(self.seed)
         delta=vel=np.zeros_like(result[0])
         steps=list(range(-min(8,len(b)),0)) if loop else [0]*3
@@ -343,4 +397,12 @@ class Fabric:
             delta=x-g
             result[step]=x
         result=self.contact(w,b,result,bench,loop,floor)
+        from ties import drape_ends
+        base=self.seed
+        self.seed=result
+        free=result.copy()
+        for i,x in enumerate(free):
+            drape_ends(self,w,b[i],x,free[i-1] if i>0 else None,floor)
+        result=self.contact(w,b,free,bench,loop,floor)
+        self.seed=base
         return {k:(result[:,sl].astype(np.float32),*parts[k][1:]) for k,sl in self.sheet.items()}

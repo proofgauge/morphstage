@@ -3,6 +3,7 @@ import sys, csv, argparse
 import numpy as np
 import bpy
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from cloth import fabric
 from wardrobe import ac,read,style,solve
 import cinema as c
 from cast import motion,preset
@@ -38,7 +39,7 @@ def main(args):
             c.shape('Model',rotate(b[0]),w.faces,None,body)
             for name,(v,q,t) in parts.items():
                 key='outer' if name=='veil' else name
-                c.shape(name,rotate(v[0]),q,t,c.fabric(name,d[key+'_rgb']),.0024,1)
+                c.shape(name,rotate(v[0]),q,t,c.fabric(name,d[key+'_rgb']),fabric(d,key=='outer')[0],1)
     if args.view:
         if args.view.exists():raise FileExistsError(args.view)
         scene.render.filepath=str(args.view.resolve())

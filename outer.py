@@ -380,10 +380,8 @@ def drape(w,b,parts,d,floor,seat,loop):
         if not loop:
             for _ in range(2):g[1:-1]=.56*g[1:-1]+.22*(g[:-2]+g[2:])
     else:
-        scale=d["scale"]
-        if scale!=1.:
-            inner={k:(g/scale,q,t) for k,(g,q,t) in inner.items()}
-        g=mantle(local/scale,w,inner,dims/scale,0.,(seat-floor)/scale,loop)*scale
+        from mantling import mantle
+        g=mantle(w,local,inner,d,0.,seat-floor,loop)
     if floor!=0.:g+=offset
     g=g.astype(np.float32)
     flat=dimensions(g)
@@ -393,105 +391,3 @@ def drape(w,b,parts,d,floor,seat,loop):
     x1=np.stack([v[:,:,0].max(1) for v in [b,parts['robe'][0],parts['belt'][0]]]).max(0)
     ratio=(np.maximum(x1,g[:,:,0].max(1))-np.minimum(x0,g[:,:,0].min(1)))/(x1-x0)
     return ('veil' if is_veil else 'mantle'),(g,Q,UV),dict(flat_metres=flat,flat_error_percent=error,width_ratio=ratio)
-def hull(points,bend=0.):
-    # Bound the hanging cloth by support planes through each body slice.
-    # Intersect the planes with rays, then let neighbouring slices share load.
-    a=np.arange(32)*TWOPI/32
-    n=np.stack([np.sin(a),np.cos(a)],1)
-    t=np.arange(128)*TWOPI/128
-    proj=(np.stack([np.sin(t),np.cos(t)],1)@n.T)
-    cells=np.zeros((172,len(a)))
-    ii=np.round(points[:,1]*100).astype(int).clip(0,len(cells)-1)
-    vv=points[:,0,None]*n[:,0]+points[:,2,None]*n[:,1]
-    np.maximum.at(cells,ii,vv)
-    cells+=.019
-    for _ in range(3):
-        cells[1:]=np.maximum(cells[1:],cells[:-1])
-        cells[:-1]=np.maximum(cells[:-1],cells[1:])
-    for i in range(len(cells)-2,-1,-1):
-        cells[i]=np.maximum(cells[i],cells[i+1]-.0035)
-    for i in range(1,len(cells)):
-        cells[i]=np.maximum(cells[i],cells[i-1]-(.009+.005*bend))
-    radius=np.min(cells[:,None,:]/np.maximum(proj,.001),axis=2)
-    for _ in range(3):
-        radius=.5*radius+.25*(np.roll(radius,1,axis=1)+np.roll(radius,-1,axis=1))
-    return radius
-
-def top_for_sit(robe):
-    # Keep the elevated band and the pleats directly underneath it.
-    return robe[(robe[:,1]<1.161)&(robe[:,0]>-.213)]
-
-def mantle(b,w,parts,dims,floor,seat,loop):
-    u,t=np.meshgrid(np.linspace(0,1,COLS),np.arange(ROWS)-FOLD)
-    a=1.47+(TWOPI-.003)*u
-    return_fold=np.maximum(0.,-t/FOLD)
-    layer=soft(.0,.18,return_fold)
-    base=np.maximum(0.,t/(NV-FOLD))
-    front=np.cos(a)
-    side=np.sin(a)
-    shoulder=.5+.5*side
-    output=[]
-    for i,v in enumerate(b):
-        c=v[w.labels==1].mean(0)-[0.,1.043,.042]
-        sheet=np.concatenate([v[(w.labels<8)|(w.labels>=32)]]+[p[0][i] for p in parts.values()])-c
-        sheet=sheet[(sheet[:,0]>-.162)|(sheet[:,1]<.996)]
-        if seat>floor:
-            sheet=np.vstack([sheet,parts["belt"][0][i]-c,top_for_sit(parts["robe"][0][i]-c)])
-        field=hull(sheet,soft(-.07,-.40,c[1]) if seat>floor else 0.)
-        crest=1.202+.269*side+.035*front+.013*np.sin(3*a-.2)
-        # Round the fold over the load-bearing shoulder.
-        high=soft(.53,.95,side)
-        top=(parts['robe'][0][i]-c)
-        ridge=top[(top[:,0]>.090)&(top[:,0]<.21),1].max()+.013
-        crest=crest*(1-high)+(ridge-.018*front**2)*high
-        hem=.234-.076*side+.047*np.cos(2*a-.42)
-        rest=floor-c[1]+.029+.015*(1.-front)
-        if seat>floor:
-            rest=np.maximum(rest,seat-c[1]+.027-.35*soft(-.59,.0,front))
-            sit=soft(-.085,-.42,c[1])
-            crest+=.165*sit*soft(.73,-.68,side)-.053*soft(.54,.82,sit)*soft(1.,.91,sit)*soft(.0,-.54,side)
-            crest-=.033*sit*np.exp(-((a-5.35)/.27)**2)
-        end=np.maximum(hem,rest)
-        def fall(amplitude,turn):
-            fold_warp=return_fold**(1.+.32*sit) if seat>floor else return_fold
-            y=crest-base*(crest-end)-fold_warp*np.minimum(crest-end-.021,turn*(.96+.20*side+.12*front))
-            d=crest-y
-            phase=a+(.72*front-.12)*d +.048*np.sin(5*a-.55+5*d)
-            rhythm=np.zeros_like(d)
-            for az,w0,strength in [(2.22,.166,.94),(2.92,.16,.84),(3.56,.136,.84),(5.42,.21,.93),(6.18,.17,1.),((7.01,.14,1.1) if seat>floor else (6.761,.115,.93))]:
-                rhythm+=np.exp(-((phase-az)/w0)**2)*strength
-            r=lookup(field,y,a)+.008+.030*soft(0,.074,return_fold)+amplitude*rhythm*(.16+.84*soft(.0,.28,d))
-            # Alternating narrow pressure ridges in the doubled layer.
-            edge_fold=np.exp(-((a-6.58-.66*d)/.118)**2)+np.exp(-((a-2.61-.78*d)/.156)**2)
-            r+=.021*edge_fold*soft(.072,.39,d)
-            # A fold over the knuckles exaggerates the apparent arm span.
-            # Carry this fullness into the two diagonal chest folds instead.
-            hand_load=soft(.19,.48,side)*soft(.30,.66,front)*soft(.13,.40,d)
-            if seat<=floor:
-                flat=lookup(field,y,a)+.007+.023*soft(0,.074,return_fold)
-                r+=hand_load*(flat-r)*.92
-            if seat>floor:
-                # The lap takes the load in a seated pose. Tension dissipates
-                # below the knees into several offset pleats along the warp.
-                ridge=0.
-                for az,sw,q,h0 in [(5.74,.35,.102,.029),(6.085,.020,.067,.040),(6.45,-.206,.079,.049),(6.785,-.29,.077,.034),(7.28,-.112,.101,.029)]:
-                    ridge+=h0*np.exp(-((a-az-sw*d)/q)**2)
-                r+=sit*ridge*soft(.05,.29,d)*1.32
-                tray=.273/np.maximum(.16,np.abs(side))
-                avoid=soft(seat+.157,seat+.008,y+c[1])*soft(.54,.14,front)*soft(-.69,-.51,front)
-                r+=np.maximum(0.,tray+.03*layer-r)*avoid
-            contact=high*soft(.052,.003,d)
-            r=r*(1-contact)+(.165+.054*front**2+.033*layer)*contact
-            y+=high*.008*soft(.076,.032,d)
-            y[t==0]+=.007-.010*high[t==0]
-            r[t==0]+=.015
-            return np.stack([r*side,y,r*front],axis=-1)
-        amp=.064
-        turn=.44
-        for step in range(5):
-            p=fall(amp,turn)
-            width,drop=dimensions(p.reshape(1,-1,3))[0]
-            amp=np.clip(amp+.19*(dims[0]-width),0.,.14)
-            turn=np.clip(turn+.78*(dims[1]-drop),.16,.94)
-        output.append(p.reshape(-1,3)+c)
-    return np.array(output)

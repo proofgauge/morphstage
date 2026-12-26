@@ -3,6 +3,7 @@ import sys, time, argparse
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parent))
+from cloth import switches,select,metadata
 from wardrobe import ac,read,style,audit
 from outer import IDS,ROWS,COLS
 
@@ -26,6 +27,7 @@ def main(argv):
     p.add_argument('--style',choices=('wrap','veil'),default='wrap')
     for k,v in [('scale',1.),('width',None),('drop',None),('offset',0.),('pin',.36),('wind',0.),('floor',0.),('seat',None)]:
         p.add_argument('--'+k,type=float,default=v)
+    switches(p)
     args=p.parse_args(argv)
     if args.output.exists():raise FileExistsError(args.output)
     start=time.perf_counter()
@@ -34,6 +36,7 @@ def main(argv):
     b=read(args.body)
     layers0,loop=layers(args.garment,len(b))
     d=style(Path(__file__).with_name('wardrobe.csv'),12 if args.style=='veil' else 11)
+    select(d,args,True)
     size=[d['outer_'+k]*args.scale if getattr(args,k) is None else getattr(args,k) for k in ('width','drop')]
     seat=args.floor if args.seat is None else args.seat
     if not np.isfinite([*size,args.floor,seat,args.scale,args.pin,args.offset,args.wind]).all() or min(*size,args.scale)<=0 or seat<args.floor:
@@ -66,7 +69,7 @@ def main(argv):
     secs=time.perf_counter()-start
     with args.output.open('xb') as f:
         np.savez_compressed(f,vertices=v,faces=q.astype(np.int32),uv=t.astype(np.float32),selvedges=edges,
-                            size=size,overlap=hits,fps=24,loop=loop,cpu_wall_seconds=secs,**{**tab,**stats})
+                            size=size,overlap=hits,fps=24,loop=loop,cpu_wall_seconds=secs,**{**tab,**stats,**metadata(d)})
     print(args.output.name,len(b),'frames',round(secs/len(b),4),'seconds/frame')
 
 if __name__=='__main__':main(sys.argv[sys.argv.index('--')+1:])

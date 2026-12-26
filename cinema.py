@@ -191,7 +191,7 @@ def render(args):
         items=[]
         def item(key,v,q,t=None):
             points=xyz(v[i],angle,dx)
-            m=shape(key,points,q,t,paints[key],0 if key in ('body','vessel') else .0024,int(key!='body'))
+            m=shape(key,points,q,t,paints[key],0 if key in ('body','vessel') else float(g.get('outer_thickness_m' if key in ('veil','mantle') else 'thickness_m',.0024)),int(key!='body'))
             items.append((v,m))
         if prop is not None:item('vessel',*prop)
         if args.seat:
