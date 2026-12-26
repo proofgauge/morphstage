@@ -1,0 +1,5 @@
+pose,frames,width_m,drop_m,flat_width_m,flat_drop_m,width_error_pct,drop_error_pct,cpu_wall_s_per_frame,wool_flags,matching_tunic,preview
+worker,28,2.600,1.600,2.28697,1.46431,-12.04,-8.48,0.10319,--width 2.6 --drop 1.6,worker-cloth.npz,worker.mp4
+elder,36,2.550,1.535,2.19509,1.40266,-13.92,-8.62,0.10838,--width 2.55 --drop 1.535 --scale .966,elder-cloth.npz,elder.mp4
+reach,28,2.600,1.600,2.26205,1.46137,-13.00,-8.66,0.08578,--width 2.6 --drop 1.6,reach-cloth.npz,reach.mp4
+veil,1,2.000,1.100,1.94418,1.09001,-2.79,-0.91,0.08749,--style veil --width 2 --drop 1.1 --scale .946,veil-cloth.npz,veil.png
