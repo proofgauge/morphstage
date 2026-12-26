@@ -1,0 +1,14 @@
+clip,motion,look,frames,pose,body_flags,fit_flags,render_flags
+pray,pray,1,90,44,,,--angle 31 --width 3.57 --samples 3
+sit,sit,1,68,33,,--seat .309,--angle 58 --mid .842 --width 3.66 --seat .309 --samples 3
+lift,lift,1,58,27,,,--angle 42 --mid .922 --width 3.72 --light lamp --samples 3
+offer,offer,3,55,51,,,--prop jar --angle 35 --width 3.6 --mid .834 --samples 3
+pick,pick,1,68,32,,,--prop jug --angle 52 --mid .85 --width 3.67 --light lamp --samples 3
+turn,turn,2,64,39,,,--angle 44 --mid .85 --width 3.61 --samples 3
+mantle-walk,walk,11,28,0,--support,--loop,--angle 24 --mid .86 --width 3.67 --samples 3
+mantle-sit,sit,11,68,32,--support,--seat .309,--angle 40 --mid .842 --width 3.66 --seat .309 --light lamp --samples 3
+mantle-kneel,kneel,11,55,52,--support,,--angle 34 --mid .84 --width 3.68 --samples 3
+mantle-reach,reach,11,48,39,--support,,--angle 40 --mid .842 --width 3.68 --light lamp --samples 3
+veil-walk,walk,12,28,0,--female,--loop,--angle 50 --width 3.42 --mid .808 --samples 3
+veil-weep,weep,12,60,45,--female,,--light lamp --width 3.35 --mid .8 --angle 21 --samples 3
+veil-kneel,kneel,12,55,54,--female,,--angle 40 --width 3.46 --mid .8 --samples 3
