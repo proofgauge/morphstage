@@ -12,3 +12,6 @@ mantle-reach,reach,11,48,39,--support,,--angle 40 --mid .842 --width 3.68 --ligh
 veil-walk,walk,12,28,0,--female,--loop,--angle 50 --width 3.42 --mid .808 --samples 3
 veil-weep,weep,12,60,45,--female,,--light lamp --width 3.35 --mid .8 --angle 21 --samples 3
 veil-kneel,kneel,12,55,54,--female,,--angle 40 --width 3.46 --mid .8 --samples 3
+clasp,clasp,14,49,24,1,,--angle 24 --width 3.02 --mid 1.21 --samples 4
+lead,lead,24,23,14,1,,--angle 23 --width 4.27 --mid 1.12 --samples 4
+breeze,breeze,21,72,18,8,,--angle 163 --width 3.34 --mid .793 --samples 4

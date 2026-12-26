@@ -28,7 +28,11 @@ def main():
         body=args.output/(k+'-body.npz')
         cloth=args.output/(k+'.npz')
         sheet=HOME/'wardrobe.csv'
-        call([sys.executable,'-I','-B','-X','utf8',HOME/'actions.py',d['motion'],body,*d['body_flags'].split()])
+        python=[sys.executable,'-I','-B','-X','utf8']
+        if d['motion'] in ('clasp','lead','breeze'):
+            call([*python,HOME/'cast.py',d['body_flags'],d['motion'],body])
+        else:
+            call([*python,HOME/'actions.py',d['motion'],body,*d['body_flags'].split()])
         blender('wardrobe.py',body,sheet,cloth,'--look',d['look'],'--report',args.output/(k+'.csv'),*d['fit_flags'].split())
         if args.views:
             blender('cinema.py',body,cloth,args.output/(k+'.png'),'--frame',d['pose'],*d['render_flags'].split())

@@ -148,6 +148,13 @@ def torso(form,d):
     inclusion=soft(2.05,1.14,abs(wrap))
     cloth,band=pressure(skin,slack,d['pull'],pleats,height)
     rad=rad*(1-inclusion)+cloth*inclusion
+    if d.get('wrist',0.) or d.get('knot',0.):
+        # Spread the release above a narrow band over a taller zone.
+        fade=soft(.205,.11,height)*soft(.026,.074,abs(height-shift))
+        fade[[0,-1]]=0.
+        for _ in range(8):
+            rad+=.24*fade*(np.roll(rad,-1,0)+np.roll(rad,1,0)-2*rad)
+            rad=np.maximum(rad,skin+.0035)
     suit=rad[:,:,None]*DIR+height[:,:,None]*Y
     # Cut a shallow slit at the front of the two panels. Its centre
     # drops with flexion to clear the underside of the chin.
@@ -162,6 +169,15 @@ def torso(form,d):
             suit[i,:,0]*=(.70+.1*i)
             suit[i,:,2]-=.013*(1-i/3.)*np.sin(ANG)**2
         suit[i,:,1]-=.008*soft(.0,.8,-np.cos(ANG))*k
+    # The cervical column can emerge in front of the thorax. Enlarge
+    # the slit only on that side, using the moving head and neck centres.
+    if d.get('outer')==2:
+        neck=form.v[form.w.labels==4].mean(0)
+        bowed=max(soft(.491,.439,head[:,1].mean()),soft(.021,.065,abs(head[:,0].mean())))
+        for i in range(12):
+            load=bowed*soft(.24,.374,H[i])*soft(-.35,.46,np.cos(ANG))
+            suit[i,:,0]+=load*(neck[0]+.022*np.sin(ANG))
+            suit[i,:,2]+=load*.019
     # Allow the underside to leave the rib cage cleanly.
     for i in range(15,25):
         strip=suit[i,:,0]
@@ -402,6 +418,23 @@ def sew(form,d,floor,seat):
         root=suit.reshape(-1,3)[idx]
         sleeves.append(sleeve(form,side,root,d).reshape(-1,3)@form.r.T+form.c)
     robe=np.concatenate([upper.reshape(-1,3),lower.reshape(-1,3)]+sleeves)[KEEP]
+    # The opening can meet a wide, angled neck. At contact, slide the
+    # neckline away from the cervical axis over an angular neighbourhood.
+    # Keep the already clear boundary unchanged.
+    nfaces=12*N
+    neck_faces=form.w.faces[(form.w.labels[form.w.faces]==4).any(axis=1)]
+    neck=surf(form.b,neck_faces)
+    collar=FACES[:nfaces]
+    for trial in range(4):
+        pairs=surf(robe[:collar.max()+1],collar).overlap(neck)
+        if not pairs:break
+        touched=KEEP[collar[np.array(pairs)[:,0]]].ravel()%N
+        dif=np.abs((np.arange(N)[:,None]-touched[None,:]+N/2)%N-N/2)
+        strength=np.exp(-(dif.min(1)/5.2)**2)
+        angle=KEEP%N
+        v=KEEP//N
+        gain=strength[angle]*soft(7.,.0,v)
+        robe+=.0045*gain[:,None]*(DIR[angle]@form.r.T)
     if seat:
         side_seam=KEEP>=N*ROWS
         rel=(robe[side_seam]-form.c)@form.r
@@ -410,6 +443,11 @@ def sew(form,d,floor,seat):
     for _ in range(31):
         robe[FOCUS]+=RELAX*(robe[ADJ].mean(1)-robe[FOCUS])
     cuffs(form,robe,d.get("outer",0))
+    if d.get('knot',0.) and not d.get('wrist',0.):
+        edge=robe[-1440:].reshape(2,12,60,3)
+        for _ in range(7):
+            p=np.pad(edge,((0,0),(1,1),(0,0),(0,0)),mode='edge')
+            edge[:,7:]+=.157*(p[:,9:]+p[:,7:-2]+np.roll(edge[:,7:],1,2)+np.roll(edge[:,7:],-1,2)-4*edge[:,7:])
     # Let the ends follow the solved skirt, with tension only at the tie.
     skirt_rows=np.concatenate([upper,lower])
     sash=belt@form.r.T+form.c
@@ -446,7 +484,7 @@ def sew(form,d,floor,seat):
                 dist+=.034*np.sin(np.pi*slide)
         tail=gr+n*dist[:,:,None]
         if variant==3 and sign==1:
-            tail[:,:,1]+=.120*slide+.022*np.sin(2*np.pi*slide)
+            tail[:,:,1]+=.087*slide+.008*np.sin(2*np.pi*slide)
         start=sash[9,a[0]]*(1.-u[0])+sash[9,(a[0]+1)%N]*u[0]
         if seat:
             tail[:,:,1]+=.009*soft(.0,.060,form.lift)

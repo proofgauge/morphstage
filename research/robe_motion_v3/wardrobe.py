@@ -17,6 +17,8 @@ def style(sheet,k):
             if not np.isfinite(a[key]):raise ValueError(key)
     for key in ('width','drop','weight','scale','belt','pull','sleeve','outer_width','outer_drop'):
         if a[key]<=0.:raise ValueError(key)
+    if not 0.<=a.get('wrist',0.)<=1. or a.get('cuff',1.)<=0:raise ValueError('wrist/cuff')
+    if a.get('belt_width',0.)<0 or a.get('knot',0) not in (0,1,2,3):raise ValueError('belt_width/knot')
     if a['outer'] not in (0.,1.,2.):raise ValueError('unknown outer layer')
     return a
 
@@ -85,6 +87,8 @@ def clothes(w,b,d,floor,seat,loop):
     scale=d['scale']
     local=b if floor==0. and scale==1. else (b-np.array([0.,floor,0.]))/scale
     dims={**d,'width':d['width']/scale,'drop':d['drop']/scale,'hem':d['hem']/scale}
+    if dims.get('belt_width',0.)>0:dims['belt_width']/=scale
+    else:dims.pop('belt_width',None)
     inner=build(w,local,dims,0.,(seat-floor)/scale if seat>floor else 0.)
     parts={k:((v*scale+np.array([0.,floor,0.])).astype(np.float32),q,t) for k,(v,q,t) in inner.items()}
     stats={}
@@ -108,6 +112,20 @@ def audit(w,b,parts,d,floor,seat,loop,stats):
                 errors.append((int(i),'mantle frontal width'))
     return tab,sorted(errors)
 
+def solve(w,b,d,floor=0.,seat=0.,loop=False,lead=0.):
+    if lead<0. or not np.isfinite(lead):raise ValueError('lead seconds')
+    if lead:
+        from startup import lead_in
+        warm=lead_in(w,b[:1],d['scale'],lead)
+        outfit,meas=clothes(w,warm,d,floor,seat,False)
+        _,bad=audit(w,warm,outfit,d,floor,seat,False,meas)
+        if bad:
+            i,key=bad[0]
+            raise ValueError(f'{key} at lead frame {i-len(warm)+1}')
+    parts,stats=clothes(w,b,d,floor,seat,loop)
+    tab,errors=audit(w,b,parts,d,floor,seat,loop,stats)
+    return parts,stats,tab,errors
+
 def run(args):
     ac.GNM_DIR=args.gnm
     start=time.perf_counter()
@@ -117,8 +135,7 @@ def run(args):
     b=read(args.body)
     w=ac.Playback()
     if args.output.exists():raise FileExistsError(args.output)
-    parts,stats=clothes(w,b,d,args.floor,args.seat,args.loop)
-    tab,errors=audit(w,b,parts,d,args.floor,args.seat,args.loop,stats)
+    parts,stats,tab,errors=solve(w,b,d,args.floor,args.seat,args.loop,args.lead)
     if args.report:
         with args.report.open('x',encoding='ascii',newline='') as f:
             writer=csv.writer(f)
@@ -141,5 +158,6 @@ if __name__=='__main__':
     p.add_argument('--seat',type=float)
     p.add_argument('--loop',action='store_true')
     p.add_argument('--gnm',type=Path,default=ac.GNM_DIR)
+    p.add_argument('--lead',type=float,default=0.,help='Seconds to check the articulated arm transition before frame 0')
     p.add_argument('--report',type=Path)
     run(p.parse_args(sys.argv[sys.argv.index('--')+1:]))

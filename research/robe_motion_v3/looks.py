@@ -16,15 +16,19 @@ def main(args):
     names=[]
     for row in range(2):
         args.light=('morning','lamp')[row]
-        scene=c.studio(args,1280,548,4.43,.85)
+        scene=c.studio(args,1280,584,4.8,.96) if args.men else c.studio(args,1280,548,4.43,.85)
         body=c.fabric('Clay',(.29,.192,.135),False)
         for j in range(5):
             ix=row*5+j+1
+            if args.men:
+                from cast import motion,preset
+                b,_=motion(preset(j+1),'stand')
+                ix=(14,25)[row]+j
             d=style(args.sheet,ix)
             parts,_=clothes(w,b,d,0.,0.,False)
             checks,err=check(w,b,parts,d['scale'],0.,0.,False)
             if err:raise ValueError(f'Look {ix} failed {err[0]}')
-            dx=(j-2)*.875
+            dx=(j-2)*(.95 if args.men else .875)
             a=[13.,-12.,21.,-28.,11.][j]
             c.shape('Model',c.xyz(b[0],a,dx),w.faces,None,body)
             for k,(v,q,uv) in parts.items():
@@ -41,5 +45,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for k in ('body','sheet','output'):p.add_argument(k,type=Path)
     p.add_argument('--gnm',type=Path,default=ac.GNM_DIR)
+    p.add_argument('--men',action='store_true',help='Two different garments on each of five study bodies')
     p.add_argument('--samples',type=int,default=12)
     main(p.parse_args(sys.argv[sys.argv.index('--')+1:]))

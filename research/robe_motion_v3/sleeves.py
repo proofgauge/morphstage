@@ -48,7 +48,7 @@ def extend(form,robe,reach,loosen=1.):
         # The inside travels a shorter radius than the outside.
         corner=direction-np.outer(direction@bisector,u)/(u@bisector)
         fold=soft(.44,-.2,u@v)
-        cuff=.956-.066*soft(.28,.13,abs(wrist[0]))
+        cuff=.913-.046*soft(.28,.13,abs(wrist[0]))
         for k in range(1,COUNT+8):
             phase=min(1.,k/7.)
             h=max(0.,(k-7.)/COUNT)*reach*cuff
@@ -57,8 +57,8 @@ def extend(form,robe,reach,loosen=1.):
             axis=unit(u*(1-bend)+v*bend)
             normal=(1-phase)*direction+phase*corner if k<=7 else (1.-h)*corner+h*fore
             # Slightly oval section and asymmetric slack under gravity.
-            size=np.interp(k,[0,3,7,10,15,20,25],[.081,.075,.071,.069,.063,.056,.049])
-            radius=size*loosen+.0027*np.sin(5*phi+.15*k)+.0023*np.sin(3*phi-.12*k)
+            size=np.interp(k,[0,3,7,10,15,20,25],[.081,.075,.071,.069,.063,.058,.052])
+            radius=(size+.013*(1.-reach)*soft(14.,24.,k))*loosen+.0027*np.sin(5*phi+.15*k)+.0023*np.sin(3*phi-.12*k)
             slack=soft(.36,-.84,normal[:,1])
             radius+=.009*slack+.003*np.cos(8*phi-.12*k)
             ring=center+radius[:,None]*normal
@@ -84,6 +84,20 @@ def extend(form,robe,reach,loosen=1.):
         # the chest panel. Distribute its slack into the outside of the bend.
         across=soft(-.32,-.81,side*v[0])*soft(.04,.18,elbow[2])
         result[:,:,2]+=.0185*across*soft(6,12,row)*soft(25,17,row)*soft(.212,.116,result[:,:,2])
+        close=soft(.319,.21,abs(elbow[0]))*soft(.31,.19,elbow[2])
+        result[:,:,0]+=side*close*soft(.31,.122,np.abs(result[:,:,0]))*soft(0.,3.,row)*soft(15.,11.,row)*.041
+        # A thick arm consumes some of the ease at the inner elbow.
+        # Smooth the transition over the torso-facing armhole sectors.
+        chest=form.spine[(form.spine[:,1]>.07)&(form.spine[:,1]<.18),2].max()
+        ease=soft(.151,.156,chest)*across
+        if ease:
+            patch=soft(9,19,np.arange(CIRC))*soft(37.,27.,np.arange(CIRC))*soft(13.,7.,row)
+            for _ in range(19):
+                pad=np.pad(result,((1,1),(0,0),(0,0)),mode='edge')
+                p=pad[2:]+pad[:-2]+np.roll(result,1,1)+np.roll(result,-1,1)
+                result+=.2*ease*patch[:,:,None]*(p-4*result)
+            result[:,:,0]-=side*.011*ease*patch*soft(0.,4.,row)
+            result[:,:,2]+=.023*ease*soft(0.,5.,row)*soft(22.,14.,row)*soft(.21,.13,result[:,:,2])
         result=result@form.r.T+form.c
         robe[-1440+j*720:][:720].reshape(12,60,3)[:]=result[:12]
         extra.append(result[12:].reshape(-1,3))
