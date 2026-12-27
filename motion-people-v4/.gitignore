@@ -1,0 +1,11 @@
+*.npz
+*.so
+*.bvh
+work/
+.venv/
+assets/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+!curves.npz

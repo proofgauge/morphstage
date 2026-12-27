@@ -1,0 +1,142 @@
+{
+  "09_02": {
+    "frames": [
+      26,
+      111
+    ],
+    "hz": 120,
+    "sha256": "96cc613c494a44d593c97e3dd475d10d768eb7fc7ea8c4c6eee813ae69922cb8"
+  },
+  "20_02": {
+    "frames": [
+      38,
+      176
+    ],
+    "hz": 120,
+    "sha256": "1d4d6c244dab441669454622192b79fb05501456a2caec68e4b61166272515d9"
+  },
+  "21_02": {
+    "frames": [
+      38,
+      176
+    ],
+    "hz": 120,
+    "sha256": "9b8f47022f1e783310afae7cbb95f7a72888edd66308336d80f35034b77cbf2e"
+  },
+  "22_04": {
+    "frames": [
+      27,
+      476
+    ],
+    "hz": 120,
+    "sha256": "5a6d985e804fa70ae232ba464fa18358a7998cd911f5c42e5cb73a7ecb08eaf2"
+  },
+  "23_04": {
+    "frames": [
+      27,
+      476
+    ],
+    "hz": 120,
+    "sha256": "fde8b37170e4f7576a374818682c9b9b1d8928dc03578ca3ad846e1a4988860c"
+  },
+  "22_10": {
+    "frames": [
+      60,
+      493
+    ],
+    "hz": 120,
+    "sha256": "0e30489f28aa5370db6c87201362338f70734480f6996bf6de1a79f3e82303df"
+  },
+  "23_10": {
+    "frames": [
+      60,
+      493
+    ],
+    "hz": 120,
+    "sha256": "f758404186eddcd34897f68fc746aeaa0bd0aaa31a5de9c762dde0400dd1e467"
+  },
+  "26_11": {
+    "frames": [
+      84,
+      423
+    ],
+    "hz": 120,
+    "sha256": "beb617772ce65982a74d5cee1a0c2ce9327273f9e9ff5820af495cb90005318a"
+  },
+  "74_15": {
+    "frames": [
+      202,
+      280
+    ],
+    "hz": 120,
+    "sha256": "d07582aba0e52a041a3cddcb94e43f697a16589e0a872e0e21c0e386a0e1588f"
+  },
+  "113_19": {
+    "frames": [
+      146,
+      313
+    ],
+    "hz": 120,
+    "sha256": "b9905657508c47d62242e7736024e274a80ced75be680304c220c4d0b0eb7764"
+  },
+  "Neutral_ID": {
+    "frames": [
+      301,
+      1430
+    ],
+    "hz": 60,
+    "sha256": "6fc09ad88a1d83b1183ec3235bc6ffeb1d598353b6c309a3beee0dcbd5bae6eb",
+    "start": 2396808200,
+    "compressed": 1840737
+  },
+  "Old_ID": {
+    "frames": [
+      461,
+      2030
+    ],
+    "hz": 60,
+    "sha256": "965cc0dd4f044f6becdf83ac239d835c7f87e5c1bde310c3567fda2113a7ec03",
+    "start": 2463359085,
+    "compressed": 2492741
+  },
+  "Akimbo_ID": {
+    "frames": [
+      365,
+      1190
+    ],
+    "hz": 60,
+    "sha256": "5c29fe03553ea32a20d32b18fc5fa6e33b2bdff13da3a38e8a06793963143fc8",
+    "start": 71147680,
+    "compressed": 1526130
+  },
+  "ArmsFolded_ID": {
+    "frames": [
+      343,
+      1473
+    ],
+    "hz": 60,
+    "sha256": "05ec0334116050903356e277130af3317722910a799b5ca9ae2353808a26cca0",
+    "start": 264280012,
+    "compressed": 1680234
+  },
+  "WalkingStickRight_ID": {
+    "frames": [
+      393,
+      1512
+    ],
+    "hz": 60,
+    "sha256": "0e577d71f151e8f4e78cab4ee946b6008e5823273194eccf310ae03a85fc3049",
+    "start": 4291178134,
+    "compressed": 2106524
+  },
+  "ArmsBySide_ID": {
+    "frames": [
+      319,
+      1307
+    ],
+    "hz": 60,
+    "sha256": "607bfb037bc0b74da23c6cb3acf58680db81d2b0e6e740b1de7bea4d5c11cebd",
+    "start": 222014292,
+    "compressed": 1661427
+  }
+}
