@@ -1,0 +1,25 @@
+{
+  "name": "sparrow-cruise",
+  "kind": "act",
+  "ja": "すずめの水平飛行",
+  "words": [
+    "sparrow",
+    "すずめ",
+    "cruise",
+    "水平飛行",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"sparrow\", seconds=0.0, action=\"cruise\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.12003669142723083,
+    0.17226427793502808,
+    0.08718573302030563
+  ]
+}

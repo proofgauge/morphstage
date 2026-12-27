@@ -1,0 +1,25 @@
+{
+  "name": "stork-cruise",
+  "kind": "act",
+  "ja": "こうのとりの水平飛行",
+  "words": [
+    "stork",
+    "こうのとり",
+    "cruise",
+    "水平飛行",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"stork\", seconds=0.0, action=\"cruise\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    1.7450511455535889,
+    1.675216555595398,
+    0.6612794995307922
+  ]
+}

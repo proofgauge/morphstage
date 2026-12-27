@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鳥の動きの確認</title>
+<style>
+body{color:#f5f2e9;background:#15232b;margin:2rem auto;font-family:system-ui,sans-serif;max-width:70rem;padding-inline:1rem}
+h1{font-size:1.4rem} p{line-height:1.6} h2{font-size:1.1rem;margin-top:2rem}
+section{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr))}
+img,video{width:100%}button,select{border:0;background:#f5f2e9;color:#15232b;border-radius:.2rem;padding:.5rem .8rem;font:inherit;margin:.5rem 0}
+#answer{display:block;margin-top:1rem}label{display:block}
+</style>
+<h1>影だけで鳥を区別できますか</h1>
+<p>3枚がそれぞれ何に見えるか選びます。次に2本を再生し、飛び方がどれくらい自然に見えるかを各10点満点で選びます。回答はこの端末でのみ集計します。</p>
+<form><section id="cards"></section>
+<h2>空中で止まる動き</h2>
+<p>1点は作り物に見える、10点は本物のように見える。</p>
+<section id="films"></section>
+<button>結果を見る</button>
+<output id="answer" aria-live="polite"></output></form>
+<script>
+const choices=['鳩','わし','つばめ','わからない']
+function add(host,asset,title,values){
+  const label=document.createElement('label')
+  label.append(asset,document.createTextNode(title+'　'))
+  const select=document.createElement('select')
+  select.required=true
+  select.append(new Option('選ぶ',''))
+  for(const name of values) select.append(new Option(name,name))
+  label.append(select)
+  document.getElementById(host).append(label)
+  return select
+}
+const forms=[]
+for (const name of ['A','B','C']){
+  const picture=new Image()
+  picture.src=name+'.png'
+  picture.alt='影 '+name
+  forms.push(add('cards',picture,name,choices))
+}
+const movieScores=[]
+for(const [name,title] of [['below','下から'],['side','横から']]){
+  const film=document.createElement('video')
+  film.controls=true
+  film.src=name+'.mp4'
+  movieScores.push(add('films',film,title,Array.from({length:10},(_,i)=>i+1)))
+}
+document.querySelector('form').onsubmit=event=>{
+ event.preventDefault()
+ const solution=[2,0,1]
+ const sum=forms.filter((s,i)=>s.value===choices[solution[i]]).length
+ document.getElementById('answer').textContent='正答 '+sum+' / 3　　下から '+movieScores[0].value+'点　横から '+movieScores[1].value+'点。正解は A つばめ、B 鳩、C わし。'
+}
+</script>
+</html>

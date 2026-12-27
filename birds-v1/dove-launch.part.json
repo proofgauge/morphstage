@@ -1,0 +1,25 @@
+{
+  "name": "dove-launch",
+  "kind": "act",
+  "ja": "白い鳩の飛び立つ",
+  "words": [
+    "dove",
+    "白い鳩",
+    "launch",
+    "飛び立つ",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"dove\", seconds=0.0, action=\"launch\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.3338564932346344,
+    0.16723722219467163,
+    0.20085766911506653
+  ]
+}

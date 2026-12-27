@@ -1,0 +1,132 @@
+[
+  {
+    "kind": "dove",
+    "action": "hover",
+    "frames": 192,
+    "bone_error_m": 3.885780586188048e-16,
+    "wing_inside": 0,
+    "wing_clearance_m": 1.000738607322138e-06,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.8127622744113004
+  },
+  {
+    "kind": "dove",
+    "action": "land",
+    "frames": 192,
+    "bone_error_m": 1.5959455978986625e-16,
+    "wing_inside": 0,
+    "wing_clearance_m": 1.0542571544647217e-06,
+    "post_clear_m": 1.7792532162275165e-05,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.9800101142125648
+  },
+  {
+    "kind": "dove",
+    "action": "launch",
+    "frames": 192,
+    "bone_error_m": 3.2612801348363973e-16,
+    "wing_inside": 0,
+    "wing_clearance_m": 1.0095536708831787e-06,
+    "post_clear_m": 2.773896267171949e-05,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.9645025828851402
+  },
+  {
+    "kind": "dove",
+    "action": "spiral",
+    "frames": 192,
+    "bone_error_m": 7.771561172376096e-16,
+    "wing_inside": 0,
+    "wing_clearance_m": 7.736675425099038e-07,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.7979518678068646
+  },
+  {
+    "kind": "dove",
+    "action": "loop",
+    "frames": 48,
+    "bone_error_m": 2.7755575615628914e-17,
+    "wing_inside": 0,
+    "wing_clearance_m": 1.0356307029724121e-06,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.8110119483308016
+  },
+  {
+    "kind": "swallow",
+    "action": "cruise",
+    "frames": 48,
+    "bone_error_m": 1.3877787807814457e-17,
+    "wing_inside": 0,
+    "wing_clearance_m": 5.0906091928482056e-06,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.9541261505001067
+  },
+  {
+    "kind": "sparrow",
+    "action": "cruise",
+    "frames": 48,
+    "bone_error_m": 1.0408340855860843e-17,
+    "wing_inside": 0,
+    "wing_clearance_m": 7.3444098234176636e-06,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.9397538006292544
+  },
+  {
+    "kind": "eagle",
+    "action": "thermal",
+    "frames": 192,
+    "bone_error_m": 4.218847493575595e-15,
+    "wing_inside": 0,
+    "wing_clearance_m": 2.672841576402407e-05,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 4.540097388405251e-06
+  },
+  {
+    "kind": "crow",
+    "action": "cruise",
+    "frames": 48,
+    "bone_error_m": 4.163336342344337e-17,
+    "wing_inside": 0,
+    "wing_clearance_m": 2.2705644369125366e-05,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.5204420952220322
+  },
+  {
+    "kind": "stork",
+    "action": "cruise",
+    "frames": 48,
+    "bone_error_m": 8.326672684688674e-17,
+    "wing_inside": 0,
+    "wing_clearance_m": 3.8251280784606934e-05,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.2397909085158134
+  },
+  {
+    "kind": "swallow",
+    "count": 50,
+    "frames": 192,
+    "min_center_m": 0.43693480799277057,
+    "max_shift_m": 0.025547211962884137,
+    "jumps": 0,
+    "bone_error_m": 5.367234434672241e-15,
+    "close_centers": 0
+  },
+  {
+    "kind": "sparrow",
+    "count": 50,
+    "frames": 192,
+    "min_center_m": 0.3000636633203372,
+    "max_shift_m": 0.017544470866077567,
+    "jumps": 0,
+    "bone_error_m": 5.048045315092509e-15,
+    "close_centers": 0
+  }
+]

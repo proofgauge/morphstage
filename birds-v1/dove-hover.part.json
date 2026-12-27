@@ -1,0 +1,25 @@
+{
+  "name": "dove-hover",
+  "kind": "act",
+  "ja": "白い鳩の空中停止",
+  "words": [
+    "dove",
+    "白い鳩",
+    "hover",
+    "空中停止",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"dove\", seconds=0.0, action=\"hover\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.32436394691467285,
+    0.3996196389198303,
+    0.28814148902893066
+  ]
+}

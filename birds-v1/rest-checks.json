@@ -1,0 +1,37 @@
+{
+  "still_position_m": 0.0,
+  "loop_seam_m": 0.0,
+  "land": {
+    "kind": "dove",
+    "action": "land",
+    "frames": 192,
+    "bone_error_m": 1.5959455978986625e-16,
+    "wing_inside": 0,
+    "wing_clearance_m": 1.0542571544647217e-06,
+    "post_clear_m": 1.7792532162275165e-05,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.9800101142125648
+  },
+  "launch": {
+    "kind": "dove",
+    "action": "launch",
+    "frames": 192,
+    "bone_error_m": 3.2612801348363973e-16,
+    "wing_inside": 0,
+    "wing_clearance_m": 1.0095536708831787e-06,
+    "post_clear_m": 2.773896267171949e-05,
+    "jumps": 0,
+    "max_local_step_in_semispans": 0.9645025828851402
+  },
+  "thermal": {
+    "kind": "eagle",
+    "action": "thermal",
+    "frames": 192,
+    "bone_error_m": 4.218847493575595e-15,
+    "wing_inside": 0,
+    "wing_clearance_m": 2.672841576402407e-05,
+    "post_clear_m": null,
+    "jumps": 0,
+    "max_local_step_in_semispans": 4.540097388405251e-06
+  }
+}

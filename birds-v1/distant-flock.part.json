@@ -1,0 +1,25 @@
+{
+  "name": "distant-flock",
+  "kind": "act",
+  "ja": "遠い鳥の群れ",
+  "words": [
+    "distant",
+    "遠い鳥",
+    "群れ",
+    "flock",
+    "鳥",
+    "birds"
+  ],
+  "module": "scenes.py",
+  "call": "flock(kind=\"swallow\", seconds=0.0, count=50, seed=863, distant=True)",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    6.729593276977539,
+    5.5935211181640625,
+    2.2835965156555176
+  ]
+}

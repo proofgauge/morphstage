@@ -1,0 +1,25 @@
+{
+  "name": "crow-cruise",
+  "kind": "act",
+  "ja": "からすの水平飛行",
+  "words": [
+    "crow",
+    "からす",
+    "cruise",
+    "水平飛行",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"crow\", seconds=0.0, action=\"cruise\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.532170832157135,
+    0.6744938492774963,
+    0.3998459577560425
+  ]
+}

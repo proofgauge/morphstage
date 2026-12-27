@@ -1,0 +1,25 @@
+{
+  "name": "dove-spiral",
+  "kind": "act",
+  "ja": "白い鳩の旋回降下",
+  "words": [
+    "dove",
+    "白い鳩",
+    "spiral",
+    "旋回降下",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"dove\", seconds=0.0, action=\"spiral\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.3431031107902527,
+    0.46780872344970703,
+    0.35326480865478516
+  ]
+}

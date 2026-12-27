@@ -1,0 +1,25 @@
+{
+  "name": "dove-land",
+  "kind": "act",
+  "ja": "白い鳩の着地",
+  "words": [
+    "dove",
+    "白い鳩",
+    "land",
+    "着地",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"dove\", seconds=0.0, action=\"land\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.3303864002227783,
+    0.5069963932037354,
+    0.25676584243774414
+  ]
+}

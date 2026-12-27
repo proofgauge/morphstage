@@ -1,0 +1,25 @@
+{
+  "name": "swallow-cruise",
+  "kind": "act",
+  "ja": "つばめの水平飛行",
+  "words": [
+    "swallow",
+    "つばめ",
+    "cruise",
+    "水平飛行",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"swallow\", seconds=0.0, action=\"cruise\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.19230657815933228,
+    0.2511320114135742,
+    0.12503987550735474
+  ]
+}

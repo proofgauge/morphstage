@@ -1,0 +1,25 @@
+{
+  "name": "eagle-thermal",
+  "kind": "act",
+  "ja": "わしの上昇旋回",
+  "words": [
+    "eagle",
+    "わし",
+    "thermal",
+    "上昇旋回",
+    "鳥",
+    "bird"
+  ],
+  "module": "birds.py",
+  "call": "bird(kind=\"eagle\", seconds=0.0, action=\"thermal\")",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    0.7562771439552307,
+    1.7119312286376953,
+    0.7891006469726562
+  ]
+}

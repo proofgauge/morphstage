@@ -1,0 +1,25 @@
+{
+  "name": "sparrow-flock",
+  "kind": "act",
+  "ja": "すずめの群れ",
+  "words": [
+    "sparrow",
+    "すずめ",
+    "群れ",
+    "flock",
+    "鳥",
+    "birds"
+  ],
+  "module": "scenes.py",
+  "call": "flock(kind=\"sparrow\", seconds=0.0, count=50, seed=863, distant=False)",
+  "never": [
+    "人の足場として使わない",
+    "群れ用の軽い形を接写しない"
+  ],
+  "from": "Procedural geometry and motion, MIT. Numerical literature in SOURCES.md.",
+  "size_m": [
+    4.643115043640137,
+    3.8180387020111084,
+    1.560534954071045
+  ]
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "file": "crow.glb",
+    "vertices": 39666,
+    "triangles": 66512,
+    "size_error_m": 1.4901161193847656e-08,
+    "morphs": 0
+  },
+  {
+    "file": "dove-beat.glb",
+    "vertices": 39876,
+    "triangles": 66824,
+    "size_error_m": 1.4901161193847656e-08,
+    "morphs": 155
+  },
+  {
+    "file": "dove.glb",
+    "vertices": 39876,
+    "triangles": 66824,
+    "size_error_m": 3.725290298461914e-09,
+    "morphs": 0
+  },
+  {
+    "file": "eagle.glb",
+    "vertices": 40962,
+    "triangles": 68960,
+    "size_error_m": 0.0,
+    "morphs": 0
+  },
+  {
+    "file": "sparrow.glb",
+    "vertices": 40450,
+    "triangles": 67968,
+    "size_error_m": 3.725290298461914e-09,
+    "morphs": 0
+  },
+  {
+    "file": "stork.glb",
+    "vertices": 39840,
+    "triangles": 66802,
+    "size_error_m": 5.960464477539063e-08,
+    "morphs": 0
+  },
+  {
+    "file": "swallow.glb",
+    "vertices": 39666,
+    "triangles": 66512,
+    "size_error_m": 1.4901161193847656e-08,
+    "morphs": 0
+  }
+]
