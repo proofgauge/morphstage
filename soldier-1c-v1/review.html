@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衣と武具の見本帳</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efede6;color:#25282b;font:16px/1.65 system-ui,sans-serif}
+main,header,footer{margin:auto;max-width:1240px;padding:1rem 4vw}
+header{display:flex;gap:1.1rem;align-items:baseline;border-bottom:1px solid #bdb5a2;flex-wrap:wrap}
+h1,h2{font-family:"Yu Mincho",serif;font-weight:600;letter-spacing:.06em}
+h1{font-size:1.52rem;margin:.45rem 0}h2{font-size:1.17rem;margin:.45rem 0}
+nav,.bar{display:flex;flex-wrap:wrap;gap:.48rem;align-items:center}
+button{background:none;font:inherit;color:inherit;padding:.4rem .82rem;border-radius:5px;border:1px solid #bab39e;cursor:pointer}
+button[aria-current=true],button.selected{background:#733821;color:white;border-color:#733821}
+button:hover{border-color:#743822}
+.hero,figure{margin:0 0 1.65rem}
+img,video{display:block;width:100%;height:auto;background:#26282a}
+figcaption{padding:.65rem 0}
+a{color:#773b22}p,summary{max-width:52em}section{margin-top:1.5rem}
+.number{letter-spacing:.09em;font-variant-numeric:tabular-nums;color:#8f4d32;font-size:.88em}
+.grid{display:grid;gap:1.3rem;grid-template-columns:repeat(auto-fit,minmax(min(425px,100%),1fr))}
+footer{border-top:1px solid #bdb5a2;margin-top:2rem;color:#6a6459;font-size:.91rem}
+</style>
+<header><h1>衣と武具の見本帳</h1><nav><button data-to="quiz">名前を伏せる</button><button data-to="turn">三面図</button><button data-to="shots">昼と夜</button><button data-to="film">動き</button></nav></header>
+<main id="main"></main>
+<footer>画像を選ぶと原寸で開きます。外部への送信はありません。<br>
+<a href="notes.md">検査と残る課題</a>　<a href="sources.md">資料と寸法</a>　<a href="glb.csv">大きさ</a>　<a href="frames.csv">コマごとの記録</a></footer>
+<script>
+const info=__CAST__;
+const main=document.getElementById('main'),image=(name,caption)=>'<figure><a href="'+name+'" target="_blank" rel="noopener"><img loading="lazy" src="'+name+'" alt="'+caption+'"></a><figcaption>'+caption+'</figcaption></figure>';
+let at=0,picks=[],order=[1,3,0,2];
+function quiz(){
+ if(at===4){
+   let n=picks.filter((p,i)=>p===Number(order[i]===3)).length;
+   main.innerHTML='<h2>4人のうち '+n+' 人を判別</h2><p>これは今の回答だけの結果です。</p>'+
+    order.map((j,i)=>'<p>'+(i+1)+'　'+info[j].label+'　'+(picks[i]===Number(j===3)?'正解':'別の回答')+'</p>').join('')+'<button id="reset">もう一度</button>';
+   document.querySelector('#reset').onclick=()=>{at=0;picks=[];quiz()};return;
+ }
+ main.innerHTML='<div class="bar"><b class="number">0'+(at+1)+' / 04</b><h2>どちらの人物に見えますか</h2><button data-p="0">ローマの兵</button><button data-p="1">神殿の番人</button></div><p>正面、横、背面の順です。4人を選ぶと答えが出ます。</p>'+image(info[order[at]].file,'人物 '+(at+1));
+ main.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{picks.push(+b.dataset.p);at++;quiz()});
+}
+function view(to){
+ document.querySelectorAll('[data-to]').forEach(b=>b.setAttribute('aria-current',String(to===b.dataset.to)));
+ main.innerHTML='';
+ if(to==='quiz'){quiz();return}
+ if(to==='turn'){
+ main.innerHTML='<h2>13体の正面・横・背面</h2><p>上の4人は基本の組み合わせです。残り9人もそれぞれ身長と顔、服や装備の組み合わせが異なります。</p>'+
+   info.map((x,j)=>image(x.file,(j+1)+'　'+x.label+'　'+x.h+' cm　'+x.name+'.glb')).join('');return}
+ if(to==='shots'){
+ main.innerHTML=image('ridge.jpg','昼の丘　3人')+image('night.jpg','夜のたいまつ　5人')+image('mail.jpg','鎖かたびらの接写　輪の傾きと重なり');return}
+ const titles=['行進','立ち番','腰掛けてさいころを投げる','槍にもたれる','たいまつを上げる','ひざをつく'];
+ main.innerHTML='<h2>6つの動き</h2><p>各3秒、24 fps、無音。動画の下のリンクから個別に開けます。</p><div class="grid">'+titles.map((x,i)=>'<figure><video controls playsinline muted preload="metadata" src="clip-0'+(i+1)+'.mp4"></video><figcaption><a href="clip-0'+(i+1)+'.mp4">'+(i+1)+'　'+x+'</a></figcaption></figure>').join('')+'</div>';
+}
+document.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>view(b.dataset.to));
+view('quiz')
+</script></html>
