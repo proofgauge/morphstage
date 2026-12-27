@@ -1,0 +1,146 @@
+{
+  "listen": {
+    "people": 80,
+    "frames": 96,
+    "foot_pairs": 15200,
+    "slip_mm": 0,
+    "active_min": 57,
+    "active_max": 75,
+    "compared": 3160,
+    "duplicates": 0,
+    "closest_features": 4,
+    "detail": {
+      "2": {
+        "tris": 750208,
+        "lowest": 0.0,
+        "max_vertex_step_m": 0.06907156109809875,
+        "reverse_m": 0.007245022337883711,
+        "seconds": 12.914,
+        "self_hit": 0,
+        "cloth": 0,
+        "pair": 0,
+        "chair": 0,
+        "step": 0,
+        "reverse": 0
+      },
+      "1": {
+        "tris": 291232,
+        "lowest": 0.0,
+        "max_vertex_step_m": 0.06907156109809875,
+        "reverse_m": 0.007245022337883711,
+        "seconds": 4.058,
+        "self_hit": 0,
+        "cloth": 0,
+        "pair": 0,
+        "chair": 0,
+        "step": 0,
+        "reverse": 0
+      }
+    }
+  },
+  "wait": {
+    "people": 60,
+    "frames": 96,
+    "foot_pairs": 10830,
+    "slip_mm": 0,
+    "active_min": 45,
+    "active_max": 56,
+    "compared": 1770,
+    "duplicates": 0,
+    "closest_features": 6,
+    "detail": {
+      "2": {
+        "tris": 475684,
+        "lowest": 0.0,
+        "max_vertex_step_m": 0.047356922179460526,
+        "reverse_m": 0.007814094424247742,
+        "seconds": 5.273,
+        "self_hit": 0,
+        "cloth": 0,
+        "pair": 0,
+        "chair": 0,
+        "step": 0,
+        "reverse": 0
+      },
+      "1": {
+        "tris": 204340,
+        "lowest": 0.0,
+        "max_vertex_step_m": 0.047356922179460526,
+        "reverse_m": 0.007814094424247742,
+        "seconds": 1.808,
+        "self_hit": 0,
+        "cloth": 0,
+        "pair": 0,
+        "chair": 0,
+        "step": 0,
+        "reverse": 0
+      }
+    }
+  },
+  "walk": {
+    "people": 40,
+    "frames": 96,
+    "foot_pairs": 3753,
+    "slip_mm": 0.00023096799850463867,
+    "active_min": 34,
+    "active_max": 39,
+    "compared": 780,
+    "duplicates": 0,
+    "closest_features": 6,
+    "detail": {
+      "2": {
+        "tris": 324840,
+        "lowest": 0.0,
+        "max_vertex_step_m": 0.14484554529190063,
+        "reverse_m": 0.007354786153882742,
+        "seconds": 3.213,
+        "self_hit": 0,
+        "cloth": 0,
+        "pair": 0,
+        "chair": 0,
+        "step": 0,
+        "reverse": 0
+      },
+      "1": {
+        "tris": 139744,
+        "lowest": 0.0,
+        "max_vertex_step_m": 0.14484554529190063,
+        "reverse_m": 0.007354786153882742,
+        "seconds": 1.144,
+        "self_hit": 0,
+        "cloth": 0,
+        "pair": 0,
+        "chair": 0,
+        "step": 0,
+        "reverse": 0
+      }
+    }
+  },
+  "far": {
+    "people": 300,
+    "frames": 96,
+    "foot_pairs": 57000,
+    "slip_mm": 0,
+    "active_min": 226,
+    "active_max": 271,
+    "compared": 44850,
+    "duplicates": 0,
+    "closest_features": 3,
+    "detail": {
+      "0": {
+        "tris": 313200,
+        "lowest": 0.0,
+        "max_vertex_step_m": 0.05354461073875427,
+        "reverse_m": 0.005923629272729158,
+        "seconds": 2.04,
+        "largest_px": 35.420989990234375,
+        "self_hit": 0,
+        "cloth": 0,
+        "pair": 0,
+        "chair": 0,
+        "step": 0,
+        "reverse": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "listen": {
+    "people": 80,
+    "setup_sec": 0.122,
+    "still_width": 1536,
+    "movie_width": 960,
+    "samples": 4,
+    "view": "front",
+    "front_sec": 0.764,
+    "back_sec": 0.575,
+    "top_sec": 0.469,
+    "close_sec": 0.561,
+    "movie_sec": 23.441,
+    "peak_return_pct": 0.000772
+  },
+  "wait": {
+    "people": 60,
+    "setup_sec": 0.112,
+    "still_width": 1536,
+    "movie_width": 960,
+    "samples": 4,
+    "view": "close",
+    "front_sec": 0.375,
+    "back_sec": 0.339,
+    "top_sec": 0.34,
+    "close_sec": 0.328,
+    "movie_sec": 16.959,
+    "peak_return_pct": 0.001157
+  },
+  "walk": {
+    "people": 40,
+    "setup_sec": 0.183,
+    "still_width": 1536,
+    "movie_width": 960,
+    "samples": 4,
+    "view": "back",
+    "front_sec": 0.515,
+    "back_sec": 0.367,
+    "top_sec": 0.333,
+    "close_sec": 0.283,
+    "movie_sec": 15.511,
+    "peak_return_pct": 0.003665
+  },
+  "far": {
+    "people": 300,
+    "setup_sec": 0.596,
+    "still_width": 960,
+    "movie_width": 960,
+    "samples": 4,
+    "view": "front",
+    "front_sec": 0.14,
+    "back_sec": 0.147,
+    "top_sec": 0.241,
+    "movie_sec": 15.059,
+    "peak_return_pct": 0.000193
+  }
+}
