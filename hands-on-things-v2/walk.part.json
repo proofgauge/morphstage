@@ -1,0 +1,24 @@
+{
+  "name": "walk",
+  "kind": "act",
+  "ja": "歩く",
+  "words": [
+    "walk",
+    "歩く",
+    "none",
+    "手",
+    "動き"
+  ],
+  "module": "export.py",
+  "call": "scene(key=\"walk\", profile=\"man\", seconds=5.0, desk=0.766, seat=0.441, bones=None)",
+  "never": [
+    "人の立ち位置や椅子の供給には使わない",
+    "他の骨格で検査せず接触を保証しない"
+  ],
+  "from": "MIT motion and primitives, GNM Body 4.0 joint specification Apache-2.0, see NOTICE.md.",
+  "size_m": [
+    0.6335081660799591,
+    1.524926114155908,
+    1.721072421359711
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "read",
+  "kind": "act",
+  "ja": "本を持ち上げて顔を上げる",
+  "words": [
+    "read",
+    "本を持ち上げて顔を上げる",
+    "book",
+    "手",
+    "動き"
+  ],
+  "module": "export.py",
+  "call": "scene(key=\"read\", profile=\"man\", seconds=5.0, desk=0.766, seat=0.441, bones=None)",
+  "never": [
+    "人の立ち位置や椅子の供給には使わない",
+    "他の骨格で検査せず接触を保証しない"
+  ],
+  "from": "MIT motion and primitives, GNM Body 4.0 joint specification Apache-2.0, see NOTICE.md.",
+  "size_m": [
+    0.6724224544146342,
+    0.6422458143893515,
+    1.7195907480537804
+  ]
+}

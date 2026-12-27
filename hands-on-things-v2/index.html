@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手と道具　動きの比較</title>
+<style>
+:root{background:#191d22;color:#f7f4ea;font-family:system-ui,sans-serif}main{max-width:1136px;margin:1.7rem auto;padding:0 .5rem}h1{font-size:1.4rem;margin:1rem 0 .5rem}small,p{color:#c7c9c9;line-height:1.6}button,select{font:inherit;margin:.3rem .2rem;padding:.48em .88em;color:#e7efed;background:#304041;border:1px solid #718684;border-radius:.38rem}button:hover,button:focus{background:#475456}button:disabled{opacity:.3}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}video,img{display:block;width:100%;border-radius:.27rem}.press{text-align:center;margin:1rem 0}a{color:#eed29a}summary{cursor:pointer;margin-top:.8rem}#report{white-space:pre-wrap;line-height:1.9}figure{margin:0}figcaption{font-size:.91rem;margin:1.2rem 0 .5rem;color:#e7cf9e}
+</style>
+<main>
+<h1>手の動きと姿勢を見比べる</h1>
+<p id="guide">動きの重さ、手首の向き、指と道具の接し方を見て、自然な方を選びます。2人で別々に8組ずつ見てください。各組の下には1/12秒ごとのコマを時刻順に並べています。</p>
+<div id="work"><small id="number"></small> <button onclick="both()">同時に先頭から再生</button>
+<div class="pair"><video id="vl" muted playsinline controls></video><video id="vr" muted playsinline controls></video></div>
+<div class="press"><button onclick="pick(0)">左が自然</button><button onclick="pick(2)">同じ</button><button onclick="pick(1)">右が自然</button></div>
+<div class="pair"><a id="ll" target="_blank"><img id="il" alt="左の全60コマ"></a><a id="lr" target="_blank"><img id="ir" alt="右の全60コマ"></a></div>
+</div>
+<p id="report"></p><button id="next" hidden onclick="reset()">次の人が始める</button>
+<details><summary>見本一覧を開く（動きの名前が出ます）</summary>
+<select id="list" onchange="choose()"></select>
+<div class="pair"><figure><figcaption>灰色</figcaption><video id="vg" controls muted playsinline></video></figure><figure><figcaption>着衣</figcaption><video id="vc" controls muted playsinline></video></figure></div></details>
+<p><small>音声なし。採点はこの画面だけで行い、保存も送信もしません。再読込で消えます。<a href="弱点.md">残る課題</a>　<a href="NOTICE.md">素材</a>　<a href="metrics.csv">数表</a></small></p>
+</main>
+<script>
+const jobs=__JOBS__, names=__NAMES__, paths=__PATHS__;
+const $=id=>document.getElementById(id);
+let person=0,k=0,answers=[[],[]];
+function choose(){let p=$('list').value;$('vg').src=paths[p][2];$('vc').src=paths[p][0]}
+function loadpair(){
+ let j=jobs[person][k];$('number').textContent=(person+1)+'人目　'+(k+1)+' / 8';
+ for(let n of [0,1]){let s=n===0?'l':'r',url=paths[j[0]][n^j[1]];
+ $('v'+s).src=url;$('l'+s).href=$('i'+s).src=url.replace('.mp4','.jpg')}
+}
+function both(){for(let s of ['vl','vr']){$(s).currentTime=0;$(s).play()}}
+function pick(x){
+ let pair=jobs[person][k];answers[person].push([pair[0],x===2?2:x^pair[1]]);
+ for(let id of ['vl','vr'])$(id).pause();
+ if(++k<8){loadpair();return}
+ $('work').hidden=true;
+ if(!person){$('next').hidden=false;$('report').textContent='1人目の記入が終わりました。2人目に画面を渡してください。';return}
+ $('report').textContent=answers.map((entries,i)=>(i+1)+'人目　新しい動き '+entries.filter(a=>a[1]===0).length+' / 8\n'+entries.map(([v,n])=>names[v]+'　'+['新','旧','同じ'][n]).join('\n')).join('\n\n')
+}
+function reset(){person++;k=0;$('report').textContent='';$('work').hidden=false;$('next').hidden=true;loadpair()}
+for(let key in names)$('list').add(new Option(names[key],key));choose();loadpair();
+</script></html>
