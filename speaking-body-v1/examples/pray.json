@@ -1,0 +1,119 @@
+{
+  "intent": "pray",
+  "actors": [
+    {
+      "body": "young",
+      "posture": "floor",
+      "carry": "none"
+    },
+    {
+      "body": "woman",
+      "posture": "floor",
+      "carry": "none"
+    }
+  ],
+  "words": [
+    {
+      "word": "Give",
+      "start": 0.57,
+      "end": 0.879,
+      "who": 0
+    },
+    {
+      "word": "us",
+      "start": 0.879,
+      "end": 1.091,
+      "who": 0
+    },
+    {
+      "word": "patience",
+      "start": 1.091,
+      "end": 1.738,
+      "who": 0
+    },
+    {
+      "word": "to",
+      "start": 1.738,
+      "end": 1.87,
+      "who": 0
+    },
+    {
+      "word": "hear",
+      "start": 1.87,
+      "end": 2.292,
+      "who": 0
+    },
+    {
+      "word": "each",
+      "start": 2.292,
+      "end": 2.635,
+      "who": 0
+    },
+    {
+      "word": "other",
+      "start": 2.635,
+      "end": 3.126417,
+      "who": 0
+    },
+    {
+      "word": "Let",
+      "start": 4.21,
+      "end": 4.603,
+      "who": 0
+    },
+    {
+      "word": "peace",
+      "start": 4.603,
+      "end": 4.997,
+      "who": 0
+    },
+    {
+      "word": "remain",
+      "start": 4.997,
+      "end": 5.415,
+      "who": 0
+    },
+    {
+      "word": "in",
+      "start": 5.415,
+      "end": 5.602,
+      "who": 0
+    },
+    {
+      "word": "this",
+      "start": 5.602,
+      "end": 5.839,
+      "who": 0
+    },
+    {
+      "word": "house",
+      "start": 5.839,
+      "end": 6.473265,
+      "who": 0
+    },
+    {
+      "word": "And",
+      "start": 8.43,
+      "end": 8.605,
+      "who": 1
+    },
+    {
+      "word": "in",
+      "start": 8.605,
+      "end": 8.664,
+      "who": 1
+    },
+    {
+      "word": "our",
+      "start": 8.664,
+      "end": 8.885,
+      "who": 1
+    },
+    {
+      "word": "hearts",
+      "start": 8.885,
+      "end": 9.432993,
+      "who": 1
+    }
+  ]
+}

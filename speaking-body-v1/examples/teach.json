@@ -1,0 +1,125 @@
+{
+  "intent": "teach",
+  "actors": [
+    {
+      "body": "man",
+      "posture": "stand",
+      "carry": "cup"
+    },
+    {
+      "body": "woman",
+      "posture": "stand",
+      "carry": "none"
+    }
+  ],
+  "words": [
+    {
+      "word": "Watch",
+      "start": 0.57,
+      "end": 0.929,
+      "who": 0
+    },
+    {
+      "word": "how",
+      "start": 0.929,
+      "end": 1.148,
+      "who": 0
+    },
+    {
+      "word": "I",
+      "start": 1.148,
+      "end": 1.268,
+      "who": 0
+    },
+    {
+      "word": "hold",
+      "start": 1.268,
+      "end": 1.713,
+      "who": 0
+    },
+    {
+      "word": "this",
+      "start": 1.713,
+      "end": 1.973,
+      "who": 0
+    },
+    {
+      "word": "cup",
+      "start": 1.973,
+      "end": 2.373175,
+      "who": 0
+    },
+    {
+      "word": "First",
+      "start": 4.21,
+      "end": 4.619,
+      "who": 0
+    },
+    {
+      "word": "test",
+      "start": 4.619,
+      "end": 5.019,
+      "who": 0
+    },
+    {
+      "word": "the",
+      "start": 5.019,
+      "end": 5.165,
+      "who": 0
+    },
+    {
+      "word": "rim",
+      "start": 5.165,
+      "end": 5.779,
+      "who": 0
+    },
+    {
+      "word": "then",
+      "start": 5.779,
+      "end": 6.086,
+      "who": 0
+    },
+    {
+      "word": "pour",
+      "start": 6.086,
+      "end": 6.372,
+      "who": 0
+    },
+    {
+      "word": "a",
+      "start": 6.372,
+      "end": 6.452,
+      "who": 0
+    },
+    {
+      "word": "little",
+      "start": 6.452,
+      "end": 6.761,
+      "who": 0
+    },
+    {
+      "word": "water",
+      "start": 6.761,
+      "end": 7.277166,
+      "who": 0
+    },
+    {
+      "word": "Just",
+      "start": 8.43,
+      "end": 8.721,
+      "who": 1
+    },
+    {
+      "word": "a",
+      "start": 8.721,
+      "end": 8.789,
+      "who": 1
+    },
+    {
+      "word": "little",
+      "start": 8.789,
+      "end": 9.291769,
+      "who": 1
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+action,bodies,gap_mm,views,turn_s,inhale_peak_s
+dialog-tell,2,0.0,2,8.43,8.3333333
+dialog-ask,2,0.0,2,8.43,8.3333333
+dialog-teach,2,0.0,2,8.43,8.3333333
+dialog-pray,2,0.0,2,8.43,8.3333333
+dialog-scold,2,0.0,2,8.43,8.3333333
+dialog-comfort,2,0.0,2,8.43,8.3333333

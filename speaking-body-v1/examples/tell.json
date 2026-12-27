@@ -1,0 +1,113 @@
+{
+  "intent": "tell",
+  "actors": [
+    {
+      "body": "elder",
+      "posture": "stand",
+      "carry": "book"
+    },
+    {
+      "body": "woman",
+      "posture": "stand",
+      "carry": "none"
+    }
+  ],
+  "words": [
+    {
+      "word": "When",
+      "start": 0.57,
+      "end": 0.852,
+      "who": 0
+    },
+    {
+      "word": "the",
+      "start": 0.852,
+      "end": 0.994,
+      "who": 0
+    },
+    {
+      "word": "wind",
+      "start": 0.994,
+      "end": 1.383,
+      "who": 0
+    },
+    {
+      "word": "fell",
+      "start": 1.383,
+      "end": 2.097,
+      "who": 0
+    },
+    {
+      "word": "we",
+      "start": 2.097,
+      "end": 2.246,
+      "who": 0
+    },
+    {
+      "word": "crossed",
+      "start": 2.246,
+      "end": 2.739,
+      "who": 0
+    },
+    {
+      "word": "the",
+      "start": 2.739,
+      "end": 2.88,
+      "who": 0
+    },
+    {
+      "word": "bridge",
+      "start": 2.88,
+      "end": 3.375533,
+      "who": 0
+    },
+    {
+      "word": "The",
+      "start": 4.21,
+      "end": 4.348,
+      "who": 0
+    },
+    {
+      "word": "old",
+      "start": 4.348,
+      "end": 4.761,
+      "who": 0
+    },
+    {
+      "word": "gate",
+      "start": 4.761,
+      "end": 5.108,
+      "who": 0
+    },
+    {
+      "word": "was",
+      "start": 5.108,
+      "end": 5.343,
+      "who": 0
+    },
+    {
+      "word": "still",
+      "start": 5.343,
+      "end": 5.726,
+      "who": 0
+    },
+    {
+      "word": "open",
+      "start": 5.726,
+      "end": 6.227732,
+      "who": 0
+    },
+    {
+      "word": "I",
+      "start": 8.43,
+      "end": 8.52,
+      "who": 1
+    },
+    {
+      "word": "remember",
+      "start": 8.52,
+      "end": 9.247732,
+      "who": 1
+    }
+  ]
+}

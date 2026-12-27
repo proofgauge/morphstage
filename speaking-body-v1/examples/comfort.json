@@ -1,0 +1,101 @@
+{
+  "intent": "comfort",
+  "actors": [
+    {
+      "body": "woman",
+      "posture": "chair",
+      "carry": "none"
+    },
+    {
+      "body": "man",
+      "posture": "chair",
+      "carry": "none"
+    }
+  ],
+  "words": [
+    {
+      "word": "Take",
+      "start": 0.57,
+      "end": 0.963,
+      "who": 0
+    },
+    {
+      "word": "your",
+      "start": 0.963,
+      "end": 1.135,
+      "who": 0
+    },
+    {
+      "word": "time",
+      "start": 1.135,
+      "end": 2.185,
+      "who": 0
+    },
+    {
+      "word": "We",
+      "start": 2.185,
+      "end": 2.326,
+      "who": 0
+    },
+    {
+      "word": "can",
+      "start": 2.326,
+      "end": 2.592,
+      "who": 0
+    },
+    {
+      "word": "wait",
+      "start": 2.592,
+      "end": 3.076077,
+      "who": 0
+    },
+    {
+      "word": "I",
+      "start": 4.21,
+      "end": 4.33,
+      "who": 0
+    },
+    {
+      "word": "will",
+      "start": 4.33,
+      "end": 4.551,
+      "who": 0
+    },
+    {
+      "word": "stay",
+      "start": 4.551,
+      "end": 4.886,
+      "who": 0
+    },
+    {
+      "word": "here",
+      "start": 4.886,
+      "end": 5.317,
+      "who": 0
+    },
+    {
+      "word": "with",
+      "start": 5.317,
+      "end": 5.532,
+      "who": 0
+    },
+    {
+      "word": "you",
+      "start": 5.532,
+      "end": 5.816485,
+      "who": 0
+    },
+    {
+      "word": "Thank",
+      "start": 8.43,
+      "end": 8.893,
+      "who": 1
+    },
+    {
+      "word": "you",
+      "start": 8.893,
+      "end": 9.050227,
+      "who": 1
+    }
+  ]
+}

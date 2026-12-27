@@ -1,0 +1,113 @@
+{
+  "intent": "scold",
+  "actors": [
+    {
+      "body": "man",
+      "posture": "stand",
+      "carry": "none"
+    },
+    {
+      "body": "woman",
+      "posture": "stand",
+      "carry": "none"
+    }
+  ],
+  "words": [
+    {
+      "word": "Stop",
+      "start": 0.57,
+      "end": 0.942,
+      "who": 0
+    },
+    {
+      "word": "throwing",
+      "start": 0.942,
+      "end": 1.328,
+      "who": 0
+    },
+    {
+      "word": "stones",
+      "start": 1.328,
+      "end": 1.765,
+      "who": 0
+    },
+    {
+      "word": "near",
+      "start": 1.765,
+      "end": 1.949,
+      "who": 0
+    },
+    {
+      "word": "the",
+      "start": 1.949,
+      "end": 2.076,
+      "who": 0
+    },
+    {
+      "word": "window",
+      "start": 2.076,
+      "end": 2.543923,
+      "who": 0
+    },
+    {
+      "word": "You",
+      "start": 4.21,
+      "end": 4.328,
+      "who": 0
+    },
+    {
+      "word": "could",
+      "start": 4.328,
+      "end": 4.57,
+      "who": 0
+    },
+    {
+      "word": "hurt",
+      "start": 4.57,
+      "end": 4.852,
+      "who": 0
+    },
+    {
+      "word": "someone",
+      "start": 4.852,
+      "end": 5.713,
+      "who": 0
+    },
+    {
+      "word": "Put",
+      "start": 5.713,
+      "end": 5.945,
+      "who": 0
+    },
+    {
+      "word": "them",
+      "start": 5.945,
+      "end": 6.215,
+      "who": 0
+    },
+    {
+      "word": "down",
+      "start": 6.215,
+      "end": 6.595215,
+      "who": 0
+    },
+    {
+      "word": "I",
+      "start": 8.43,
+      "end": 8.515,
+      "who": 1
+    },
+    {
+      "word": "will",
+      "start": 8.515,
+      "end": 8.705,
+      "who": 1
+    },
+    {
+      "word": "stop",
+      "start": 8.705,
+      "end": 9.172222,
+      "who": 1
+    }
+  ]
+}

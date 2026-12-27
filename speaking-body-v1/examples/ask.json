@@ -1,0 +1,119 @@
+{
+  "intent": "ask",
+  "actors": [
+    {
+      "body": "woman",
+      "posture": "chair",
+      "carry": "none"
+    },
+    {
+      "body": "man",
+      "posture": "chair",
+      "carry": "none"
+    }
+  ],
+  "words": [
+    {
+      "word": "Which",
+      "start": 0.57,
+      "end": 0.877,
+      "who": 0
+    },
+    {
+      "word": "path",
+      "start": 0.877,
+      "end": 1.217,
+      "who": 0
+    },
+    {
+      "word": "leads",
+      "start": 1.217,
+      "end": 1.587,
+      "who": 0
+    },
+    {
+      "word": "to",
+      "start": 1.587,
+      "end": 1.74,
+      "who": 0
+    },
+    {
+      "word": "the",
+      "start": 1.74,
+      "end": 1.866,
+      "who": 0
+    },
+    {
+      "word": "river",
+      "start": 1.866,
+      "end": 2.419388,
+      "who": 0
+    },
+    {
+      "word": "Should",
+      "start": 4.21,
+      "end": 4.496,
+      "who": 0
+    },
+    {
+      "word": "we",
+      "start": 4.496,
+      "end": 4.637,
+      "who": 0
+    },
+    {
+      "word": "turn",
+      "start": 4.637,
+      "end": 5.012,
+      "who": 0
+    },
+    {
+      "word": "back",
+      "start": 5.012,
+      "end": 5.33,
+      "who": 0
+    },
+    {
+      "word": "before",
+      "start": 5.33,
+      "end": 5.709,
+      "who": 0
+    },
+    {
+      "word": "it",
+      "start": 5.709,
+      "end": 5.902,
+      "who": 0
+    },
+    {
+      "word": "gets",
+      "start": 5.902,
+      "end": 6.287,
+      "who": 0
+    },
+    {
+      "word": "dark",
+      "start": 6.287,
+      "end": 6.75449,
+      "who": 0
+    },
+    {
+      "word": "The",
+      "start": 8.43,
+      "end": 8.559,
+      "who": 1
+    },
+    {
+      "word": "lower",
+      "start": 8.559,
+      "end": 8.83,
+      "who": 1
+    },
+    {
+      "word": "path",
+      "start": 8.83,
+      "end": 9.203696,
+      "who": 1
+    }
+  ]
+}
