@@ -302,6 +302,19 @@ def shape(base,d,values,look=(0,0),study=False):
         if woman:
             from relief import soften
             soften(base,d,v)
+        # Preserve the order of the two halves of the vermilion after a
+        # combination of narrow mouth, jaw taper and asymmetric lip volume.
+        # Fit a smooth local material stretch before applying any expression.
+        if not hasattr(base,'lip_join'):
+            i,j=base.faces.ravel(),np.roll(base.faces,-1,axis=1).ravel()
+            q=(a<8.)&(y<-58.)&(y>-82.)&(z>28.)
+            use=q[i]&q[j]&(x[i]<.25)&(x[j]>.25)&(x[j]-x[i]>abs(y[j]-y[i]))&(x[j]-x[i]>.30)
+            base.lip_join=i[use],j[use]
+        i,j=base.lip_join
+        width=((v[j,0]-v[i,0])/(x[j]-x[i])).min()
+        if width<.05:
+            restore=(x-.25)*ease(10.,3.5,a)*ease(-50.,-58.,y)*ease(-92.,-82.,y)*ease(16.,28.,z)
+            v[:,0]+=restore*(.24-width)
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
     pain=pray*d.get('_strain',0.)
     soft=joy*d.get('_soft',0.)
@@ -361,7 +374,10 @@ def shape(base,d,values,look=(0,0),study=False):
     v[:,1]+=(5.53*smile-5.35*sad-1.62*fear-2.64*pain+.14*wide)*corner+.89*smile*arch
     v[:,1]+=sad*(1.72*G(3,-74,14,7)-.9*G(30,-59,15,12))
     v[:,2]+=sad*(2.15*G(2,-75,15,6)+.97*G(14,-84,17,10))
-    v[:,0]+=s*((5.49*smile+(8.02+3.6*(1.-fear))*fear-2.5*shock+wide)*G(21,-69,17,15))
+    # A signed constant pull would push the two sides past the sagittal
+    # plane on a rounded vowel. Carry speech continuously into the corners.
+    widening=wide*ease(3.8,21.,a) if speak else wide
+    v[:,0]+=s*((5.49*smile+(8.02+3.6*(1.-fear))*fear-2.5*shock+widening)*G(21,-69,17,15))
     v[:,2]-=corner*(1.86*smile+1.88*fear)
     opening=part*(.34*G(0,-82,34,26)+.73*G(0,-70,22,17))*ease(25,16,a)
     v[:,1]-=opening*base.lower+part*.42*G(0,-102,38,22)
