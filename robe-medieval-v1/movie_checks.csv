@@ -1,0 +1,9 @@
+file,count,peak_mean_delta_255,peak_area_pct_delta90,large_changes
+01_write.mp4,72,0.178,0.18,0
+02_kneel.mp4,72,0.2,0.21,0
+03_raise.mp4,72,0.236,0.789,0
+04_walk.mp4,72,1.438,1.833,0
+05_companion.mp4,72,0.534,2.381,0
+06_bow.mp4,72,0.289,0.157,0
+07_walk.mp4,72,1.205,1.576,0
+08_walk.mp4,72,1.413,1.505,0

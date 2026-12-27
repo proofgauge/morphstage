@@ -1,0 +1,9 @@
+CASES=[
+('grey_monk_down','write','mid'),
+('white_nun_up','kneel','mid'),
+('bishop_1425','raise','mid'),
+('king_1220','walk','mid'),
+('pilgrim_1350','companion','mid'),
+('grey_monk_down','bow','aged'),
+('worker_1350','walk','slim'),
+('black_monk_up','walk','stout')]

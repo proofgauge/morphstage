@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衣服で読む中世の西欧</title>
+<style>
+:root{color:#26211d;background:#f6f2e9;font:16px/1.55 system-ui,sans-serif;accent-color:#76381e}
+body{max-width:1140px;margin:auto;padding:1.5vw}
+header,nav,form,footer{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+header,footer{justify-content:space-between}
+small,figcaption{color:#635a50;font-size:.85rem;letter-spacing:.04rem}
+h1,h2{font-family:"Yu Mincho","Noto Serif CJK JP",serif;font-weight:600;margin:0}
+h1{font-size:clamp(1.3rem,3vw,2rem)}
+h2{font-size:1.25rem}
+header{padding:.55rem 0 1rem;border-bottom:1px solid #b7aca1;margin-bottom:.8rem}
+button,select{border:1px solid #c2b6a8;border-radius:5px;background:#fffcf3;color:#3d3028;padding:.56rem .9rem;font:inherit;cursor:pointer}
+button[aria-selected=true],button[type=submit]{background:#62331f;color:#fff}
+button:hover,select:hover{border-color:#62331f}
+figure{margin:0;width:100%}
+figure img,video{width:100%;object-fit:contain;max-height:65vh;display:block;margin:.6rem auto;background:#a1a3a4}
+#listing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem}
+#listing img{width:100%;display:block}
+article{background:#fffdf8;padding:.7rem;border:1px solid #dfd6c9}
+#quiz{max-width:960px;margin:0 auto}
+label{display:inline-flex;gap:.5rem;align-items:center}
+#notice{background:#ebe1ce;padding:1rem}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #ded1be;padding:.54rem;text-align:left}
+video{background:#201e1a}
+[hidden]{display:none!important}
+@media(max-width:650px){nav{gap:.32rem}button,select{font-size:.92rem;padding:.44rem .52rem}label{flex:1}select{flex:1}form{display:grid;grid-template-columns:1fr}h1{margin-bottom:.3rem}}
+</style>
+<header><h1>衣服で読む中世の西欧</h1><nav><button id="blind">見分ける</button><button id="album">全衣装</button><button id="gray">形の確認</button><button id="movie">動き</button></nav></header>
+<main id="quiz">
+<footer><h2 id="count"></h2><small>左から正面・側面・背面</small></footer>
+<figure><a id="zoom" target="_blank"><img id="subject" alt="着用例の三面図"></a></figure>
+<form id="vote"><label>時代<select required id="era"></select></label><label>役<select required id="role"></select></label><button type="submit">記録して次へ</button></form>
+<p id="notice">衣装から時代と役を選んでください。両方当たれば正解です。画像を押すと拡大できます。全問後に答え合わせをします。回答はこのページだけで使います。</p>
+</main>
+<section id="summary" hidden></section>
+<section id="listing" hidden></section>
+<script>
+const data=DATA_HERE, grayFrames=GRAY_HERE, clips=VIDEO_HERE;
+const $=id=>document.getElementById(id);
+const eras=['600〜1049年','1050〜1199年','1200〜1299年','1300〜1450年'];
+const ranges=y=>eras[Number(y>=1050)+Number(y>=1200)+Number(y>=1300)];
+const roles=[...new Set(data.map(d=>d.role))].sort((a,b)=>a.localeCompare(b,'ja'));
+function options(key,list){
+ const s=$(key);
+ s.add(new Option('選んでください',''));
+ list.forEach(x=>s.add(new Option(x,x)));
+ s.add(new Option('分からない','不明'));
+}
+options('era',eras);options('role',roles);
+const lineup=data.slice();
+for(let i=lineup.length-1;i>0;--i){
+ const j=Math.floor(Math.random()*(i+1));
+ [lineup[i],lineup[j]]=[lineup[j],lineup[i]];
+}
+const answers=[];
+let viewed=false;
+function next(){
+ const d=lineup[answers.length];
+ $('count').textContent='問 '+(answers.length+1)+' / '+lineup.length;
+ $('subject').src=d.src;
+ $('zoom').href=d.src;
+ $('vote').reset();
+}
+function report(){
+ const n=answers.filter(a=>a.both).length;
+ $('summary').innerHTML='<h2>両方正解　'+n+' / '+answers.length+'　'+(n*100/answers.length).toFixed(1)+'%</h2>'+
+ '<p>'+(viewed?'途中で一覧を表示したため練習扱いです。':'役だけの正解は'+answers.filter(x=>x.r).length+'問、時代だけの正解は'+answers.filter(x=>x.y).length+'問です。')+'</p>'+
+ '<table><tr><th>問</th><th>衣装</th><th>選択</th><th>結果</th></tr>'+answers.map((a,i)=>'<tr><td>'+(i+1)+'</td><td><a href="'+a.src+'">'+a.caption+'</a></td><td>'+a.guess+'</td><td>'+(a.both?'正解':a.r?'役のみ':a.y?'時代のみ':'不一致')+'</td></tr>').join('')+'</table>';
+}
+$('vote').onsubmit=e=>{
+ e.preventDefault();
+ const d=lineup[answers.length],role=$('role').value,era=$('era').value;
+ const r=role===d.role,y=era===ranges(d.year);
+ answers.push({...d,guess:era+' '+role,r,y,both:r&&y});
+ if(answers.length===lineup.length){report();page('blind')}else next();
+};
+function page(which){
+ const test=which==='blind',done=answers.length===lineup.length;
+ ['blind','album','gray','movie'].forEach(id=>$(id).setAttribute('aria-selected',id===which));
+ $('listing').hidden=test;
+ $('quiz').hidden=!test||done;
+ $('summary').hidden=!test||!done;
+ $('listing').replaceChildren();
+ if(!test){
+  if(!done)viewed=true;
+  const list=which==='album'?data:which==='gray'?grayFrames:clips;
+  for(const d of list){
+   const card=document.createElement('article');
+   const view=which==='movie'?'<video controls muted playsinline preload="metadata" src="'+d.src+'"></video>':'<a href="'+d.src+'" target="_blank"><img loading="lazy" alt="三面図" src="'+d.src+'"></a>';
+   card.innerHTML=view+'<b>'+d.caption+'</b><br><small>'+(d.name||'')+'</small>';
+   $('listing').append(card);
+  }
+ }
+}
+['blind','album','gray','movie'].forEach(id=>$(id).onclick=()=>page(id));
+next();page('blind');
+</script></html>
