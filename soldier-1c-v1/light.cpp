@@ -34,6 +34,17 @@ struct Fiber {
 // UV is in material metres. Use alternating weft and warp with slubs,
 // filtering the individual picks according to projected yarn width.
 Fiber yarn(float u,float v,float pitch,V dye,int material,float wear){
+    if(material==9){
+        float n=.21f*noise(u*7,v*8)+.31f*noise(u*29,v*30)+.32f*noise(u*90,v*94);
+        float detail=ease((.015f-pitch)/.011f);
+        return {dye*(1+n+detail*.33f*noise(u*224,v*242)),.022f};
+    }
+    if(material==10){
+        float p=noise(u*2.4f,v*1.6f);
+        float g=noise(u*113.f,v*111.f);
+        float n=.33f*p+.36f*noise(u*25,v*27)+g*.41f-.51f*ease((g-.262f)*7);
+        return {dye*max(.12f,1+n),.015f};
+    }
     if(material==0)return {dye,.02f};
     if(material==5){
         // Flatten tilted wire rings. Two rows per repeat, side by side
@@ -42,23 +53,38 @@ Fiber yarn(float u,float v,float pitch,V dye,int material,float wear){
         float ox=noise(u*13,v*19)+.44f*noise(u*67,v*78);
         float value=.728f;
         if(prominence>0){
-            float U=u/.00625f,VV=v/.00363f;
-            float relief=.12f;
+            float U=u/.00645f+.056f*noise(u*89,v*63),VV=v/.00384f+.047f*noise(u*125,v*110);
+            float relief=.066f,depth=-1.5f;
+            // Evaluate all neighbouring tilted tori. Resolve their front
+            // surface in depth, including the inclined wires at crossings.
             for(int j=-1;j<=1;j++){
                 int row=int(floor(VV+.5f))+j;
-                float x=U-.5f*(row&1);
-                x=(x-roundf(x))*2.07f;
-                float y=(VV-row)*1.655f;
-                x+=y*((row&1)?.22f:-.22f);
-                float d=(sqrtf(x*x+y*y)-.92f)/.248f;
-                float arc=1-ease((abs(d)-.73f)*2);
-                float wire=.76f+.48f*sqrtf(sat(1-d*d))+.52f*(d*y+.52f*d*x);
-                relief=lerp(relief,max(.23f,wire),arc);
+                float sign=(row&1)?1.f:-1.f;
+                float cx=U-.5f*(row&1);
+                float cy=(VV-row)*1.41f;
+                for(int l=0;l<2;l++){
+                    int col=int(floorf(cx))+l;
+                    float seed=grain(row,col);
+                    float x=(cx-col)*2.12f+cy*(.24f*sign+.17f*(seed-.5f));
+                    float y=cy+(.039f*seed-.019f);
+                    float leng=sqrtf(x*x+y*y);
+                    float d=(leng-(.89f+.051f*seed))/.185f;
+                    if(abs(d)>=1)continue;
+                    float nz=sqrtf(1-d*d);
+                    float z=.31f*sign*y+.19f*nz;
+                    if(z<depth)continue;
+                    float k=sat(.39f+.4f*nz-.75f*d*(.67f*x+.64f*y));
+                    float shine=powf(k,9.f);
+                    float lit=.18f+1.1f*k+1.13f*shine+.15f*seed;
+                    relief=lerp(relief,lit,ease(nz*3.1f));depth=z;
+                }
             }
             value=lerp(value,relief,prominence);
         }
         V rust=V{.115f,.064f,.022f}*ease((ox-.268f)*6);
-        return {dye*(value*(1+.38f*ox))+rust*.39f,.31f};
+        // Fine structure recedes into the broad, cool steel reflection.
+        float mottled=.106f*noise(u*107,v*96)*ease((.009f-pitch)/.005f);
+        return {dye*V{.83f,.886f,.974f}*(value*(1+.274f*ox+mottled))+rust*.37f,.31f};
     }
     if(material==4||material==6){
         float tarnish=noise(u*17,v*26)+.48f*noise(u*89,v*120);
@@ -141,7 +167,7 @@ struct View {
 struct Light {
     V l,h,v;
     View d;
-    Light(V axis,int size):l(axis.unit()),h(V{0,1,0}.cross(l).unit()),v(l.cross(h)),d(size,size,3.35f,true){}
+    Light(V axis,int size,float span=3.35f):l(axis.unit()),h(V{0,1,0}.cross(l).unit()),v(l.cross(h)),d(size,size,span,true){}
     V map(V p)const{return {h.dot(p),v.dot(p),l.dot(p)};}
     float shade(V p,V n,V* disk,int count,float softness)const{
         V q=d.project(map(p));
@@ -166,13 +192,14 @@ struct Light {
     }
 };
 extern "C" void render(int w,int h,float size,float mid,float tilt,int quality,int nv,V* pts,V* color,
-                        int nf,int* faces,V* attr,int* mat,unsigned char *out){
+                        int nf,int* faces,V* attr,int* mat,unsigned char *out,int mode,int count,V* fires){
     // Four subpixel samples for stills keep the fine selvages legible.
     // Retain the final pixel footprint for the yarn filter.
     if(quality){w*=2;h*=2;}
     View base(w,h,size,false);
     if(quality)base.pixel=2.f;
-    Light key({-.83f,.76f,.47f},quality?2048:1152),rim({.80f,.63f,-.62f},1024);
+    float reach=mode==0?3.35f:max(5.8f,size*float(w)/h+.52f);
+    Light key({-.83f,mode==1?.94f:.76f,.47f},quality==1?2048:1152,reach),rim({.80f,.63f,-.62f},1024,reach);
     vector<V> normals(nv),a(nv),b(nv);
     for(int i=0;i<nv;i++){a[i]=key.map(pts[i]);b[i]=rim.map(pts[i]);}
     for(int j=0;j<nf;j++){
@@ -185,7 +212,7 @@ extern "C" void render(int w,int h,float size,float mid,float tilt,int quality,i
     for(auto& n:normals)n=n.unit();
     for(int j=0;j<nf;j++)base.tri(pts,normals.data(),color,attr+j*3,faces+j*3,mat[j]);
     V disk[128],ao[128];
-    int ns=quality?28:16;
+    int ns=quality==2?8:(quality?28:16);
     for(int i=0;i<ns;i++){
         float k=(i+.5f)/ns,t=i*2.39996323f;
         disk[i]=V{cosf(t),sinf(t),1}*sqrtf(k);
@@ -208,6 +235,18 @@ extern "C" void render(int w,int h,float size,float mid,float tilt,int quality,i
                 sh*=1-.36f*expf(-px*px*5-floor*floor*12);
             }
             light=(V{.055f,.067f,.078f}+V{.305f,.27f,.214f}*k)*sh;
+            if(mode==1){
+                float h1=py+mid-.67f, n1=.49f*noise(px*.97f,2)+.137f*noise(px*5,7)+.034f*noise(px*26,16);
+                float n2=.66f*noise(px*1.06f,77)+.12f*noise(px*6,19)+.025f*noise(px*40,97);
+                if(h1<n1)light=V{.44f,.355f,.241f}*(.78f+.28f*noise(px*12,py*24)) +V{.095f,.114f,.125f};
+                else if(h1<n2+.31f)light=V{.52f,.48f,.384f}*(1+.08f*noise(px*11,py*17));
+                else{
+                    float h=ease(.76f*(h1-.25f));
+                    float thin=.044f*noise(px*1.7f,py*18)+.09f*noise(px*1.1f,py*6);
+                    light=V{.326f,.51f,.675f}*h+V{.98f,.85f,.677f}*(1-h)+V{1,1,1}*thin;
+                }
+            }
+            if(mode==2)light=V{.016f,.038f,.08f}*(1-.58f*sat(py));
         }else{
             V p{px,py,z};
             Pixel pix=base.pixels[idx];
@@ -232,6 +271,29 @@ extern "C" void render(int w,int h,float size,float mid,float tilt,int quality,i
             float fuzz=powf(1-n.z,3)*pix.sheen;
             V reflection=V{1.f,.865f,.716f}*(fuzz*(.12f+.57f*edge+.19f*front)+spec*(pix.sheen>.4f?.38f:.013f));
             light=(diffuse*pix.albedo+reflection)*ambient;
+            if(mode==1){
+                float aerial=ease((-z-1.1f)*.23f);
+                light=light*V{1.044f,1.012f,1.f}*V{1.f,.997f,.949f}*(1-.48f*aerial)+V{.71f,.677f,.578f}*(.48f*aerial);
+            }
+            if(mode==2){
+                V pool{0,0,0};
+                for(int f=0;f<count;f++){
+                    V delta=fires[f]-p;
+                    float dist=delta.dot(delta),k=sat(.04f+n.dot(delta.unit()));
+                    float bright=.47f*(.052f+k)/(dist+.076f);
+                    V halfDir=(delta.unit()+V{0,0,1}).unit();
+                    float spot=powf(sat(n.dot(halfDir)),36)*pix.sheen*.52f;
+                    pool=pool+V{1.f,.42f,.119f}*((pix.albedo+V{1,1,1}*spot)*bright);
+                }
+                light=((V{.041f,.073f,.151f}*(1.13f+.53f*n.y)+V{.33f,.53f,.8f}*edge)*pix.albedo+pool)*ambient;
+            }
+            if(pix.sheen>1.2f)light=pix.albedo*V{3.4f,2.1f,.88f};
+        }
+        if(mode==2)for(int f=0;f<count;f++){
+            V loc=fires[f];
+            if(z>loc.z+.24f)continue;
+            float d=(loc.x-px)*(loc.x-px)+(loc.y-py)*(loc.y-py);
+            light=light+V{.67f,.22f,.035f}*(.0027f/(d+.005f));
         }
         if(quality){
             auto& value=row[x/2];
