@@ -1,0 +1,11 @@
+# 出典と利用条件
+
+| 使用箇所 | 入手先と条件 | 取り扱い |
+|---|---|---|
+| 身体 | [GNM Body 4.0](https://huggingface.co/google/gnm-v4) と [公式コード](https://github.com/google/GNM/tree/69a73d4e70c0daacdb2af9e71cc8e52260868781) は [Apache 2.0](https://github.com/google/GNM/blob/69a73d4e70c0daacdb2af9e71cc8e52260868781/LICENSE)。商用利用可。再配布時にはライセンスと該当する表示の保持、変更の表示等が必要 | [手順](README.md) で取得し SHA-256 を確認。体形、関節、指、足底を実行時に変形。重み、変換済みモデル、元のコードの配布は含まない |
+| 変換・読み込み | [変換器](https://github.com/proofgauge/morphstage/tree/b33712c8facedd6fec6c865a086f899a95612d4a/tools) と [v5](https://github.com/proofgauge/morphstage/tree/8938843a145a4de63bac59687b7c3638ef97249d) は MIT | 読み込み部を v5 の actors.py から移植。著作権表示と許諾文は LICENSE に保持 |
+| 歩幅・腕・体幹 | [PLOS ONE, doi:10.1371/journal.pone.0136043, 表 2](https://doi.org/10.1371/journal.pone.0136043)。[CC BY](https://creativecommons.org/licenses/by/4.0/)、商用利用可、要出典・改変表示 | 通常歩行の 30〜40 歳群と 61〜77 歳群の集計値。屋内歩幅は 70.6 / 66.8 cm に共通の 0.704 倍、身長倍率と体格補正。利き腕振幅は 53.4 / 35.7 度、速歩は 64.6 / 53.9 度、体軸回旋は 6.71 / 4.44 度。全振幅の半分を振動の係数にした |
+| 膝 | [BMC Musculoskeletal Disorders, doi:10.1186/s12891-023-06301-4, 表 5](https://doi.org/10.1186/s12891-023-06301-4)。[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)、商用利用可、要出典・改変表示 | 女性群の膝可動域 67.63 / 57.84 度の比を足の持ち上げ量に適用し、膝は逆運動学で解く。同研究で男性群は 62.74 / 62.72 度。見本で選んだ傾向を全年齢・性別の標準とはしない |
+| 着座の比較 | [The Met, 248141](https://www.metmuseum.org/art/collection/search/248141)、Open Access、[CC0](https://creativecommons.org/publicdomain/zero/1.0/) | 座像の重心と上体を目視で比較。画像は収録していない |
+
+動きは手続き的に生成し、モーションキャプチャーの記録を使用していない。論文はリンク先の著者表示を参照。引用した集計値を `score.py` で 30〜75 歳の間に滑らかに補間する。25 歳は若い側の端に固定する。上体の前傾増分 0.142 rad、動作の間、重心や指の軌道などは演出上の設定。モデルの実測値を表の角度と一致させる校正や医用の推定は行っていない。
