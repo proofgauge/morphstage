@@ -1,0 +1,100 @@
+{
+ "sheep/walk.mp4": {
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 0.6638,
+  "flank_max_delta_255": 1.3529,
+  "flank_max_24_frame_range_255": 1.4403
+ },
+ "sheep/profile.mp4": {
+  "width": 704,
+  "height": 396,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 1.5537
+ },
+ "lamb/walk.mp4": {
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 0.5398,
+  "flank_max_delta_255": 1.474,
+  "flank_max_24_frame_range_255": 1.7388
+ },
+ "lamb/profile.mp4": {
+  "width": 704,
+  "height": 396,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 1.2643
+ },
+ "donkey/walk.mp4": {
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 0.7903,
+  "flank_max_delta_255": 1.0052,
+  "flank_max_24_frame_range_255": 1.5433
+ },
+ "donkey/profile.mp4": {
+  "width": 704,
+  "height": 396,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 1.358
+ },
+ "lion/walk.mp4": {
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 0.6493,
+  "flank_max_delta_255": 1.2984,
+  "flank_max_24_frame_range_255": 1.878
+ },
+ "lion/profile.mp4": {
+  "width": 704,
+  "height": 396,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 1.4517
+ },
+ "lioness/walk.mp4": {
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 0.8076,
+  "flank_max_delta_255": 1.1877,
+  "flank_max_24_frame_range_255": 1.6168
+ },
+ "lioness/profile.mp4": {
+  "width": 704,
+  "height": 396,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 1.8378
+ },
+ "herd.mp4": {
+  "width": 960,
+  "height": 540,
+  "r_frame_rate": "24/1",
+  "duration": "4.000000",
+  "nb_frames": "96",
+  "max_mean_luma_step_255": 0.2194
+ }
+}

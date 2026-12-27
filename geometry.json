@@ -1,0 +1,1113 @@
+{
+ "sheep": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 17.281,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 262.697,
+   "fur_drift_mm": 0.00062,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 17.45,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 262.697,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 13.407,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 13.341,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 8.539,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 7.684,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "graze",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 43.003,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "lamb": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 11.708,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 204.156,
+   "fur_drift_mm": 0.00043,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 11.708,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 198.539,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 9.261,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 9.215,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 5.898,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 5.308,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "graze",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.705,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "donkey": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 62.098,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 302.953,
+   "fur_drift_mm": 0.000654,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 63.23,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 302.725,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 27.479,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 27.186,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "graze",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 66.603,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "lion": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 24.967,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 289.833,
+   "fur_drift_mm": 0.000631,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 26.281,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 287.505,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "LH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "lie",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 32.082,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 32.277,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.225,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.225,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "low",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 24.967,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 289.833,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "sit",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 32.366,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "roar",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.225,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "lioness": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 24.041,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 289.288,
+   "fur_drift_mm": 0.000629,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 22.78,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 285.38,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.268,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.447,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 26.662,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 26.662,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "low",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 24.041,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 289.288,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "sit",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.528,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "roar",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 26.662,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "pack": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 32.084,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 314.981,
+   "fur_drift_mm": 0.000654,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 32.084,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 314.841,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "idle",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "rider": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 32.084,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 314.981,
+   "fur_drift_mm": 0.000654,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 32.084,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 314.841,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "idle",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "herd": [
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 19.932,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.117,
+   "fur_drift_mm": 0.000372,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 15.894,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 218.611,
+   "fur_drift_mm": 0.000349,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 20.307,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.215,
+   "fur_drift_mm": 0.000381,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 16.866,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.147,
+   "fur_drift_mm": 0.000354,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 16.182,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 218.72,
+   "fur_drift_mm": 0.000368,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 13.542,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 215.333,
+   "fur_drift_mm": 0.000425,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 15.968,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 218.76,
+   "fur_drift_mm": 0.000341,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 12.454,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 215.501,
+   "fur_drift_mm": 0.000442,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 16.734,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 218.619,
+   "fur_drift_mm": 0.000358,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 12.374,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 215.318,
+   "fur_drift_mm": 0.00044,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 16.152,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 218.786,
+   "fur_drift_mm": 0.000362,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 17.34,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.375,
+   "fur_drift_mm": 0.000397,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 12.232,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 214.751,
+   "fur_drift_mm": 0.000421,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 17.505,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.259,
+   "fur_drift_mm": 0.000388,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 16.358,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 218.845,
+   "fur_drift_mm": 0.000357,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 17.613,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.455,
+   "fur_drift_mm": 0.000397,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 16.544,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.035,
+   "fur_drift_mm": 0.000366,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 16.491,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 218.821,
+   "fur_drift_mm": 0.000316,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 17.283,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.077,
+   "fur_drift_mm": 0.000358,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 20.39,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 219.198,
+   "fur_drift_mm": 0.000374,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  }
+ ]
+}
