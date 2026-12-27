@@ -296,6 +296,9 @@ def shape(base,d,values,look=(0,0),study=False):
             v[:,0]-=sign*mask*excess*1.31
             v[:,1]+=mask*excess*.43
             v[:,2]-=mask*excess*.24
+    if not d.get('_uncaged'):
+        from planes import fair
+        fair(base,d,v)
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
     pain=pray*d.get('_strain',0.)
     soft=joy*d.get('_soft',0.)
@@ -392,7 +395,9 @@ def shape(base,d,values,look=(0,0),study=False):
         near=(np.abs(x-.2-side*31)<17)&(np.abs(y)<13)&(z>1)&(np.arange(len(x))<31750)
         delta=np.average(v[near]-xyz[near],axis=0,weights=np.exp(-((a[near]-31)/10)**2-(y[near]/6)**2))
         centre=base.centres[int(side>0)]+delta+[0,-.5,.15]
-        if '_sockets' in d:centre=d['_sockets'][int(side>0)]
+        if '_sockets' in d:
+            from optics import proportions
+            centre=d['_sockets'][int(side>0)]-[side*proportions(d)[0],0.,0.]
         centres.append(centre)
         u=a-31.
         lid=ease(17.,10.,abs(u))*ease(16.,5.,abs(y))*ease(-3.,8.,z)*(x*side>0)
@@ -403,6 +408,14 @@ def shape(base,d,values,look=(0,0),study=False):
             drive=float(d.get('lid_follow',.84))/.84
             vertical=look[int(side>0)]
             lift+=(1.-top)*drive*(.041*min(0.,vertical)+.051*max(0.,vertical))*ease(.65,5.,abs(vertical))
+        if not d.get('_uncaged'):
+            # Lift the mobile tarsal arch in repose, easing into the canthi.
+            # Maintain the previously approved full blink and down-follow.
+            mature=ease(39.,76.,d['age'])
+            tone=2.39+.57*mature*woman-.35*woman-.32*(d['rest_lid']-.73)
+            tone+=np.clip(2.2*d['tilt']-.21*(d['wide']-1.)*10.,-.3,.3)
+            drive=max(0.,1.-.90*fear-.61*shock-.44*joy-.55*sad-.8*squint)
+            lift+=tone*ease(15.2,6.,abs(u))*top*drive
         # Preserve both canthi while the mobile upper margin rolls down.
         lateral=np.clip((u/11.)**2,0.,1.)
         v[:,1]+=lid*lift*(1-blink)*(1.-.52*lateral*top*ease(-2.,-18.,look[int(side>0)]))
@@ -443,8 +456,12 @@ def shape(base,d,values,look=(0,0),study=False):
             interior=centre[2]+np.sqrt(np.maximum(0.,14.82**2-h2))-1.65
             v[:,2]-=lining*np.minimum(3.26,np.maximum(v[:,2]-interior,0.))
         if not d.get('_uncaged'):
-            from optics import corners
+            from optics import corners,proportions,reach
             v[:,0]+=corners(v-centre,side)*ease(-3.,4.,z)*(x*side>0.)
+            move,span=proportions(d)
+            window=ease(1.,13.,a)*ease(65.,47.,a)*ease(26.,10.,abs(y))*ease(-13.,4.,z)*(x*side>0.)
+            v[:,0]+=window*(side*move+reach(v[:,0]-centre[0],span))
+            centres[-1]=centre+[side*move,0.,0.]
     w=ease(-150,-106,y)
     v=xyz+(v-xyz)*w[:,None]
     if woman:

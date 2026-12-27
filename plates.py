@@ -19,10 +19,13 @@ def render(job,out):
                 P.point(P.G.camera,(x,-z,y))
             with np.load(model,allow_pickle=False) as f:d=dict(f)
             if hide=='1' and 'hair' in d:del d['hair']
-            if hide=='2' and 'hair' in d:
+            if maps=='clay':
+                d['skin_rgb'][:]=(.33,.33,.33)
+                maps='-'
+            if hide in ('2','3') and 'hair' in d:
                 # Compare exactly the same mesh. Keep eyebrows and lashes.
                 n=d['strands'].shape[1]-1
-                d['hair_faces']=d['hair_faces'].reshape(len(d['kind']),n,4)[d['kind']>=3].reshape(-1,4)
+                d['hair_faces']=d['hair_faces'].reshape(len(d['kind']),n,4)[d['kind']>=(4 if hide=='3' else 3)].reshape(-1,4)
             obj=P.install(d,maps=None if maps=='-' else Path(maps))
             P.shot(out/(name+'.png'))
             P.clear(obj);P.clear(lamps)

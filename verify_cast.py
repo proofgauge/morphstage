@@ -14,11 +14,17 @@ def verify(gnm,output,saved_only=False):
         fn=output.with_suffix('.replayed.csv')
         generate(b,fn,5172,minimum=4.15)
         # The table contains directed edits to a v4 cast. Test regeneration
-        # of the v6 search separately from replaying the 24 saved roles.
+        # of the seeded search separately from replaying the 24 saved roles.
         copy=output.with_suffix('.second.csv')
         generate(b,copy,5172,minimum=4.15)
         if copy.read_bytes()!=fn.read_bytes():raise ValueError('seed replay failed')
     bank=[signature(b,actor(k)) for k in keys(HOME/'cast.csv')]
+    # Include every lead-to-lead pair in the same rejection test as extras.
+    for i,q in enumerate(bank[1:],1):
+        previous=np.array(bank[:i])
+        r=np.sqrt(np.mean(np.sum((previous-q)**2,axis=2),axis=1)).min()
+        g=front_separation(q,previous).min()
+        if r<4.15 or g<2.41:raise ValueError(("near-duplicate leads",i,r,g))
     result=[]
     for k in ids:
         d=actor(k,table)
@@ -43,7 +49,7 @@ def verify(gnm,output,saved_only=False):
         w=csv.writer(fp)
         w.writerow(['id','landmarks','compared_to','nearest_mm','min_front_mm','identical_far_arrays','far_triangles','tiny_triangles','exact_neck_points'])
         w.writerows(result)
-    print(len(result),'roles verified')
+    print(len(bank),'roles,',len(bank)*(len(bank)-1)//2,'pairs,',len(result),'extra rebuilds verified')
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
     ap.add_argument('--gnm',type=Path,default=HOME/'assets/gnm')

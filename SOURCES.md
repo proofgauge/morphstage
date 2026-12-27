@@ -54,3 +54,9 @@ The same measured triplets supply the starting swatches. The sun parameter, spat
 - **SP1 / SP2** [Spradley et al. · Anteroposterior soft-tissue contour of the lower face](https://www.learncco.com/wp-content/uploads/2022/01/Asessment-or-the-anterioposterior-soft-tissue-contour-Spradley.pdf#page=8)。Spradley ほか。表Iは男性25人、表IIは女性25人。自然頭位の鼻下点を通る鉛直線から上唇、下唇、あご先まで。前方が正。
 
 異なる現代の標本を組み合わせた造形上の目安です。対象年代の人口推計や医学的診断には使えません。特に高齢者、薄毛の生え際、頬骨・下顎角の触診位置、下顎の関節位置、姿勢の個人差には誤差が伴います。角度の基準線や撮影法は論文ごとに異なります。女性のエジプト測定は論文の左右の下顎角に、男性は側面X線の下顎角に照らしていますが、どちらもモデル上では耳前・下顎角・あご下端の表面近似点で統一しました。
+
+## Head v7
+
+上記の v6 と同じ比較資料、同じ測定点を使いました。spread.csv は架空の36人についての男女別集計です。表の source は上の文献記号に対応します。左右の目の長さを別に集計します。古代の人物像を測った値は含まれません。
+
+頬と下顎の接続、眼窩の広がり、目頭の小さな面は、この配役向けに追加した形です。実在の顔に合わせた変形や、第三者の画像から取得した表面は使っていません。GNM 由来の形を配布するときは元ライセンスと変更内容の表示を保持してください。

@@ -11,24 +11,36 @@ def targets(p,d):
     def compress(k,c,s,r=1.,centre=None):
         return c+s*np.tanh((old[k]-(c if centre is None else centre))*r/s)
     # Keep the frame and masseter breadth correlated but not locked together.
-    zy=compress('zy_zy',123. if f else 139.,10. if f else 13.4,.81,143. if f else 144.)
-    jaw=.53*zy+(40.2 if f else 40)+(.22 if f else .48)*(old['go_go']-(92 if f else 115))
+    zy=compress('zy_zy',121.3 if f else 139.,11.1 if f else 11.35,.87 if f else .72,143. if f else 144.)
+    jaw=(.754*zy+12.9+.37*(old['go_go']-91.) if f else .53*zy+40.+.44*(old['go_go']-115.))
     go=np.clip(jaw,.794*zy if f else .756*zy,.895*zy)
-    go=min(114. if f else 128.,go)
+    go=min(117.6 if f else 128.,go)
+    # A named cast can retain a previously approved front frame exactly
+    # even while secondary character shapes use a wider distribution.
+    keep=float(d.get('frame_hold') or 0.)
+    if f:
+        go+=np.clip((old['go_go']-92.)*.19+(old['zy_zy']-144.)*.09,-3.7,2.62)
+        go=min(.906*zy,go)
+    if keep:
+        ref=compress('zy_zy',123. if f else 139.,10. if f else 13.4,.81,143. if f else 144.)
+        base=.53*ref+(40.2 if f else 40)+(.22 if f else .48)*(old['go_go']-(92 if f else 115))
+        saved=min(114. if f else 128.,np.clip(base,(.794 if f else .756)*ref,.895*ref))
+        zy+=keep*(ref-zy)
+        go+=keep*(saved-go)
     inner=compress('en_en',30.34 if f else 30.93,2.27 if f else 3.16,.49,33.1)
     orbit=.5*(old['en_ex_R']+old['en_ex_L'])
     length=(30.38 if f else 32.18)+(1.33 if f else 2.03)*np.tanh((orbit-28.5)*.29)
     width=2*np.sqrt(max(1.,length**2-4.35**2))+inner
     return dict(zy=zy,go=go,en=inner,ex=width,
-        ch=compress('ch_ch',45. if f else 48.7,6.55,1.),
-        al=compress('al_al',37.4 if f else 35.6,4.2,.69),
-        upper=compress('tr_g',55.9 if f else 55.,6.,.69,48. if f else 42.),
-        mid=compress('g_sn',58.45 if f else 60.,4.03 if f else 5.8,.88,66.),
-        low=compress('sn_gn',68. if f else 70.,4.42 if f else 7.4,.89,61.8 if f else 66.8),
-        gon=compress('ar_go_me_R',123.4 if f else 126.,2.45 if f else 6.22,.52 if f else 1.,116. if f else 123.),
+        ch=compress('ch_ch',45. if f else 48.7,6.8 if f else 5.74,1.42 if f else .87),
+        al=compress('al_al',38.4 if f else 35.6,5.55 if f else 4.2,1.19 if f else .69,32. if f else 35.6),
+        upper=compress('tr_g',57.4 if f else 56.5,10.6,2.65 if f else 1.32,48. if f else 42.),
+        mid=compress('g_sn',58.45 if f else 59.05,4.9 if f else 6.35,1.16,66.),
+        low=compress('sn_gn',68. if f else 70.,5.12 if f else 11.2,1.07 if f else 2.28,61.8 if f else 66.8),
+        gon=compress('ar_go_me_R',123.4 if f else 126.,2.75 if f else 10.72,.62 if f else 2.99,116. if f else 123.),
         pg=compress('pg_sn',-2.62 if f else -3.15,2.41 if f else 4.26,.64,0. if f else 2.),
-        ls=compress('ls_sn',2.1 if f else 1.6,1.34 if f else 1.84,.72),
-        li=compress('li_sn',.42 if f else -.22,1.92 if f else 2.4,.66,2.45))
+        ls=compress('ls_sn',2.1 if f else 1.6,1.83 if f else 2.58,1.04 if f else 1.42,2.2 if f else 3.1),
+        li=compress('li_sn',.42 if f else -.22,2.56 if f else 2.95,.84 if f else 1.04,2.45))
 
 def plan(b,d,v):
     p=points(b,v,d);m=sizes(p);t=targets(p,d)

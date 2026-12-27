@@ -1,6 +1,19 @@
 """A binocular target with spherical sclera, curved limbus and iris fibres."""
 import numpy as np
 from anatomy import unit,linear,ease,follow_lid
+def proportions(d):
+    """Independent lateral translation of the orbit and reach of each canthus."""
+    f=d['sex']=='F'
+    a=d['tilt'];w=d['wide'];e=d['spacing']-1.
+    spacing=13.7*e+(.56 if f else .05)+1.65*a
+    length=(21.9*(w-.991)+4.*a+9.3*e+.64*d['build']-.21 if f
+            else 18.5*(w-1.01)+3.*e-.17)
+    length=np.clip(length,-2.45,2.05)
+    return .5*(spacing+length),.5*length
+
+def reach(x,amount):
+    return amount*np.sign(x)*ease(6.,13.1,abs(x))
+
 def corners(offset,side):
     # Small additional reach beyond the optical disc. Rotate the eye
     # within a fixed socket without shearing the pupil or iris.
@@ -30,6 +43,8 @@ def eyes(centres,d,target,far=False,study=False):
         v=c+(depth+wet)[:,:,None]*axis+X[:,:,None]*side+Y[:,:,None]*up
         extension=corners(v-c,np.sign(c[0]))*ease(-3.,4.,v[:,:,2]-c[2])
         v[:,:,0]+=extension*ease(.411,.55,theta[:,None])
+        x=v[:,:,0]-c[0]
+        v[:,:,0]+=reach(x,proportions(d)[1])*ease(-3.,4.,v[:,:,2]-c[2])*ease(.411,.55,theta[:,None])
         fiber=1+.18*np.sin(48*phi+.74*r)+.17*np.cos(33*phi-.42*r)+.095*np.sin(25*phi+r*.24)
         iris=.81*d['iris']*fiber[:,:,None]
         hue=iris*np.where(r[:,:,None]>4.9,.59,1.12)

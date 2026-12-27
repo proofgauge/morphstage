@@ -17,7 +17,7 @@ def rot(yaw,pitch,roll=0):
     return (np.array([[1.,0.,0.],[0.,C(b),S(b)],[0.,-S(b),C(b)]])
           @np.array([[C(a),0.,-S(a)],[0.,1.,0.],[S(a),0.,C(a)]])
           @np.array([[C(c),S(c),0.],[-S(c),C(c),0.],[0.,0.,1.]]))
-def waterline(base,v,blink=0.):
+def waterline(base,v,centres,d,blink=0.):
     one=np.arange(20366,20377)
     p=base.p[one]*[-1,1,1]+[.5,0,0]
     other=base.ix[np.argmin(((p[:,None,:]-base.canonical[None])**2).sum(2),1)]
@@ -28,8 +28,31 @@ def waterline(base,v,blink=0.):
     w=p[:,:,None,:]+ring
     f=np.arange(w.size//3).reshape(w.shape[:-1]);g=np.roll(f,-1,-1)
     q=np.stack([f[:,:-1],f[:,1:],g[:,1:],g[:,:-1]],-1).reshape(-1,4)
-    return dict(water=w.reshape(-1,3),water_faces=q,water_rgb=np.tile([.195,.137,.103],(w.size//3,1)),
-                water_uv=np.tile(np.stack(np.meshgrid(a/6.284,np.linspace(0.,1.,len(one))),-1).reshape(-1,2),(2,1)))
+    # The caruncle stays in the inner fornix as the globe rotates.
+    # Tuck both ends into the canthal tissue and under the sclera.
+    from optics import proportions,reach
+    uv=np.tile(np.stack(np.meshgrid(a/6.284,np.linspace(0.,1.,len(one))),-1).reshape(-1,2),(2,1))
+    verts=w.reshape(-1,3);rgb=np.tile([.195,.137,.103],(len(verts),1))
+    grid=np.linspace(0.,1.,9)
+    U,V=np.meshgrid(grid,np.array([0.,.20,.39,.56,.72,.87,1.]))
+    for side,c,anchor in zip((-1,1),centres,[27247,20596]):
+        m=(v[anchor]-c)*[side,1,1]
+        span=proportions(d)[1]
+        x=-15.47+5.98*U+.40*(.52-V)
+        y=-2.50+.16*(m[1]+1.)+10.80*(V-.5)+.19*U
+        # The lower rim must sink back into the moving lid even in down gaze.
+        # Its edge lies well below the exposed triangular opening.
+        z=12.02+.38*np.sin(U*np.pi)-3.68*U**2.35-3.9*blink
+        z-=.047*(y+1.9)**2+.24*np.maximum(0.,-y-4.)**2+.08*np.maximum(0.,y)**2
+        cap=np.stack([side*(x+reach(x,span)),y,z],2)+c
+        ix=np.arange(U.size).reshape(U.shape)+len(verts)
+        face=np.stack([ix[:-1,:-1],ix[:-1,1:],ix[1:,1:],ix[1:,:-1]],2).reshape(-1,4)
+        q=np.vstack((q,face if side==1 else face[:,::-1]))
+        verts=np.vstack((verts,cap.reshape(-1,3)))
+        tint=.74+.36*U-.05*V
+        rgb=np.vstack((rgb,tint.reshape(-1,1)*np.array([.383,.188,.149])))
+        uv=np.vstack((uv,np.stack([U,V],2).reshape(-1,2)))
+    return dict(water=verts,water_faces=q,water_rgb=rgb,water_uv=uv)
 
 def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=0.,roll=0.,
          target=None,body=None,far=False,study=False,soft=False,strain=False,viseme='open',following=None,blend=0.,neck_motion=False,lid_follow=None,cheek_lead=0.,small=0.):
@@ -72,7 +95,7 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
         replace_skin_faces=np.flatnonzero(base.keep),centres=c,origin=origin,rotation=R,scale=np.asarray(scale),
         target=np.asarray(target),expression=values,actor=np.array(d['id']),far=np.array(far))
     out.update(eyes(c,d,T,far,study))
-    out.update(waterline(base,v,values[6]))
+    out.update(waterline(base,v,c,d,values[6]))
     if not far:
         sub,inv=np.unique(base.mouth.ravel(),return_inverse=True)
         out.update(tongue=v[sub],tongue_faces=inv.reshape(-1,3),tongue_rgb=np.tile([.145,.026,.022],(len(sub),1)),tongue_uv=base.read('uvs')[sub])

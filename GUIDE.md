@@ -1,4 +1,11 @@
-# Head v6 の使い方
+# Head v7 の使い方
+
+## v6 からの変更
+
+- 表情の前に planes.fair で頬骨から咬筋、下顎角へつながる部分を整えます。隣り合う面の辺の長さで重みを付け、耳、目、口を避けます。女性は下顎枝の表と横で、面を丸める位置をずらします。表情を変えても毛根は同じ取り付け面を追います。
+- cast.csv の frame_hold は承認済みの主役12人で1です。左右それぞれ頬骨と下顎角の位置に周囲を広く合わせ直します。省略か0では配役を増やすときの広い変化幅を使います。胸元の縫い目と首の設定は維持します。
+- spacing、wide、tilt と体格の組み合わせで眼窩の位置と目の長さを別々に決めます。目頭と目尻の動きに眼球の白い外側も合わせます。虹彩と瞳孔の大きさは維持します。rest_lid と年齢は開き具合に影響し、閉眼ではこの持ち上げを外します。
+- water に左右の目頭の小さい面を加えました。頂点数を固定せず、同じファイルの water_faces、water_rgb、water_uv を組み合わせてください。目頭と下まぶたの色の差を出すため、全体を単色に置き換えないでください。
 
 ## 36人の立体計測
 
@@ -10,13 +17,26 @@ python aperture.py Heads Crowd visible.csv
 blender -b --factory-startup -t 8 --python-exit-code 1 -P guides.py -- Heads new.points.csv marks --actor G
 ```
 
-GNM の場所が標準と異なる場合は、最初の3行に --gnm DIR を添えます。比較元には delivery-head-v5 の生成物を使います。前後で同じ点番号、同じ単位、同じ右左を使います。前の配役の測定を作り直すときは最初の2行だけを v5 の道具と表で実行し、別フォルダーへ保存してから v6 で測ります。たとえば `python landmarks.py OldHeads OldCrowd old.csv`、続いて `python comparison.py old.csv new.csv joined.csv` で旧版と照合できます。個人別の出力は手元で管理します。
+GNM の場所が標準と異なる場合は、最初の3行に --gnm DIR を添えます。比較元には delivery-head-v6 の生成物を使います。前後で同じ点番号、同じ単位、同じ右左を使います。前の配役の測定を作り直すときは最初の2行だけを v6 の道具と表で実行し、別フォルダーへ保存してから v7 で測ります。たとえば `python landmarks.py OldHeads OldCrowd old.csv`、続いて `python comparison.py old.csv new.csv joined.csv` で旧版と照合できます。個人別の出力は手元で管理します。
 
 scaffold.py は表情を付ける前に中立の基準形を一度評価し、頬骨、左右の下顎枝・下顎体、眼の両端、上顎、歯列、あご先の支持位置を解きます。そこから頭の内部と表面に連続した変位を与え、GNM の体格・年齢・筋肉、咬筋、皮下組織、まぶたと口腔、肌、毛根を順に合わせます。実際の頭蓋骨をスキャンしたデータは含みません。輪郭線の図は計測点を結んだ補助線です。
 
-追加表に face_depth（顔面の奥行き）、rim_height（眼窩縁の上下）、temple_set（こめかみの横位置）、ear_height（耳の上下）を mm で加えました。省略時は0です。主役12人の入力行は v5 のままです。背面の頭蓋や首の縫い目を動かさず、近い役が残る時に形を分けるための値です。手で変更した行には再計測を勧めます。
+追加表に face_depth（顔面の奥行き）、rim_height（眼窩縁の上下）、temple_set（こめかみの横位置）、ear_height（耳の上下）を mm で加えました。省略時は0です。主役12人は v6 の配役に frame_hold を加えました。単色にすると近かった5人（F、H、J、L、N）は、眼窩縁、額、頭頂、鼻、口元、あご、奥行きの組み合わせも調整しています。背面の頭蓋や首の縫い目を動かさず、近い役が残る時に形を分けるための値です。手で変更した行には再計測を勧めます。
 
-plates.py の末列を2にすると髪だけを取り除き、眉とまつ毛が残ります。毛の下の色も外すときは、元の近景の形に hair='bald' の肌画像だけを組み合わせます。clothed.py の --face-axis は体が回っていても顔の正面にカメラを置きます。
+## 形と色を切り分ける
+
+```
+python spread.py old.csv new.csv report.csv
+python surface.py Heads Crowd OldHeads OldCrowd
+python review.py Heads Crowd study --prior OldHeads
+blender -b --factory-startup -t 8 --python-exit-code 1 -P plates.py -- study/womenBare.job study/womenBare
+```
+
+surface.py と review.py は --gnm DIR に対応します。spread.py は基準表と同じ単位で標本標準偏差を求めます。分母を人数にした時の比率も出します。16項目ずつの両方の比率と個別の上限を検査します。surface.py は主役12人で耳を除いた頬の断面を調べ、全員の左右の眼球中心で開口高を別に調べます。判定の範囲は [検査記録](CHECKS.md) にあります。
+
+review.py は肌画像を作り、同じ作業フォルダーから使う撮影表を書きます。womenHair、womenBare、menHair、menBare は正面から横まで15度刻みです。color36 と equal36 は36人を色付きと単色で見ます。--prior を指定すると、pair、clay、guard にも v6、v7 の順で同じ角度と光を割り当てます。確認用の目と歯は各版で `python poses6.py poses` を実行して作れます。
+
+plates.py の行は、保存名、形のファイル、肌のフォルダー、角度、照明、写す範囲、幅、高さ、サンプル数、注視点、毛の表示の順です。肌の欄が clay なら肌を単色にします。注視点は0または頭を基準とした x:y:z の m 表記です。毛は0で通常、1で全て無し、2で眉とまつ毛、3でまつ毛のみです。髪なし用の肌では hair と beard を bald と none にして毛の下の色も除きます。骨格は元のままです。
 
 ## 用意するもの
 
@@ -190,7 +210,7 @@ blender -b --factory-startup -t 8 --python-exit-code 1 -P clothed.py -- outfits/
 |額と頭|forehead_w は額の左右、vault_w は頭頂近くの幅、ear_out は耳の張り出し。いずれも片側の変形量を mm で指定|
 |鼻とあご|nasion は鼻根の上下、ramus はあごの角の上下、chin_w はあご先の幅。いずれも mm|
 
-追加配役では鼻や目を含む29点の立体距離、頭頂と後頭部などを除いた正面方向の距離、目頭間、鼻幅、口幅、耳の高さ、両目の中心間を調べます。顔の横幅だけで差を稼がないようにしています。条件に合う候補を最大7個集め、正面の差と立体距離を合わせて選びます。今回の配役は people.csv です。v5 までの顎や日焼けの調整に加え、v6 では立体寸法と顔の奥行きを調整しました。以下の最初の行は別の表を作る例です。乱数を同じにしても、個別に調整した値は people.csv からのみ再現できます。形の範囲の根拠と限界は [出典](SOURCES.md) にあります。
+配役選びでは鼻や目を含む29点の立体距離、頭頂と後頭部などを除いた正面方向の距離、目頭間、鼻幅、口幅、耳の高さ、両目の中心間を調べます。顔の横幅だけで差を稼がないようにしています。条件に合う候補を最大7個集め、正面の差と立体距離を合わせて選びます。今回の配役は people.csv です。v5 までの顎や日焼けの調整に加え、v6 で立体寸法と顔の奥行きを調整し、v7 では主役同士も同じ近さで検査します。以下の最初の行は別の表を作る例です。乱数を同じにしても、個別に調整した値は people.csv からのみ再現できます。形の範囲の根拠と限界は [出典](SOURCES.md) にあります。
 
 ```
 python people.py cast24.csv --seed 5172 --minimum 4.15
@@ -227,4 +247,4 @@ blender -b --factory-startup -P illumination.py -- Heads eyes --samples 20
 
 --lid-follow は0で連動を止め、1で最大、既定は0.84です。Python からは head.make の lid_follow、または表の追加列 lid_follow で同じ値を渡せます。視線に合わせて上まぶたのふちを動かし、最後にまばたきを合成します。eye_rgb を線形の頂点色として使い、眼球の上に元の角膜を重ねないでください。虹彩の外側は暗く、白目の上にまぶたの影を含みます。光の反射は描画側で小さく抑えます。空の色を虹彩に直接足したり、黒目に発光を足したりすると暗い茶が失われます。
 
-sky は大きな空の光、day は日なた、lamp は1灯と弱い環境光です。位置と光量は portrait.setup、目と肌の描画条件は portrait.py と materials.json にあります。--classic は診断用の一部切り替えです。v5 と比較する場合は、別の場所に置いた delivery-head-v5 のプログラムと配役表で同じ姿勢を作り、同じカメラと光で描きます。
+sky は大きな空の光、day は日なた、lamp は1灯と弱い環境光です。位置と光量は portrait.setup、目と肌の描画条件は portrait.py と materials.json にあります。--classic は診断用の一部切り替えです。v6 と比較する場合は、別の場所に置いた delivery-head-v6 のプログラムと配役表で同じ姿勢を作り、同じカメラと光で描きます。
