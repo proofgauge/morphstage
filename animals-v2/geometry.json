@@ -1,0 +1,1503 @@
+{
+ "sheep": [
+  {
+   "gait": "walk",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 48.653,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 261.027,
+   "fur_drift_mm": 0.00062,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 49.347,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 260.706,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 13.59,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 13.511,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 8.539,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 7.684,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "graze",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 43.003,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "lamb": [
+  {
+   "gait": "walk",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 33.437,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 201.993,
+   "fur_drift_mm": 0.000424,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 33.349,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 201.439,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 9.492,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 9.439,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 5.898,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 5.308,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "graze",
+   "triangles": 58736,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.705,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "donkey": [
+  {
+   "gait": "walk",
+   "triangles": 50659,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 69.499,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 301.587,
+   "fur_drift_mm": 0.00065,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "triangles": 50659,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 69.499,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 301.587,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "triangles": 50659,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 27.479,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "triangles": 50659,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 27.186,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "triangles": 50659,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "triangles": 50659,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "graze",
+   "triangles": 50659,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 66.603,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "lion": [
+  {
+   "gait": "walk",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 252.239,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 287.457,
+   "fur_drift_mm": 0.000609,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 260.668,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 283.25,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 32.082,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 32.277,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.225,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.225,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "low",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 252.239,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 287.457,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "sit",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 32.366,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "roar",
+   "triangles": 56508,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.225,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "lioness": [
+  {
+   "gait": "walk",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 211.517,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 286.774,
+   "fur_drift_mm": 0.000533,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 211.683,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 286.635,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "lie",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.268,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RF",
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "rise",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.447,
+   "fur_drift_mm": null,
+   "contacts": [
+    "RH",
+    "LH",
+    "RF",
+    "LF"
+   ]
+  },
+  {
+   "gait": "turn",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 26.662,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "idle",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 26.662,
+   "fur_drift_mm": null,
+   "contacts": []
+  },
+  {
+   "gait": "low",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 211.517,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 286.774,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "sit",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 29.528,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LH",
+    "RH"
+   ]
+  },
+  {
+   "gait": "roar",
+   "triangles": 43332,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 26.662,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "pack": [
+  {
+   "gait": "walk",
+   "triangles": 47263,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 40.737,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 313.693,
+   "fur_drift_mm": 0.000651,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "triangles": 47263,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 40.319,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 312.538,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "idle",
+   "triangles": 47263,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "rider": [
+  {
+   "gait": "walk",
+   "triangles": 49011,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 40.737,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 313.693,
+   "fur_drift_mm": 0.000651,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "stop",
+   "triangles": 49011,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 40.319,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 312.538,
+   "fur_drift_mm": null,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "idle",
+   "triangles": 49011,
+   "bone_fraction": 0.0,
+   "support": [
+    4,
+    4
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": null,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 23.929,
+   "fur_drift_mm": null,
+   "contacts": []
+  }
+ ],
+ "herd": [
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 91.179,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.613,
+   "fur_drift_mm": 0.000351,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 78.577,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.344,
+   "fur_drift_mm": 0.000353,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 100.562,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 217.205,
+   "fur_drift_mm": 0.000403,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 92.25,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.916,
+   "fur_drift_mm": 0.000363,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 83.752,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.582,
+   "fur_drift_mm": 0.00037,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 24.669,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 213.426,
+   "fur_drift_mm": 0.000434,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 81.489,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.415,
+   "fur_drift_mm": 0.000342,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 28.345,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 213.795,
+   "fur_drift_mm": 0.00042,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 79.661,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.374,
+   "fur_drift_mm": 0.000353,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 25.364,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 213.39,
+   "fur_drift_mm": 0.000443,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 83.634,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.478,
+   "fur_drift_mm": 0.000343,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 98.014,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 217.144,
+   "fur_drift_mm": 0.000387,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 25.839,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 213.632,
+   "fur_drift_mm": 0.000426,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 96.061,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 217.032,
+   "fur_drift_mm": 0.000389,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 86.074,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 213.729,
+   "fur_drift_mm": 0.000326,
+   "contacts": [
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 100.805,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 217.21,
+   "fur_drift_mm": 0.00035,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 88.38,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.698,
+   "fur_drift_mm": 0.000372,
+   "contacts": [
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 84.477,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.644,
+   "fur_drift_mm": 0.000344,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 89.503,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 216.803,
+   "fur_drift_mm": 0.000344,
+   "contacts": [
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH"
+   ]
+  },
+  {
+   "gait": "walk",
+   "triangles": 17063,
+   "bone_fraction": 0.0,
+   "support": [
+    2,
+    3
+   ],
+   "frames": 96,
+   "slide_mm": 0.0,
+   "min_z_mm": 0.0,
+   "closest_toe_clearance_mm": 100.442,
+   "jump_frames": 0,
+   "max_joint_travel_mm": 217.146,
+   "fur_drift_mm": 0.000392,
+   "contacts": [
+    "RF",
+    "LH",
+    "LF",
+    "RH",
+    "RF",
+    "LH",
+    "LF",
+    "RH"
+   ]
+  }
+ ]
+}

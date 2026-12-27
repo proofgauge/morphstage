@@ -1,0 +1,133 @@
+{
+  "fat": [
+    {
+      "gait": "walk",
+      "triangles": 58736,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 143.481,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 204.005,
+      "fur_drift_mm": 0.000435,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ]
+    }
+  ],
+  "old": [
+    {
+      "gait": "walk",
+      "triangles": 58736,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 85.159,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 213.711,
+      "fur_drift_mm": 0.000395,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ]
+    }
+  ],
+  "lean": [
+    {
+      "gait": "walk",
+      "triangles": 58736,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 82.496,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 204.032,
+      "fur_drift_mm": 0.000363,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ]
+    }
+  ],
+  "ram": [
+    {
+      "gait": "walk",
+      "triangles": 57991,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 99.821,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 224.461,
+      "fur_drift_mm": 0.000623,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ]
+    }
+  ],
+  "lion": [
+    {
+      "gait": "headup",
+      "triangles": 56508,
+      "bone_fraction": 0.0,
+      "support": [
+        4,
+        4
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": null,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 29.225,
+      "fur_drift_mm": null,
+      "contacts": []
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "sheep": {
+    "metres": 0.65,
+    "source_triangles": 58736,
+    "triangles": 58368,
+    "size": 3271776
+  },
+  "fat": {
+    "metres": 0.7141708192485582,
+    "source_triangles": 58736,
+    "triangles": 58368,
+    "size": 3271768
+  },
+  "lean": {
+    "metres": 0.5821805708059764,
+    "source_triangles": 58736,
+    "triangles": 58368,
+    "size": 3271776
+  },
+  "old": {
+    "metres": 0.6204918672663639,
+    "source_triangles": 58736,
+    "triangles": 58368,
+    "size": 3271764
+  },
+  "ram": {
+    "metres": 0.6996534838641446,
+    "source_triangles": 57991,
+    "triangles": 57631,
+    "size": 3128920
+  },
+  "lamb": {
+    "metres": 0.449,
+    "source_triangles": 58736,
+    "triangles": 58368,
+    "size": 3271784
+  },
+  "donkey": {
+    "metres": 1.152,
+    "source_triangles": 50659,
+    "triangles": 50281,
+    "size": 2949184
+  },
+  "pack": {
+    "metres": 1.152,
+    "source_triangles": 47263,
+    "triangles": 46741,
+    "size": 2426084
+  },
+  "lion": {
+    "metres": 1.106,
+    "source_triangles": 56508,
+    "triangles": 54808,
+    "size": 2939332
+  },
+  "lioness": {
+    "metres": 1.009,
+    "source_triangles": 43332,
+    "triangles": 41632,
+    "size": 2160952
+  },
+  "goat": {
+    "metres": 0.682,
+    "source_triangles": 45255,
+    "triangles": 44961,
+    "size": 2331424
+  },
+  "camel": {
+    "metres": 1.83,
+    "source_triangles": 41147,
+    "triangles": 40693,
+    "size": 2200128
+  },
+  "horse": {
+    "metres": 1.47,
+    "source_triangles": 50720,
+    "triangles": 50426,
+    "size": 2690088
+  },
+  "cow": {
+    "metres": 1.27,
+    "source_triangles": 42069,
+    "triangles": 41677,
+    "size": 2230124
+  },
+  "chicken": {
+    "metres": 0.471,
+    "source_triangles": 57333,
+    "triangles": 56505,
+    "size": 2867548
+  },
+  "dove": {
+    "metres": 0.229,
+    "source_triangles": 51195,
+    "triangles": 50613,
+    "size": 2703052
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "sheep": {
+    "H": 0.65,
+    "v": 0.9,
+    "period_s": 0.767174,
+    "stride_m": 0.690457,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.241,
+    "tip_height_percent": 5.4999,
+    "roll_degrees": 23.491,
+    "slip_mm": 0.0
+  },
+  "fat": {
+    "H": 0.714171,
+    "v": 0.86,
+    "period_s": 0.834568,
+    "stride_m": 0.717729,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.241,
+    "tip_height_percent": 5.4999,
+    "roll_degrees": 23.491,
+    "slip_mm": 0.0
+  },
+  "lean": {
+    "H": 0.582181,
+    "v": 0.86,
+    "period_s": 0.723249,
+    "stride_m": 0.621994,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.241,
+    "tip_height_percent": 5.4999,
+    "roll_degrees": 23.491,
+    "slip_mm": 0.0
+  },
+  "old": {
+    "H": 0.620492,
+    "v": 0.9,
+    "period_s": 0.742605,
+    "stride_m": 0.668344,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.241,
+    "tip_height_percent": 5.4999,
+    "roll_degrees": 23.491,
+    "slip_mm": 0.0
+  },
+  "ram": {
+    "H": 0.699653,
+    "v": 0.94,
+    "period_s": 0.793807,
+    "stride_m": 0.746179,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.241,
+    "tip_height_percent": 5.4999,
+    "roll_degrees": 23.491,
+    "slip_mm": 0.0
+  },
+  "lamb": {
+    "H": 0.449,
+    "v": 0.86,
+    "period_s": 0.602909,
+    "stride_m": 0.518502,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.241,
+    "tip_height_percent": 5.4999,
+    "roll_degrees": 23.491,
+    "slip_mm": 0.0
+  },
+  "donkey": {
+    "H": 1.152,
+    "v": 1.22,
+    "period_s": 1.023633,
+    "stride_m": 1.248833,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.237,
+    "tip_height_percent": 5.4997,
+    "roll_degrees": 23.483,
+    "slip_mm": 0.0
+  },
+  "pack": {
+    "H": 1.152,
+    "v": 1.22,
+    "period_s": 1.023633,
+    "stride_m": 1.248833,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.237,
+    "tip_height_percent": 5.4994,
+    "roll_degrees": 23.473,
+    "slip_mm": 0.0
+  },
+  "lion": {
+    "H": 1.106,
+    "v": 1.14,
+    "period_s": 0.994898,
+    "stride_m": 1.134184,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.178,
+    "tip_height_percent": 6.4992,
+    "roll_degrees": 23.467,
+    "slip_mm": 0.0
+  },
+  "lioness": {
+    "H": 1.009,
+    "v": 1.14,
+    "period_s": 0.932932,
+    "stride_m": 1.063542,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.178,
+    "tip_height_percent": 6.4992,
+    "roll_degrees": 23.467,
+    "slip_mm": 0.0
+  },
+  "goat": {
+    "H": 0.682,
+    "v": 0.85,
+    "period_s": 0.808313,
+    "stride_m": 0.687066,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.227,
+    "tip_height_percent": 5.4997,
+    "roll_degrees": 23.479,
+    "slip_mm": 0.0
+  },
+  "camel": {
+    "H": 1.83,
+    "v": 1.31,
+    "period_s": 1.414571,
+    "stride_m": 1.853088,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.047,
+    "tip_height_percent": 5.5,
+    "roll_degrees": 23.491,
+    "slip_mm": 0.0
+  },
+  "horse": {
+    "H": 1.47,
+    "v": 1.37,
+    "period_s": 1.168009,
+    "stride_m": 1.600172,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.227,
+    "tip_height_percent": 5.4997,
+    "roll_degrees": 23.479,
+    "slip_mm": 0.0
+  },
+  "cow": {
+    "H": 1.27,
+    "v": 1.04,
+    "period_s": 1.130107,
+    "stride_m": 1.175311,
+    "support": [
+      2,
+      3
+    ],
+    "contact": [
+      "LH",
+      "LF",
+      "RH",
+      "RF"
+    ],
+    "phase_offset": 0.227,
+    "tip_height_percent": 5.4997,
+    "roll_degrees": 23.479,
+    "slip_mm": 0.0
+  }
+}

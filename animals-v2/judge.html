@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動物の見分けテスト</title>
+<style>
+*{box-sizing:border-box}
+body{background:#ecebe6;color:#222c2c;font:16px/1.6 system-ui,sans-serif;margin:0}
+main{width:min(94%,920px);margin:auto;padding:4vh 0}
+header{display:flex;align-items:center;justify-content:space-between;font-weight:700;letter-spacing:.06em}
+progress{accent-color:#217260;height:12px;width:100%;margin:10px auto}
+h1{font-size:clamp(18px,2.7vw,26px);margin:6px 0 14px}
+img{display:block;width:100%;max-height:53vh;object-fit:contain;background:white;border-radius:10px}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0}
+button{font:inherit;color:#172a27;flex:1 1 78px;padding:10px 8px;border:1px solid #adbfba;background:#fff;border-radius:6px;cursor:pointer}
+button:hover,button:focus-visible{background:#0b5c50;color:white}
+p{color:#455358}strong{font-size:1.5em}
+</style>
+<main><header><span>動物の見分けテスト</span><span id="count"></span></header><progress max="18" value="0"></progress>
+<h1></h1><section id="screen"></section><div id="choices"></div>
+<p>全18問。前半は影絵の種類、後半は本物らしさを答えてください。判定は最後に表示します。回答は保存・送信しません。</p></main>
+<script>
+const labels={sheep:'羊',donkey:'ロバ',lion:'ライオン',goat:'ヤギ',camel:'ラクダ',horse:'馬',chicken:'ニワトリ',dove:'ハト',cow:'牛'}
+const get=s=>document.querySelector(s)
+function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const list=Object.keys(labels),order=[...shuffled(list),...shuffled(list)]
+const answers=[],points=[]
+function button(label,take){
+ const b=document.createElement('button')
+ b.textContent=label
+ b.onclick=take
+ get('#choices').appendChild(b)
+}
+function render(){
+ const i=answers.length+points.length,k=order[i]
+ get('progress').value=i
+ get('#count').textContent=i<18?(i+1)+' / 18':'18 / 18'
+ get('#choices').replaceChildren()
+ get('#screen').replaceChildren()
+ if(i===18){
+  const n=answers.filter((a,j)=>a===order[j]).length
+  const add=answers.filter((a,j)=>list.indexOf(order[j])>=3&&a===order[j]).length
+  get('h1').textContent='今回の結果'
+  const score=document.createElement('strong')
+  score.textContent='全体 '+n+' / 9　追加の6種 '+add+' / 6　本物らしさ '+(points.reduce((s,p)=>s+p)/9).toFixed(2)+' / 10'
+  get('#screen').appendChild(score)
+  list.forEach(key=>{
+    const line=document.createElement('p')
+    const answer=answers[order.indexOf(key)]
+    line.textContent=labels[key]+'　回答 '+(labels[answer]||'不明')+'　評価 '+points[order.lastIndexOf(key)-9]+'点'
+    get('#screen').appendChild(line)
+  })
+  button('もう一度試す',()=>location.reload())
+  return
+ }
+ get('h1').textContent=i<9?'何の動物に見えますか':'どのくらい本物らしく見えますか（1 低い 〜 10 高い）'
+ const img=document.createElement('img')
+ img.src='gallery/'+k+'/'+(i<9?'shadow.png':'side.jpg')
+ img.alt='問題 '+(i+1)
+ img.draggable=false
+ get('#screen').appendChild(img)
+ if(i<9)for(const id of list.concat('unknown'))button(labels[id]||'不明',()=>{answers.push(id);render()})
+ else for(let value=1;value<=10;value++)button(value,()=>{points.push(value);render()})
+}
+render()
+</script></html>
