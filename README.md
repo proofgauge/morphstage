@@ -1,3 +1,9 @@
+# 7世紀コンスタンティノポリスの衣服
+
+[使い方とNPZの仕様](seventh/README.ja.md) ・ [史料と制作上の選択](seventh/SOURCES.ja.md) ・ [動作別の検査表](seventh/results.csv) ・ [全コマの検査表](seventh/frames.csv) ・ [残る課題](seventh/LIMITS.ja.md)
+
+修道士、司教、皇帝と高官、兵士の衣服を、GNM Body 4.0 の2身長、24 fps で生成します。下記 v5 の使い方は比較再生用に残しています。
+
 # Morphstage v5 · 24 fps · metres · CPU cloth
 Build [GNM Body 4.0](https://github.com/google/GNM) locally with the [exporter from main](https://github.com/proofgauge/morphstage/blob/b33712c8facedd6fec6c865a086f899a95612d4a/tools/export_gnm.py). Use Blender 4.5.9, Python with NumPy and FFmpeg.
 Supply body.npz with floating body[T,37105,3] in GNM order, +Y up and +Z forward. Put model files in assets/gnm or add `--gnm DIR`. Use fresh output names.
