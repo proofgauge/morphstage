@@ -250,6 +250,17 @@ def fall(m,waist):
     result += amount[...,None]*vec(S,0,C)
     result[:,:,0] += .014*delay*t**1.7
     result[:,:,2] += (.015*cos(m.a-1.4*t)*m.walk+.003*m.breath)*t*t
+    if m.action not in ('write','lookup'):
+        # Loose warp below the seat. Preserve clearance at the passing wrist.
+        hip=soft(.08,.29,t)*soft(.97 if soldier else .89,.59 if soldier else .37,t)*(1-s)
+        side=np.abs(result[:,:,0]-p[0])
+        ease=np.logaddexp(0,170*(side-.207))/170
+        result[:,:,0]-=np.sign(S)*ease*hip
+        if not soldier:
+            backwall=p[2]-.204-.029*t-.036*m.walk*soft(.46,.81,t)
+            creases=.006*cos(17*a+4*t)+.014*sin(9*a+1.4*t)+.46*wave
+            load=soft(-.08,-.84,C)*soft(.19,.39,t)*((1-s)**4 if m.role=='bishop' else 1.)*(1. if m.role=='monk' else .52)
+            result[:,:,2] = mix(result[:,:,2],backwall-creases,load)
     if s:
         # Tension lines fork at the kneecaps. Slack collects in the
         # centre and feeds the bias fold descending from each thigh.
@@ -280,6 +291,17 @@ def tunic(m):
     lap = tension()
     for _ in range(85):
         cloth = lap @ cloth
+    # Shape the outside of the sleeve over the deltoid instead of using
+    # a circular sleeve as a prop for the mantle. Work in torso space.
+    local=(cloth-m.p[1])@m.r[1]+UP*.097
+    x,y,z=local.T
+    fitted=soft(.218,.336,y)*soft(.534,.46,y)
+    passive=(1.-m.offer)*(1.-m.walk*soft(0.,-.15,x) if m.role=='monk' else 1.)
+    if m.action in ('write','lookup'):passive=0.
+    fitted*=passive
+    x-=np.sign(x)*soft(.197,.313,abs(x))*fitted*(.027 if m.role!='monk' else .033)
+    z-=soft(.107,.218,z)*soft(.196,.378,y)*.025*passive
+    cloth=shoulder(m,local)
     return (cloth,q,t),outer
 
 @lru_cache(None)

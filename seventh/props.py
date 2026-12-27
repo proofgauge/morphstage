@@ -29,7 +29,21 @@ def turned(start,end,radius,paint,n=28):
 def furniture(m,desk=True):
     oak='674734'
     seat_y=m.chair
-    if m.action in ('write','lookup','sit','rise'):
+    if m.role=='bishop' and m.action in ('sit','rise'):
+        # A 46 cm padded seat, with the dimensions of the hall chair.
+        # These props are in reference space until the common scale is applied.
+        def timber(center,dims,paint=oak):
+            return box(V(center)/m.scale,V(dims)/m.scale,paint)
+        z=-.308*m.scale-.218
+        yield timber([0,.405,z],[.512,.031,.436])
+        yield timber([0,.439,z+.009],[.47,.042,.381],'613a2a')
+        for side in (-.223,.223):
+            yield timber([side,.461,z-.188],[.051,.922,.053])
+            yield timber([side,.197,z+.182],[.047,.394,.047])
+            yield timber([side,.349,z],[.036,.077,.375])
+        for y,h in ((.602,.053),(.82,.151),(.9,.022)):
+            yield timber([0,y,z-.188],[.45,h,.046])
+    elif m.action in ('write','lookup','sit','rise'):
         yield box([0,seat_y-.02,-.441],[.49,.04,.302],oak)
         for x in (-.209,.209):
             for z in (-.55,-.33):

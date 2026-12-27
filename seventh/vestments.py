@@ -39,164 +39,161 @@ def girdle(m,outer):
     return panel(band),panel(tail,False)
 
 
-def cover(m):
-    monk = m.role=='monk'
-    full = m.role=='bishop'
-    short = m.role=='soldier'
-    open_front = not (monk or full)
-    u = np.linspace(0,1,129) if open_front else np.arange(144)/144
-    t = np.linspace(0,1,34)[:,None]
-    # The front edge of the chlamys sweeps from the right fibula over
-    # the left shoulder, leaving both forearms free to receive the scroll.
-    def angle(t):
-        if open_front:
-            left = -1.21+2.62*soft(.21,.87,t)
-            right = 5.03-.57*soft(.16,.86,t)
-            return mix(left,right,u)
-        return u*(2*pi)+t*0
-    a = angle(t)
-    s,c = sin(a),cos(a)
-    # Parametric cap in thoracic axes. Fold origins start near the neck.
-    def profile(*samples):
-        return spline(samples,t.ravel())[:,None]
-    h = profile(.606,.600,.571,.535,.491,.443,.395,.334)
-    front = soft(-.17,1.16,c)
-    h = h-(.068+.006*m.sit)*front*(1.-.16*t)
-    h += .017*sin(3*a+m.seed)*t-.017*front*(1-t)
-    if monk:
-        h -= .082*soft(.32,1,t)*soft(-.2,-.95,c)
-        h += (.138*m.sit+.089*m.walk*soft(0,-.86,s))*t*soft(-.58,.16,c)
-    width = profile(.096,.151,.221,.265,.30,.338,.358,.383)
-    width = width+.040*m.sit*soft(.24,1,t)
-    forward = profile(.132,.182,.216,.238,.254,.262,.260,.259)
-    back = profile(.091,.112,.136,.158,.17,.183,.192,.193)
-    # Additional ease on the working shoulder for the lifted upper arm.
-    pushing = soft(.13,.8,s*-1)*m.walk if monk else m.offer
-    forward = forward+(.093*m.sit+.121*pushing)*soft(.35,1,t)*soft(.15,.67,abs(s))
-    k = soft(0,.55,t)
-    pleat = k*(.014+folds(a,t,m.seed+1.7,1.61)+.006*sin(6*a-3.1*t))
-    if open_front:
-        pleat += .017*sin(20*t-1.75*a)*soft(-.2,.48,c)*k
-        h += .068*m.offer*soft(.12,.77,t)*soft(-.2,.78,c)
-    if full:
-        width = width+.036*soft(.45,.93,t)
-        back = back+.032*soft(.30,.65,t)
-        forward = forward+(.072+.143*m.sit+.046*sin(pi*m.sit))*soft(.36,.81,t)
-        pleat += soft(.27,.79,t)*(.019*sin(14*a+1.4*t)+.015*cos(9*a+1.3*t))
-    if monk:
-        width -= .049*m.sit*t*t
-        width += .032*soft(.50,.87,t)
-        forward = forward+.035*soft(.36,.8,t)*soft(.28,.81,abs(s))
-        pleat += soft(.05,.68,t)*(.012*sin(13*a+1.3*t)+.011*cos(8*a-2.1*t))
-    x = width*power(s,.78)+pleat*s
-    z = np.where(c>0,forward,back)*power(c,.72)+pleat*c
-    if full:
-        z += .025*soft(.22,.82,t)*soft(.19,.77,c)*sin(12*a+1.6*t)
-        z -= .043*soft(.31,.92,t)*soft(.63,.99,c)*np.exp(-(s/.19)**2)
-    if open_front:
-        # Diagonal gathers carry the front turn into the edge tablet.
-        z += .012*sin(19*t+2*a)*soft(.08,.63,t)*soft(-.5,.41,c)
-        h += .013*cos(14*t+3*a)*soft(.06,.65,t)*soft(-.73,-.18,c)
-    # Ease at shoulder points and at the edge of the opening.
-    v = shoulder(m,vec(x,h,z))
-    if monk:
-        # Bias cut. A short side edge cups the top of the arm while the
-        # centre hangs further down in front and at the nape.
-        v[:,:,0] -= .022*t**2.8*s**5
-        v[:,:,1] -= .035*t*t*soft(.21,.96,c)*(1-m.sit)
-        v[:,:,2] += t*(.013*sin(12*a+2*t)+.009*sin(19*a-1.5*t))*c*c
-        # Turn the edge down against the upper arm and let several
-        # gathered folds hang lower than the tips of the shoulders.
-        side = soft(.45,.81,abs(s))
-        cup = soft(.47,1,t)*(1-side)*(1-m.sit*soft(-.4,.2,c))
-        v[:,:,0] += .004*side*s*soft(.34,.78,t)
-        slack = .043-.018*m.sit-.013*m.walk*soft(-.23,-.87,s)
-        v[:,:,0] -= slack*cup*s**3
-        v[:,:,1] -= cup*(.025+.020*sin(6*a+1.27*m.seed)+.009*cos(11*a+1.9*t))
-        v[:,:,2] -= .029*cup*c**3*soft(.01,.71,c)*(1-.6*m.sit)
-        v[-1] += .003*vec(s[-1],-.55,c[-1])
-        return v
-    # Below the elbows the mantle falls in world space. For a seated
-    # celebrant the rear hem trails behind the stool and the front spans
-    # the two knees. Start the shift before he leaves the seat.
-    a = a[-1]
-    s,c = sin(a),cos(a)
-    t = np.linspace(0,1,64)[:,None]
-    w = m.sit
-    knee = mix(m.p[57,2],m.p[61,2],soft(-.8,.8,s))
-    shin = mix(m.p[58,2],m.p[62,2],soft(-.8,.8,s))
-    mid = m.p[0]
-    base = v[-1]
-    hem = (.681 if short else .104 if full else .149)+.025*cos(3*a+m.seed)+.011*sin(6*a)
-    if open_front:
-        hem += (.05 if short else .12)*soft(-.68,.24,c)+.042*s
+def gathering(a,t,seed):
+    """Uneven folds. Each has a load point, a return crease and a free lower end."""
+    out=np.zeros(np.broadcast_shapes(a.shape,t.shape))
+    for k,origin in enumerate([.035,.39,.93,1.145,1.92,2.25,2.79,3.17,3.63,3.92,4.49,5.30,5.64]):
+        q=seed+2.31*k
+        pivot=origin+.083*sin(q)+.023*cos(3*q)
+        b=a-pivot-.081*t*cos(1.43*q)-.033*sin(5*t+q)
+        wid=(.072+.039*(1+sin(1.6*q)))*(.83+.56*t)
+        strength=(.013+.011*sin(q)**2)*(.91+.29*cos(2.17*q))
+        strength=strength*soft(.11+.15*cos(q),.52+.18*sin(q),t)
+        core=exp(-(2-2*cos(b))/wid**2)
+        valley=exp(-(2-2*cos(b-.103-.048*t))/(.66*wid)**2)
+        out+=strength*(core-.65*valley)
+    out+=.0034*sin(31*a+3*t+1.45*sin(5*a+t))*(.58+.42*cos(7*a-6*t))
+    return out
+
+
+def envelope(m,robe,rays):
+    # Derive the supporting planes from the sewn tunic in chest coordinates.
+    # The mantle can bridge a hollow, but cannot cut through a shoulder.
+    from .cut import pattern,CIRC,SLEEVE,SKIRT
+    tags=pattern()[1]
+    arm=tags-(BAND+SKIRT+1)*N
+    local=(robe-m.p[1])@m.r[1]+UP*.097
+    selected=(local[:,1]>.285)&((arm<0)|(arm%(SLEEVE*CIRC)<CIRC*19))
+    origin=V([0,.307,.012])
+    rad,elev=np.meshgrid(2*pi*np.arange(48)/48,np.linspace(0,.5*pi,13))
+    normal=vec(sin(rad)*cos(elev),sin(elev),cos(rad)*cos(elev)).reshape(-1,3).astype('f')
+    distance=np.max((local[selected]-origin).astype('f')@normal.T,axis=0)+(.0021+.005*soft(.64,.18,normal[:,1]) if m.role=='monk' else .007)
+    plane=normal/distance[:,None]
+    extent=np.max(rays.reshape(-1,3).astype('f')@plane.T,axis=1)
+    return origin+rays/extent.reshape((*rays.shape[:2],1))
+
+
+def cover(m,robe):
+    monk=m.role=='monk'
+    full=m.role=='bishop'
+    short=m.role=='soldier'
+    opened=not (monk or full)
+    t=np.linspace(0,1,34)[:,None]
+    if opened:
+        u=np.linspace(0,1,129)
+        a=mix(-1.29+3.52*soft(.18,.91,t),4.955-.918*soft(.14,.86,t),u)
     else:
-        hem += .076*w*soft(.14,.85,c)
-    wave = folds(a+.106*m.walk*t*sin(m.a-1.58*t),t,m.seed+1.7,1.86)
-    flutter = .023*m.walk*sin(m.a-2.2*t+2*a)*t+.012*sin(3*a+t*2.6)
-    down = mix(base[None,:,1],hem,t)
-    sway = .017*m.walk*t*sin(m.a-1.8*t)
-    r = .425+.025*w-.050*sin(pi*t)-.012*t if full else .455+.015*sin(pi*t)-.045*t
-    reach = soft(.25,.72,t)
-    target = mix(knee,shin,reach)
-    front = target+.318*power(c,.69)+.045*soft(.72,.26,t)
-    rear = mix(mid[2],shin,.51*reach*(1-w))-.292-.105*w
-    # Follow the rear of a grounded foot and allow the hem to trail.
-    rear -= m.walk*(.085+.089*soft(.1,-.21,shin-mid[2]))*soft(.1,.65,t)
-    rear -= .098*sin(pi*w)*soft(.12,.42,w)
-    width = r*power(s,.64)
-    depth = mix(rear,front,soft(-1.06,.59,c))
-    if m.action=='rise':
-        # The rear sector comes up as the seated hem catches the stool.
-        lift = soft(.008,.185,w)*soft(.99,.78,w)*soft(.03,-.60,c)
-        down += .455*lift*t
-        depth += .054*soft(.36,.11,w)*soft(.04,-.7,c)*soft(.18,.54,t)
-    if open_front:
-        depth = rear+.335*(1+power(c,.79))-.062*t-.07
-        width = r*power(s,.88)
-        depth -= .079*m.walk*soft(.0,.32,t)
-    extra = .024+wave+flutter
-    dest = vec(mid[0]+width+s*extra+sway,down,depth+c*extra)
-    blend = soft(-.082,.52,t)
-    drop = mix(base,dest,blend[...,None])
-    drop[:,:,1] = down+.024*sin(pi*t)*sin(a*4.+t*2)
+        a=np.arange(144)*pi/72+0*t
+    s,c=sin(a),cos(a)
+    front=soft(-.06,.95,c)
+    rear=soft(.07,-.94,c)
+    # Ease the outer sleeve under the edge, exposing the forearm.
+    left=soft(.15,.78,-s)
+    reach=m.offer if opened else m.walk*left if monk else 0.
+    work=m.sit if monk else 0.
+    theta0=.307+.269*front+.253*rear
+    end=1.397+.162*rear+.234*front
+    end-=.49*soft(-.44,.4,c)*(work+.62*reach)
+    if full:end-=(.22*m.sit+.17*sin(pi*m.sit))*soft(-.6,.4,c)
+    if opened:end-=.22*m.walk*soft(-.94,-.55,c)
+    theta=mix(theta0,end,t)
+    d=vec(.297*sin(theta)*s,.303*cos(theta),sin(theta)*c*(.166+.056*front))
+    base=envelope(m,robe,d)
+    seed=m.seed+1.7
+    g=gathering(a,t*.59,seed)
+    phase=9*a-2.7*t+seed
+    crease=.003*sin(phase)+.0022*sin(4*phase+1.66*t)
+    lift=soft(0,.55,t)
+    relief=.003+lift*(.005+g*.48+crease)
+    relief+=.002*exp(-((t-.025)/.023)**2)
+    if opened:
+        relief+=front*(.0035+.004*sin(29*t-2*a)+.002*cos(47*t+a))
+    if monk:
+        # Keep the tight support zone thin, then allow a little more ease.
+        relief*=.18+.82*soft(.51,.81,t)
+        relief+=.0075*m.walk*left*soft(.73,.98,t)
+    v=shoulder(m,base+relief[...,None]*d/np.linalg.norm(d,axis=-1,keepdims=True))
+    if opened:v[:,:,0]+=.012*s**3*soft(.09,.67,t)
+    if opened:v[:,:,2]-=.044*m.walk*soft(.53,.96,t)*soft(-.94,-.62,c)*soft(.1,-.44,c)
+    if monk:
+        v[:,:,1]+=(.009*sin(5*a+seed)+.006*cos(9*a)-.035*rear)*t**4
+        v[-1]+=vec(.002*s[-1],-.002,.002*c[-1])
+        return v
+
+    # The lower panel hangs under gravity. At the back, the small folds
+    # retain their position on the warp while the larger ones open out.
+    a=a[-1]
+    s,c=sin(a),cos(a)
+    t=np.linspace(0,1,64)[:,None]
+    w=m.sit
+    mid=m.p[0]
+    seam=v[-1]
+    rear=soft(.04,-.89,c)
+    rise=sin(pi*w)
+    hip=soft(.04,.48,t)
+    move=sin(m.a-1.68*t)*m.walk
+    g=gathering(a+.057*move*t,.59+t*.86,seed)
+    bellows=soft(.73,1,t)*(.009*sin(9*a+12*t)+.006*sin(19*a-10*t+seed))
+    hem=(.651 if short else .176 if full else .123)+.022*cos(3*a+seed)+.012*sin(6*a)
+    hem+=.009*sin(15*a+seed)+.006*sin(23*a+.25)
+    if opened:
+        hem+=(.056 if short else .105)*soft(-.71,-.04,c)+.046*s
+        depth=mid[2]-.134-.129*power(-c,.70)-.023*t-.033*rear*sin(t*pi)
+        depth-=.072*m.walk*soft(-.08,.27,t)
+        depth-=.099*m.walk*soft(.46,.9,t)*rear
+        width=(.321+.028*t+.008*move)*power(s,.82)
+        blend=soft(-.036,.58,t)
+        trail=.012*move*t*sin(2*a+3*t)
+        ext=.008+g+trail+bellows
+        target=vec(mid[0]+width+ext*s+.011*move*t,0,depth+c*ext)
+        drop=mix(seam[None],target,blend[...,None])
+        drop[:,:,1]=mix(seam[:,1],hem,t)+.010*sin(pi*t)*cos(5*a+3*t)
+    else:
+        # The round vestment is pulled up at each forearm. Each warp
+        # leaves the yoke vertically. The rear panel lies against the
+        # front of the backrest, clearing the seat when the wearer rises.
+        back=soft(-.395,-.993,c)
+        front=soft(.37,.99,c)
+        over=soft(.126,.77,w)
+        hem=mix(seam[:,1]-.016,hem+.342+.161*w,back)
+        hem-=front*(.336-.248*over-.123*rise)
+        tension=t*(.71+.29*t)
+        arrow=sin(pi*t)*(.015+.018*rise)
+        d=seam[None]+vec(s*(.013*t+g*t*.68),0,
+            (c*(.02*t+.59*g*t)+.010*t*front))
+        d[:,:,1]=mix(seam[:,1],hem,t)
+        drape=mid[2]-.233-.046*m.walk-.018*t-.026*rise
+        d[:,:,2]=mix(d[:,:,2],drape-.63*g,back**.71*soft(-.06,.86,t))
+        d[:,:,2]-=arrow*back
+        d[:,:,2]+=front*(.004*sin(3*t)+.008*t+.033*soft(0,.245,t)-.028*soft(.55,.99,t)*(1.-w))
+        d[:,:,2]+=.014*t*front*sin(10*a+1.4*t+seed)
+        d[:,:,1]-=.044*t*front*(1.-w)
+        # Keep the lower back in front of the seat rail at both statures.
+        d[:,:,2]+=soft(.92,.67,d[:,:,1])*soft(.17,.4,w)*back*.027
+        drop=d
+    cloth=np.concatenate([v,drop[1:]])
     if full:
-        # Ease down from the elbows to the lap. Avoid a straight bar
-        # between the supporting points, and split the long front fall.
-        valley = np.exp(-(s/.175)**2)*soft(.2,.96,c)
-        kneecaps = np.exp(-((abs(s)-.33)/.146)**2)*soft(.34,.76,c)
-        drop[:,:,1] += w*(.028*kneecaps-.049*valley)*np.exp(-((t-.41)/.24)**2)
-        drop[:,:,2] += (.025*kneecaps-.035*valley)*soft(0,.31,t)
-        drop[:,:,2] += w*(.026*kneecaps-.045*valley)*np.exp(-((t-.35)/.21)**2)
-        ridge = .018*sin(14*a+1.4+.5*t)+.015*cos(9*a+1.3-.55*t)
-        drop += (blend*ridge)[...,None]*vec(s,0,c)
-        drop[:,:,2] += .034*blend*soft(-.06,.56,c)
-    if m.action=='rise':
-        # Rolled edge of the seat. As the back releases, prevent the
-        # recovering cloth from falling back into the front of the stool.
-        lip = soft(.35,.165,w)*soft(m.chair+.17,m.chair+.03,drop[:,:,1])*soft(.37,.256,abs(drop[:,:,0]))
-        drop[:,:,2] += lip*np.logaddexp(0.,(-.266-drop[:,:,2])*72)/72
-    result = np.concatenate([v,drop[1:]])
-    relax = gaussian_filter1d(result,3.3,axis=0,mode='nearest')
-    row = np.arange(len(result))[:,None]
-    result = mix(result,relax,(soft(1,14,row)*soft(81,58,row))[...,None])
-    return result
+        # Relax longitudinal tension at the slope change above the elbows.
+        for _ in range(9):
+            cloth[28:40]=.5*cloth[28:40]+.25*(cloth[27:39]+cloth[29:41])
+    return cloth
 
 
 def ribbon(m,surface):
-    # A single cloth strip goes over the left shoulder and down the back.
-    # In the turn it changes from circumferential to longitudinal picks.
-    t = np.linspace(0,1,163)[:,None]
-    q = np.linspace(-1.,1.,11)
-    angle = pi*soft(.35,.65,t)
-    start = .34-.24*soft(.15,.41,t)
-    a = angle+start*cos(angle)+.036*sin(11*t+.9*m.seed)
-    l = abs(t-.5)
-    row = 4+84*(np.sqrt(l*l+.002)-np.sqrt(.002))/.457
-    row = row + q*2.26*soft(.174,.077,l)
-    a = a-q*.115*soft(.072,.15,l)*np.sign(t-.5)
-    r = sample_surface(surface,row,a*surface.shape[1]/(2*pi))
-    return r+(.011+.002*cos(4*q))[...,None]*vec(sin(a),soft(26,6,row),cos(a))
+    # True constant-width woven band. Sample many points across the neck bend.
+    u=np.linspace(-1.,1.,13)
+    n=surface.shape[1]
+    z=np.linspace(0,1,164)[:,None]
+    sign=np.sign(.5-z)
+    dist=abs(2*z-1)
+    bend=soft(.345,0,dist)
+    a=pi*(1-sign)*.5+sign*(.058+(.5*pi-.058)*bend)
+    a=a+sign*(.068+.006*sin(4*z))*soft(.29,.49,dist)
+    row=5.6+79*(np.maximum(0,dist-.16)/.84)**1.29
+    row=row+u*1.81*soft(.35,.185,dist)
+    a=a+sign*u*(.121-.023*soft(.25,.52,dist))*soft(.159,.33,dist)
+    r=sample_surface(surface,row,a*n/(2*pi))
+    return r+(.008+.0016*cos(3*u)+.0012*sin(4*u+7*z))[...,None]*vec(sin(a),soft(20,4,row),cos(a))
 
 
 def hood(m,cape,raised):
@@ -211,19 +208,23 @@ def hood(m,cape,raised):
         ridge += .027*soft(.32,.96,t)*(1-u*u)
         ridge *= 1.-.74*abs(u)**5
         return z+ridge[...,None]*vec(sin(a),soft(26,4,row),cos(a))
-    # Concentric arches, open at the face. A turned light selvage
-    # surrounds the brows and sweeps out into a flared nape.
+    # Round the vault along the skull. Bias slack falls behind the occiput;
+    # the turned edge follows the temples and converges under the chin.
     t = np.linspace(0,1,64)[:,None]
-    a = pi+u*(2.41+.28*soft(.35,.92,t))
+    a = pi+u*(2.54+.14*soft(.35,.92,t))
     def radius(*values):
         return spline(values,t.ravel())[:,None]
-    r = radius(.002,.074,.109,.111,.112,.126,.134,.158,.197)
-    h = radius(.211,.202,.174,.129,.089,.058,.051,.044,.042)
-    z = radius(.029,.021,.018,.012,.009,.005,-.008,-.023,-.044)
+    r = radius(.002,.051,.087,.102,.105,.106,.121,.144,.18)
+    h = radius(.202,.192,.159,.120,.075,.042,.029,.026,.022)
+    z = radius(.022,.021,.015,.010,.011,.012,-.006,-.025,-.043)
     distance = r*(1+.058*sin(7*a+3*t)*t+.047*cos(4*a-1.3*t))
     h = h+.025*abs(u)**4*soft(.08,.34,t)-.125*abs(u)**2*soft(.60,1,t)
     h += (.013*sin(4*a+t*5)+.009*cos(6*a-2*t))*sin(pi*t)**2
     z = z+.022*abs(u)**3*soft(0,.28,t)*soft(.65,.27,t)
+    bag=exp(-((u-.043)/.338)**2)*sin(pi*t)**2
+    z-=.066*bag
+    h-=.046*bag*soft(.39,.78,t)
+    z+=.012*cos(12*u+4*t)*t*soft(.65,0,abs(u))
     points = vec(distance*sin(a),h,z+distance*cos(a))
     crown = points@m.r[5].T+m.p[5]
     a = pi+u*2.51
@@ -232,24 +233,76 @@ def hood(m,cape,raised):
     return mix(crown,rim,soft(.58,1.03,t)[...,None])
 
 
+def settle(m,parts):
+    """Fit the tunic before laying a separately supported mantle over it.
+    Use a local patch of the skinned surface, not a rest-pose joint sphere.
+    """
+    names=['robe']
+    pts=np.concatenate([parts[k][0] for k in names])
+    local=(pts-m.p[1])@m.r[1]+UP*.097
+    x,y,z=local.T
+    patch=soft(.072,.107,abs(x))*soft(.37,.427,y)*soft(.64,.577,y)*soft(.131,.075,abs(z))
+    active=soft(.13,.23,abs(x))*(m.sit+m.walk*soft(.055,-.08,x))
+    patch*=1-active*soft(.526,.390,y)*.70
+    # Keep free, bias-cut edges in place when the arm is outstretched.
+    j=np.flatnonzero(patch>0)
+    # A finite set of tangents about each deltoid supplies a smooth
+    # signed distance. Include only the shoulder, not the neck or ear.
+    skin=(m.body-m.p[1])@m.r[1]+UP*.097
+    rad,tilt=np.meshgrid(np.linspace(-1.60,1.60,25),np.linspace(0.,1.57,14))
+    axes=vec(cos(tilt)*cos(rad),sin(tilt),cos(tilt)*sin(rad)).reshape(-1,3).astype('f')
+    for side in [-1.,1.]:
+        ids=j[x[j]*side>0]
+        region=skin[(side*skin[:,0]>.097)&(skin[:,1]>.349)&(skin[:,1]<.567)]
+        normals=axes*V([side,1.,1.]).astype('f')
+        sup=(region.astype('f')@normals.T).max(0)
+        slack=local[ids].astype('f')@normals.T-sup
+        gap=slack.max(1,keepdims=True)
+        w=np.exp((slack-gap)*302)
+        axis=w@normals/w.sum(1,keepdims=True)
+        disp=axis*(.90*np.maximum(0,gap-.005))*patch[ids,None]
+        pts[ids]-=disp@m.r[1].T
+    base=0
+    for k in names:
+        v,q,t=parts[k]
+        parts[k]=pts[base:base+len(v)],q,t
+        base+=len(v)
+
+
 def garments(m,raised=None):
     from .cut import tunic
     robe,outer=tunic(m)
     parts={'robe':robe}
     if m.role!='bishop':
         parts['belt'],parts['tail']=girdle(m,outer)
-    cape = cover(m)
+    if m.role=='monk':settle(m,parts)
+    cape = cover(m,parts['robe'][0])
     parts['mantle'] = panel(cape,m.role in ('monk','bishop'))
     if m.role=='monk':
         if raised is None:
             raised = m.action in ('walk','stand')
         parts['hood'] = panel(hood(m,cape,raised),False)
     if m.role=='bishop':
+        parts['beard']=beard(m)
         parts['stole'] = panel(ribbon(m,cape),False)
     if m.role in ("emperor","official","soldier"):
         parts["pin"]=fibula(cape)
     parts["shoes"]=footwear(m)
     return parts
+
+
+def beard(m):
+    """Grey hair follows the jaw and tapers in irregular locks under the chin."""
+    a=np.linspace(-1.,1.,73)
+    t=np.linspace(0,1,25)[:,None]
+    tip=abs(a)
+    wave=sin(a*42+2*t+sin(a*13))+.42*cos(a*79-3*t)
+    x=a*(.064-.010*t*t)+.002*t*sin(a*11+4*t)
+    y=-.018+.035*tip**1.6-(.081-.022*tip**1.6)*t-.003*cos(a*15)*t
+    y+=.0018*wave*t*t
+    z=.122-.021*a*a+.009*sin(pi*t)-.021*t**4
+    z+=.0018*wave+.0012*sin(92*a-2*t)
+    return panel(vec(x,y,z)@m.r[5].T+m.p[5],False)
 
 
 def footwear(m):

@@ -17,7 +17,7 @@ HEIGHTS = (168,185)
 
 @lru_cache(None)
 def actor(role, height):
-    w = actors.make_actor('elder' if role=='monk' else 'worker')
+    w = actors.make_actor('elder' if role in ('monk','bishop') else 'worker')
     w.base, w.rot = neutral(w)
     w.seed = list(JOBS).index(role)*1.21 + (height-168)*.14
     w.role = role
@@ -46,7 +46,7 @@ def pose(w, action, f):
         sit = 1-soft(.14,.91,t)
     p, r = w.base.copy(), w.rot.copy()
     scale = w.scale
-    chair = .44/scale
+    chair = (.46 if bishop else .44)/scale
     step = .208 if monk else .275 if bishop else .302
     z = 2*step*phase*walking
     p[:56] += [walking*(-.024*sin(a-.17)), sit*(chair+.169-.89) -
@@ -72,10 +72,10 @@ def pose(w, action, f):
         feet.append(ankle)
         # Broad upper sleeve, relaxed forearm. Workers using both hands
         # reach from the elbow. The staff plants for part of each stride.
-        p[k+1,0] += .018*s
+        p[k+1,0] += (.018 if writing or (monk and walking and s<0) else .036-.018*offer)*s
         armphase = s*.242*cos(a-.18)*walking
-        down = unit(V([s*.432,-1.,armphase-.03]))
-        fore = unit(V([s*.20,-1.,armphase+.21]))
+        down = unit(V([s*.238,-1.,armphase*.71-.028]))
+        fore = unit(V([s*(.100+.104*walking),-1.,armphase*.8+.143]))
         palm = fore
         edge = V([0.,0.,1.])
         curl = .61
@@ -99,11 +99,13 @@ def pose(w, action, f):
             palm,edge,curl = V([.25,-.12,1.]),V([.12,1.,0.]),1.35
         else:
             if bishop:
-                down = unit(V([s*.492,-1.,.10+.13*sit+.055*armphase]))
-                fore = unit(V([-s*.24,-.86+.51*sit,.74]))
-                palm = fore
+                down = unit(V([s*(.240+.048*sit),-1.,-.013+.167*sit+.147*armphase]))
+                fore = unit(V([s*(.173+.052*(walking+soft(0,.30,sit))-.545*sit**4+.19*sin(pi*sit)),-1.+(.696+.053*soft(.99,1.08,scale))*sit+.065*sin(pi*sit),.145+.77*sit]))
+                palm = unit(fore+V([-s*.26*sit,-.24*sit,.13*sit]))
+                edge = V([-s*sit,-.09*sit,1-sit*.86])
+                curl=.58-.36*sit
             elif action=='receive':
-                down = unit(V([s*(.438+.118*offer),-1.,.014+.69*offer-.39*take]))
+                down = unit(V([s*(.238+.318*offer),-1.,.014+.69*offer-.39*take]))
                 fore = unit(V([s*(.126-.50*offer),-.945+.83*offer+.51*take,.26+.88*offer]))
                 palm = unit(fore+[0,.21*offer,0])
                 edge = V([s*offer,offer*.2,1.-offer])

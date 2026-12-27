@@ -30,7 +30,7 @@ def rgb(s):
 def swatch(role,key):
     a,b,c,d=SWATCHES[role]
     return dict(robe=a,mantle=b,hood=c,stole=c,belt='472c1f',tail='573222',
-                shoes='221e1f' if role=='soldier' else '49342c',pin=GOLD)[key]
+                shoes='221e1f' if role=='soldier' else '49342c',pin=GOLD,beard='b7b0a8')[key]
 
 
 def attributes(role,key,part):
@@ -80,6 +80,11 @@ def attributes(role,key,part):
         attr[:,:,:2] *= [.66,.17]
     if key=='pin':
         material=4
+    if key=='beard':
+        u,vv=coords(q,t,len(v)).T
+        dye*=((.56+.34*vv)+.16*np.sin(157*u+vv)+.112*np.sin(74*u-2*vv))[:,None]
+        attr[:,:,:2]*=.087
+        material=1
     if key=='stole':
         u,vv=coords(q,t,len(v)).T
         dye[(u<.1)|(u>.9)] = rgb('b99554')
@@ -91,7 +96,7 @@ def attributes(role,key,part):
         dye[(vv>.023)&(vv<.032)]*=.80
     if key=='hood':
         u,vv=coords(q,t,len(v)).T
-        dye[(u<.029)|(u>.971)] = rgb(d)
+        dye[(u<.007)|(u>.993)] = rgb('77614c')
         attr[:,:,:2]*=.46
     attr[:,:,2]=wear[q]
     return dye.astype(np.float32),attr,material
