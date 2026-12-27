@@ -1,8 +1,7 @@
 """Hood, shoulder cape, circular chasuble, and split right-fastened cloaks."""
 import numpy as np
 from numpy import pi, sin, cos, exp, array as V
-from scipy.ndimage import gaussian_filter1d
-from .cut import (N,BAND,A,UP,X,Z,soft,power,vec,shoulder,spline,folds,
+from .cut import (N,BAND,A,UP,soft,power,vec,shoulder,spline,
                   panel,combine,mix)
 
 
@@ -92,6 +91,8 @@ def cover(m,robe):
     reach=m.offer if opened else m.walk*left if monk else 0.
     work=m.sit if monk else 0.
     theta0=.307+.269*front+.253*rear
+    if full:
+        theta0=.265+.176*front+.188*rear
     end=1.397+.162*rear+.234*front
     end-=.49*soft(-.44,.4,c)*(work+.62*reach)
     if full:end-=(.22*m.sit+.17*sin(pi*m.sit))*soft(-.6,.4,c)
@@ -130,7 +131,6 @@ def cover(m,robe):
     seam=v[-1]
     rear=soft(.04,-.89,c)
     rise=sin(pi*w)
-    hip=soft(.04,.48,t)
     move=sin(m.a-1.68*t)*m.walk
     g=gathering(a+.057*move*t,.59+t*.86,seed)
     bellows=soft(.73,1,t)*(.009*sin(9*a+12*t)+.006*sin(19*a-10*t+seed))
@@ -157,7 +157,6 @@ def cover(m,robe):
         over=soft(.126,.77,w)
         hem=mix(seam[:,1]-.016,hem+.342+.161*w,back)
         hem-=front*(.336-.248*over-.123*rise)
-        tension=t*(.71+.29*t)
         arrow=sin(pi*t)*(.015+.018*rise)
         d=seam[None]+vec(s*(.013*t+g*t*.68),0,
             (c*(.02*t+.59*g*t)+.010*t*front))
@@ -273,6 +272,15 @@ def garments(m,raised=None):
     from .cut import tunic
     robe,outer=tunic(m)
     parts={'robe':robe}
+    if m.role=='bishop':
+        # Bring the linen neck facing up under the wool. Retain its original
+        # shoulder seam and shape the inner edge around the forward neck.
+        neck=(robe[0][:N]-m.p[1])@m.r[1]+UP*.097
+        x,y,z=neck.T
+        x*=.71
+        z-=.028*soft(.0,.10,z)-.012*soft(0.,-.062,z)
+        y+=.039*soft(-.01,.10,z)
+        robe[0][:N]=shoulder(m,neck)
     if m.role!='bishop':
         parts['belt'],parts['tail']=girdle(m,outer)
     if m.role=='monk':settle(m,parts)
@@ -299,9 +307,9 @@ def beard(m):
     wave=sin(a*42+2*t+sin(a*13))+.42*cos(a*79-3*t)
     x=a*(.064-.010*t*t)+.002*t*sin(a*11+4*t)
     y=-.018+.035*tip**1.6-(.081-.022*tip**1.6)*t-.003*cos(a*15)*t
-    y+=.0018*wave*t*t
-    z=.122-.021*a*a+.009*sin(pi*t)-.021*t**4
-    z+=.0018*wave+.0012*sin(92*a-2*t)
+    y+=.0018*wave*t*t+.0011*wave*(1.-t)**4
+    z=.1167-.030*a*a+.003*sin(pi*t)-.016*t**4
+    z+=.0013*wave+.0008*sin(92*a-2*t)
     return panel(vec(x,y,z)@m.r[5].T+m.p[5],False)
 
 

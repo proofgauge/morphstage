@@ -82,7 +82,7 @@ def attributes(role,key,part):
         material=4
     if key=='beard':
         u,vv=coords(q,t,len(v)).T
-        dye*=((.56+.34*vv)+.16*np.sin(157*u+vv)+.112*np.sin(74*u-2*vv))[:,None]
+        dye*=((.55+.31*vv)+.074*np.sin(198*u+vv)+.091*np.sin(55*u-2*vv)+.055*np.cos(124*u+3*vv))[:,None]
         attr[:,:,:2]*=.087
         material=1
     if key=='stole':

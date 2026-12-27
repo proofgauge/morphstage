@@ -105,8 +105,7 @@ def stills(source,out,legacy):
             scene=take.studio.scene(m,{k:(v[-1]/m.scale,q,uv) for k,(v,q,uv) in take.parts.items()},[])
         images=[draw(scene,angle,span=1.98,width=660,height=1024) for angle in (0,36,-90,180)]
         save(panels(images),r+'-views')
-        if r!='official':
-            backs.append(images[-1])
+        backs.append(images[-1])
     save(panels(backs),'backs')
     _,scene=Take(source,'monk','stand',168,True).frame(0)
     save(panels([draw(scene,a,(0,1.34,0),.96,893,960,tilt=.17) for a in (-48,158)]),'monk-hood-down')
@@ -120,7 +119,7 @@ def stills(source,out,legacy):
             if legacy:
                 _,old=Take(source,role,a,168,legacy=legacy).frame(0,desk=False)
                 pair=[]
-                for mesh,label in [(old,'v5'),(scene,'7c   /   v1')]:
+                for mesh,label in [(old,'v5'),(scene,'7c   /   v2')]:
                     im=draw(mesh,-32,(0,.54,-.131),.84,1210,1140,tilt=.38)
                     pen=ImageDraw.Draw(im)
                     face=ImageFont.truetype('DejaVuSans.ttf',33)

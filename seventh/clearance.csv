@@ -1,0 +1,11 @@
+clip,frames,worst_frame,gap_mm
+monk-stand-168,80,72,20.33
+monk-stand-168-lowered,80,72,20.33
+monk-walk-168,80,43,22.317
+monk-write-168,80,22,25.397
+monk-lookup-168,80,16,25.396
+monk-stand-185,80,73,22.359
+monk-stand-185-lowered,80,73,22.359
+monk-walk-185,80,48,25.484
+monk-write-185,80,0,29.331
+monk-lookup-185,80,0,29.331

@@ -27,16 +27,21 @@ details { margin:.8em 0 }
 </style>
 <main>
 <header>
-<div class="kicker">7世紀　／　衣装研究　01</div>
+<div class="kicker">7世紀　／　衣装研究　02</div>
 <h1>コンスタンティノポリスの衣服</h1>
-<p>最初に背中だけを見て、四人の役を見分けてみてください。画像は押すと原寸のファイルが開きます。</p>
+<p>灰色の背面図で肩から裾への布の流れを比べられます。各画像を押すと原寸で開きます。</p>
 </header>
-<figure><a href="stills/backs.jpg"><img src="stills/backs.jpg" alt="四人の背面を並べた画像"></a></figure>
-<details><summary>左から順に役名を見る</summary>
-<p>老修道士、司教、皇帝、兵士。頭巾の広がり、肩から背を下る一本の帯、長い赤紫の外套、膝上で終わる短い外套が目印です。皇帝と同じ裁ち方の高官は、下の一覧に別に収録しました。</p></details>
+<figure><a href="stills/grey.jpg"><img src="stills/grey.jpg" alt="五人の背面を同じ灰色で描いた図"></a>
+<figcaption>身長1.68 m、同じ縮尺と照明。左から修道士、司教、皇帝、高官、兵士。</figcaption></figure>
+<details><summary>染色した状態の背面図</summary>
+<figure><a href="stills/backs.jpg"><img loading="lazy" src="stills/backs.jpg" alt="五人の背面を並べた画像"></a></figure></details>
 <nav><a href="#monk">老修道士</a><a href="#bishop">司教</a><a href="#emperor">皇帝</a><a href="#official">高官</a><a href="#soldier">兵士</a><a href="#check">史料と検査</a></nav>
 <section>
-<div class="kicker">01　／　老修道士</div>
+<div class="kicker">01　／　着座</div>
+<h2>司教の肩帯と手の位置</h2>
+<figure><a href="stills/chair-168.jpg"><img loading="lazy" src="stills/chair-168.jpg" alt="身長1.68 m の着座三面図"></a><figcaption>座面高46 cm。身長1.68 m、正面・側面・背面。</figcaption></figure>
+<figure><a href="stills/chair-185.jpg"><img loading="lazy" src="stills/chair-185.jpg" alt="身長1.85 m の着座三面図"></a><figcaption>同じ椅子に身長1.85 m で着座。</figcaption></figure>
+<figure><a href="stills/bishop-seat.jpg"><img loading="lazy" src="stills/bishop-seat.jpg" alt="司教の手元"></a><figcaption>膝の上に出した両手と袖口。</figcaption></figure>
 <h2>机に向かう姿勢と、膝にたまる布</h2>
 <figure><a href="stills/monk-desk.jpg"><img loading="lazy" src="stills/monk-desk.jpg" alt="頭巾を下ろし筆を持つ修道士"></a>
 <figcaption>座面は床から44 cm。修道士は上体を前に傾け、右手で筆を運びます。</figcaption></figure>
@@ -48,9 +53,9 @@ details { margin:.8em 0 }
 </div>
 <figure><a href="stills/monk-hood-down.jpg"><img loading="lazy" src="stills/monk-hood-down.jpg" alt="下ろした頭巾の前と後ろ"></a><figcaption>立った姿勢で頭巾を背に下ろした別形。</figcaption></figure>
 <figure><a href="stills/monk-seat.jpg"><img loading="lazy" src="stills/monk-seat.jpg" alt="修道士の着座"></a><figcaption>修道士の長衣。椅子の前縁を通る折り返し。</figcaption></figure>
-<figure><a href="stills/bishop-seat.jpg"><img loading="lazy" src="stills/bishop-seat.jpg" alt="司教の着座"></a><figcaption>司教の着座。円形の上衣が腕と膝を包み、白い帯が前後に垂れます。</figcaption></figure>
 </section>
-<div class="kicker">02　／　四方向の図と15の動き</div>
+<div class="kicker">02　／　新旧比較と15の動き</div>
+<p>正面・背面の比較は左が v1、右が v2。照明・縮尺・カメラは共通です。続く四方向の図は v2 です。</p>
 <p>各動画は左が身長1.68 m、右が1.85 m。24 fps、80コマ、約3.33秒、音声なし。見たい動作の下のリンクから動画だけでも開けます。</p>
 <!-- FILMS -->
 <section id="check">
@@ -58,6 +63,7 @@ details { margin:.8em 0 }
 <h2>史料と検査</h2>
 <p>史料で確かめた範囲と、色・裁ち方・動作の演出を分けて記録しました。検査の対象は本作の24 fpsの出力コマです。</p>
 <nav><a href="SOURCES.ja.md">史料と制作上の選択</a><a href="LIMITS.ja.md">残る課題</a>
+<a href="fit.csv">立位の肩幅と上腕角度</a><a href="clearance.csv">肩かけの浮き</a>
 <a href="results.csv">動作別の検査表</a><a href="frames.csv">全2,560コマの内訳</a><a href="framing.csv">画面の余白</a></nav>
 <p>衣装、道具、照明、織りの描画はコードで生成。身体は Google GNM Body 4.0 を使用しています。モデルと身体の座標は同梱していません。</p>
 </section>
