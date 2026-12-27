@@ -1,0 +1,57 @@
+{
+  "name": "gait-pasture",
+  "kind": "act",
+  "ja": "羊の群れ",
+  "words": [
+    "羊の群れ",
+    "羊飼いの群れ",
+    "放牧",
+    "草を食べる",
+    "flock",
+    "graze"
+  ],
+  "module": "field.py",
+  "world": "bible",
+  "call": "pasture(0.0)",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "never": [
+    "走歩",
+    "不整地への直接配置",
+    "実測の歩行記録としての使用"
+  ],
+  "size_m": [
+    6.195342540740967,
+    4.507285118103027,
+    0.9094828963279724
+  ],
+  "views": [
+    {
+      "eye": [
+        2.72,
+        -9.38,
+        5.704
+      ],
+      "look": [
+        0.27,
+        -0.38,
+        0.364
+      ],
+      "lens": 46.17251177466342,
+      "hour": "day",
+      "says": "羊の群れ"
+    }
+  ],
+  "light": {
+    "sun": [
+      0.5084801944954326,
+      -0.35984752225830613,
+      0.7822772223006655
+    ],
+    "lamps": []
+  },
+  "from": "Numerical geometry from the third revision with new skin and motion. See LICENSE and SOURCES.md."
+}

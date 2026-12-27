@@ -1,0 +1,55 @@
+{
+  "name": "gait-donkey",
+  "kind": "act",
+  "ja": "空荷のロバ",
+  "words": [
+    "空荷のロバ",
+    "ロバ",
+    "ろば",
+    "donkey"
+  ],
+  "module": "field.py",
+  "world": "bible",
+  "call": "walking('donkey', 0.0)",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "never": [
+    "走歩",
+    "不整地への直接配置",
+    "実測の歩行記録としての使用"
+  ],
+  "size_m": [
+    1.8620574474334717,
+    0.447632372379303,
+    1.6893335580825806
+  ],
+  "views": [
+    {
+      "eye": [
+        0.7971839999999999,
+        -5.633279999999999,
+        1.237248
+      ],
+      "look": [
+        0.17510399999999998,
+        0.0,
+        0.8801279999999999
+      ],
+      "lens": 40.795719157109836,
+      "hour": "day",
+      "says": "空荷のロバ"
+    }
+  ],
+  "light": {
+    "sun": [
+      0.5084801944954326,
+      -0.35984752225830613,
+      0.7822772223006655
+    ],
+    "lamps": []
+  },
+  "from": "Numerical geometry from the third revision with new skin and motion. See LICENSE and SOURCES.md."
+}

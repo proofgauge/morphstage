@@ -1,0 +1,55 @@
+{
+  "name": "gait-pack",
+  "kind": "act",
+  "ja": "荷を運ぶロバ",
+  "words": [
+    "荷を運ぶロバ",
+    "荷駄",
+    "袋",
+    "pack donkey"
+  ],
+  "module": "field.py",
+  "world": "bible",
+  "call": "walking('pack', 0.0)",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "never": [
+    "走歩",
+    "不整地への直接配置",
+    "実測の歩行記録としての使用"
+  ],
+  "size_m": [
+    1.8091559410095215,
+    0.8561612963676453,
+    1.6968668699264526
+  ],
+  "views": [
+    {
+      "eye": [
+        0.7971839999999999,
+        -5.633279999999999,
+        1.237248
+      ],
+      "look": [
+        0.17510399999999998,
+        0.0,
+        0.8801279999999999
+      ],
+      "lens": 40.795719157109836,
+      "hour": "day",
+      "says": "荷を運ぶロバ"
+    }
+  ],
+  "light": {
+    "sun": [
+      0.5084801944954326,
+      -0.35984752225830613,
+      0.7822772223006655
+    ],
+    "lamps": []
+  },
+  "from": "Numerical geometry from the third revision with new skin and motion. See LICENSE and SOURCES.md."
+}

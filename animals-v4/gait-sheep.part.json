@@ -1,0 +1,56 @@
+{
+  "name": "gait-sheep",
+  "kind": "act",
+  "ja": "歩く羊",
+  "words": [
+    "歩く羊",
+    "羊",
+    "羊毛",
+    "sheep",
+    "wool"
+  ],
+  "module": "field.py",
+  "world": "bible",
+  "call": "walking('sheep', 0.0)",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "never": [
+    "走歩",
+    "不整地への直接配置",
+    "実測の歩行記録としての使用"
+  ],
+  "size_m": [
+    1.0869500637054443,
+    0.4279331564903259,
+    0.835844099521637
+  ],
+  "views": [
+    {
+      "eye": [
+        0.44980000000000003,
+        -3.1785,
+        0.6272500000000001
+      ],
+      "look": [
+        0.0988,
+        0.0,
+        0.42575
+      ],
+      "lens": 46.57778958882619,
+      "hour": "day",
+      "says": "歩く羊"
+    }
+  ],
+  "light": {
+    "sun": [
+      0.5084801944954326,
+      -0.35984752225830613,
+      0.7822772223006655
+    ],
+    "lamps": []
+  },
+  "from": "Numerical geometry from the third revision with new skin and motion. See LICENSE and SOURCES.md."
+}
