@@ -1,0 +1,54 @@
+{
+  "name": "linen-dawn",
+  "kind": "act",
+  "ja": "朝の光とほどけた小布",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "朝の光とほどけた小布",
+    "linen",
+    "dawn",
+    "first light and second roll"
+  ],
+  "module": "audit.py",
+  "call": "frame('dawn',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    4.6766959,
+    1.0125594,
+    0.0619846
+  ],
+  "views": [
+    {
+      "eye": [
+        -1.27,
+        -1.02,
+        1.03
+      ],
+      "look": [
+        0.403,
+        0.0,
+        0.026
+      ],
+      "lens": 37.737784783587145,
+      "hour": "day",
+      "says": "朝の光とほどけた小布"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.6807542092858135,
+      0.7216578956806694,
+      0.12563275106991412
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v2 based on linen-v1 (7a372fe), hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}

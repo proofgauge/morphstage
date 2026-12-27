@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動きの見え方</title>
+<style>
+body{background:#1b1a18;color:#fff6e9;font-family:system-ui,sans-serif;max-width:54rem;margin:auto;padding:1rem}
+video{width:100%;aspect-ratio:16/9;background:#111}
+button,textarea{font:inherit;background:#fff7e4;color:#29251f;border:0;border-radius:4px;padding:.7rem}
+textarea{box-sizing:border-box;width:100%;margin:.6rem auto}
+button{cursor:pointer}h1{font-size:1.5rem}p{line-height:1.7}pre{white-space:pre-wrap}
+</style>
+<h1>動きの見え方</h1>
+<p id="number"></p>
+<video playsinline muted controls preload="auto"></video>
+<form><label>画面の中心にある物は何に見えますか。厚さや手ざわりについても、思い浮かんだ言葉で書いてください。
+<textarea required rows="2" maxlength="500"></textarea></label>
+<button>次へ</button></form>
+<pre></pre><p>回答はこの画面の中だけに残ります。再読み込みすると消えます。</p>
+<script>
+const el=s=>document.querySelector(s)
+const keys=['arms','touch','spread','roll','fold','shoulder','breeze','dawn']
+const answers=[]
+for(let j=keys.length-1;j>0;j--){
+ const k=Math.floor(Math.random()*(j+1))
+ const t=keys[k]
+ keys[k]=keys[j]
+ keys[j]=t
+}
+function show(){
+ const i=answers.length
+ if(i===keys.length){
+   el('video').remove()
+   el('form').remove()
+   el('#number').textContent='回答の控え'
+   el('pre').textContent=answers.join('\n')
+   return
+ }
+ el('#number').textContent=(i+1)+' / '+keys.length
+ el('video').src=keys[i]+'.mp4'
+ el('textarea').value=''
+}
+el('form').onsubmit=ev=>{
+ ev.preventDefault()
+ if (!el('textarea').value.trim())return
+ answers.push(keys[answers.length]+'  '+el('textarea').value)
+ show()
+}
+show()
+</script></html>

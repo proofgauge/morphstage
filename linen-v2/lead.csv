@@ -1,0 +1,4 @@
+key,minus_hand_tick,plus_hand_tick,cloth_tick,closed_s,start_s,opening_s,free_s
+roll,1,1,13,0.19,0.24,3.65,3.97
+fold,1,1,11,0.15,0.18,2.68,3.35
+spread,1,1,8,0.14,0.16,2.28,3.61

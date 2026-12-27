@@ -1,0 +1,54 @@
+{
+  "name": "linen-arms",
+  "kind": "act",
+  "ja": "両腕でかかえて歩く",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "両腕でかかえて歩く",
+    "linen",
+    "arms",
+    "carry on forearms"
+  ],
+  "module": "audit.py",
+  "call": "frame('arms',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    0.7887091,
+    1.0912141,
+    1.0626369
+  ],
+  "views": [
+    {
+      "eye": [
+        0.437,
+        -2.34,
+        1.31
+      ],
+      "look": [
+        0,
+        -0.029,
+        0.679
+      ],
+      "lens": 29.957030682309323,
+      "hour": "day",
+      "says": "両腕でかかえて歩く"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.2448358594619968,
+      -0.902832231766113,
+      0.3534817720982579
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v2 based on linen-v1 (7a372fe), hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}

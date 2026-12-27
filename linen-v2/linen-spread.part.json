@@ -1,0 +1,54 @@
+{
+  "name": "linen-spread",
+  "kind": "act",
+  "ja": "地面に広げる",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "地面に広げる",
+    "linen",
+    "spread",
+    "lay on ground"
+  ],
+  "module": "audit.py",
+  "call": "frame('spread',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    4.1326518,
+    3.6898998,
+    2.4977535
+  ],
+  "views": [
+    {
+      "eye": [
+        1.01,
+        -3.73,
+        1.987
+      ],
+      "look": [
+        2.5,
+        0,
+        0.37
+      ],
+      "lens": 28.254340388114827,
+      "hour": "day",
+      "says": "地面に広げる"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.8653893051422079,
+      0.12016604013172875,
+      0.48647864633974064
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v2 based on linen-v1 (7a372fe), hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}

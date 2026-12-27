@@ -1,0 +1,54 @@
+{
+  "name": "linen-touch",
+  "kind": "act",
+  "ja": "耳をつまんで滑らせる",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "耳をつまんで滑らせる",
+    "linen",
+    "touch",
+    "feel between fingers"
+  ],
+  "module": "audit.py",
+  "call": "frame('touch',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    4.4,
+    1.5427999,
+    0.3365984
+  ],
+  "views": [
+    {
+      "eye": [
+        0.9520000000000001,
+        -0.878,
+        0.297
+      ],
+      "look": [
+        0.653,
+        -0.449,
+        0.081
+      ],
+      "lens": 44.55156336149333,
+      "hour": "day",
+      "says": "耳をつまんで滑らせる"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.8653893051422079,
+      0.12016604013172875,
+      0.48647864633974064
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v2 based on linen-v1 (7a372fe), hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}
