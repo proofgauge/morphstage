@@ -1,0 +1,17 @@
+file,position,scene,count,frame,sec,view
+01-seated,1,ground,8,41,1.7083,all
+01-seated,2,ground,8,62,2.5833,all
+01-seated,3,hall,80,68,2.8333,all
+01-seated,4,hall,80,160,6.6667,all
+02-gestures,1,gate,8,54,2.25,all
+02-gestures,2,gate,8,119,4.9583,all
+02-gestures,3,stand,30,57,2.375,near
+02-gestures,4,stand,30,228,9.5,all
+03-response,1,terrace,200,47,1.9583,all
+03-response,2,terrace,200,111,4.625,all
+03-response,3,terrace,200,163,6.7917,all
+03-response,4,terrace,200,230,9.5833,all
+04-distance,1,stand,200,55,2.2917,all
+04-distance,2,stand,200,146,6.0833,all
+04-distance,3,terrace,200,110,4.5833,near
+04-distance,4,terrace,200,199,8.2917,near

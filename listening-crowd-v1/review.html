@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>観察記録</title>
+<style>
+body{margin:0 auto;padding:1rem 2vw;background:#151914;color:#efeada;max-width:1280px;font:16px/1.6 system-ui}
+h1{font-size:1.35rem;font-weight:500;letter-spacing:.1em;margin:0}
+#screen{position:relative}video{display:block;width:100%;cursor:crosshair}
+#dots{position:absolute;inset:0;pointer-events:none}
+i{position:absolute;transform:translate(-50%,-50%);width:2.2%;aspect-ratio:1;border:2px solid #fff86c;box-shadow:0 0 0 1px black;border-radius:50%}
+button{font:inherit;background:#e7d6aa;color:#25241d;border:none;border-radius:.15rem;padding:.4rem .9rem;cursor:pointer}
+button:disabled{opacity:.44}
+form{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.5rem 0}
+input{flex:auto;min-width:100px;accent-color:#e7d6aa}output{color:#fff09e;overflow-wrap:anywhere}
+</style>
+<h1>観察記録</h1>
+<p>まず10秒間、全体を見てください。次に「像のように止まって見えた人」の頭を選びます。同じ人をもう一度選ぶと取り消せます。何度でも再生できます。</p>
+<div id="screen">
+<video muted playsinline preload="auto" src="terrace200.mp4" aria-label="観察用動画"></video>
+<div id="dots"></div>
+</div>
+<form onsubmit="return false">
+<button id="play" type="button">再生</button>
+<input id="seek" aria-label="位置" type="range" min="0" max="9.999" step=".01" value="0" disabled>
+<time id="clock">0.0 s</time>
+<button id="finish" type="button" disabled>数える</button>
+<button id="undo" type="button">選択を消す</button>
+</form>
+<output id="message">再生が終わると選べます。</output>
+<p>結果はこのページだけに表示します。次の人に見せる前に再読み込みしてください。</p>
+<script>
+'use strict'
+const q=s=>document.getElementById(s)
+const video=document.querySelector('video')
+const marks=__POINTS__
+const chosen=new Set()
+let ready=false
+function position(){
+ return marks[Math.min(marks.length-1,Math.floor(video.currentTime*24))]
+}
+function draw(){
+ q('clock').textContent=video.currentTime.toFixed(1)+' s'
+ q('seek').value=video.currentTime
+ let box=q('dots')
+ box.replaceChildren()
+ const points=position()
+ for(const id of chosen){
+  let marker=document.createElement('i')
+  marker.style.left=100*points[id][0]/1280+'%'
+  marker.style.top=100*points[id][1]/720+'%'
+  box.appendChild(marker)
+ }
+}
+function advance(){
+ draw()
+ if(!video.paused)requestAnimationFrame(advance)
+}
+video.onplay=()=>{q('play').textContent='一時停止'
+ advance()}
+video.onpause=()=>{q('play').textContent='再生'
+ draw()}
+video.onseeked=draw
+video.onended=()=>{ready=true
+ q('seek').disabled=false
+ q('finish').disabled=false
+ q('message').textContent='止まって見えた人の頭を選び、「数える」を押してください。'
+ draw()}
+q('play').onclick=()=>{if(video.paused)video.play()
+ else video.pause()}
+q('seek').oninput=()=>{if(ready)video.currentTime=Number(q('seek').value)}
+video.onclick=event=>{
+ if(!ready)return
+ video.pause()
+ const b=video.getBoundingClientRect()
+ const x=(event.clientX-b.left)*1280/b.width
+ const y=(event.clientY-b.top)*720/b.height
+ let best=30,id=-1
+ position().forEach(([u,v],i)=>{
+   const d=Math.hypot(x-u,y-v)
+   if(d<best){best=d
+    id=i}
+ })
+ if(id<0)return
+ if(chosen.has(id))chosen.delete(id)
+ else chosen.add(id)
+ q('message').textContent='選択中'
+ draw()
+}
+q('finish').onclick=()=>{video.pause()
+ q('message').textContent='選択 '+chosen.size+' / 200　番号 '+[...chosen].sort((a,b)=>a-b).join(', ')}
+q('undo').onclick=()=>{chosen.clear()
+ draw()
+ q('message').textContent='選択を消しました。'}
+</script>
+</html>

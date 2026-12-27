@@ -1,0 +1,7 @@
+name,marks,gap_mm,least_head_samples,wall_depth_m
+ground8.part,8,0.000104,1367,100000.0
+stand30.part,29,0.0,102,100000.0
+terrace200.part,200,0.000477,136,29.7602
+hall80.part,80,8.9e-05,506,100000.0
+gate8.part,7,0.0,291,100000.0
+stand200.part,199,0.0,15,100000.0
