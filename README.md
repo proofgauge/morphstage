@@ -1,6 +1,6 @@
-# 7世紀コンスタンティノポリスの衣服
+# 7世紀コンスタンティノポリスの衣服 v2
 
-[使い方とNPZの仕様](seventh/README.ja.md) ・ [史料と制作上の選択](seventh/SOURCES.ja.md) ・ [動作別の検査表](seventh/results.csv) ・ [全コマの検査表](seventh/frames.csv) ・ [残る課題](seventh/LIMITS.ja.md)
+[比較図と動画の ZIP](preview/robe-7c-v2.zip) ・ [使い方とNPZの仕様](seventh/README.ja.md) ・ [史料と制作上の選択](seventh/SOURCES.ja.md) ・ [動作別の検査表](seventh/results.csv) ・ [全コマの検査表](seventh/frames.csv) ・ [残る課題](seventh/LIMITS.ja.md)
 
 修道士、司教、皇帝と高官、兵士の衣服を、GNM Body 4.0 の2身長、24 fps で生成します。下記 v5 の使い方は比較再生用に残しています。
 
