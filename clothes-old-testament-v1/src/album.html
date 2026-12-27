@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>古代の衣装　かたちで見分ける</title>
+<style>
+:root {background:#f6f2e9;color:#27241f;font:16px/1.8 system-ui,sans-serif}
+body{max-width:1220px;margin:0 auto;padding:1em 3.6vw 6em}
+header,nav,section{display:flex;gap:1em;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{border-bottom:1px solid #b6ab93;margin-bottom:1.6em}
+h1,h2{font-family:serif;font-weight:500;letter-spacing:.1em;margin:.4em 0}
+h1{font-size:1.6rem} h2{font-size:1.35rem}
+button{font:inherit;padding:.42em 1.2em;cursor:pointer;color:#124637;background:transparent;border:1px solid #124637;border-radius:5px}
+button:hover,button:focus-visible,button.strong{color:#fff;background:#124637}
+nav{justify-content:center;margin:.9em 0}nav button{min-width:6em}
+img{display:block;object-fit:contain;width:100%}
+#probe{max-height:61vh}
+figure{margin:0}
+main p{text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(458px,100%),1fr));gap:2.1em 1em;margin:1em 0 3em}
+figcaption{padding-top:.3em}
+small{color:#615749}
+.good{color:#136049}.miss{color:#9e380f}table{border-collapse:collapse}td,th{text-align:left;border-bottom:1px solid #c6b89c;padding:.35em 1em .35em 0}
+</style>
+<header><h1>古代の衣装</h1><button id="mode">図版を開く</button></header>
+<main id="display"></main>
+<script>
+const items=__ROWS__;
+const root=document.getElementById("display"),mode=document.getElementById("mode");
+const labels=["エジプト","祭司","バビロン","わからない"];
+const setup=()=>items.filter(v=>v.group>=0);
+let queue=[],record=[];
+function start(){
+ queue=setup();record=[];
+ for(let i=queue.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [queue[i],queue[j]]=[queue[j],queue[i]]
+ }
+ mode.textContent="図版を開く";mode.onclick=()=>album(false);
+ next();
+}
+function next(){
+ if(!queue.length){album(true);return}
+ const item=queue.pop();
+ root.innerHTML='<section><h2>どの服に見えますか</h2><small>'+(record.length+1)+' / '+setup().length+'</small></section><img id="probe" alt="名前を伏せた衣装の三方向" src="'+item.url+'"><nav></nav><p><small>全問が終わると正解が出ます。記録はこの画面だけに残ります。</small></p>';
+ labels.forEach((v,j)=>{
+ const b=document.createElement('button');b.textContent=v;b.disabled=true;
+ b.onclick=()=>{record.push({item,choice:j});next()};
+ root.querySelector('nav').append(b);
+ });
+ const probe=document.getElementById('probe');
+ const enable=()=>{root.querySelectorAll("nav button").forEach(b=>b.disabled=false)};
+ probe.onload=enable;
+ if(probe.complete && probe.naturalWidth)enable();
+}
+function album(scores){
+ mode.textContent="見分けテストを始める";mode.onclick=start;
+ root.innerHTML="";
+ if(scores){
+ const right=record.filter(r=>r.choice===r.item.group).length;
+ root.innerHTML='<h2>'+right+' / '+record.length+' 問正解</h2><table><thead><tr><th>衣装</th><th>回答</th><th>分類</th></tr></thead><tbody>'+
+ record.map(r=>'<tr><td>'+r.item.label+'</td><td class="'+(r.choice===r.item.group?"good":"miss")+'">'+labels[r.choice]+'</td><td>'+labels[r.item.group]+'</td></tr>').join('')+'</tbody></table>';
+ }
+ ["正面・横・背中","細部","立位・歩行・着座"].forEach((title,k)=>{
+ root.insertAdjacentHTML("beforeend","<h2>"+title+"</h2><div class='grid'>"+
+ items.filter(v=>v.k===k).map((v,i)=>'<figure><a href="'+v.url+'"><img loading="lazy" src="'+v.url+'" alt="'+v.label+'"></a><figcaption>'+String(i+1).padStart(2,"0")+'　'+v.label+'　<small>'+v.key+'</small></figcaption></figure>').join('')+"</div>");
+ });
+ window.scrollTo(0,0)
+}
+start()
+</script></html>
