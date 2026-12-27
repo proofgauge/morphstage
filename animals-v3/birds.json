@@ -1,0 +1,50 @@
+{
+ "chicken-walk": {
+  "frames": 96,
+  "triangles": 57333,
+  "min_z": 0.0,
+  "slide_m": 0.0,
+  "max_change": 0.0,
+  "max_distance": 0.100055
+ },
+ "chicken-idle": {
+  "frames": 96,
+  "triangles": 57333,
+  "min_z": 0.0,
+  "slide_m": 0.0,
+  "max_change": 0.0,
+  "max_distance": 0.001273
+ },
+ "chicken-turn": {
+  "frames": 96,
+  "triangles": 57333,
+  "min_z": 0.0,
+  "slide_m": 0.0,
+  "max_change": 0.0,
+  "max_distance": 0.001273
+ },
+ "dove-walk": {
+  "frames": 96,
+  "triangles": 51195,
+  "min_z": 0.0,
+  "slide_m": 0.0,
+  "max_change": 0.0,
+  "max_distance": 0.060397
+ },
+ "dove-idle": {
+  "frames": 96,
+  "triangles": 51195,
+  "min_z": 0.0,
+  "slide_m": 0.0,
+  "max_change": 0.0,
+  "max_distance": 0.000619
+ },
+ "dove-turn": {
+  "frames": 96,
+  "triangles": 51195,
+  "min_z": 0.0,
+  "slide_m": 0.0,
+  "max_change": 0.0,
+  "max_distance": 0.000619
+ }
+}

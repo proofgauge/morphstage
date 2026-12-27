@@ -1,0 +1,87 @@
+{
+  "sheep": {
+    "frames": 600,
+    "stride_m": 0.69,
+    "period_s": 0.766667,
+    "back_excursion_percent": [
+      1.6209,
+      1.6209
+    ],
+    "lateral_shoulder_hip_percent": [
+      1.74,
+      1.74
+    ],
+    "poll_dip_percent": [
+      3.5209,
+      3.5209
+    ],
+    "head_min_after_touch_s": [
+      0.0128,
+      0.0128
+    ],
+    "carpus_min_degrees": 101.4,
+    "peak_flexion_before_pass_s": 0.0115,
+    "hock_max_stance_deg": 152.02,
+    "toe_height_percent": [
+      5.4999,
+      5.4999
+    ]
+  },
+  "pack": {
+    "frames": 600,
+    "stride_m": 1.248833,
+    "period_s": 1.023633,
+    "back_excursion_percent": [
+      1.6209,
+      1.6209
+    ],
+    "lateral_shoulder_hip_percent": [
+      1.74,
+      1.74
+    ],
+    "poll_dip_percent": [
+      6.2609,
+      6.2609
+    ],
+    "head_min_after_touch_s": [
+      0.0102,
+      0.0102
+    ],
+    "carpus_min_degrees": 101.508,
+    "peak_flexion_before_pass_s": 0.01024,
+    "hock_max_stance_deg": 157.74,
+    "toe_height_percent": [
+      5.4999,
+      5.4999
+    ],
+    "pack_delay_s": 0.10066
+  },
+  "donkey": {
+    "frames": 600,
+    "stride_m": 1.248833,
+    "period_s": 1.023633,
+    "back_excursion_percent": [
+      1.6209,
+      1.6209
+    ],
+    "lateral_shoulder_hip_percent": [
+      1.74,
+      1.74
+    ],
+    "poll_dip_percent": [
+      6.2609,
+      6.2609
+    ],
+    "head_min_after_touch_s": [
+      0.0102,
+      0.0102
+    ],
+    "carpus_min_degrees": 101.396,
+    "peak_flexion_before_pass_s": 0.01194,
+    "hock_max_stance_deg": 157.573,
+    "toe_height_percent": [
+      5.4997,
+      5.4997
+    ]
+  }
+}

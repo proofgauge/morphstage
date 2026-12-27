@@ -1,0 +1,127 @@
+{
+  "frames": 120,
+  "seconds": 197.01999570304542,
+  "animals": [
+    {
+      "name": "sheep",
+      "kg": 73.0,
+      "height_m": 0.69965,
+      "stride_m": 0.726519,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 8.4602e-07,
+      "triangles": 46008
+    },
+    {
+      "name": "sheep",
+      "kg": 57.0,
+      "height_m": 0.65606,
+      "stride_m": 0.694504,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 8.4501e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": 46.0,
+      "height_m": 0.62049,
+      "stride_m": 0.667902,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 8.1004e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": 79.0,
+      "height_m": 0.71417,
+      "stride_m": 0.737048,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 8.5202e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": null,
+      "height_m": 0.449,
+      "stride_m": 0.532459,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 9.0388e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": 36.0,
+      "height_m": 0.58218,
+      "stride_m": 0.638736,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 8.0264e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": null,
+      "height_m": 0.4362,
+      "stride_m": 0.521779,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 9.0188e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": 69.0,
+      "height_m": 0.68948,
+      "stride_m": 0.719099,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 8.2753e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": 54.0,
+      "height_m": 0.64691,
+      "stride_m": 0.687698,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 7.9948e-07,
+      "triangles": 43224
+    },
+    {
+      "name": "sheep",
+      "kg": 64.0,
+      "height_m": 0.67612,
+      "stride_m": 0.709313,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 8.2661e-07,
+      "triangles": 46008
+    },
+    {
+      "name": "donkey",
+      "kg": null,
+      "height_m": 1.152,
+      "stride_m": 1.04086,
+      "slide": 0.0,
+      "bone_change": 0.0,
+      "jumps": 0,
+      "fur_drift": 9.7345e-07,
+      "triangles": 59289
+    }
+  ]
+}

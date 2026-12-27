@@ -1,0 +1,18 @@
+[
+  {
+    "animal": "sheep",
+    "speed": 0.9,
+    "offset": 0,
+    "frames": 96,
+    "triangles": 57669,
+    "vertices": 67517,
+    "fibres": 15233,
+    "vertex_steps": 6414115,
+    "peak_mm": 215.411827,
+    "limit_mm": 247.5,
+    "jumping_vertices": 0,
+    "jumping_fibres": 0,
+    "jumping_frames": 0,
+    "root_drift_mm": 0.000658
+  }
+]

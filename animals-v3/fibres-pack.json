@@ -1,0 +1,18 @@
+[
+  {
+    "animal": "donkey",
+    "speed": 1.22,
+    "offset": 0,
+    "frames": 96,
+    "triangles": 59882,
+    "vertices": 47310,
+    "fibres": 15770,
+    "vertex_steps": 4494450,
+    "peak_mm": 309.946626,
+    "limit_mm": 335.5,
+    "jumping_vertices": 0,
+    "jumping_fibres": 0,
+    "jumping_frames": 0,
+    "root_drift_mm": 0.000943
+  }
+]

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' file:">
+<title>動物の見え方</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101c22;color:#fbf3dd;font:17px/1.65 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:3vh 3vw}
+h1{font-size:1.35rem;letter-spacing:.08em;margin:0}
+header{display:flex;align-items:center;justify-content:space-between}
+p,#index{color:#c9d5d3}
+section{text-align:center;min-height:14vh}
+video,img{display:block;object-fit:contain;max-height:57vh;width:100%;margin:auto;background:#111}
+nav{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center}
+button{padding:.6em;min-width:3.2rem;min-height:3.2rem;font:inherit;border-radius:6px;border:1px solid #8ca6a6;background:#19343c;color:#fff}
+button:hover:enabled,button:focus-visible{outline:2px solid #ffd484;background:#395363}
+button:disabled{opacity:.36}
+summary,button{cursor:pointer}
+small{display:block;text-align:center;color:#c9d5d3;margin-top:.7em}
+ol{text-align:left;margin:1.5em auto;max-width:24em}
+</style>
+<main>
+<header><h1>動物の見え方</h1><span id="index"></span></header>
+<p id="prompt">動物がどれくらい本物らしく見えますか。動画は最後まで一度見てから採点してください。画像は順不同で表示します。</p>
+<section id="stage"></section>
+<p id="note" aria-live="polite"></p>
+<nav id="controls" aria-label="点数"></nav>
+<small id="help">0 が最低、10 が最高です。回答は画面内だけで使い、保存も送信もしません。</small>
+<noscript>採点には JavaScript を使います。画像と動画はファイル単体でも見られます。</noscript>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const items=[['sheep.jpg','羊'],['pack.jpg','荷を積んだロバ'],['lion.jpg','ライオン']];
+for(let j=items.length-1;j>0;j--){
+    const k=Math.floor(Math.random()*(j+1));
+    [items[j],items[k]]=[items[k],items[j]];
+}
+items.unshift(['crossing.mp4','群れの歩き']);
+const answers=[];
+function draw(){
+    const i=answers.length;
+    const stage=get('stage'),nav=get('controls');
+    stage.replaceChildren();nav.replaceChildren();get('note').textContent='';
+    if(i===items.length){
+        get('index').textContent='終了';
+        get('prompt').textContent='今回の点数';
+        const list=document.createElement('ol');
+        const rows=items.map((item,j)=>item[1]+'　'+answers[j]+' / 10');
+        rows.forEach(text=>{const el=document.createElement('li');el.textContent=text;list.append(el)});
+        const replay=document.createElement('button');
+        replay.textContent='次の人に代わる';replay.onclick=()=>location.reload();
+        stage.append(list);nav.append(replay);
+        return;
+    }
+    get('index').textContent=(i+1)+' / '+items.length;
+    const pic=document.createElement(i===0?'video':'img');
+    pic.onerror=()=>{get('note').textContent='ファイルを開けません。ZIPをすべて展開したフォルダで開いてください。'};
+    const ready=()=>{for(const b of nav.children)b.disabled=false};
+    if(i===0){pic.controls=true;pic.muted=true;pic.playsInline=true;pic.onended=ready}
+    else {pic.alt='採点する動物';pic.onload=ready}
+    stage.append(pic);
+    for(let score=0;score<=10;score++){
+        const b=document.createElement('button');
+        b.textContent=String(score);b.disabled=true;
+        b.onclick=()=>{answers.push(score);draw()};
+        nav.append(b);
+    }
+    pic.src=items[i][0];
+}
+draw();
+</script>
+</html>

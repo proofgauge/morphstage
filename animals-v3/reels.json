@@ -1,0 +1,42 @@
+{
+ "crossing": {
+  "frames": 120,
+  "width": 1152,
+  "height": 648,
+  "seconds": 5.0,
+  "bytes": 2265943,
+  "flashes": 0,
+  "largest_isolated_change_percent": 0.42679,
+  "max_luma_change_255": 0.3629
+ },
+ "lion": {
+  "frames": 96,
+  "width": 1152,
+  "height": 720,
+  "seconds": 4.0,
+  "bytes": 2217956,
+  "flashes": 0,
+  "largest_isolated_change_percent": 0.46103,
+  "max_luma_change_255": 0.3177
+ },
+ "six": {
+  "frames": 96,
+  "width": 1248,
+  "height": 520,
+  "seconds": 4.0,
+  "bytes": 1530358,
+  "flashes": 0,
+  "largest_isolated_change_percent": 1.31056,
+  "max_luma_change_255": 0.4548
+ },
+ "caravan": {
+  "frames": 96,
+  "width": 1152,
+  "height": 720,
+  "seconds": 4.0,
+  "bytes": 1924033,
+  "flashes": 0,
+  "largest_isolated_change_percent": 1.58119,
+  "max_luma_change_255": 0.5152
+ }
+}

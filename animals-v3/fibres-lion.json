@@ -1,0 +1,18 @@
+[
+  {
+    "animal": "lion",
+    "speed": 1.14,
+    "offset": 0,
+    "frames": 96,
+    "triangles": 58992,
+    "vertices": 63738,
+    "fibres": 19126,
+    "vertex_steps": 6055110,
+    "peak_mm": 286.337376,
+    "limit_mm": 313.5,
+    "jumping_vertices": 0,
+    "jumping_fibres": 0,
+    "jumping_frames": 0,
+    "root_drift_mm": 0.0
+  }
+]

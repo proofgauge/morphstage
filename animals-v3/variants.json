@@ -1,0 +1,185 @@
+{
+  "fat": [
+    {
+      "gait": "walk",
+      "triangles": 57669,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 151.13,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 202.723,
+      "fur_drift_mm": 0.000561,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ],
+      "coat": {
+        "frames": 96,
+        "triangles": 57669,
+        "vertices": 67517,
+        "fibres": 15233,
+        "vertex_steps": 6414115,
+        "peak_mm": 204.130426,
+        "limit_mm": 236.5,
+        "jumping_vertices": 0,
+        "jumping_fibres": 0,
+        "jumping_frames": 0,
+        "root_drift_mm": 0.000561
+      }
+    }
+  ],
+  "old": [
+    {
+      "gait": "walk",
+      "triangles": 57669,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 92.12,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 214.159,
+      "fur_drift_mm": 0.000553,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ],
+      "coat": {
+        "frames": 96,
+        "triangles": 57669,
+        "vertices": 67517,
+        "fibres": 15233,
+        "vertex_steps": 6414115,
+        "peak_mm": 214.588538,
+        "limit_mm": 247.5,
+        "jumping_vertices": 0,
+        "jumping_fibres": 0,
+        "jumping_frames": 0,
+        "root_drift_mm": 0.000553
+      }
+    }
+  ],
+  "lean": [
+    {
+      "gait": "walk",
+      "triangles": 57669,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 89.09,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 204.168,
+      "fur_drift_mm": 0.000521,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ],
+      "coat": {
+        "frames": 96,
+        "triangles": 57669,
+        "vertices": 67517,
+        "fibres": 15233,
+        "vertex_steps": 6414115,
+        "peak_mm": 205.408841,
+        "limit_mm": 236.5,
+        "jumping_vertices": 0,
+        "jumping_fibres": 0,
+        "jumping_frames": 0,
+        "root_drift_mm": 0.000521
+      }
+    }
+  ],
+  "ram": [
+    {
+      "gait": "walk",
+      "triangles": 57491,
+      "bone_fraction": 0.0,
+      "support": [
+        2,
+        3
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": 107.763,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 224.466,
+      "fur_drift_mm": 0.00083,
+      "contacts": [
+        "LF",
+        "RH",
+        "RF",
+        "LH",
+        "LF",
+        "RH",
+        "RF",
+        "LH"
+      ],
+      "coat": {
+        "frames": 96,
+        "triangles": 57491,
+        "vertices": 62405,
+        "fibres": 14079,
+        "vertex_steps": 5928475,
+        "peak_mm": 224.711642,
+        "limit_mm": 258.5,
+        "jumping_vertices": 0,
+        "jumping_fibres": 0,
+        "jumping_frames": 0,
+        "root_drift_mm": 0.00083
+      }
+    }
+  ],
+  "lion": [
+    {
+      "gait": "headup",
+      "triangles": 58992,
+      "bone_fraction": 0.0,
+      "support": [
+        4,
+        4
+      ],
+      "frames": 96,
+      "slide_mm": 0.0,
+      "min_z_mm": 0.0,
+      "closest_toe_clearance_mm": null,
+      "jump_frames": 0,
+      "max_joint_travel_mm": 29.225,
+      "fur_drift_mm": null,
+      "contacts": []
+    }
+  ]
+}

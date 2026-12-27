@@ -1,0 +1,92 @@
+{
+  "crossing": {
+    "width": 1280,
+    "height": 720,
+    "frames": 96,
+    "seconds": 4,
+    "bytes": 4560227,
+    "flashes": 0,
+    "peak_isolated_area_percent": 1.72591,
+    "repeat": 0,
+    "max_luma_step": 0.3484,
+    "flank_delta": [
+      1.5816,
+      1.4031,
+      1.852,
+      1.4439,
+      2.551,
+      2.0663,
+      2.3929,
+      2.3163,
+      2.5867,
+      2.3316,
+      2.4184
+    ]
+  },
+  "sheep": {
+    "width": 1024,
+    "height": 576,
+    "frames": 96,
+    "seconds": 4,
+    "bytes": 1744865,
+    "flashes": 0,
+    "peak_isolated_area_percent": 2.22727,
+    "repeat": 0,
+    "max_luma_step": 0.7986,
+    "flank_delta": [
+      0.8806
+    ]
+  },
+  "pack": {
+    "width": 1024,
+    "height": 576,
+    "frames": 96,
+    "seconds": 4,
+    "bytes": 1106284,
+    "flashes": 0,
+    "peak_isolated_area_percent": 1.44263,
+    "repeat": 0,
+    "max_luma_step": 0.6562,
+    "flank_delta": [
+      1.6721
+    ]
+  },
+  "lion": {
+    "width": 1024,
+    "height": 576,
+    "frames": 96,
+    "seconds": 4,
+    "bytes": 1292862,
+    "flashes": 0,
+    "peak_isolated_area_percent": 1.20341,
+    "repeat": 0,
+    "max_luma_step": 0.9755,
+    "flank_delta": [
+      0.7699
+    ]
+  },
+  "rig-sheep": {
+    "width": 1024,
+    "height": 576,
+    "frames": 96,
+    "seconds": 4,
+    "bytes": 601240,
+    "flashes": 0,
+    "peak_isolated_area_percent": 2.329,
+    "repeat": 0,
+    "max_luma_step": 0.2299,
+    "flank_delta": []
+  },
+  "rig-pack": {
+    "width": 1024,
+    "height": 576,
+    "frames": 96,
+    "seconds": 4,
+    "bytes": 527375,
+    "flashes": 0,
+    "peak_isolated_area_percent": 2.25355,
+    "repeat": 0,
+    "max_luma_step": 0.2398,
+    "flank_delta": []
+  }
+}
