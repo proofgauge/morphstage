@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無音の動作テスト</title>
+<style>
+body{background:#10212a;color:#fcf6e7;margin:3vw auto;padding:0 16px;max-width:640px;font:16px/1.7 system-ui}
+video{width:100%;display:block;background:#081117}button,input{font:inherit;border:0;border-radius:5px;padding:.5em .9em}
+button{background:#ecb458;color:#151823;cursor:pointer}input{min-width:50%}small{color:#bcd4dd}
+label{display:block;margin:10px 0}section{text-align:left;border-bottom:1px solid #4a6768}strong{color:#ecb458}
+</style>
+<h1>何をしていますか</h1>
+<p>短い無音の動画を10本見て、ひとことずつ書いてください。分からない時は「不明」と書いて進めます。答えは最後に表示します。</p>
+<small>端末の中だけで動き、回答を保存・送信しません。</small>
+<main></main>
+<script>
+const list=/*KEY*/[], box=document.querySelector('main');
+for(let i=list.length-1;i>0;--i){
+ const j=Math.floor(Math.random()*(i+1));
+ [list[i],list[j]]=[list[j],list[i]];
+}
+let answers=[];
+function next(){
+ const n=answers.length;
+ if(n===10){
+  box.innerHTML='<h2>採点</h2>動作の要点が合うものを採点者が選びます。<div id="score"></div>';
+  answers.forEach((text,i)=>{
+   const line=document.createElement('label'),cb=document.createElement('input');
+   cb.type='checkbox';cb.style.minWidth='0';
+   line.append(cb,' '+(i+1)+'　'+list[i][1]+' ／ 回答「'+text+'」');box.append(line);
+   cb.onchange=()=>{const count=box.querySelectorAll(':checked').length;
+    document.querySelector('#score').textContent=count+' / 10 件一致　'+(count>=9?'9件以上':'9件未満');};
+  });
+  return;
+ }
+ box.innerHTML='<p>第 '+(n+1)+' 問 ／ 10</p><video controls autoplay muted playsinline loop></video><form><label>動作の説明</label><input aria-label="動作の説明" maxlength="120" required autocomplete="off"> <button>次へ</button></form>';
+ box.querySelector('video').src=list[n][0]+'.mp4';
+ const input=box.querySelector('input');input.focus();
+ box.querySelector('form').onsubmit=e=>{e.preventDefault();if(input.value.trim()){answers.push(input.value.trim());next()}};
+}
+if(list.length)next();
+</script></html>
