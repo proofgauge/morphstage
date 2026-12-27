@@ -94,12 +94,17 @@ def detail(p,d):
     flecks=ease(1.02,1.84,pores+.36*grain)*ease(-63,-8,z)
     pits=ease(.63,1.83,pores+.27*grain)*soft
     exposed=np.minimum(1.,g(44,-27,20,21)+g(20,31,38,24)+g(4,-29,16,15))
-    melanin=(med*.008+big*.010+wide*.010)*(.95+.27*age)
-    skin+=melanin[:,None]*[.77,1.,1.04]
-    skin+=((big*.009+wide*.007+med*.005)*(.68+exposed*.32))[:,None]*[1.,-.37,-.28]
-    stain=freckles*(.012+.029*age)+solar*(.006+.016*age)+flecks*(.018+.032*age)
-    skin-=(stain*(.41+.82*exposed))[:,None]*[1.,.94,.84]
-    skin+=(.012*pores+.015*grain-.047*pits)[:,None]
+    # Only warm vessels, yellow undertone and exposure vary on the cheeks.
+    # Keep neutral pore noise in roughness and height, not diffuse colour.
+    youth=1.-ease(25.,43.,d['age'])
+    warm=ease(-1.6,1.9,.68*big+.39*med+.26*wide)
+    gold=ease(-1.45,1.44,.75*wide-.34*big+.36*med)
+    tan=ease(-1.7,1.7,.67*wide+.53*big+.29*med)
+    skin+=(warm*(.73+.39*exposed))[:,None]*[.034,-.007,-.004]
+    skin+=gold[:,None]*[.009,.005,-.014]
+    skin*=1.-(tan*(.55+.45*exposed))[:,None]*[.053,.067,.086]
+    stain=(1.-youth)*(freckles*(.007+.019*age)+solar*(.004+.011*age)+flecks*(.009+.019*age))
+    skin*=1.-(stain*(.41+.82*exposed))[:,None]*[1.,1.23,1.43]
     # Sparse shaved follicles scatter above the denser cheek locks.
     edge=ease(.002,.19,chin)*ease(.75,.14,chin)
     skin-=(ease(.65,1.56,grain)*(chin*.115+edge*.16))[:,None]
@@ -110,11 +115,6 @@ def detail(p,d):
     # Fine breaks in the forehead, lateral canthus and nasolabial fold.
     def trough(s):
         return np.exp(-s*s)-.33*np.exp(-((abs(s)-1.58)/.91)**2)
-    brow=0
-    for j,(h,w) in enumerate([(24.,.72),(30.,.86),(37.5,.82),(45.,.67)]):
-        track=y-h+.0018*(a-20)**2-1.05*np.cos(.124*x+.23*j)+.59*np.sin(x*.21+.83*j)
-        interrupted=.71+.29*np.sin(.085*x+1.9*j+seed*.8)+.08*med
-        brow+=trough((track+.115*pores+.13*med)/(w+.32*age))*interrupted*g(9,h,36,9)
     radial=0
     for j in range(3):
         t=y+1.8+j*2.8-(a-45)*(.25-j*.26)+.24*med
@@ -130,9 +130,9 @@ def detail(p,d):
     eye_rim=line(3.27-5.05*u*u+.57*u,1.09)*g(31,2.3,13,9)
     skin-=eye_rim[:,None]*[.06,.056,.047]
     skin+=lip[:,None]*np.sin(x*3.34+med*.65)[:,None]*.022
-    rough+=.044*pores+.036*grain+.024*big+.027*med+.018*(fold+nasal)-.025*nose
-    depth=.53+.031*med+.032*big+.029*pores+.042*grain-(.124+.026*age)*pits*(1.+nose*.28)
-    relief=((.012+.038*age)*brow+(.014+.097*age)*radial+(.061+.196*age)*nasal+.093*fold+(.018+.067*age)*neck)*d.get('wrinkles',1.)
+    rough+=.012*youth+.044*pores+.036*grain+.024*big+.027*med+.018*(fold+nasal)-.025*nose
+    depth=.53+.031*med+.032*big+.029*pores+.042*grain-(.127+.026*age+.049*youth)*pits*(1.+nose*.35+.14*big)
+    relief=((.014+.097*age)*radial+(.061+.196*age)*nasal+.093*fold+(.018+.067*age)*neck)*d.get('wrinkles',1.)
     depth-=relief+lip*.07*np.cos(x*3.34+.67*med)+.19*mouth
     return np.column_stack([skin,np.clip(rough,.2,.84),depth])
 def bake(base,d,folder,res=1536,cache=None):

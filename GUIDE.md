@@ -1,6 +1,15 @@
-# Head v7 の使い方
+# Head v8 の使い方
 
-## v6 からの変更
+## v7 からの変更
+
+- 表の並び、GNM の接続、耳の下からあごまでの面、頬骨と下顎角の保ち方は v7 を引き継ぎます。女性の額、眉の下、鼻、頬の上、口とあごを relief.soften で調整します。表情を加える前に、頭を基準とする mm 単位で動かします。鼻先は鼻下に対する前後差を基準にします。口の上下の点の間隔に合わせて厚みを変え、唇の突出が比較範囲を外れないようにします。元の顔の奥行きと眼窩の高さの違いも残しています。
+- 数値は同じ seed で固定されます。眉は毛根の高さをアーチから測って下の約4分の1を間引き、毛の太さは約0.86倍。虹彩の半径と照準を保ち、目の真ん中を通る縦断面で上下のまぶたの初期位置を求めます。目線が動いても基準を取り直しません。閉眼時は休んでいる時の補正を外します。
+- 生えぎわの地色、束の長さと太さ、うぶ毛を同じ境界に沿って調整しました。白髪は光沢を弱め、濃い毛を残します。近景と遠景は同じ毛の流れから選びます。長いひげは根元から前へ引かず、肌から出てから下で束に分けます。体や布が動くカットは下の衣装合わせを使ってください。
+- 色のむらは血色、黄み、日焼けで作り、毛穴の変化は主に粗さと高さに置きます。若い肌ではしみの追加を止めます。額のしわは細かくした面の変位にまとめました。眉を上げると溝の深さが変わるので、肌画像を再作成する必要はありません。
+- `python changes.py OldHeads OldCrowd Heads Crowd` で女性14人の変更幅と平均距離を表示します。眉弓は変形に与えた値、眉の本数、鼻と口元は出力した形で比較します。中心付近の虹彩は `python lid_check.py Heads Crowd lids.csv` で測れます。前者は --gnm DIR も使えます。
+
+## v7 から引き継ぐ仕組み
+
 
 - 表情の前に planes.fair で頬骨から咬筋、下顎角へつながる部分を整えます。隣り合う面の辺の長さで重みを付け、耳、目、口を避けます。女性は下顎枝の表と横で、面を丸める位置をずらします。表情を変えても毛根は同じ取り付け面を追います。
 - cast.csv の frame_hold は承認済みの主役12人で1です。左右それぞれ頬骨と下顎角の位置に周囲を広く合わせ直します。省略か0では配役を増やすときの広い変化幅を使います。胸元の縫い目と首の設定は維持します。
@@ -17,7 +26,7 @@ python aperture.py Heads Crowd visible.csv
 blender -b --factory-startup -t 8 --python-exit-code 1 -P guides.py -- Heads new.points.csv marks --actor G
 ```
 
-GNM の場所が標準と異なる場合は、最初の3行に --gnm DIR を添えます。比較元には delivery-head-v6 の生成物を使います。前後で同じ点番号、同じ単位、同じ右左を使います。前の配役の測定を作り直すときは最初の2行だけを v6 の道具と表で実行し、別フォルダーへ保存してから v7 で測ります。たとえば `python landmarks.py OldHeads OldCrowd old.csv`、続いて `python comparison.py old.csv new.csv joined.csv` で旧版と照合できます。個人別の出力は手元で管理します。
+GNM の場所が標準と異なる場合は、最初の3行に --gnm DIR を添えます。比較元には delivery-head-v7 の生成物を使います。前後で同じ点番号、同じ単位、同じ右左を使います。前の配役の測定を作り直すときは最初の2行だけを v7 の道具と表で実行し、別フォルダーへ保存してから v8 で測ります。たとえば `python landmarks.py OldHeads OldCrowd old.csv`、続いて `python comparison.py old.csv new.csv joined.csv` で旧版と照合できます。個人別の出力は手元で管理します。
 
 scaffold.py は表情を付ける前に中立の基準形を一度評価し、頬骨、左右の下顎枝・下顎体、眼の両端、上顎、歯列、あご先の支持位置を解きます。そこから頭の内部と表面に連続した変位を与え、GNM の体格・年齢・筋肉、咬筋、皮下組織、まぶたと口腔、肌、毛根を順に合わせます。実際の頭蓋骨をスキャンしたデータは含みません。輪郭線の図は計測点を結んだ補助線です。
 
@@ -28,13 +37,13 @@ scaffold.py は表情を付ける前に中立の基準形を一度評価し、�
 ```
 python spread.py old.csv new.csv report.csv
 python surface.py Heads Crowd OldHeads OldCrowd
-python review.py Heads Crowd study --prior OldHeads
+python review.py Heads Crowd study --prior OldHeads --prior-bare oldStudy/bare
 blender -b --factory-startup -t 8 --python-exit-code 1 -P plates.py -- study/womenBare.job study/womenBare
 ```
 
 surface.py と review.py は --gnm DIR に対応します。spread.py は基準表と同じ単位で標本標準偏差を求めます。分母を人数にした時の比率も出します。16項目ずつの両方の比率と個別の上限を検査します。surface.py は主役12人で耳を除いた頬の断面を調べ、全員の左右の眼球中心で開口高を別に調べます。判定の範囲は [検査記録](CHECKS.md) にあります。
 
-review.py は肌画像を作り、同じ作業フォルダーから使う撮影表を書きます。womenHair、womenBare、menHair、menBare は正面から横まで15度刻みです。color36 と equal36 は36人を色付きと単色で見ます。--prior を指定すると、pair、clay、guard にも v6、v7 の順で同じ角度と光を割り当てます。確認用の目と歯は各版で `python poses6.py poses` を実行して作れます。
+review.py は肌画像を作り、同じ作業フォルダーから使う撮影表を書きます。womenHair、womenBare、menHair、menBare は正面から横まで15度刻みです。color36 と equal36 は36人を色付きと単色で見ます。--prior を指定すると、pair、clay、guard にも v7、v8 の順で同じ角度と光を割り当てます。確認用の目と歯は各版で `python poses6.py poses` を実行して作れます。
 
 plates.py の行は、保存名、形のファイル、肌のフォルダー、角度、照明、写す範囲、幅、高さ、サンプル数、注視点、毛の表示の順です。肌の欄が clay なら肌を単色にします。注視点は0または頭を基準とした x:y:z の m 表記です。毛は0で通常、1で全て無し、2で眉とまつ毛、3でまつ毛のみです。髪なし用の肌では hair と beard を bald と none にして毛の下の色も除きます。骨格は元のままです。
 
@@ -247,4 +256,18 @@ blender -b --factory-startup -P illumination.py -- Heads eyes --samples 20
 
 --lid-follow は0で連動を止め、1で最大、既定は0.84です。Python からは head.make の lid_follow、または表の追加列 lid_follow で同じ値を渡せます。視線に合わせて上まぶたのふちを動かし、最後にまばたきを合成します。eye_rgb を線形の頂点色として使い、眼球の上に元の角膜を重ねないでください。虹彩の外側は暗く、白目の上にまぶたの影を含みます。光の反射は描画側で小さく抑えます。空の色を虹彩に直接足したり、黒目に発光を足したりすると暗い茶が失われます。
 
-sky は大きな空の光、day は日なた、lamp は1灯と弱い環境光です。位置と光量は portrait.setup、目と肌の描画条件は portrait.py と materials.json にあります。--classic は診断用の一部切り替えです。v6 と比較する場合は、別の場所に置いた delivery-head-v6 のプログラムと配役表で同じ姿勢を作り、同じカメラと光で描きます。
+sky は大きな空の光、day は日なた、lamp は1灯と弱い環境光です。位置と光量は portrait.setup、目と肌の描画条件は portrait.py と materials.json にあります。--classic は診断用の一部切り替えです。v7 と比較する場合は、別の場所に置いた delivery-head-v7 のプログラムと配役表で同じ姿勢を作り、同じカメラと光で描きます。
+
+## 配役を伏せた確認
+
+同じ画像を全員に示すための手順です。OldCrowd と oldStudy/bare は v7 側で生成した追加24人と髪なしの肌です。v7 の試写画像や体データは収録していません。初めて見る人には mixed フォルダーだけを渡し、その人の答えを記録するまで key.csv は開きません。
+
+```
+python shuffle_cast.py jobs Heads study/bare OldCrowd oldStudy/bare blind
+blender -b --factory-startup -t 8 --python-exit-code 1 -P plates.py -- blind/training.job blind/training
+blender -b --factory-startup -t 8 --python-exit-code 1 -P plates.py -- blind/cast.job blind/cast
+python shuffle_cast.py mix blind/cast blind/mixed blind/key.csv
+python read_cast.py blind/mixed blind/guesses.txt blind/training
+```
+
+最後の行は FFmpeg と NumPy を使う補助比較です。別の24人の明暗と勾配の平均に各画像がどちらに近いかを1枚ずつ求め、配役記号を出します。入力は架空の配役の画素だけです。12人の内訳や対応表は渡しません。--light sky を最初の行に加えると空の光になります。試験記録を残すため、各試行の出力には新しい名前を使ってください。

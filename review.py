@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from landmarks import HOME,Base,sheet_rows,location
 from maps import atlas,bake
 
-def prepare(kit,crowd,out,gnm,maps,prior):
+def prepare(kit,crowd,out,gnm,maps,prior,prior_bare=None):
     out.mkdir(parents=True,exist_ok=True)
     actors=list(sheet_rows())
     if maps:
@@ -33,14 +33,14 @@ def prepare(kit,crowd,out,gnm,maps,prior):
         write(name,rows)
     if prior:
         for name,keys,angles,span,w,h,n in [
-                ('pair','GLKACD',[25,60],.297,390,430,16),
+                ('pair','GLJNHK',[0,55],.297,390,430,16),
                 ('clay','GLAC',[45,70],.288,378,426,16),
                 ('guard','GJKA',[0,75],.33,366,430,15)]:
             rows=[]
             for k in keys:
                 for angle in angles:
-                    for lab,src in [('v6',prior),('v7',kit)]:
-                        mat={'pair':out/'bare'/k,'clay':'clay','guard':src/k}[name]
+                    for lab,src in [('v7',prior),('v8',kit)]:
+                        mat={'pair':(prior_bare if lab=='v7' and prior_bare else out/'bare')/k,'clay':'clay','guard':src/k}[name]
                         rows.append([k+str(angle)+lab,src/k/'near.npz',mat,angle,'morning',span,w,h,n,0,0 if name=='guard' else 2])
             write(name,rows)
 
@@ -48,7 +48,8 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     for key in ('kit','crowd','out'):p.add_argument(key,type=Path)
     p.add_argument('--gnm',type=Path,default=HOME/'assets/gnm')
+    p.add_argument('--prior-bare',type=Path)
     p.add_argument('--prior',type=Path)
     p.add_argument('--skip-maps',action='store_true')
     a=p.parse_args()
-    prepare(a.kit,a.crowd,a.out,a.gnm,not a.skip_maps,a.prior)
+    prepare(a.kit,a.crowd,a.out,a.gnm,not a.skip_maps,a.prior,a.prior_bare)

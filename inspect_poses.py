@@ -14,14 +14,15 @@ def test(gnm,dest):
     lids=[marker(side*16,17,19) for side in (-1,1)]
     rows=[]
     def local(o):return (o['skin']-o['origin'])@o['rotation'].T*1000./o['scale']
-    for k in 'ABDECFH':
+    for k in 'ABDECFGLJNHK':
         d=actor(k)
         neutral=make(b,d)
         rest=local(neutral)
-        poses=EMOTIONS+('soft','strain') if k in 'ABDE' else {'C':('joy',),'F':('surprise',),'H':('speech',)}[k]
-        if k=='A':poses+=tuple('lip_'+s for s in VISEMES)
+        poses=EMOTIONS+('soft','strain') if k in 'ABDE' else {'C':('joy',),'F':('surprise',)}.get(k,())
+        if d['sex']=='F':poses=EMOTIONS+('soft','strain')
+        if k=='A' or d['sex']=='F':poses+=tuple('lip_'+s for s in VISEMES)
         for mood in poses:
-            for a in ([.4,1.] if k in 'ABDE' and not mood.startswith('lip_') else [1.]):
+            for a in ([.4,1.] if (k in 'ABDE' or d['sex']=='F') and not mood.startswith('lip_') else [1.]):
                 m=make(b,d,**options(mood,a))
                 err=check_roots(m)
                 if err>.001 or any(not np.array_equal(m[q],neutral[q]) for q in ['root_faces','root_bary','skin_faces','teeth_faces','hair_faces']):raise ValueError((k,mood,a,'root or topology'))

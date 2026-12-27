@@ -61,8 +61,11 @@ def material(name,col=None,maps=None):
             connect(sample('height'),relief.inputs['Height'])
             connect(relief.outputs[0],bs.inputs['Normal'])
     if name=='hair':
-        val('Roughness',.525);val('Specular IOR Level',.16)
-        val('Anisotropic',.57)
+        cfg=dict(roughness=.665,specularLevel=.10,anisotropy=.35)
+        if maps and (Path(maps)/'materials.json').is_file():
+            cfg=json.loads((Path(maps)/'materials.json').read_text(encoding='utf8')).get('strands',{})
+        val('Roughness',cfg.get('roughness',.525));val('Specular IOR Level',cfg.get('specularLevel',.16))
+        val('Anisotropic',cfg.get('anisotropy',.57))
     if name=='teeth':val('Specular IOR Level',.22)
     if name in ('eye','water'):
         val('Roughness',.109);val('Coat Weight',.022);val('Coat Roughness',.065);val('Specular IOR Level',.086)
@@ -117,7 +120,7 @@ def install(d,bare=False,maps=None):
         p=(d[k]-centre)[:,[0,2,1]]*[1.,-1.,1.]
         rgb=d[k+'_rgb'];col=None
         if bare and k=='skin':rgb=None;col=(.37,.188,.095)
-        objects.append(model(k,p,d[k+'_faces'],rgb,d['skin_corner_uv'] if k=='skin' else None,col,maps if k=='skin' and not bare else None))
+        objects.append(model(k,p,d[k+'_faces'],rgb,d['skin_corner_uv'] if k=='skin' else None,col,maps if k in ('skin','hair') and not bare else None))
     return objects
 def light(name,p,strength,w,color):
     L=bpy.data.lights.new(name,'AREA');L.energy=strength;L.shape='DISK';L.size=w;L.color=color

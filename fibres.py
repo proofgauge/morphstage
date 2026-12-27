@@ -16,7 +16,7 @@ def distribution(p,n,d,kind):
         arch=14+4.6*np.cos((a-33)*.064)-.044*(a-30)
         thick=3.1*float(d['brow'])
         if d['sex']=='F':
-            arch+=.09+.68*np.exp(-((a-40)/12)**2)+.65*np.sin(.34*x)
+            arch+=1.82+.83*np.exp(-((a-40)/12)**2)+.36*np.sin(.34*x)
             thick=4.18*float(d['brow'])*(.79+.35*ease(54.,25.,a))
         return np.exp(-((y-arch)/(.93*thick))**2)*ease(2.18,1.28,abs(y-arch)/thick)*ease(9,16,a)*ease(56,43,a)*ease(1,10,z)*ease(-.2,.4,n[:,2])
     u=(a-31)/13.3
@@ -56,6 +56,16 @@ def groom(base,d,face,far=False,study=False):
     for k,count in enumerate(counts):
         if not count:continue
         tri,bc=roots(base,d,k,count)
+        if k==3 and d['sex']=='F':
+            # Rank across the arch, not by global height (which cuts off the tails).
+            px,py,_=np.einsum('nij,ni->nj',base.canonical[base.f[tri]],bc).T
+            ax=abs(px-.2)
+            ridge=15.82+4.6*np.cos((ax-33)*.064)-.044*(ax-30)+.83*np.exp(-((ax-40)/12)**2)+.36*np.sin(.34*px)
+            score=(py-ridge)/(.79+.35*ease(54.,25.,ax))+.63*np.sin(px*1.31+d['seed'])
+            trim=int(round(count*(.25+.012*np.sin(.15*d['seed']))))
+            keep=np.argsort(score,kind='stable')[trim:]
+            keep.sort()
+            tri,bc=tri[keep],bc[keep]; count=len(tri)
         ids.append(tri);weights.append(bc);allk.append(np.full(count,k,np.int8))
     ids=np.concatenate(ids);bc=np.concatenate(weights);kind=np.concatenate(allk)
     f=base.f[ids]
@@ -95,8 +105,8 @@ def groom(base,d,face,far=False,study=False):
     length[lip]*=1.+.088*np.sin(.38*x[lip]+d['seed']*.17)+.045*s[lip]
     length[brow]=7.6
     if d['sex']=='F':
-        length[brow]=7.04+2.*cv[3,brow]
-        t[brow]=tang(xyz(s*(.89+.66*cv[2]),.84-.037*(a-17)+cv[3]*1.21,.14),n)[brow]
+        length[brow]=6.8+1.90*cv[3,brow]
+        t[brow]=tang(xyz(s*(.89+.66*cv[2]),.69-.037*(a-17)+cv[3]*.57,.14),n)[brow]
     length[region]*=.6+.41*ease(-16.,44.,y[region])
     length[mask]=np.where(kind[mask]==4,5.35,3.2)
     if d['sex']=='F':length[kind==4]*=1.25
@@ -182,10 +192,27 @@ def groom(base,d,face,far=False,study=False):
         trim_level=np.minimum(trim_level,r[jaw,1]-15.)
         z0=line[:,-1,1]
         line[:,:,1]+=np.minimum(1.,u_beard[None,:]**1.4)*np.maximum(0.,trim_level-z0)[:,None]
-        q=ease(-96.,-159.,line[:,:,1])
-        x0=(.626+.105*split)*centre+1.47*np.sin(phase0+.23*centre)+.85*cv[8,jaw]
+        q=ease(-86.,-144.,line[:,:,1])
+        x0=(.69+.092*split)*centre+1.47*np.sin(phase0+.23*centre)+.85*cv[8,jaw]
         drift=1.24*np.sin(phase0+u_beard*7.+idx[:,None]*.87)
-        line[:,:,0]+=q*(x0[:,None]+drift-line[:,:,0])*.88
+        line[:,:,0]+=q*(x0[:,None]+drift-line[:,:,0])*.945
+        # Rest toward the convex chest. A cloth binding can still push these
+        # stops outward. Each end bends on its own guide, unshared across gaps.
+        depth=ease(-110.,-165.,line[:,:,1])
+        drift_z=2.7*np.sin(.87*idx+phase0)+.52*cv[8,jaw]
+        chest=43.+.39*(-line[:,:,1]-115.)-.0029*line[:,:,0]**2
+        line[:,:,2]+=.69*depth*(chest+drift_z[:,None]-line[:,:,2])
+        line[:,:,0]+=q*(1.3*np.sin(idx[:,None]*.52+4.*depth+phase0)*depth)
+        line[:,:,0]+=q**1.4*(2.35*np.sin(idx*3.2+phase0)+1.12*np.cos(idx*.71))[:,None]
+        line[:,:,1]+=q*(5.3*np.sin(.96*idx+phase0)+3.2*cv[11,jaw])[:,None]
+        # Only the loose end can cross guide columns. Close to a low root,
+        # grow along the neck normal before following the sweep over the chest.
+        low=ease(-91.,-118.,r[jaw,1])[:,None,None]
+        guide=unit(.78*n[jaw]+np.array([0.,-.39,.19]))
+        short=r[jaw,None,:]+guide[:,None,:]*(5.+14.*rnd[6,jaw])[:,None,None]*U
+        hold=ease(-10.,-46.,r[jaw,2])[:,None,None]
+        release=ease(.0,.68,U)*(1.-.93*hold)
+        line+=low*(1.-release)*(short-line)
         path[jaw]=line
     if d['hair']=='curl':
         # Cluster the roots around guide helices on the skull. Vary both the turn
@@ -297,13 +324,48 @@ def groom(base,d,face,far=False,study=False):
         # Lift the middle part off the forehead gradually over a broad span.
         front=region*ease(20,58,y)*ease(-39,-8,z)
         path[:,:,1]+=col(front*ease(30,3,a)*3.5)[:,:,0]*np.sin(U[0,:,0]*np.pi)**1.32
+    # Reduce the contribution of long guides at the entire rim, including
+    # the front edge and the lower occiput. Follow local comb direction.
+    if np.any(region):
+        rim=region*ease(.98,.10,density[0]+.26*cv[6])
+        fine=np.maximum(fine,.87*rim)
+        ix=np.flatnonzero(rim>.04)
+        guide=unit(path[ix,2]-r[ix])
+        grain=unit(np.cross(guide,n[ix]))
+        lay=unit(guide+.54*cv[3,ix,None]*grain+.095*n[ix])
+        wisps=r[ix,None,:]+col(3.+13.5*rnd[8,ix])*U*lay[:,None,:]
+        wisps+=np.sin(U*3.6)*col(.43+1.25*rnd[12,ix])*n[ix,None,:]
+        path[ix]+=col(ease(.13,.96,rim[ix]+.36*cv[13,ix]))*(wisps-path[ix])
     hue=np.broadcast_to(d['dark'],(N,3)).copy()
     if 'beard_color' in d:hue[(kind==1)|(kind==2)]=d['beard_color']
     hue[brow]*=.93
     hue[mask]=[.11,.064,.051]
     salt=(.41 if d['beard']=='salt' else np.clip((d['age']-40.)/49.,0,.77))
-    grey=rnd[4]<(salt*(.8+.45*clump))*(kind<3)
-    hue[grey]=np.array([.68,.631,.559])*(.73+rnd[7,grey,None]*.64)
+    # A silver lock is composed of grey, undyed dark hairs and a smaller
+    # number of pale fibres. Reduce isolated hot highlights.
+    silver=(kind<3)*np.clip(salt*(1.+.38*clump),0.,.89)
+    grey=(rnd[4]<silver)&(kind<3)
+    ash=np.array([.59,.56,.511])*(.90+.112*clump[:,None]+.18*cv[7,:,None])
+    if salt>0.:
+        # The first pale hairs still carry pigment, especially at the root.
+        ash*=.68+.32*ease(.10,.64,salt)
+    if salt>.28:
+        natural=(kind<3)&~grey
+        hue[natural]*=np.where(hue[natural].mean(1)>.41,.50+.27*rnd[14,natural],.97)[:,None]
+        snow=(kind<3)&(rnd[4]<silver*.28)
+        ash[snow]*=1.18
+        soft=np.flatnonzero(kind<3)
+        bundles=np.column_stack([kind[soft],np.floor(roots0[soft]/[6.4,7.4,7.8])])
+        _,index=np.unique(bundles,axis=0,return_inverse=True)
+        index=index.ravel()
+        groups=np.zeros((int(index.max())+1,L,3))
+        np.add.at(groups,index,path[soft])
+        groups/=np.bincount(index)[:,None,None]
+        influence=.35*ease(0.,.48,U)*col(ease(.28,.65,salt)*(.95+.25*cv[13,soft]))
+        if d['beard']=='long':
+            influence*=1.-(kind[soft,None,None]==1)*ease(.43,.88,U)
+        path[soft]+=influence*(groups[index]-path[soft])
+    hue[grey]=ash[grey]
     if not d.get('classic'):
         # Colour is inherited independently of the hairline and root count.
         base_tint=.57*d['dark']+.43*d.get('beard_color',d['dark'])
@@ -317,23 +379,30 @@ def groom(base,d,face,far=False,study=False):
         ix=np.flatnonzero(kind==1)
         valley=np.cos(.62*(x[ix]-.04*y[ix])+d['seed']*.076)
         hue[ix]*=(.91+.19*valley)[:,None]
-    hue*=np.exp(cv[6,:,None]*1.08+.243*clump[:,None])
+    muted=np.maximum((kind<=3)*ease(.12,.53,salt),.86*grey)
+    hue*=np.exp((cv[6]*(1.08-.80*muted)+(.243-.17*muted)*clump)[:,None])
     hue=np.clip(hue,.023,.88)
     w=np.array([.221,.123,.077,.074,.062,.04])[kind]
     if study:w*=2.3
     w*=.51+.86*rnd[10]
     w*=np.where(kind>2,1.,.78+.27*ease(-25.,-83.,y))
     w[brow]*=float(d["brow"])**(.48 if d['sex']=='F' else 1.)
+    if d['sex']=='F':w[brow]*=.86*(1.+.027*np.sin(.58*d['seed']))
     w[fuzzy]*=.42
+    w*=1.-muted*.13
     w*=1.-fine*(.61+.285*rnd[9])
     if d['hair']!='thin':w[region]*=.36+.65*ease(.03,.88,density[0][region])
     for k in (1,2):
         sel=kind==k
         w[sel]*=.57+.49*ease(.01,.72,density[k][sel])
     if d['hair']=='under':w[region]*=.77
+    # Translucent new growth spends its first millimetres over exposed skin.
+    transition=ease(.97,.27,density[0])*region
+    w*=1.-.20*transition
+    hue+=transition[:,None]*.18*(d['skin']-hue)
     from lid_edge import fan
     fan(kind,r,path,cv,U,d)
-    w[kind==4]*=.91
+    w[kind==4]*=1.64
     w[kind==5]*=.25
     hue[mask]=[.159,.101,.071]
     # Thin the lash rows before selecting the far subset. Scalp and beard seeds
@@ -379,7 +448,7 @@ def groom(base,d,face,far=False,study=False):
         L=6;N=len(r);U=U[:,::2]
     width=w[:,None]*(1.-.956*U[0,:,0]**1.72)
     if d['beard']=='long':
-        width[kind==1]*=(1.-.62*ease(.4,.94,U[0,:,0]))*(.82 if far else 1.)
+        width[kind==1]*=(1.-.71*ease(.30,.90,U[0,:,0]))*(.76 if far else .93)
     along=unit(np.gradient(path,axis=1))
     cross=unit(np.cross(along,n[:,None,:]))
     across=unit(cross*np.cos(col(cv[9]*2.2))+np.cross(cross,along)*np.sin(col(cv[9]*2.2)))

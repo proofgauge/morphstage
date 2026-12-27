@@ -59,10 +59,10 @@ def report(b,kit,extra,old,old_extra):
         print(sex,'max abs change zy, go, neck in main cast (mm)',abs(width).max(0).round(4))
         for version in range(2):
             r=np.array([x[version][1] for x in main])
-            print('v'+str(6+version),'lateral return mean, max in mm',round(r.mean(),4),round(r.max(),4))
+            print('v'+str(7+version),'lateral return mean, max in mm',round(r.mean(),4),round(r.max(),4))
     for version in range(2):
         a=np.array([x[version][2] for _,_,x in records])
-        print('v'+str(6+version),'aperture and upper edge, min/mean/max mm',
+        print('v'+str(7+version),'aperture and upper edge, min/mean/max mm',
               np.array([fn(a,axis=(0,1)) for fn in [np.min,np.mean,np.max]]).round(3))
 
 if __name__=='__main__':

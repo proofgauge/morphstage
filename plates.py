@@ -14,10 +14,14 @@ def render(job,out):
             if config!=last:
                 P.scene(*config);P.shawl();last=config
             lamps=P.setup(float(angle),light,float(span))
-            if focus!='0':
+            if focus not in ('0','centred'):
                 x,y,z=map(float,focus.split(':'))
                 P.point(P.G.camera,(x,-z,y))
             with np.load(model,allow_pickle=False) as f:d=dict(f)
+            if focus=='centred':
+                # Frame without using cast metadata. Centre on the eye midpoint.
+                mid=d['centres'].mean(0)
+                P.point(P.G.camera,(0.,.032,float(mid[1])-1.604-.021))
             if hide=='1' and 'hair' in d:del d['hair']
             if maps=='clay':
                 d['skin_rgb'][:]=(.33,.33,.33)

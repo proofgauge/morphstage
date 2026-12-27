@@ -32,12 +32,12 @@ def compare(old,new,dest):
                 *[round(x,5) for x in (mean(left),mean(right),mu,stdev(left),stdev(right),sd,spread,pop,extreme)],over,'OK' if ok else 'CHECK'])
     with dest.open('w',encoding='utf8',newline='') as f:
         w=csv.writer(f)
-        w.writerow('sex n metric unit source v6_mean v7_mean reference_mean v6_sd v7_sd reference_sd sd_ratio population_ratio max_abs_z outside_2sd result'.split())
+        w.writerow('sex n metric unit source v7_mean v8_mean reference_mean v7_sd v8_sd reference_sd sd_ratio population_ratio max_abs_z outside_2sd result'.split())
         w.writerows(report)
     print('Number of groups, sample ratio range, outside',len(report),min(r[11] for r in report),max(r[11] for r in report),sum(r[-2] for r in report))
     if any(r[-1]!='OK' for r in report):raise ValueError([r[:3] for r in report if r[-1]!='OK'])
 if __name__=='__main__':
     ap=argparse.ArgumentParser()
-    for k in ('v6','v7','out'):ap.add_argument(k,type=Path)
+    for k in ('v7','v8','out'):ap.add_argument(k,type=Path)
     args=ap.parse_args()
-    compare(args.v6,args.v7,args.out)
+    compare(args.v7,args.v8,args.out)

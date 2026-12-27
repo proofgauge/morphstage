@@ -35,11 +35,11 @@ def fan(kind,r,path,cv,u,d):
     t=np.clip((c-21.)/21,0.,1.)
     blink=d.get('_blink',0.)
     down=d.get('_lowering',0.)
-    length=(.74+.26*np.sin(np.pi*t))*(1.+cv[1,take]*.29)*np.where(top,4.85,1.84)
-    angle=np.where(top,.135-.53*blink-.39*down,-.53)+.12*cv[2,take]
+    length=(.74+.26*np.sin(np.pi*t))*(1.+cv[1,take]*.29)*np.where(top,5.36,1.84)
+    angle=np.where(top,.194-.58*blink-.46*down,-.53)+.12*cv[2,take]
     u=u[0,:,0][None]
     sx=direction[:,0]*(-.015+.51*t+.074*cv[3,take])
-    delta=np.stack([sx[:,None]*u,(angle[:,None]*u+.14*(1.-blink)*u**2),.91*u+0*t[:,None]],2)
+    delta=np.stack([sx[:,None]*u,(angle[:,None]*u+.20*(1.-blink)*u**2),.91*u+0*t[:,None]],2)
     path[take]=r[take,None,:]+length[:,None,None]*delta
 
 def brow_surface(base,skin,out):

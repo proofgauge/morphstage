@@ -98,16 +98,17 @@ def paint(p,d,study=False):
             skin*=1.-(sun*exposure[:,None])*[.232,.328,.385]
             tint(sun*(.62+exposure),(.005,-.002,-.009))
             blood=.60*(.80*cheek+.84*bulb+.23*g(19,-22,23,11))+.83*helix
+            blood+=(1.-ease(26.,45.,d['age']))*(.32*cheek+.27*bulb+.25*helix)
             tint(blood*(.86+.14*np.sin(.046*x+d['seed'])),(.053,-.016,-.005))
             tint(g(35,-10,17,7)*(.55+.45*age),(-.045,-.041,-.022))
             tint(g(12,22,38,16),(.008,.005,-.006))
             tint(g(16,-45,7,8),(.013,-.007,-.009))
         tint(g(25,39,45,18),(.017,.015,-.009))
         tint(g(31,3,18,10)+g(28,-9,16,5)*.6+g(16,-3,4,8),(-.070,-.066,-.046))
-        tint(g(17,-43,6,8)+g(6,-48,6,4),(-.086,-.092,-.062))
+        tint((g(17,-43,6,8)+g(6,-48,6,4))*(.24 if d['sex']=='F' else .75),(-.086,-.092,-.062))
         tint(ease(-5,8,z)*ease(22,15,a)*ease(-41,-45,y)*ease(-65,-60,y),(-.01,-.028,-.025))
         tint(g(51,-51,17,26)+g(14,-112,39,10),(-.024,-.017,-.014))
-        tint(g(35,14.5,18,4),(-.085,-.062,-.047))
+        tint(g(35,14.5,18,4)*(.42 if d['sex']=='F' else 1.),(-.085,-.062,-.047))
         tint(ease(-95,-128,y)*(.5+.5*red),(-.043,-.028,-.022))
         tint(g(32,-14,18,5)*age,(-.038,-.033,-.019))
     r=a/23
@@ -117,13 +118,15 @@ def paint(p,d,study=False):
     mouth=ease(-1.1,1.4,w-abs(dy))*ease(24,19,a)*ease(16,29,z)
     tint(mouth,(.009,-.065,-.017))
     if d['sex']=='F':
-        tint(mouth,(.008,-.011,-.004))
+        tint(mouth,(.032,-.009,-.003))
         tint(g(32,3,17,11),(.028,.018,.009))
     tint(mouth*(.34*ease(-1,3,dy)+np.exp(-(dy/1.48)**2)),(-.26,-.20,-.15))
-    tint(g(10,-42,4,2.1),(-.12,-.10,-.06))
+    tint(g(10,-42,4,2.1),(-.12,-.10,-.06) if d['sex']!='F' else (-.036,-.031,-.02))
     scalp,beard,must=regions(p,d)
     coverage=scalp*(.24+.59*ease(.0,.92,scalp))
-    if d['hair']=='thin':coverage*=.52
+    # Feather painted root shadows over the same material-space transition.
+    coverage*=.16+.84*ease(.14,1.,scalp)
+    if d['hair']=='thin':coverage*=.41
     if not d.get('classic') and d['hair'] in ('curl','straight'):
         az=np.arctan2(a,z+76.)
         temple=ease(.42,.73,az)*ease(1.54,1.15,az)*ease(-19,2,y)
@@ -143,7 +146,7 @@ def paint(p,d,study=False):
     skin=skin*(1-shade[:,None])+hair*shade[:,None]
     if d['beard']!='none':
         stubble=.14*ease(.015,.27,beard)*ease(.79,.22,beard)
-        tint(stubble,(-.19,-.13,-.066))
+        tint(stubble,(-.098,-.088,-.064))
     if d['beard']!='none':tint(g(47,-49,17,20),(-.026,-.018,-.009))
     # moist lip border, tear trough and shadow of upper lid
     tint(g(31,3.4,14,1.7),(-.065,-.055,-.043))
@@ -152,5 +155,5 @@ def paint(p,d,study=False):
     tint(inner,(-.42,-.28,-.18))
     rough=.684-.21*g(1,-27,14,29)-.147*g(4,33,39,20)-.148*g(40,-22,17,11)+.049*chin-.156*mouth+.022*age
     if d["beard"]!='none':
-        tint(ease(.01,.36,beard)*(1.-.71*beard),(-.073,-.042,-.008))
+        tint(ease(.01,.36,beard)*(1.-.71*beard),(-.048,-.043,-.033))
     return np.clip(skin,.018,.94),rough

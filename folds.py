@@ -57,11 +57,16 @@ def build(b,d,v,values):
         return np.exp(-u*u)-.29*np.exp(-((abs(u)-1.65)/.92)**2)
     # Low relief with flanking ridges. Vary length, phase and width separately.
     depth=np.zeros(len(x))
-    for j,(h,w,amp,reach) in enumerate([(25,.93,.61,29),(31,1.08,1.,40),(38.7,1.14,.88,35),(45.1,1.03,.57,26)]):
-        curve=h-1.95*np.cos(x*.11+.31*j)+.4*np.sin(x*.263+phase+.7*j)+.015*x+.0007*x*x
-        gate=ease(reach+6,reach-5,abs(x-1.5*np.sin(j+phase)))*ease(-2,9,z)
-        arc=.83+.17*np.cos(x*.163+j*1.73+phase)
-        depth+=amp*gate*arc*groove((y-curve)/w)*(.03+1.21*years**1.16+.47*shock+.29*fear+.12*sad)
+    # Broad interrupted arcs that break up at different distances on either side.
+    flex=.92*shock+.56*fear+.26*sad+.12*speak+.04*smile
+    rest=.015+.52*ease(38.,74.,d['age'])
+    for j,(h,w,amp,reach) in enumerate([(26,1.76,.53,27),(33,1.52,1.,39),(40.6,2.08,.82,34),(48.8,1.53,.4,23)]):
+        phi=j*1.96+phase
+        curve=h+.0013*(x-7.*np.sin(phi))**2-.78*np.cos(x*.069+.34*j)+.38*np.sin(phi+x*.093)
+        gate=ease(reach+5,reach-8,abs(x-3.*np.sin(phi)))*ease(-2,9,z)
+        breaks=ease(1.4,10.+1.8*np.sin(phi),abs(x-18.*np.sin(phi+.39)))
+        thick=w*(1.+.23*np.sin(.106*x+phi))*(1.06-.18*flex)
+        depth+=amp*gate*breaks*(.76+.24*np.cos(.082*x-phi))*groove((y-curve)/thick)*(rest+flex)
     for j in range(3):
         dist=y+1.6+3.15*j-(a-44)*(.23-j*.3)+.46*np.cos(.55*x)
         depth+=groove(dist/.92)*ease(41,46,a)*ease(57,50,a)*ease(-9,5,z)*(.43*years+.35*smile+.18*squint)

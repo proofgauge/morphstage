@@ -8,6 +8,10 @@ def proportions(d):
     spacing=13.7*e+(.56 if f else .05)+1.65*a
     length=(21.9*(w-.991)+4.*a+9.3*e+.64*d['build']-.21 if f
             else 18.5*(w-1.01)+3.*e-.17)
+    if f:
+        # Carry the variation of orbital spacing through the softened radix.
+        spacing+=.32*(e-.026)
+        length+=.092*(w-.985)
     length=np.clip(length,-2.45,2.05)
     return .5*(spacing+length),.5*length
 
@@ -77,3 +81,37 @@ def eyes(centres,d,target,far=False,study=False):
         uv=np.stack([X/31+.5,Y/31+.5],-1).reshape(-1,2)
         out.append((v.reshape(-1,3),q,linear(color.reshape(-1,3)),uv))
     return dict(eye=np.vstack([i[0] for i in out]),eye_faces=np.vstack([out[0][1],out[1][1]+len(out[0][0])]),eye_rgb=np.vstack([i[2] for i in out]),eye_uv=np.vstack([i[3] for i in out]))
+
+def repose(base,d,rest,sockets):
+    """Fit rest tarsal travel from the meridional section of the actual socket.
+    Use a fixed sight line. An animated gaze must not re-fit the resting lids.
+    """
+    up=13.5-5.*ease(33.,78.,d['age']) if d['sex']=='F' and d['hair']!='under' else 0.
+    aim=np.array([160.,6.-up,1288.])
+    result=[]
+    for c in sockets:
+        ray=unit(aim-c)
+        x=14.95*ray[0]
+        top=5.93+13.69*ray[1]
+        bottom=top-11.86
+        # Cross each triangle with the vertical plane through the pupil.
+        p=rest[base.ix]-c
+        near=(abs(p[:,0]-x)<9)&(abs(p[:,1])<12)&(p[:,2]>8)
+        tri=p[base.f[near[base.f].any(1)]]
+        a=tri[:,:,0]<x
+        q=tri[(a.any(1))&(~a.all(1))]
+        k=q[:,:,0]<x
+        edge=k!=np.roll(k,-1,axis=1)
+        l=q[edge];r=np.roll(q,-1,axis=1)[edge]
+        ends=(l+(r-l)*((x-l[:,0])/(r[:,0]-l[:,0]))[:,None]).reshape(-1,2,3)
+        y=np.arange(-8.,8.01,.025)
+        u=(y-ends[:,0,1,None])/(ends[:,1,1,None]-ends[:,0,1,None]+1.e-12)
+        z=ends[:,0,2,None]+u*(ends[:,1,2,None]-ends[:,0,2,None])
+        globe=np.sqrt(14.92**2-x*x-y*y)+.46*np.maximum(0.,1.-((y-14.92*ray[1])/6.7)**2)**1.35
+        seen=y[~((z>globe)&(u>=0.)&(u<=1.)).any(0)]
+        if not len(seen):raise ValueError("closed neutral socket")
+        # A small part of the margin translation is absorbed by the return.
+        level=1.54+.16*np.tanh((d['rest_lid']-.61)*2.4)+.05*np.cos(.1*d['seed'])
+        catch=.12+.075*np.sin(.14*d['seed'])
+        result.append(np.clip([(top-seen.max()-level)*1.06,(bottom-seen.min()+catch)*1.07],-1.15,1.15))
+    return result

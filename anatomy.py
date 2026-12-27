@@ -299,6 +299,9 @@ def shape(base,d,values,look=(0,0),study=False):
     if not d.get('_uncaged'):
         from planes import fair
         fair(base,d,v)
+        if woman:
+            from relief import soften
+            soften(base,d,v)
     # Expressions are defined on rest landmarks. The same deltas move the hair anchors.
     pain=pray*d.get('_strain',0.)
     soft=joy*d.get('_soft',0.)
@@ -322,10 +325,7 @@ def shape(base,d,values,look=(0,0),study=False):
     # It follows the brow and builds up with frontalis or lateral orbicularis action.
     furrow=(1.+.32*max(0.,age))*d.get('wrinkles',1.)
     drive=(shock+.73*fear+.45*sad+.19*speak+.085*smile)
-    for h,w in [(29,.39),(37,.32),(45,.21)]:
-        t=y-h+.0018*(a-20)**2-1.05*np.cos(.124*x)
-        f=t/(1.85+age*.21)
-        v[:,2]-=w*furrow*(drive+.70*max(age,0)**1.15)*(np.exp(-f*f)-.3*np.exp(-((abs(f)-1.45)/.92)**2))*G(15,h,34,9)
+    # Forehead detail is displaced once, on the refined surface in folds.
     for i in range(3):
         f=(y+1.8+i*2.8-(a-45)*(.25-i*.26))/1.4
         v[:,2]-=.196*furrow*(pad+.53*squint+.71*max(age,0))*np.exp(-f*f)*G(49,-4,8.,9.)
@@ -415,7 +415,13 @@ def shape(base,d,values,look=(0,0),study=False):
             tone=2.39+.57*mature*woman-.35*woman-.32*(d['rest_lid']-.73)
             tone+=np.clip(2.2*d['tilt']-.21*(d['wide']-1.)*10.,-.3,.3)
             drive=max(0.,1.-.90*fear-.61*shock-.44*joy-.55*sad-.8*squint)
+            # Fit the resting aperture to the limbus and leave the blink alone.
+            tone+=-.69+1.16*(d["rest_lid"]-.56)+.24*mature*woman
             lift+=tone*ease(15.2,6.,abs(u))*top*drive
+            lift-=(1.-top)*ease(14.7,5.8,abs(u))*drive*(.96-.24*mature*woman+.08*np.sin(.18*d["seed"]))
+            if '_repose' in d:
+                hi,lo=d['_repose'][int(side>0)]
+                lift+=ease(14.,5.,abs(u))*(hi*top+lo*(1.-top))*drive
         # Preserve both canthi while the mobile upper margin rolls down.
         lateral=np.clip((u/11.)**2,0.,1.)
         v[:,1]+=lid*lift*(1-blink)*(1.-.52*lateral*top*ease(-2.,-18.,look[int(side>0)]))

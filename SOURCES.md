@@ -60,3 +60,12 @@ The same measured triplets supply the starting swatches. The sun parameter, spat
 上記の v6 と同じ比較資料、同じ測定点を使いました。spread.csv は架空の36人についての男女別集計です。表の source は上の文献記号に対応します。左右の目の長さを別に集計します。古代の人物像を測った値は含まれません。
 
 頬と下顎の接続、眼窩の広がり、目頭の小さな面は、この配役向けに追加した形です。実在の顔に合わせた変形や、第三者の画像から取得した表面は使っていません。GNM 由来の形を配布するときは元ライセンスと変更内容の表示を保持してください。
+
+## Head v8 · 額、眼窩、鼻、口元をつなぐ形
+
+- [Sexual dimorphism and regional variation in human frontal bone inclination measured via digital 3D models](https://pubmed.ncbi.nlm.nih.gov/29073532/) 抄録。眉間を含む傾斜とその上の額の傾斜、標本ごとの差を区別しています。眉弓の後退と上側の丸みを別々の範囲にしました。
+- [Sexual dimorphism in the facial morphology of adult humans](https://pubmed.ncbi.nlm.nih.gov/26617056/) 抄録、18〜35歳の成人200人の顔表面。鼻先の突出、頬の高さと下顔面の比率について参照しました。
+- [Bannister ほか、論文27ページの表1と表2](https://escholarship.org/content/qt9789f42q/qt9789f42q_noSplash_4921bcd738f87b1a5a45a59c5c9917f3.pdf#page=4)。鼻底、下顔面と唇の測定を読み分けました。鼻下と鼻先の間の空間距離と、今回調整する前後軸上の差は別の量です。
+- [Sexual dimorphism of facial appearance in ageing human adults](https://pubmed.ncbi.nlm.nih.gov/26548377/) 抄録。年を重ねても顔全体が同じ率で変わるとは限らないため、頬の高さと額のしわを分け、50歳と70歳にも同じ検査をしました。
+
+上は現代の異なる集団を調べた研究です。形を決める際の参考とし、文献の写真・図・頭蓋データは取り込んでいません。文献の図版等の権利は各権利者にあります。配役別の眉の量、鼻の17％、眉弓の1.5 mm、唇の13％と0.9 mm は今回の演出指定です。医学的な閾値、性別判定の規則、古代の人々の標準値としては扱いません。16項目の範囲は上記 v6 の測定資料と同じです。

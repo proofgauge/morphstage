@@ -83,6 +83,9 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     # The orbital centres stay in the skull when the eyebrows rise. Use them
     # for lid travel as well as for the two separate lines of fixation.
     rest,sockets=shape(base,dict(d,_cheek_lead=0.),pose_values('quiet'),study=study)
+    if not d.get('_uncaged'):
+        from optics import repose
+        d=dict(d,_repose=repose(base,d,rest,sockets))
     if mood in ('fear','surprise'):d=dict(d,_sockets=sockets)
     look=unit(T-(sockets if '_sockets' in d else base.centres))
     if not np.isfinite(look).all() or np.min(look[:,2])<.54:raise ValueError('Target outside forward field. Turn the head first.')
@@ -122,6 +125,8 @@ def make(base,d,mood='quiet',amount=1.,blink=0.,squint=0.,talk=.62,yaw=0.,pitch=
     # The strip half-widths include the optical coverage of each guide's bundle.
     width=out['radii']
     physical=np.array([.041,.046,.041,.036,.028,.022])[out['kind']]
+    roots=width[:,0]/(scale*.001)
+    physical*=np.clip(np.sqrt(roots/np.array([.15,.103,.068,.071,.048,.031])[out['kind']]),.31,1.)
     out['strand_radii']=width/width[:,:1]*(physical[:,None]*(scale*.001))
     out['axes']=unit(out['target']-out['centres'])
     w=ease(-150,-106,base.canonical[:,1])[:,None]
