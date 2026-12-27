@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衣服の観察帳</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 clamp(14px,4vw,70px) 50px;background:#f5f2ed;color:#27241f;max-width:1580px;font:16px/1.65 system-ui,sans-serif}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:20px 0;border-bottom:1px solid #bfb3a4;font-size:14px;letter-spacing:.07em}strong{font:600 21px serif}h1,h2{font-family:serif;line-height:1.3;letter-spacing:.04em;font-weight:500}h1{font-size:clamp(24px,3.6vw,44px);margin:30px 0 12px}h2{margin:36px 0 10px}p{margin:.45em 0 1em}
+button,select{font:inherit;border:1px solid #ac9e8e;border-radius:5px;color:inherit;background:transparent;padding:8px 16px;cursor:pointer}
+button:hover,select:hover{background:#ebe6dc}button:focus-visible,a:focus-visible{outline:3px solid #ab5b3c;outline-offset:2px}button:disabled{opacity:.46;cursor:default}
+.pick,.grid{display:grid;gap:18px;margin:20px 0}.pick{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pick button{padding:0;background:white;position:relative;overflow:hidden;border:none}.pick img{width:300%;max-width:none;display:block}.pick b{position:absolute;top:.65em;left:.65em;background:#f6f2e9;color:#212d28;border-radius:4px;padding:.14em .65em}.pick [aria-pressed=true]{box-shadow:0 0 0 4px #2a5347}.pick [aria-pressed=true] b,.main{background:#244c41;color:white}.main:hover{background:#355e52}.pick span{display:block;padding:6px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}figure{margin:0}figure img{width:100%;display:block}figcaption{padding:7px 0 12px;font-size:.95rem}.line{border-top:1px solid #bfb3a4;padding-top:19px}#answer{font-weight:600}details{padding:12px 0}.night{grid-template-columns:repeat(5,minmax(0,1fr))}summary{cursor:pointer}
+@media(max-width:770px){.pick,.night{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid:not(.night){grid-template-columns:1fr}button,select{padding:7px 9px;font-size:.9rem}header{padding:14px 0}.pick{max-width:500px}h1{margin-top:16px}}
+</style>
+<header><strong>衣服の観察帳</strong><button id="toggle">全図版を見る</button></header>
+<main>
+<section id="test">
+<h1>古い時代の服から順に選ぶ</h1>
+<p>帽子、襟、袖口、裾の形を見比べてください。4枚とも選ぶと答え合わせができます。結果はこの画面だけに表示されます。</p>
+<div class="bar"><select id="group" aria-label="組"><option>組 A</option><option>組 B</option><option>組 C</option><option>組 D</option></select><span id="answer" role="status"></span></div>
+<div id="choices" class="pick"></div>
+<div class="bar line"><div><button id="back">1つ戻す</button> <button id="pass">わからない</button></div><button class="main" id="check" disabled>答え合わせ</button></div>
+</section>
+<section id="shelf" hidden>
+<h1>4つの時代の衣服</h1>
+<p>左から正面、横、背中。画像を押すと原寸で開きます。子どもは大人より大きな表示倍率です。年代は造形の目安です。</p>
+<div id="plates"></div></section></main>
+<script>
+const groups=__SETS__,album=__ALBUM__;
+const $=id=>document.getElementById(id);
+let picks=[],shown=[],done=false;
+function reset(){
+ picks=[];done=false;
+ shown=[...groups[$('group').selectedIndex]];
+ do{for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[shown[i],shown[j]]=[shown[j],shown[i]]}}while(shown.join()==groups[$('group').selectedIndex].join());
+ refresh()
+}
+function refresh(){
+ $('choices').replaceChildren();$('answer').textContent=picks.length+' / 4';
+ shown.forEach((k,i)=>{
+  const el=document.createElement('button');let pos=picks.indexOf(k);
+  el.setAttribute('aria-pressed',pos>=0);
+  el.disabled=done;
+  el.innerHTML='<img src="'+album[k][0]+'" alt="衣服 '+String.fromCharCode(65+i)+'"><b>'+(pos>=0?pos+1:String.fromCharCode(65+i))+'</b><span>'+(done?album[k][1]:pos<0?'選ぶ':(pos+1)+'番目')+'</span>';
+  el.onclick=()=>{if(!done&&pos<0){picks.push(k);refresh();$('choices').children[i].focus()}};
+  $('choices').append(el)
+ });
+ $('back').disabled=done||!picks.length;$('pass').disabled=done;
+ $('check').disabled=!done&&picks.length<4;
+ $('check').textContent=done?'もう一度':'答え合わせ';
+}
+function reveal(skip){
+ done=true;refresh();let seq=groups[$('group').selectedIndex];
+ let score=skip?'未回答':seq.every((k,i)=>k===picks[i])?'全問正解':'順番を確認';
+ $('answer').textContent=score+'　'+seq.map(k=>album[k][1]).join(' → ')
+}
+$('group').onchange=reset;$('back').onclick=()=>{picks.pop();refresh()};$('check').onclick=()=>done?reset():reveal(false);$('pass').onclick=()=>reveal(true);
+$('toggle').onclick=()=>{
+ $('test').hidden=!$('test').hidden;$('shelf').hidden=!$('test').hidden;
+ $('toggle').textContent=$('test').hidden?'並べるテストへ':'全図版を見る';
+ if(!$('test').hidden)return;
+ $('plates').replaceChildren();
+ for(const section of [...new Set(album.map(d=>d[2]))]){
+  const h=document.createElement('h2');h.textContent=section;$('plates').append(h);
+  const grid=document.createElement('div');grid.className='grid'+(section==='暗い室内'?' night':'');
+  album.filter(r=>r[2]===section).forEach(([src,caption])=>{
+   let f=document.createElement('figure');f.innerHTML='<a href="'+src+'" target="_blank" rel="noopener"><img loading="lazy" src="'+src+'" alt="'+caption+'"></a><figcaption>'+caption+'</figcaption>';
+   grid.append(f)
+  });$('plates').append(grid)
+ }
+};
+reset()
+</script></html>
