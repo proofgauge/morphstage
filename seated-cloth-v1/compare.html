@@ -1,0 +1,19 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>膝まわりの布を見比べる</title>
+<style>body{font:18px system-ui;background:#202123;color:#eee;margin:24px auto;max-width:1100px;text-align:center}h1{font-weight:500;font-size:1.2em}img{width:100%;max-height:70vh;object-fit:contain}button{font:inherit;padding:.5em 2em;margin:.4em;cursor:pointer}small{display:block;color:#bbb}</style>
+<h1>座ったときの布と袖が自然なのはどちらですか</h1>
+<p id="progress"></p><img id="pair" alt="左右の衣装を見比べる">
+<div id="buttons"><button onclick="choose(0)">左</button><button onclick="choose(2)">同じ</button><button onclick="choose(1)">右</button></div>
+<small>全10組。回答は送信も保存もしません。再読込で最初に戻ります。</small>
+<script>
+const choices=[],key=[0,1,1,1,0,0,1,0,1,0];
+function show(){
+let n=choices.length;
+if(n<10){progress.textContent=(n+1)+' / 10';pair.src='pairs/'+String(n+1).padStart(2,'0')+'.jpg';return}
+buttons.hidden=pair.hidden=true;
+let wins=choices.filter((a,i)=>a===key[i]).length;
+progress.textContent='新しい裁断を選んだ回数　'+wins+' / 10　同じ　'+choices.filter(a=>a===2).length;
+}
+function choose(v){choices.push(v);show()}
+show();
+</script></html>

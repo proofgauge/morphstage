@@ -1,0 +1,26 @@
+{
+  "name": "jacket-chair",
+  "kind": "act",
+  "ja": "椅子に腰掛ける・上着とズボン",
+  "words": [
+    "jacket",
+    "上着とズボン",
+    "chair",
+    "椅子に腰掛ける",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"jacket\", place=\"chair\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "modern",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.6151637474123066,
+    0.7424882593279121,
+    1.1503186850738385
+  ]
+}

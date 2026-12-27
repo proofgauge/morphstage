@@ -1,0 +1,26 @@
+{
+  "name": "first-chair",
+  "kind": "act",
+  "ja": "椅子に腰掛ける・長衣と肩掛け",
+  "words": [
+    "first",
+    "長衣と肩掛け",
+    "chair",
+    "椅子に腰掛ける",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"first\", place=\"chair\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "bible",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.6151637474123066,
+    0.8083130980284067,
+    1.1912254026473816
+  ]
+}

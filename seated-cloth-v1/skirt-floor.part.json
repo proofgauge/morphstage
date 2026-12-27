@@ -1,0 +1,26 @@
+{
+  "name": "skirt-floor",
+  "kind": "act",
+  "ja": "床に座る・スカート",
+  "words": [
+    "skirt",
+    "スカート",
+    "floor",
+    "床に座る",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"skirt\", place=\"floor\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "modern",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.7325511769197837,
+    0.9079525470786934,
+    0.8110354094634858
+  ]
+}

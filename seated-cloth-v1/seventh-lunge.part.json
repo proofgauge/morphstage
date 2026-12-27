@@ -1,0 +1,26 @@
+{
+  "name": "seventh-lunge",
+  "kind": "act",
+  "ja": "片膝をつく・長衣",
+  "words": [
+    "seventh",
+    "長衣",
+    "lunge",
+    "片膝をつく",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"seventh\", place=\"lunge\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "7c",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.71782036737396,
+    1.4717388153058968,
+    1.1591878967834688
+  ]
+}

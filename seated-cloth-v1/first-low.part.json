@@ -1,0 +1,26 @@
+{
+  "name": "first-low",
+  "kind": "act",
+  "ja": "腰掛け台に座る・長衣と肩掛け",
+  "words": [
+    "first",
+    "長衣と肩掛け",
+    "low",
+    "腰掛け台に座る",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"first\", place=\"low\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "bible",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.7060771277982021,
+    0.9458084171806984,
+    0.9909075197790596
+  ]
+}

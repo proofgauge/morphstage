@@ -1,0 +1,26 @@
+{
+  "name": "first-recline",
+  "kind": "act",
+  "ja": "横になって食べる・長衣と肩掛け",
+  "words": [
+    "first",
+    "長衣と肩掛け",
+    "recline",
+    "横になって食べる",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"first\", place=\"recline\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "bible",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.9830094451697583,
+    1.0289397653324235,
+    0.7339198244413001
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "skirt-kneel",
+  "kind": "act",
+  "ja": "ひざまずく・スカート",
+  "words": [
+    "skirt",
+    "スカート",
+    "kneel",
+    "ひざまずく",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"skirt\", place=\"kneel\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "modern",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.7348798881765877,
+    0.7999185564922867,
+    1.153457536166001
+  ]
+}

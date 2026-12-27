@@ -1,0 +1,26 @@
+{
+  "name": "jacket-recline",
+  "kind": "act",
+  "ja": "横になって食べる・上着とズボン",
+  "words": [
+    "jacket",
+    "上着とズボン",
+    "recline",
+    "横になって食べる",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"jacket\", place=\"recline\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "modern",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.981266715253946,
+    1.028482207800407,
+    0.7324931415428619
+  ]
+}

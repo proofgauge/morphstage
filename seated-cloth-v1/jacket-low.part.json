@@ -1,0 +1,26 @@
+{
+  "name": "jacket-low",
+  "kind": "act",
+  "ja": "腰掛け台に座る・上着とズボン",
+  "words": [
+    "jacket",
+    "上着とズボン",
+    "low",
+    "腰掛け台に座る",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"jacket\", place=\"low\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "modern",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.7060771277982021,
+    0.8352136714939615,
+    0.9646264362177571
+  ]
+}

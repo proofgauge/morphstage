@@ -1,0 +1,26 @@
+{
+  "name": "jacket-floor",
+  "kind": "act",
+  "ja": "床に座る・上着とズボン",
+  "words": [
+    "jacket",
+    "上着とズボン",
+    "floor",
+    "床に座る",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"jacket\", place=\"floor\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "modern",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.7325511769197837,
+    1.0229260364341326,
+    0.8094769742617601
+  ]
+}

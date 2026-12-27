@@ -1,0 +1,26 @@
+{
+  "name": "jacket-lunge",
+  "kind": "act",
+  "ja": "片膝をつく・上着とズボン",
+  "words": [
+    "jacket",
+    "上着とズボン",
+    "lunge",
+    "片膝をつく",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"jacket\", place=\"lunge\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "modern",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.7089375265664607,
+    0.8632553642607659,
+    1.1591885543439675
+  ]
+}

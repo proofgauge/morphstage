@@ -1,0 +1,26 @@
+{
+  "name": "seventh-kneel",
+  "kind": "act",
+  "ja": "ひざまずく・長衣",
+  "words": [
+    "seventh",
+    "長衣",
+    "kneel",
+    "ひざまずく",
+    "服",
+    "cloth"
+  ],
+  "module": "cards.py",
+  "call": "garment(style=\"seventh\", place=\"kneel\", profile=\"man\", fit=\"regular\", motion=\"rest\", t=0.0)",
+  "world": "7c",
+  "never": [
+    "衣服を人の足場や座面に使わない",
+    "体格や姿勢を変えて未検査のまま使わない"
+  ],
+  "from": "Procedural garment and motion, MIT. Fitted on the common GNM body. See NOTICE.md.",
+  "size_m": [
+    0.73897902442236,
+    1.1071521488796132,
+    1.157112967913932
+  ]
+}
