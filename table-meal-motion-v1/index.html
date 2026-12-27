@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食卓の所作 ｜ 比べて見る</title>
+<style>
+*{box-sizing:border-box}body{color:#33251d;background:#f7f1e7;margin:0 auto;max-width:1580px;padding:0 3vw 2em;font:16px/1.65 system-ui,sans-serif}
+header{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #bbac92;padding:17px 0 11px}
+h1,h2{font:600 1.56rem/1.45 serif;letter-spacing:.025em;margin:.34em 0}h2{font-size:1.21rem}
+p{max-width:46em}button,select{border:1px solid #ae9b81;border-radius:5px;padding:8px 16px;font:inherit;background:#fff9f1;color:#362723;cursor:pointer}
+button:hover,button:focus-visible,.main{color:white;background:#78412f}button:disabled{opacity:.46;cursor:default}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0;align-items:center}
+video{display:block;width:100%;aspect-ratio:16/9;background:#201611}
+#pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw;text-align:center}
+#pair div{border-bottom:1px solid #b7a685;padding-bottom:12px}
+#movie{max-width:960px;max-height:70vh}
+#plates{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+img{width:100%;display:block}footer{margin-top:2em;border-top:1px solid #ccbca4;padding-top:1em;font-size:.88rem}
+[hidden]{display:none!important}
+@media(max-width:710px){#pair{grid-template-columns:1fr;gap:4px}h1{font-size:1.17rem}body{font-size:14px}h2{margin:.24em 0;font-size:1rem}#pair video{max-height:30vh}nav{margin:9px 0}button,select{padding:6px 12px}#plates{grid-template-columns:1fr}}
+</style>
+<header><h1>食卓の所作</h1><span id="number">六つの場面</span></header>
+<section id="intro">
+<h2>二人で別々に比べる</h2>
+<p>それぞれ六つの場面を見て、食卓の様子が自然に伝わる方を一つ選びます。A と B の順番は人ごとに無作為に決まり、六つの間は変わりません。先に単独再生や組み写真を見ると、初見の比較には使えません。</p>
+<p>一人目の回答を隠してから、二人目に交代してください。回答はこの画面にだけ保たれ、再読み込みで消えます。</p>
+<nav><button class="main" id="start">比較を始める</button><button id="list">単独再生と組み写真</button></nav>
+</section>
+<section id="test" hidden>
+<div id="pair">
+<div><h2>A</h2><video id="a" playsinline muted preload="auto"></video></div>
+<div><h2>B</h2><video id="b" playsinline muted preload="auto"></video></div>
+</div>
+<nav><button id="play" class="main">再生</button><button id="next" disabled>次の場面</button><span id="status" aria-live="polite"></span></nav>
+</section>
+<section id="vote" hidden>
+<h2>六つを通して、食卓の様子が自然に伝わったのはどちらでしたか</h2>
+<nav><button id="preferA">A を選ぶ</button><button id="preferB">B を選ぶ</button><button id="equal">差を感じない</button></nav>
+</section>
+<section id="handover" hidden>
+<h2>一人目の回答を受け取りました</h2>
+<p>答えを話し合わず、このまま次の方に渡してください。</p><button class="main" id="second">二人目の比較を始める</button>
+</section>
+<section id="result" hidden><h2 id="score"></h2><p id="key"></p><button id="open">単独再生と組み写真</button></section>
+<section id="gallery" hidden>
+<nav><select id="pick" aria-label="場面を選ぶ"></select><button id="back">はじめに戻る</button></nav>
+<video id="movie" muted controls playsinline></video>
+<p>注ぎ口と受け位置だけを記録したため、液体の映像はありません。下の絵を選ぶと大きく表示します。</p>
+<div id="plates"></div>
+</section>
+<footer>音声なし　24 コマ毎秒　｜　データを送信したり、端末に回答を書き込んだりしません。</footer>
+<script>
+const $=id=>document.getElementById(id),movies=[$('a'),$('b')];
+const titles=['低い台でパンをひたす','床に座りパンをさく','パンをわたす','つぼから杯へ注ぐ','飲んでから杯を回す','足を洗い、ふいて手に水を注ぐ'];
+let idx,side,run,still,previous,answers=[],order=[],busy=false;
+const url=n=>'0'+(n+1)+'.mp4';
+function panel(name){for(const node of document.querySelectorAll('section'))node.hidden=node.id!==name}
+function prepare(){
+ busy=false;panel('test');$('next').disabled=true;$('play').disabled=false;$('play').textContent='再生';
+ $('next').textContent=idx==5?'選択へ':'次の場面';$('status').textContent='';
+ $('number').textContent=(answers.length+1)+'人目　'+(idx+1)+' / 6';
+ for(const x of movies){x.src=url(order[idx]);x.load()}
+ previous=-1
+}
+function start(){
+ idx=0;side=Math.random()<.5?0:1;run=movies[side];still=movies[1-side];
+ order=[0,1,2,3,4,5];for(let i=5;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ prepare()
+}
+function tick(){
+ if(!busy)return;
+ const k=Math.floor(run.currentTime/.75);
+ if(k!==previous){still.currentTime=.75*k;previous=k}
+ if(run.ended){
+   busy=false;$('play').disabled=false;$('play').textContent='もう一度';$('next').disabled=false;
+   $('status').textContent='再生終了';return
+ }
+ requestAnimationFrame(tick)
+}
+$('play').onclick=async()=>{
+ if(busy)return;
+ previous=-1;$('next').disabled=true;$('play').disabled=true;run.currentTime=0;
+ try{await run.play();busy=true;tick()}catch{ $('status').textContent='MP4 を再生できるブラウザでお試しください';$('play').disabled=false}
+};
+$('next').onclick=()=>{idx++;if(idx===6)panel('vote');else prepare()};
+function choose(n){
+ answers.push({choice:n,side});
+ if(answers.length<2){panel('handover');return}
+ panel('result');$('number').textContent='比較終了';
+ let count=answers.filter(r=>r.choice===r.side).length;
+ $('score').textContent='連続した動きを選んだ人　'+count+' / 2';
+ $('key').textContent=answers.map((r,k)=>(k+1)+'人目は '+['A','B','差なし'][r.choice]+' を選択（連続した動きは '+['A','B'][r.side]+'）').join('。')+'。もう片方は同じ映像を 0.75 秒ごとに止めた絵です。'
+}
+function gallery(){
+ panel('gallery');$('number').textContent='六つの場面と四枚の組み写真';
+ titles.forEach((v,k)=>$('pick').add(new Option((k+1)+'　'+v,k)));
+ $('pick').onchange=()=>$('movie').src=url(Number($('pick').value));$('pick').onchange();
+ for(let j=1;j<=4;j++){
+  let a=document.createElement('a'),im=new Image();
+  im.src=a.href='0'+j+'.jpg';im.alt=['パンをひたす、さく','パンと杯の受け渡し','注ぐ、洗う、ふく','食卓の全景'][j-1];a.append(im);$('plates').append(a)
+ }
+}
+$('start').onclick=$('second').onclick=start;
+$('list').onclick=$('open').onclick=gallery;
+$('preferA').onclick=()=>choose(0);$('preferB').onclick=()=>choose(1);$('equal').onclick=()=>choose(2);
+$('back').onclick=()=>location.reload();
+</script></html>

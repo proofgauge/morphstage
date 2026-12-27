@@ -1,0 +1,41 @@
+{
+  "name": "meal-dip",
+  "kind": "act",
+  "ja": "パンをひたす",
+  "words": [
+    "食卓",
+    "パンをひたす",
+    "dip",
+    "couch",
+    "meal"
+  ],
+  "module": "program.py",
+  "call": "Plan('dip', count=13, seed=4861)",
+  "hours": [
+    "day"
+  ],
+  "views": [
+    {
+      "eye": [
+        0.9588930606842041,
+        -2.5607388019561768,
+        1.7179408073425293
+      ],
+      "look": [
+        -0.4950000047683716,
+        -0.22100000083446503,
+        0.36000001430511475
+      ],
+      "lens": 61.01695186480211,
+      "hour": "day",
+      "says": "パンをひたす"
+    }
+  ],
+  "ground": "ground(x,y) -> z",
+  "never": [
+    "流体そのもの",
+    "手を拡大した医療用の運動測定"
+  ],
+  "from": "Procedural motion and meshes (MIT), SOURCES.md",
+  "world": "bible"
+}
