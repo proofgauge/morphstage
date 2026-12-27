@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>衣装の仕立てと動き</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 system-ui,sans-serif;background:#f6f2e9;color:#302a24}
+body{margin:0 auto;max-width:1330px;padding:18px 24px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #bcb4a6;gap:18px;flex-wrap:wrap}
+h1{font:600 1.62rem/1.4 serif;margin:.4em 0} nav{display:flex;flex-wrap:wrap;gap:1em}
+a{color:#80461d;text-underline-offset:4px}
+nav a{color:inherit;text-decoration:none;padding-block:.65em;border-bottom:3px solid transparent}
+nav a.on{border-bottom-color:#954127;color:#954127}
+h2{font-size:1.15rem;margin:.95em 0 .2em}
+main{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:22px}
+main img, video{display:block;max-width:100%;max-height:73vh;margin:auto}
+#frame{background:#9ca0a3}
+video{background:#302a24} #frame:has(video){background:#292828}
+aside{max-height:79vh;overflow:auto;margin-top:16px}
+button,textarea,select{font:inherit;color:inherit;background:#fffaf2;border:1px solid #c7bdad;padding:.4em .7em}
+button{cursor:pointer} button:hover{background:#fff}
+aside button{font-size:.9rem;display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #dcd5c9;background:none;padding:.67em}
+aside button.on{background:#43332a;color:#fff9f0}
+p{margin:.3em 0 .8em;color:#584b3e}
+footer{border-top:1px solid #bcb4a6;margin:1.6em 0;padding-top:.85em;font-size:.85rem}
+#step{margin:1em 0;display:flex;align-items:center;gap:.8em}
+textarea{width:100%;min-height:80px}
+@media(max-width:800px){body{padding:5px 12px}main{display:flex;flex-direction:column;gap:0}aside{max-height:13rem}nav{gap:.75em}header{gap:0}}
+</style>
+<header><h1>衣装の仕立てと動き</h1><nav>
+<a href="#views">三面図 59</a><a href="#compare">新旧 8</a><a href="#motion">動き 4</a><a href="#outline">輪郭</a><a href="#test">初見用</a>
+</nav></header>
+<main><section><h2 id="title"></h2><p id="guide"></p><div id="frame"></div>
+<div id="step"><button id="prev">← 前</button><span id="count"></span><button id="next">次 →</button><a id="full" target="_blank" rel="noopener">原寸</a></div>
+<div id="quiz" hidden><label>この服はどう見えましたか。最初に浮かんだ言葉を書いてください。<textarea></textarea></label>
+<button id="save">この端末に回答を保存</button>
+<p>回答は画面を閉じるまで保持します。外部へ送信しません。次の方は画面を開き直してください。</p></div></section>
+<aside id="list"></aside></main>
+<footer>単位は m。三面図には体を含めていません。新旧と動きは試着例です。左右の矢印キーでも移動できます。</footer>
+<script>
+const groups=BOOK_DATA
+const el=id=>document.getElementById(id)
+let i=0,items,mode
+let notes=[]
+function render(n) {
+ i=(n+items.length)%items.length
+ const [key,label]=items[i]
+ el('title').textContent=label
+ el('count').textContent=(i+1)+' / '+items.length
+ const media=document.createElement(mode==='motion'?'video':'img')
+ media.src=key
+ media.alt=label
+ media.controls=true
+ media.playsInline=true
+ media.preload='metadata'
+ el('frame').replaceChildren(media)
+ el('full').href=key
+ el('quiz').hidden=mode!=='test'
+ el('full').hidden=mode==='test'
+ document.querySelector('textarea').value=notes[i]||''
+ el('list').replaceChildren(...items.map((a,j)=>{
+  const b=document.createElement('button')
+  b.textContent=String(j+1).padStart(2,'0')+'　'+a[1]
+  b.className=i===j?'on':''
+  b.onclick=()=>render(j)
+  return b
+ }))
+ const b=el('list').children[i]
+ el('list').scrollTop=b.offsetTop-el('list').offsetTop-el('list').clientHeight*.33
+}
+function go() {
+ mode=location.hash.slice(1)
+ if (!Object.hasOwn(groups,mode)) mode='views'
+ for(const a of document.querySelectorAll('nav a'))a.className=a.hash==='#'+mode?'on':''
+ const [guide,rows]=groups[mode]
+ el('guide').textContent=guide
+ items=rows
+ render(0)
+}
+el('prev').onclick=()=>render(i-1)
+el('next').onclick=()=>render(i+1)
+document.querySelector('textarea').oninput=e=>notes[i]=e.target.value
+el('save').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(items.map((v,j)=>[v[0],notes[j]||'']),null,2)],{type:'application/json'}))
+ const a=document.createElement('a')
+ a.href=url
+ a.download='observations.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+window.onhashchange=go
+document.onkeydown=e=>{
+ if(e.target.tagName==='TEXTAREA'||e.target.tagName==='VIDEO')return
+ if(e.key==='ArrowLeft')render(i-1)
+ if(e.key==='ArrowRight')render(i+1)
+}
+go()
+</script></html>
