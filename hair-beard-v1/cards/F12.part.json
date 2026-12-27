@@ -1,0 +1,29 @@
+{
+  "name": "F12",
+  "kind": "prop",
+  "ja": "布と額のひと房",
+  "words": [
+    "髪",
+    "hair",
+    "布と額のひと房",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F12', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.19150933623313904,
+    0.20687121152877808,
+    0.20987509191036224
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "B02",
+  "kind": "prop",
+  "ja": "長く柔らかいひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "長く柔らかいひげ",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B02', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.16138915717601776,
+    0.1990472376346588,
+    0.1601206362247467
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

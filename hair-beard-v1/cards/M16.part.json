@@ -1,0 +1,29 @@
+{
+  "name": "M16",
+  "kind": "prop",
+  "ja": "厚い後ろ流し",
+  "words": [
+    "髪",
+    "hair",
+    "厚い後ろ流し",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M16', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.2486453503370285,
+    0.27753809094429016,
+    0.2661585509777069
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

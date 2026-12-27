@@ -1,0 +1,29 @@
+{
+  "name": "E03",
+  "kind": "prop",
+  "ja": "薄い長髪",
+  "words": [
+    "薄毛",
+    "hair",
+    "薄い長髪",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='E03', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20517031848430634,
+    0.24606981873512268,
+    0.22189687192440033
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

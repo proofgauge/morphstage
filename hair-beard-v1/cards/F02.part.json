@@ -1,0 +1,29 @@
+{
+  "name": "F02",
+  "kind": "prop",
+  "ja": "薄布と額の小巻き",
+  "words": [
+    "髪",
+    "hair",
+    "薄布と額の小巻き",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F02', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.21703507006168365,
+    0.21914929151535034,
+    0.24204199016094208
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

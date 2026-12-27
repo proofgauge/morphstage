@@ -1,0 +1,29 @@
+{
+  "name": "F19",
+  "kind": "prop",
+  "ja": "長い中央分け",
+  "words": [
+    "髪",
+    "hair",
+    "長い中央分け",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F19', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.23988831043243408,
+    0.258415162563324,
+    0.2356441617012024
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

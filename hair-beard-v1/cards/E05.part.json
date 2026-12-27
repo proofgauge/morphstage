@@ -1,0 +1,29 @@
+{
+  "name": "E05",
+  "kind": "prop",
+  "ja": "白い後ろ流し",
+  "words": [
+    "薄毛",
+    "hair",
+    "白い後ろ流し",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='E05', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.1792379468679428,
+    0.1862345039844513,
+    0.1869092732667923
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

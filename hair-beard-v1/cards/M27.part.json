@@ -1,0 +1,29 @@
+{
+  "name": "M27",
+  "kind": "prop",
+  "ja": "丸刈り",
+  "words": [
+    "髪",
+    "hair",
+    "丸刈り",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M27', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.15765106678009033,
+    0.1621226817369461,
+    0.18695685267448425
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "E06",
+  "kind": "prop",
+  "ja": "離れた銀の房",
+  "words": [
+    "薄毛",
+    "hair",
+    "離れた銀の房",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='E06', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20387926697731018,
+    0.22628271579742432,
+    0.1978813111782074
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

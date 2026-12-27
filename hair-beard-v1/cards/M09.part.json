@@ -1,0 +1,29 @@
+{
+  "name": "M09",
+  "kind": "prop",
+  "ja": "右に流す厚い前髪",
+  "words": [
+    "髪",
+    "hair",
+    "右に流す厚い前髪",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M09', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.22256985306739807,
+    0.23377734422683716,
+    0.24500741064548492
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

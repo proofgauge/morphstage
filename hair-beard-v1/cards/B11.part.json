@@ -1,0 +1,29 @@
+{
+  "name": "B11",
+  "kind": "prop",
+  "ja": "額と異なる濃さの灰色ひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "額と異なる濃さの灰色ひげ",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B11', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.15201915800571442,
+    0.15011267364025116,
+    0.08194724470376968
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

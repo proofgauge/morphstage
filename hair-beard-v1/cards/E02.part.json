@@ -1,0 +1,29 @@
+{
+  "name": "E02",
+  "kind": "prop",
+  "ja": "後退した横波",
+  "words": [
+    "薄毛",
+    "hair",
+    "後退した横波",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='E02', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.17979243397712708,
+    0.19779162108898163,
+    0.19084522128105164
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

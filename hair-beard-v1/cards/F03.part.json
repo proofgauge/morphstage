@@ -1,0 +1,29 @@
+{
+  "name": "F03",
+  "kind": "prop",
+  "ja": "布に入る長い束",
+  "words": [
+    "髪",
+    "hair",
+    "布に入る長い束",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F03', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.21725180745124817,
+    0.2663390040397644,
+    0.23741915822029114
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

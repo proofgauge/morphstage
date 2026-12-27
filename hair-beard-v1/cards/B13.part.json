@@ -1,0 +1,29 @@
+{
+  "name": "B13",
+  "kind": "prop",
+  "ja": "修道士の長いひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "修道士の長いひげ",
+    "中世"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B13', beard=None, seed=17)",
+  "world": "medieval",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.1670485883951187,
+    0.2743781805038452,
+    0.26090365648269653
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "F07",
+  "kind": "prop",
+  "ja": "額の厚い巻き毛",
+  "words": [
+    "髪",
+    "hair",
+    "額の厚い巻き毛",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F07', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.2521542012691498,
+    0.24279846251010895,
+    0.2717917859554291
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

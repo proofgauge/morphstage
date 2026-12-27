@@ -1,0 +1,29 @@
+{
+  "name": "B01",
+  "kind": "prop",
+  "ja": "短いひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "短いひげ",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B01', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.14892809092998505,
+    0.1388729214668274,
+    0.08006023615598679
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

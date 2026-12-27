@@ -1,0 +1,29 @@
+{
+  "name": "M22",
+  "kind": "prop",
+  "ja": "耳元を丸く覆う髪",
+  "words": [
+    "髪",
+    "hair",
+    "耳元を丸く覆う髪",
+    "中世"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M22', beard=None, seed=17)",
+  "world": "medieval",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20459435880184174,
+    0.21599914133548737,
+    0.23089642822742462
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

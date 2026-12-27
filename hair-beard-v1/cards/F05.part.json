@@ -1,0 +1,29 @@
+{
+  "name": "F05",
+  "kind": "prop",
+  "ja": "顔に沿う左右の束",
+  "words": [
+    "髪",
+    "hair",
+    "顔に沿う左右の束",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F05', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.230067178606987,
+    0.26529955863952637,
+    0.2428254336118698
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

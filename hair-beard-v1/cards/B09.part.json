@@ -1,0 +1,29 @@
+{
+  "name": "B09",
+  "kind": "prop",
+  "ja": "長い巻きひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "長い巻きひげ",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B09', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.18636927008628845,
+    0.20748572051525116,
+    0.1738298088312149
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

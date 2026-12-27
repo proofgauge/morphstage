@@ -1,0 +1,29 @@
+{
+  "name": "M13",
+  "kind": "prop",
+  "ja": "頬に沿う房",
+  "words": [
+    "髪",
+    "hair",
+    "頬に沿う房",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M13', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20263081789016724,
+    0.25029662251472473,
+    0.21939633786678314
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

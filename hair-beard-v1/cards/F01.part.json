@@ -1,0 +1,29 @@
+{
+  "name": "F01",
+  "kind": "prop",
+  "ja": "薄布の中央分け",
+  "words": [
+    "髪",
+    "hair",
+    "薄布の中央分け",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F01', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.2018764317035675,
+    0.2513587772846222,
+    0.21743567287921906
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

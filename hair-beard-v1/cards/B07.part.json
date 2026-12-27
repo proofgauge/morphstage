@@ -1,0 +1,29 @@
+{
+  "name": "B07",
+  "kind": "prop",
+  "ja": "丸いあごひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "丸いあごひげ",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B07', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.10847686976194382,
+    0.10851025581359863,
+    0.059164077043533325
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

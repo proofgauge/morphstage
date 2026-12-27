@@ -1,0 +1,29 @@
+{
+  "name": "M23",
+  "kind": "prop",
+  "ja": "薄い後れ毛",
+  "words": [
+    "髪",
+    "hair",
+    "薄い後れ毛",
+    "中世"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M23', beard=None, seed=17)",
+  "world": "medieval",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.19767269492149353,
+    0.25493761897087097,
+    0.19804129004478455
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

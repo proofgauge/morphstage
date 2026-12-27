@@ -1,0 +1,29 @@
+{
+  "name": "M04",
+  "kind": "prop",
+  "ja": "襟にかかる房",
+  "words": [
+    "髪",
+    "hair",
+    "襟にかかる房",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M04', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.2251800149679184,
+    0.26493921875953674,
+    0.24402786791324615
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

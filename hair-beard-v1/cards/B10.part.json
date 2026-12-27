@@ -1,0 +1,29 @@
+{
+  "name": "B10",
+  "kind": "prop",
+  "ja": "尖ったあごひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "尖ったあごひげ",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B10', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.10361520200967789,
+    0.12478893995285034,
+    0.09152629226446152
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

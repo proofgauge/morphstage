@@ -1,0 +1,29 @@
+{
+  "name": "M03",
+  "kind": "prop",
+  "ja": "黒い小巻き",
+  "words": [
+    "髪",
+    "hair",
+    "黒い小巻き",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M03', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.19870971143245697,
+    0.1939108818769455,
+    0.22558841109275818
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

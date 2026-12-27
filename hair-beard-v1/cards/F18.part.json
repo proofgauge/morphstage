@@ -1,0 +1,29 @@
+{
+  "name": "F18",
+  "kind": "prop",
+  "ja": "短い斜め分け",
+  "words": [
+    "髪",
+    "hair",
+    "短い斜め分け",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F18', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20423686504364014,
+    0.2331363558769226,
+    0.23172830045223236
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

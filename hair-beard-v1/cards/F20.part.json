@@ -1,0 +1,29 @@
+{
+  "name": "F20",
+  "kind": "prop",
+  "ja": "横に流す小さい束",
+  "words": [
+    "髪",
+    "hair",
+    "横に流す小さい束",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F20', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.21243222057819366,
+    0.22457946836948395,
+    0.2340039610862732
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

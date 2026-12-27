@@ -1,0 +1,29 @@
+{
+  "name": "B05",
+  "kind": "prop",
+  "ja": "皇帝風の整えた巻きひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "皇帝風の整えた巻きひげ",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B05', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.1596730798482895,
+    0.1567813754081726,
+    0.0932406559586525
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

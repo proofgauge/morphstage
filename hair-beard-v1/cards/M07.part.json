@@ -1,0 +1,29 @@
+{
+  "name": "M07",
+  "kind": "prop",
+  "ja": "額の短い束",
+  "words": [
+    "髪",
+    "hair",
+    "額の短い束",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M07', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.17227935791015625,
+    0.18024621903896332,
+    0.20210036635398865
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

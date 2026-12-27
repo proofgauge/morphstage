@@ -1,0 +1,29 @@
+{
+  "name": "F14",
+  "kind": "prop",
+  "ja": "小さな巻き毛と布",
+  "words": [
+    "髪",
+    "hair",
+    "小さな巻き毛と布",
+    "中世"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F14', beard=None, seed=17)",
+  "world": "medieval",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20826837420463562,
+    0.21832764148712158,
+    0.23002411425113678
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

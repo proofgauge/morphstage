@@ -1,0 +1,29 @@
+{
+  "name": "E01",
+  "kind": "prop",
+  "ja": "こめかみに残る毛",
+  "words": [
+    "薄毛",
+    "hair",
+    "こめかみに残る毛",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='E01', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.17436926066875458,
+    0.19689343869686127,
+    0.17654229700565338
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

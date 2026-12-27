@@ -1,0 +1,29 @@
+{
+  "name": "M29",
+  "kind": "prop",
+  "ja": "外に広がる密な縮れ",
+  "words": [
+    "髪",
+    "hair",
+    "外に広がる密な縮れ",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M29', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.30877119302749634,
+    0.2952033579349518,
+    0.314986914396286
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

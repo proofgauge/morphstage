@@ -1,0 +1,29 @@
+{
+  "name": "M19",
+  "kind": "prop",
+  "ja": "肩の上の横波",
+  "words": [
+    "髪",
+    "hair",
+    "肩の上の横波",
+    "中世"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M19', beard=None, seed=17)",
+  "world": "medieval",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.24111507833003998,
+    0.26858216524124146,
+    0.245806485414505
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

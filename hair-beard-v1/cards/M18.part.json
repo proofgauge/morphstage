@@ -1,0 +1,29 @@
+{
+  "name": "M18",
+  "kind": "prop",
+  "ja": "額を覆う小さい房",
+  "words": [
+    "髪",
+    "hair",
+    "額を覆う小さい房",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M18', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.21227584779262543,
+    0.22861389815807343,
+    0.2359016388654709
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

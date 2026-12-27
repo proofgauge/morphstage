@@ -1,0 +1,29 @@
+{
+  "name": "M30",
+  "kind": "prop",
+  "ja": "灰色の分け目",
+  "words": [
+    "髪",
+    "hair",
+    "灰色の分け目",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M30', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20699656009674072,
+    0.22083032131195068,
+    0.2283894419670105
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

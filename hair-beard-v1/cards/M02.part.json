@@ -1,0 +1,29 @@
+{
+  "name": "M02",
+  "kind": "prop",
+  "ja": "短く後ろへ",
+  "words": [
+    "髪",
+    "hair",
+    "短く後ろへ",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M02', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.19742733240127563,
+    0.2519912123680115,
+    0.22465060651302338
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

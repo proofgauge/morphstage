@@ -1,0 +1,29 @@
+{
+  "name": "F10",
+  "kind": "prop",
+  "ja": "布に沿う細い波",
+  "words": [
+    "髪",
+    "hair",
+    "布に沿う細い波",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F10', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.20547296106815338,
+    0.25908544659614563,
+    0.22214153409004211
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

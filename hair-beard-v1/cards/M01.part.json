@@ -1,0 +1,29 @@
+{
+  "name": "M01",
+  "kind": "prop",
+  "ja": "耳の上の短い波",
+  "words": [
+    "髪",
+    "hair",
+    "耳の上の短い波",
+    "1世紀のユダヤ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M01', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.18719170987606049,
+    0.2025933861732483,
+    0.21849007904529572
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

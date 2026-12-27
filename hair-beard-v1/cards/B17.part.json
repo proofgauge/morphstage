@@ -1,0 +1,29 @@
+{
+  "name": "B17",
+  "kind": "prop",
+  "ja": "あごだけの短いひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "あごだけの短いひげ",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B17', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.10017125308513641,
+    0.09502270817756653,
+    0.04439403489232063
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

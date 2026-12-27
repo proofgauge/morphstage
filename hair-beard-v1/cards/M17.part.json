@@ -1,0 +1,29 @@
+{
+  "name": "M17",
+  "kind": "prop",
+  "ja": "襟の深い灰色",
+  "words": [
+    "髪",
+    "hair",
+    "襟の深い灰色",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M17', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.21227477490901947,
+    0.25786352157592773,
+    0.22824889421463013
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

@@ -1,0 +1,29 @@
+{
+  "name": "M28",
+  "kind": "prop",
+  "ja": "長い横流し",
+  "words": [
+    "髪",
+    "hair",
+    "長い横流し",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M28', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.21117323637008667,
+    0.2597912549972534,
+    0.23426245152950287
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

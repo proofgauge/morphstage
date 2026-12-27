@@ -1,0 +1,29 @@
+{
+  "name": "C07",
+  "kind": "prop",
+  "ja": "明るい額の髪",
+  "words": [
+    "子どもの髪",
+    "hair",
+    "明るい額の髪",
+    "中世"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='C07', beard=None, seed=17)",
+  "world": "medieval",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.2143634706735611,
+    0.22547411918640137,
+    0.23685504496097565
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

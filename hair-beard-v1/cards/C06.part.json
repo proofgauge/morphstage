@@ -1,0 +1,29 @@
+{
+  "name": "C06",
+  "kind": "prop",
+  "ja": "耳元の巻き毛",
+  "words": [
+    "子どもの髪",
+    "hair",
+    "耳元の巻き毛",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='C06', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.22521358728408813,
+    0.26391246914863586,
+    0.24070978164672852
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

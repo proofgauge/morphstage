@@ -1,0 +1,29 @@
+{
+  "name": "F09",
+  "kind": "prop",
+  "ja": "布の下の耳元の巻き毛",
+  "words": [
+    "髪",
+    "hair",
+    "布の下の耳元の巻き毛",
+    "7世紀"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='F09', beard=None, seed=17)",
+  "world": "7c",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.2260824590921402,
+    0.27340757846832275,
+    0.26361122727394104
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

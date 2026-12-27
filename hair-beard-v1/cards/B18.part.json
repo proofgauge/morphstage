@@ -1,0 +1,29 @@
+{
+  "name": "B18",
+  "kind": "prop",
+  "ja": "厚い口ひげ",
+  "words": [
+    "ひげ",
+    "beard",
+    "厚い口ひげ",
+    "現代"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='B18', beard=None, seed=17)",
+  "world": "modern",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.10356844216585159,
+    0.2054888904094696,
+    0.12708330154418945
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}

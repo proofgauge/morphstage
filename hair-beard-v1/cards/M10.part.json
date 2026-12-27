@@ -1,0 +1,29 @@
+{
+  "name": "M10",
+  "kind": "prop",
+  "ja": "密な渦",
+  "words": [
+    "髪",
+    "hair",
+    "密な渦",
+    "ローマ"
+  ],
+  "module": "hair.py",
+  "call": "Hair(code='M10', beard=None, seed=17)",
+  "world": "bible",
+  "hours": [
+    "day",
+    "dusk",
+    "night"
+  ],
+  "size_m": [
+    0.23022842407226562,
+    0.22465795278549194,
+    0.25574782490730286
+  ],
+  "never": [
+    "未調整の別頭部への直接装着",
+    "史実の断定"
+  ],
+  "from": "Procedural fibres, MIT. Binding requires GNM Body 4.0, Apache-2.0. See SOURCES.md."
+}
