@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動きの比較</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--brass:#ebbb80;--line:#424b52}
+body{font:16px/1.6 system-ui,sans-serif;color:#eee;background:#11171b;margin:0 auto;width:min(1040px,96vw);padding:18px 0 45px}
+header,nav,footer,fieldset,.transport{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;letter-spacing:.08em;font-weight:600;margin:0 auto 0 0}
+small,label,output,summary{color:#c9d1d5;font-size:14px}
+nav{margin:18px 0 12px;border-top:1px solid var(--line);padding-top:12px}
+button,select,input,textarea{font:inherit}
+button,select{padding:7px 14px;color:#eee;background:#20292f;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--brass)}
+button[aria-pressed=true],.gold{background:var(--brass);color:#1c2328;font-weight:bold}
+#clips{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+figure{margin:0;position:relative;background:#20292f;border-radius:6px}
+figcaption{position:absolute;top:8px;left:10px;padding:2px 10px;background:#11171b;border-radius:4px}
+video{display:block;width:100%;height:min(52vh,54vw);object-fit:contain}
+input[type=range]{flex:1;min-width:95px;accent-color:var(--brass)}
+.transport{margin:10px 0}
+fieldset{border:0;margin:14px 0 0;padding:12px 0;border-top:1px solid var(--line)}
+footer{margin-top:8px}
+#step{margin-left:auto;color:var(--brass);font-variant-numeric:tabular-nums}
+textarea{resize:vertical;width:100%;background:#20292f;border:1px solid var(--line);border-radius:6px;padding:8px}
+summary{cursor:pointer}details{margin:10px 0}
+@media(max-width:620px){body{font-size:14px}button,select{padding:6px 9px}header,nav,fieldset,.transport{gap:6px}small{font-size:12px}}
+</style>
+<header><h1>動きの比較</h1><small>24 fps　6 秒</small><span id="step"></span></header>
+<nav>
+<select id="scene" aria-label="動作"></select>
+<select id="dress" aria-label="表示"><option>灰色</option><option>衣装</option></select>
+<select id="order" aria-label="順番"><option>順番 1</option><option>順番 2</option></select>
+<button id="swap">左右を交換</button>
+</nav>
+<div id="clips"><figure><video muted loop playsinline></video><figcaption>左</figcaption></figure><figure><video muted loop playsinline></video><figcaption>右</figcaption></figure></div>
+<div class="transport">
+<button id="play">再生</button><button id="prev" aria-label="前のコマ">−1</button>
+<input id="time" aria-label="コマ" type="range" min="0" max="143" value="0">
+<button id="next" aria-label="次のコマ">+1</button><output id="frame">1 / 144</output>
+<select id="rate" aria-label="再生速度"><option value="1">1 倍</option><option value=".5">½ 倍</option><option value=".25">¼ 倍</option></select>
+</div>
+<fieldset id="choices"><strong>どちらが自然に見えますか</strong><button>左</button><button>同じ</button><button>右</button><button>わからない</button></fieldset>
+<textarea id="note" rows="1" placeholder="気になった動きやコマ（任意）" aria-label="メモ"></textarea>
+<footer><button id="save">回答を保存</button><button id="back">前へ</button><button id="forward" class="gold">次へ</button><output id="summary"></output></footer>
+<details><summary>見方と記録方法</summary>
+<p>二人が別々に開き、一人目は順番 1、二人目は順番 2 を選びます。灰色と衣装で左右を見比べ、入れ替えてもう一度選びます。各配置の回答は別に残ります。滑り、手の当たり方、止まったときの体重の置き方を見てください。</p>
+<p>「回答を保存」でこの端末に JSON を保存します。記入内容を通信で送る機能はありません。再読み込みで入力は消えます。比較が済んだら照合用ファイルを開きます。</p>
+</details>
+<script>
+const records=__ORDER__;
+const $=id=>document.getElementById(id);
+const [left,right]=document.querySelectorAll('video'), clips=[left,right], answers={};
+const fields=['scene','dress','order'];
+let switched=0,playing=false;
+records.forEach((x,i)=>$('scene').add(new Option(String(i+1).padStart(2,'0')+'　'+x.title,i)));
+function key(){return [...fields.map(f=>$(f).selectedIndex),switched].join('/')}
+function state(){
+ const a=answers[key()] || {};
+ $('note').value=a.note||'';
+ for(const b of $('choices').querySelectorAll('button'))b.setAttribute('aria-pressed',a.pick===b.textContent);
+ $('summary').textContent=Object.values(answers).filter(a=>a.pick).length+' 件を記録';
+ $('step').textContent=($('scene').selectedIndex+1)+' / '+records.length;
+}
+function pause(){
+ playing=false;for(const c of clips)c.pause();$('play').textContent='再生';
+}
+function seek(i){
+ for(const c of clips)c.currentTime=(Math.max(0,Math.min(143,i))+.05)/24;
+}
+function load(keep){
+ const i=$('scene').selectedIndex,t=keep?left.currentTime:0;
+ pause();
+ const j=switched^$('order').selectedIndex;
+ clips.forEach((c,k)=>{
+    c.src='films/'+records[i].pairs[$('dress').selectedIndex][j^k];
+    c.playbackRate=Number($('rate').value);
+    if(t)c.currentTime=t;
+ });
+ state();
+}
+function tick(){
+ if(playing&&Math.abs(left.currentTime-right.currentTime)>.04&&right.readyState>1&&!right.seeking)right.currentTime=left.currentTime;
+ const f=Math.min(143,Math.floor(left.currentTime*24));
+ $('time').value=f;$('frame').textContent=(f+1)+' / 144';requestAnimationFrame(tick)
+}
+$('play').onclick=async()=>{
+ if(playing)return pause();
+ right.currentTime=left.currentTime;
+ try{await Promise.all(clips.map(c=>c.play()));playing=true;$('play').textContent='停止'}catch{pause()}
+};
+$('swap').onclick=()=>{switched^=1;load(true)};
+for(const id of fields)$(id).onchange=()=>{switched=0;load(id==='dress')};
+$('rate').onchange=()=>{for(const c of clips)c.playbackRate=Number($('rate').value)};
+$('time').oninput=e=>{pause();seek(Number(e.target.value))};
+for(const [id,d] of [['prev',-1],['next',1]])$(id).onclick=()=>{pause();seek(Number($('time').value)+d)};
+for(const [id,d] of [['back',-1],['forward',1]])$(id).onclick=()=>{
+ $('scene').selectedIndex=($('scene').selectedIndex+d+records.length)%records.length;switched=0;load(false);
+};
+function update(o){
+ answers[key()]={...answers[key()],...o,title:records[$('scene').selectedIndex].title,left:left.src.split('/').pop(),frame:Number($('time').value)+1};
+}
+for(const b of $('choices').querySelectorAll('button'))b.onclick=()=>{update({pick:b.textContent});state()};
+$('note').oninput=e=>update({note:e.target.value});
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(answers,null,2)],{type:'application/json'}));
+ a.download='votes-'+($('order').selectedIndex+1)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+};
+load(false);tick()
+</script>
+</html>

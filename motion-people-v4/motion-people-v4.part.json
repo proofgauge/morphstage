@@ -1,0 +1,10 @@
+{
+  "name": "motion-people-v4",
+  "kind": "act",
+  "ja": "待機・走行・支え合う動作",
+  "words": ["待つ", "腕組み", "走る", "抱き上げる", "抱擁", "肩に手", "支えて歩く", "坂", "階段", "wait", "run", "lift", "hug", "shoulder", "assist", "slope", "stairs"],
+  "module": "perform.py",
+  "call": "action(name='wait0', seconds=6.0)",
+  "never": ["記録そのものの転売", "実在人物の挙動の証明", "診断や身体介助の指導"],
+  "from": "Motion People v3 and v4 code MIT. CMU Graphics Lab Motion Capture Database with commercial product permission and no direct resale. The 100STYLE Dataset CC BY 4.0. GNM Body 4.0 Apache 2.0 supplied separately. See SOURCES.md."
+}

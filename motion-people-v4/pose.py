@@ -385,8 +385,6 @@ def pose(score, clip, index):
         r[1] = r[1] @ rz(bend)
         r[2] = r[2] @ rz(bend)
         r[3] = r[3] @ rz(0.47 * bend)
-    if driver:
-        driver.back(r, trunk)
     r[4] = (
         base
         @ ry(0.68 * hunt + 0.53 * turn)

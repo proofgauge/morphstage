@@ -209,6 +209,8 @@ def accessories(scene, score, f):
                 end[2] += h * ds[2] * ramp(i + 0.03, i + 0.94, k)
                 end[1] += 0.068 * h * sin(pi * ramp(i + 0.03, i + 0.94, k))
             end[0] = -0.269 * h
+        elif f.name == "wait" and hasattr(score,"driver"):
+            end = h * V([-.296, .0005, .318])
         scene.rod(tip, end, 0.012 * h, OAK)
         scene.rod(end, end + UP * 0.037 * h, 0.014 * h, IRON)
     if name == "lamp":
