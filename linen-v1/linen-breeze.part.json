@@ -1,0 +1,54 @@
+{
+  "name": "linen-breeze",
+  "kind": "act",
+  "ja": "縁を風が持ち上げる",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "縁を風が持ち上げる",
+    "linen",
+    "breeze",
+    "ripple in wind"
+  ],
+  "module": "audit.py",
+  "call": "frame('breeze',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    4.3975469,
+    1.0063568,
+    0.0663565
+  ],
+  "views": [
+    {
+      "eye": [
+        2.071,
+        -1.274,
+        0.472
+      ],
+      "look": [
+        1.593,
+        -0.089,
+        0.024
+      ],
+      "lens": 27.71756934866249,
+      "hour": "day",
+      "says": "縁を風が持ち上げる"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.8653893051422079,
+      0.12016604013172875,
+      0.48647864633974064
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v1, hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}

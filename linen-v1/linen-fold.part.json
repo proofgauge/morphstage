@@ -1,0 +1,54 @@
+{
+  "name": "linen-fold",
+  "kind": "act",
+  "ja": "一枚を二つ折りにする",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "一枚を二つ折りにする",
+    "linen",
+    "fold",
+    "fold on table"
+  ],
+  "module": "audit.py",
+  "call": "frame('fold',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    4.471911,
+    2.0848378,
+    0.3089394
+  ],
+  "views": [
+    {
+      "eye": [
+        4.992,
+        -1.43,
+        0.57
+      ],
+      "look": [
+        4.083,
+        -0.15,
+        0.05
+      ],
+      "lens": 34.57767828548099,
+      "hour": "day",
+      "says": "一枚を二つ折りにする"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.8653893051422079,
+      0.12016604013172875,
+      0.48647864633974064
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v1, hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}

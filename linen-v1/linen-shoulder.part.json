@@ -1,0 +1,54 @@
+{
+  "name": "linen-shoulder",
+  "kind": "act",
+  "ja": "肩で運ぶ",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "肩で運ぶ",
+    "linen",
+    "shoulder",
+    "over shoulder"
+  ],
+  "module": "audit.py",
+  "call": "frame('shoulder',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    0.6173738,
+    1.0,
+    1.2153281
+  ],
+  "views": [
+    {
+      "eye": [
+        -1.115,
+        -1.772,
+        1.571
+      ],
+      "look": [
+        0,
+        0.0,
+        0.933
+      ],
+      "lens": 28.80602152273891,
+      "hour": "day",
+      "says": "肩で運ぶ"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.2448358594619968,
+      -0.902832231766113,
+      0.3534817720982579
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v1, hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}

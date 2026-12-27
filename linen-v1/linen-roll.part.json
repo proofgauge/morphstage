@@ -1,0 +1,54 @@
+{
+  "name": "linen-roll",
+  "kind": "act",
+  "ja": "台上で反物をほどく",
+  "words": [
+    "亜麻布",
+    "平織り",
+    "台上で反物をほどく",
+    "linen",
+    "roll",
+    "unroll bolt"
+  ],
+  "module": "audit.py",
+  "call": "frame('roll',time_s=0.0)",
+  "world": "bible",
+  "hours": [
+    "day"
+  ],
+  "size_m": [
+    0.2903809,
+    1.4537102,
+    0.3377106
+  ],
+  "views": [
+    {
+      "eye": [
+        0.771,
+        -1.024,
+        0.41
+      ],
+      "look": [
+        0.07,
+        -0.167,
+        0.077
+      ],
+      "lens": 31.814892292372043,
+      "hour": "day",
+      "says": "台上で反物をほどく"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.8653893051422079,
+      0.12016604013172875,
+      0.48647864633974064
+    ]
+  },
+  "never": [
+    "人体の包み込み",
+    "乗れる面",
+    "繊維強度の予測"
+  ],
+  "from": "Procedural linen-v1, hand hinge from hands-on-things-v1. MIT, see LICENSE."
+}
