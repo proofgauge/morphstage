@@ -1,0 +1,55 @@
+{
+  "name": "east-palace",
+  "kind": "person",
+  "ja": "宮殿の番兵",
+  "words": [
+    "宮殿の番兵",
+    "東ローマ",
+    "兵",
+    "soldier",
+    "spear",
+    "palace",
+    "鎖帷子"
+  ],
+  "module": "guard.py",
+  "call": "soldier('palace', 'watch', 0.0)",
+  "world": "7c",
+  "hours": [
+    "day"
+  ],
+  "views": [
+    {
+      "eye": [
+        -1.561299149072402,
+        -5.2920115602993265,
+        1.4903
+      ],
+      "look": [
+        0.0,
+        -0.06,
+        1.19
+      ],
+      "lens": 38.60112456917206,
+      "hour": "day",
+      "says": "宮殿の番兵"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.5272821133781667,
+      -0.5856061139633773,
+      0.6156614753256583
+    ],
+    "lamps": []
+  },
+  "never": [
+    "他年代の軍装の確定資料",
+    "発掘品の等寸複製"
+  ],
+  "from": "Procedural shapes, MIT. Historical comparisons in SOURCES.md",
+  "size_m": [
+    1.104947681131868,
+    0.8706575256576075,
+    2.377000093460083
+  ]
+}

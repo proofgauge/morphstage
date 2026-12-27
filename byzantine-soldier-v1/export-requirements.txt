@@ -1,0 +1,11 @@
+-r requirements.txt
+absl-py
+etils
+immutabledict
+importlib_resources
+jaxtyping
+typeguard==2.13.3
+opt-einsum
+requests
+tqdm
+typing_extensions

@@ -1,0 +1,52 @@
+{
+  "name": "east-oval",
+  "kind": "prop",
+  "ja": "長円盾",
+  "words": [
+    "長円盾",
+    "盾",
+    "shield",
+    "ΧΡ"
+  ],
+  "module": "kit.py",
+  "call": "shield()",
+  "world": "7c",
+  "hours": [
+    "day"
+  ],
+  "views": [
+    {
+      "eye": [
+        0.0,
+        -2.01,
+        0.11055
+      ],
+      "look": [
+        0,
+        0,
+        0
+      ],
+      "lens": 38.60112456917206,
+      "hour": "day",
+      "says": "長円盾"
+    }
+  ],
+  "light": {
+    "sun": [
+      -0.5272821133781667,
+      -0.5856061139633773,
+      0.6156614753256583
+    ],
+    "lamps": []
+  },
+  "never": [
+    "他年代の軍装の確定資料",
+    "発掘品の等寸複製"
+  ],
+  "from": "Procedural shapes, MIT. Historical comparisons in SOURCES.md",
+  "size_m": [
+    0.6620000004768372,
+    0.2460000067949295,
+    0.8880000114440918
+  ]
+}
