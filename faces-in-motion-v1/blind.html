@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>無音の表情テスト</title>
+<style>
+*{box-sizing:border-box}body{background:#162327;color:#f5ebd9;margin:0 auto;max-width:980px;font:17px/1.6 system-ui;padding:3vw}
+header{display:flex;justify-content:space-between;color:#eecc91;font-weight:bold;letter-spacing:.08em}
+main{margin:auto}video{display:block;width:100%;max-height:62vh;object-fit:contain;background:#111}
+h1{font-size:clamp(20px,3vw,34px);font-weight:500;line-height:1.4}
+button{border:1px solid #b9a278;border-radius:.5em;background:#27393c;color:#f5ebd9;padding:.64em 1.3em;margin:.25em;font:inherit;cursor:pointer}
+button:hover,button:focus{background:#ebc785;color:#142327}button:disabled{color:#58706b;cursor:default;background:transparent}
+#buttons{display:flex;flex-wrap:wrap;justify-content:center;margin:1em auto}#screen{display:flex;gap:.6em}#screen>*{flex:1;min-width:0}
+figure{margin:0}figcaption{text-align:center}#note{color:#b1ccc8;font-size:15px;text-align:center}
+</style>
+<header><span>無音の表情テスト</span><span id="progress"></span></header>
+<main>
+<h1 id="title">説明を読む前にお試しください</h1>
+<div id="screen">表情を6回、待つ姿を1回見て、近いと感じた答えを選びます。映像は繰り返し再生します。最後に結果が表示されます。回答は送信・保存されません。</div>
+<div id="buttons"><button onclick="step()">始める</button></div>
+<p id="note">ZIPを展開し、動画と同じフォルダでこのページを開いてください。</p>
+</main>
+<script>
+const labels=['考える','祈る','こらえる','静かな悲しみ','ほっとする','驚く']
+const $=id=>document.getElementById(id)
+function shuffle(a){
+ const b=[...a]
+ for(let i=b.length-1;i>0;--i){
+   const j=Math.floor(Math.random()*(i+1))
+   const k=b[j];b[j]=b[i];b[i]=k
+ }
+ return b
+}
+const order=shuffle([0,1,2,3,4,5]),pair=shuffle(['A','B'])
+let i=-1,answers=[]
+function button(label,cb){
+ const b=document.createElement('button')
+ b.textContent=label;b.addEventListener('click',cb);$('buttons').append(b);return b
+}
+function movie(file,caption){
+ const f=document.createElement('figure'),v=document.createElement('video'),s=document.createElement('figcaption')
+ v.muted=true;v.playsInline=true;v.preload='auto';v.src=file+'.mp4';s.textContent=caption
+ f.append(v,s);$('screen').append(f);return v
+}
+function step(){
+ i++
+ $('screen').replaceChildren();$('buttons').replaceChildren()
+ $('progress').textContent=Math.min(i+1,7)+' / 7'
+ $('note').textContent=''
+ if(i===7){
+   const correct=order.map((k,j)=>labels[k]===answers[j])
+   const score=correct.filter(Boolean).length
+   const pick=answers[6]==='同じくらい'?'同じくらい':(pair[answers[6]==='左'?0:1]==='B'?'動きを追加した側':'従来の側')
+   $('title').textContent='表情 '+score+' / 6　待つ姿 '+pick
+   const list=document.createElement('ol')
+   for(let n=0;n<6;n++){
+     const li=document.createElement('li')
+     li.textContent=answers[n]+(correct[n]?'　○':'　→　'+labels[order[n]])
+     list.append(li)
+   }
+   $('screen').append(list)
+   $('note').textContent='再読込で順番を変えて最初からやり直せます。'
+   return
+ }
+ const vs=i===6?pair.map((k,j)=>movie(k,j?'右':'左')):[movie(String(order[i]+1),'')]
+ $('title').textContent=i===6?'どちらの待つ姿が人らしく感じますか':'3人が共通して表している気持ちはどれですか'
+ const options=i===6?['左','右','同じくらい']:shuffle(labels)
+ const buttons=options.map(l=>button(l,()=>{answers.push(l);step()}))
+ buttons.forEach(b=>b.disabled=true)
+ function play(){
+   for(const v of vs){
+     v.currentTime=0
+     v.play().catch(()=>{$('note').textContent='再生できない場合は、展開したMP4がページと同じ場所にあるか確認してください。'})
+   }
+ }
+ buttons.forEach(b=>b.disabled=true)
+ vs[0].onended=()=>{buttons.forEach(b=>b.disabled=false);play()}
+ button('最初から再生',play)
+ play()
+}
+</script>
+</html>
