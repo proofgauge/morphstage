@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通りを歩く</title>
+<style>
+*{box-sizing:border-box}
+body{background:#151c1b;color:#fff5dd;font:16px/1.5 system-ui,sans-serif;margin:auto;max-width:1180px;padding:22px 3vw}
+header,nav,footer,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1,h2,p{margin:.18em 0}h1{font:600 25px/1.6 serif;letter-spacing:.12em}h2{font-size:1.16rem}
+p,small{color:#c2c7b9}p{margin:10px 0 16px}small{letter-spacing:.12em;font-size:.83rem}output{color:#ffd68b}
+main{background:#080e0d;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+main.study{grid-template-columns:4fr 1.05fr}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;align-self:center}
+canvas{width:100%;height:100%;display:block;cursor:crosshair}
+button,select{font:inherit;border:1px solid #798077;background:#283431;color:#fff1d4;border-radius:6px;padding:.56em 1.08em;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}button:hover:not(:disabled),button[aria-pressed=true]{background:#ffcf82;color:#292012}
+button:focus-visible,select:focus-visible{outline:3px solid #fff}
+nav{justify-content:start;margin-top:14px}nav button{flex:1;min-width:92px}
+label{color:#ffe0ac}select{max-width:100%}
+[hidden]{display:none!important}
+section{margin:14px 0}
+footer{border-top:1px solid #3a4642;padding-top:14px;margin-top:16px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.6em;border-bottom:1px solid #3a4642}
+tr td:last-child{color:#ffd18d}
+@media(max-width:660px){body{padding:14px}button{padding:.55em .78em}h1{font-size:22px}main.study{grid-template-columns:1fr}canvas{height:270px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{min-width:0}small{font-size:.75rem}td,th{font-size:14px;padding:.36em}}
+</style>
+</head>
+<body>
+<header><h1>通りを歩く</h1><small id="sequence"></small></header>
+<p id="guide">映像の中の人たちを見て、いつの様子かを選んでください。1本は10秒です。</p>
+<main><video id="movie" controls playsinline muted preload="auto"></video><canvas width="420" height="860" id="map" hidden aria-label="通りを真上から見た位置図"></canvas></main>
+<nav aria-label="場面を選択"></nav>
+<section id="quiz">
+<div class="line"><span>見終わったら、下からひとつ選んでください。</span><output id="notice" aria-live="polite"></output></div>
+<div id="answers" class="line"></div>
+</section>
+<section hidden id="study">
+<div class="line"><h2 id="title"></h2><output id="clock"></output></div>
+<p>図では上が道の奥。白い印は通行人で、青緑の印は道端の人です。金色の印と線は選んだ人と直近2秒の歩みです。図の印からも人を選べます。</p>
+<div class="line"><label for="walker">追いかける人</label><select id="walker"></select><button id="previous">1コマ戻す</button><button id="next">1コマ進む</button></div>
+</section>
+<section hidden id="result"><h2>試写結果</h2><table><thead><tr><th>場面</th><th>選んだ答え</th><th>累計正答</th></tr></thead><tbody></tbody></table></section>
+<footer><button id="again">最初から試写</button><small>回答は閉じると消えます</small><button id="mode">動きを調べる</button></footer>
+<script>
+const data=__DATA__, $=q=>document.querySelector(q), film=$('#movie'), ctx=$('#map').getContext('2d');
+let dots=[];
+let order,answers,active=0,idx=0,watch=false,total=0,correct=[0,0,0,0],finished=false;
+const choices=['朝','昼','夕方','祭り','わからない'];
+function button(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+function show(i){
+  active=i;const line=data[i];
+  film.pause();film.src=line.src;film.load();finished=false;
+  $('#notice').textContent='';
+  $('#sequence').textContent=watch?'観察　'+line.count+'人':'試写　'+(idx+1)+' / 4';
+  document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);
+  if(watch){
+    $('#title').textContent=line.name;
+    for(const [j,b] of Array.from(document.querySelectorAll('nav button')).entries())b.setAttribute('aria-pressed',String(i===j));
+    $('#walker').replaceChildren();
+    line.actors.forEach(([title],k)=>$('#walker').add(new Option((k+1)+'　'+title,k)));
+    $('#walker').value=line.focus;
+    plot();
+  }
+}
+function setup(study){
+  watch=study;order=[0,1,2,3];idx=0;answers=[];
+  for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  $('main').hidden=false;$('main').classList.toggle('study',watch);
+  $('#map').hidden=$('nav').hidden=$('#study').hidden=!watch;
+  $('#guide').hidden=$('#quiz').hidden=watch;$('#result').hidden=true;
+  $('#mode').hidden=watch;
+  show(watch?0:order[0]);
+}
+function answer(j){
+  if(watch||!finished||idx>=4)return;
+  answers[active]=j;
+  if(++idx<4){show(order[idx]);return}
+  ++total;
+  $('#sequence').textContent='試写終了　'+total+'人分';
+  $('#guide').hidden=$('main').hidden=$('#quiz').hidden=true;
+  $('tbody').replaceChildren();
+  data.forEach((d,i)=>{
+    const row=$('tbody').insertRow();
+    correct[i]+=answers[i]===i?1:0;
+    for(const s of [d.name,choices[answers[i]],correct[i]+' / '+total])row.insertCell().textContent=s;
+  });
+  $('#result').hidden=false;
+}
+function plot(){
+  if(!watch)return;
+  const row=data[active], frame=Math.max(0,Math.min(239,Math.floor(24*film.currentTime+1e-6))),target=Number($('#walker').value);
+  const [x,y]=row.pts[frame][target];
+  const aspect=ctx.canvas.clientWidth/ctx.canvas.clientHeight;
+  const cx=210,cy=430,sx=Math.min(.32,.58/aspect),sy=sx*(860*aspect/420);
+  const flat=(xy)=>[cx+xy[0]*sx,cy+(y-xy[1])*sy];
+  dots=row.pts[frame].map(flat);
+  ctx.fillStyle='#202d2a';ctx.fillRect(0,0,420,860);
+  ctx.fillStyle='#414c44';ctx.beginPath();
+  const limits=s=>row.line.map(([a,b,w])=>flat([a+s*w/2,b]));
+  for(const p of [...limits(-1),...limits(1).reverse()])ctx.lineTo(...p);
+  ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#ffce78';ctx.lineWidth=5;ctx.beginPath();
+  for(let j=Math.max(0,frame-48);j<=frame;j++)ctx.lineTo(...flat(row.pts[j][target]));
+  ctx.stroke();
+  row.pts[frame].forEach((p,j)=>{
+      ctx.beginPath();ctx.fillStyle=j===target?'#ffce78':row.actors[j][1]?'#f7efd8':'#79d6be';
+      const r=j===target?12:7;ctx.ellipse(...dots[j],r,r*sy/sx,0,0,2*Math.PI);ctx.fill();
+  });
+  $('#clock').textContent=(frame+1)+' / 240　'+(frame/24).toFixed(2)+' 秒';
+}
+ctx.canvas.onclick=e=>{
+  const {left,top,width,height}=ctx.canvas.getBoundingClientRect();
+  const distance=dots.map(([a,b])=>Math.hypot(a*width/420+left-e.clientX,b*height/860+top-e.clientY));
+  const best=Math.min(...distance);
+  if(best<17){$('#walker').value=distance.indexOf(best);plot()}
+};
+window.addEventListener('resize',plot);
+function loop(){if(watch&&!film.paused)plot();requestAnimationFrame(loop)}
+function step(dir){
+ film.pause();
+ film.currentTime=(.01+Math.max(0,Math.min(239,Math.floor(film.currentTime*24+1e-6)+dir)))/24;
+}
+film.onended=()=>{if(watch){plot();return}finished=true;$('#notice').textContent='回答できます';document.querySelectorAll('#answers button').forEach(b=>b.disabled=false)};
+film.onseeked=plot;film.onpause=plot;$('#walker').onchange=plot;
+$('#previous').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+data.forEach((d,i)=>$('nav').append(button(choices[i],()=>show(i))));
+choices.forEach((c,i)=>$('#answers').append(button(c,()=>answer(i))));
+$('#again').onclick=()=>setup(false);$('#mode').onclick=()=>setup(true);
+setup(false);loop();
+</script>
+</body>
+</html>
