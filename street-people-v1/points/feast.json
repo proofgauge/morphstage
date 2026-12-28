@@ -26,6 +26,7 @@
   {
    "id": 0,
    "role": "palm",
+   "lamp": false,
    "lane": 0,
    "s0": 47.7,
    "side": 1,
@@ -54,6 +55,7 @@
   {
    "id": 1,
    "role": "door",
+   "lamp": false,
    "lane": 0,
    "s0": 49.9,
    "side": -1,
@@ -82,6 +84,7 @@
   {
    "id": 2,
    "role": "talk",
+   "lamp": false,
    "lane": 0,
    "s0": 51.8,
    "side": 1,
@@ -110,6 +113,7 @@
   {
    "id": 3,
    "role": "talk",
+   "lamp": false,
    "lane": 0,
    "s0": 51.8,
    "side": 1,
@@ -138,6 +142,7 @@
   {
    "id": 4,
    "role": "door",
+   "lamp": false,
    "lane": 0,
    "s0": 55.9,
    "side": 1,
@@ -166,6 +171,7 @@
   {
    "id": 5,
    "role": "talk",
+   "lamp": false,
    "lane": 0,
    "s0": 46.2,
    "side": -1,
@@ -194,6 +200,7 @@
   {
    "id": 6,
    "role": "talk",
+   "lamp": false,
    "lane": 0,
    "s0": 46.2,
    "side": -1,
@@ -222,6 +229,7 @@
   {
    "id": 7,
    "role": "palm",
+   "lamp": false,
    "lane": 0,
    "s0": 57.8,
    "side": -1,
@@ -250,6 +258,7 @@
   {
    "id": 8,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 26.01704,
    "side": 0,
@@ -278,6 +287,7 @@
   {
    "id": 9,
    "role": "dance",
+   "lamp": false,
    "lane": -1,
    "s0": 29.17327,
    "side": 0,
@@ -306,6 +316,7 @@
   {
    "id": 10,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 31.88568,
    "side": 0,
@@ -334,6 +345,7 @@
   {
    "id": 11,
    "role": "dance",
+   "lamp": false,
    "lane": -1,
    "s0": 35.52279,
    "side": 0,
@@ -362,6 +374,7 @@
   {
    "id": 12,
    "role": "drum",
+   "lamp": false,
    "lane": -1,
    "s0": 38.4826,
    "side": 0,
@@ -390,6 +403,7 @@
   {
    "id": 13,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 41.48125,
    "side": 0,
@@ -418,6 +432,7 @@
   {
    "id": 14,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 44.5775,
    "side": 0,
@@ -446,6 +461,7 @@
   {
    "id": 15,
    "role": "drum",
+   "lamp": false,
    "lane": -1,
    "s0": 47.67375,
    "side": 0,
@@ -474,6 +490,7 @@
   {
    "id": 16,
    "role": "drum",
+   "lamp": false,
    "lane": -1,
    "s0": 50.77,
    "side": 0,
@@ -502,6 +519,7 @@
   {
    "id": 17,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 53.16,
    "side": 0,
@@ -530,6 +548,7 @@
   {
    "id": 18,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 56.37846,
    "side": 0,
@@ -558,6 +577,7 @@
   {
    "id": 19,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 59.9839,
    "side": 0,
@@ -586,6 +606,7 @@
   {
    "id": 20,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 63.14808,
    "side": 0,
@@ -614,6 +635,7 @@
   {
    "id": 21,
    "role": "drum",
+   "lamp": false,
    "lane": -1,
    "s0": 65.77466,
    "side": 0,
@@ -642,6 +664,7 @@
   {
    "id": 22,
    "role": "dance",
+   "lamp": false,
    "lane": -1,
    "s0": 69.64036,
    "side": 0,
@@ -670,6 +693,7 @@
   {
    "id": 23,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 72.18733,
    "side": 0,
@@ -698,6 +722,7 @@
   {
    "id": 24,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 75.7865,
    "side": 0,
@@ -726,6 +751,7 @@
   {
    "id": 25,
    "role": "dance",
+   "lamp": false,
    "lane": -1,
    "s0": 79.15098,
    "side": 0,
@@ -754,6 +780,7 @@
   {
    "id": 26,
    "role": "dance",
+   "lamp": false,
    "lane": -1,
    "s0": 82.07245,
    "side": 0,
@@ -782,6 +809,7 @@
   {
    "id": 27,
    "role": "dance",
+   "lamp": false,
    "lane": -1,
    "s0": 85.66982,
    "side": 0,
@@ -810,6 +838,7 @@
   {
    "id": 28,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 88.61501,
    "side": 0,
@@ -838,6 +867,7 @@
   {
    "id": 29,
    "role": "palm",
+   "lamp": false,
    "lane": -1,
    "s0": 91.54047,
    "side": 0,
@@ -866,6 +896,7 @@
   {
    "id": 30,
    "role": "dance",
+   "lamp": false,
    "lane": -1,
    "s0": 94.60681,
    "side": 0,
@@ -894,6 +925,7 @@
   {
    "id": 31,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 25.66823,
    "side": 0,
@@ -922,6 +954,7 @@
   {
    "id": 32,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 28.998,
    "side": 0,
@@ -950,6 +983,7 @@
   {
    "id": 33,
    "role": "drum",
+   "lamp": false,
    "lane": -2,
    "s0": 33.12732,
    "side": 0,
@@ -978,6 +1012,7 @@
   {
    "id": 34,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 35.96265,
    "side": 0,
@@ -1006,6 +1041,7 @@
   {
    "id": 35,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 39.21524,
    "side": 0,
@@ -1034,6 +1070,7 @@
   {
    "id": 36,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 42.8,
    "side": 0,
@@ -1062,6 +1099,7 @@
   {
    "id": 37,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 46.5,
    "side": 0,
@@ -1090,6 +1128,7 @@
   {
    "id": 38,
    "role": "escort",
+   "lamp": false,
    "lane": -2,
    "s0": 50.1,
    "side": 0,
@@ -1118,6 +1157,7 @@
   {
    "id": 39,
    "role": "child",
+   "lamp": false,
    "lane": -2,
    "s0": 50.1,
    "side": 0,
@@ -1146,6 +1186,7 @@
   {
    "id": 40,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 53.7,
    "side": 0,
@@ -1174,6 +1215,7 @@
   {
    "id": 41,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 56.75877,
    "side": 0,
@@ -1202,6 +1244,7 @@
   {
    "id": 42,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 59.23979,
    "side": 0,
@@ -1230,6 +1273,7 @@
   {
    "id": 43,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 62.44647,
    "side": 0,
@@ -1258,6 +1302,7 @@
   {
    "id": 44,
    "role": "dance",
+   "lamp": false,
    "lane": -2,
    "s0": 65.18937,
    "side": 0,
@@ -1286,6 +1331,7 @@
   {
    "id": 45,
    "role": "dance",
+   "lamp": false,
    "lane": -2,
    "s0": 68.15571,
    "side": 0,
@@ -1314,6 +1360,7 @@
   {
    "id": 46,
    "role": "drum",
+   "lamp": false,
    "lane": -2,
    "s0": 71.41926,
    "side": 0,
@@ -1342,6 +1389,7 @@
   {
    "id": 47,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 73.91371,
    "side": 0,
@@ -1370,6 +1418,7 @@
   {
    "id": 48,
    "role": "dance",
+   "lamp": false,
    "lane": -2,
    "s0": 77.70439,
    "side": 0,
@@ -1398,6 +1447,7 @@
   {
    "id": 49,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 80.50656,
    "side": 0,
@@ -1426,6 +1476,7 @@
   {
    "id": 50,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 83.15958,
    "side": 0,
@@ -1454,6 +1505,7 @@
   {
    "id": 51,
    "role": "palm",
+   "lamp": false,
    "lane": -2,
    "s0": 86.01614,
    "side": 0,
@@ -1482,6 +1534,7 @@
   {
    "id": 52,
    "role": "dance",
+   "lamp": false,
    "lane": -2,
    "s0": 88.91538,
    "side": 0,
@@ -1510,6 +1563,7 @@
   {
    "id": 53,
    "role": "dance",
+   "lamp": false,
    "lane": -2,
    "s0": 91.77223,
    "side": 0,
@@ -1538,6 +1592,7 @@
   {
    "id": 54,
    "role": "dance",
+   "lamp": false,
    "lane": -2,
    "s0": 94.67273,
    "side": 0,
@@ -1566,6 +1621,7 @@
   {
    "id": 55,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 2.23334,
    "side": 0,
@@ -1594,6 +1650,7 @@
   {
    "id": 56,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 4.84532,
    "side": 0,
@@ -1622,6 +1679,7 @@
   {
    "id": 57,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 8.53999,
    "side": 0,
@@ -1650,6 +1708,7 @@
   {
    "id": 58,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 11.4112,
    "side": 0,
@@ -1678,6 +1737,7 @@
   {
    "id": 59,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 14.29348,
    "side": 0,
@@ -1706,6 +1766,7 @@
   {
    "id": 60,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 17.76113,
    "side": 0,
@@ -1734,6 +1795,7 @@
   {
    "id": 61,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 21.25422,
    "side": 0,
@@ -1762,6 +1824,7 @@
   {
    "id": 62,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 23.94063,
    "side": 0,
@@ -1790,6 +1853,7 @@
   {
    "id": 63,
    "role": "drum",
+   "lamp": false,
    "lane": 1,
    "s0": 27.11336,
    "side": 0,
@@ -1818,6 +1882,7 @@
   {
    "id": 64,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 30.74823,
    "side": 0,
@@ -1846,6 +1911,7 @@
   {
    "id": 65,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 34.05381,
    "side": 0,
@@ -1874,6 +1940,7 @@
   {
    "id": 66,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 37.06714,
    "side": 0,
@@ -1902,6 +1969,7 @@
   {
    "id": 67,
    "role": "drum",
+   "lamp": false,
    "lane": 1,
    "s0": 40.0173,
    "side": 0,
@@ -1930,6 +1998,7 @@
   {
    "id": 68,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 43.21,
    "side": 0,
@@ -1958,6 +2027,7 @@
   {
    "id": 69,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 46.38,
    "side": 0,
@@ -1986,6 +2056,7 @@
   {
    "id": 70,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 49.78,
    "side": 0,
@@ -2014,6 +2085,7 @@
   {
    "id": 71,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 52.81143,
    "side": 0,
@@ -2042,6 +2114,7 @@
   {
    "id": 72,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 55.84286,
    "side": 0,
@@ -2070,6 +2143,7 @@
   {
    "id": 73,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 58.53717,
    "side": 0,
@@ -2098,6 +2172,7 @@
   {
    "id": 74,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 61.56402,
    "side": 0,
@@ -2126,6 +2201,7 @@
   {
    "id": 75,
    "role": "dance",
+   "lamp": false,
    "lane": 1,
    "s0": 65.00035,
    "side": 0,
@@ -2154,6 +2230,7 @@
   {
    "id": 76,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 67.78063,
    "side": 0,
@@ -2182,6 +2259,7 @@
   {
    "id": 77,
    "role": "palm",
+   "lamp": false,
    "lane": 1,
    "s0": 71.08292,
    "side": 0,
@@ -2210,6 +2288,7 @@
   {
    "id": 78,
    "role": "dance",
+   "lamp": false,
    "lane": 2,
    "s0": 2.09722,
    "side": 0,
@@ -2238,6 +2317,7 @@
   {
    "id": 79,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 5.22222,
    "side": 0,
@@ -2266,6 +2346,7 @@
   {
    "id": 80,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 8.94879,
    "side": 0,
@@ -2294,6 +2375,7 @@
   {
    "id": 81,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 11.92462,
    "side": 0,
@@ -2322,6 +2404,7 @@
   {
    "id": 82,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 14.80913,
    "side": 0,
@@ -2350,6 +2433,7 @@
   {
    "id": 83,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 19.0515,
    "side": 0,
@@ -2378,6 +2462,7 @@
   {
    "id": 84,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 22.31757,
    "side": 0,
@@ -2406,6 +2491,7 @@
   {
    "id": 85,
    "role": "drum",
+   "lamp": false,
    "lane": 2,
    "s0": 25.1443,
    "side": 0,
@@ -2434,6 +2520,7 @@
   {
    "id": 86,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 28.3167,
    "side": 0,
@@ -2462,6 +2549,7 @@
   {
    "id": 87,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 31.75959,
    "side": 0,
@@ -2490,6 +2578,7 @@
   {
    "id": 88,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 34.88994,
    "side": 0,
@@ -2518,6 +2607,7 @@
   {
    "id": 89,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 38.30741,
    "side": 0,
@@ -2546,6 +2636,7 @@
   {
    "id": 90,
    "role": "elder",
+   "lamp": false,
    "lane": 2,
    "s0": 41.76,
    "side": 0,
@@ -2574,6 +2665,7 @@
   {
    "id": 91,
    "role": "wait",
+   "lamp": false,
    "lane": 2,
    "s0": 45.47,
    "side": 0,
@@ -2602,6 +2694,7 @@
   {
    "id": 92,
    "role": "dance",
+   "lamp": false,
    "lane": 2,
    "s0": 48.57,
    "side": 0,
@@ -2630,6 +2723,7 @@
   {
    "id": 93,
    "role": "dance",
+   "lamp": false,
    "lane": 2,
    "s0": 51.77429,
    "side": 0,
@@ -2658,6 +2752,7 @@
   {
    "id": 94,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 54.97857,
    "side": 0,
@@ -2686,6 +2781,7 @@
   {
    "id": 95,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 57.72587,
    "side": 0,
@@ -2714,6 +2810,7 @@
   {
    "id": 96,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 61.30641,
    "side": 0,
@@ -2742,6 +2839,7 @@
   {
    "id": 97,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 64.87564,
    "side": 0,
@@ -2770,6 +2868,7 @@
   {
    "id": 98,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 67.63322,
    "side": 0,
@@ -2798,6 +2897,7 @@
   {
    "id": 99,
    "role": "palm",
+   "lamp": false,
    "lane": 2,
    "s0": 70.81631,
    "side": 0,

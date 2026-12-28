@@ -111,6 +111,8 @@ V shade(const Mesh &m, Buffer &v, Buffer &d, int i, int j, V light) {
   if (dot(n, v.c.eye - p) < 0)
     n = -n;
   V col = a.c * z + b.c * u + c.c * w;
+  if (f.mat == Flame)
+    return col;
   if (f.mat == Soil) {
     float r = p.y / .381f;
     float x = p.x * 1.469f + .418f * floorf(r);
@@ -197,8 +199,11 @@ extern "C" void picture(Cache *cache, int n, Person *a, Pose *keys, int nf, int 
     image.draw(m);
   }
   for (int k : image.face)
-    if (k >= 0 && k < last.back())
+    if (k >= 0 && k < last.back()) {
       visible[upper_bound(last.begin(), last.end(), k) - last.begin()]++;
+      if (m.f[k].mat == Flame)
+        visible[n]++;
+    }
   for (int y = -1; y <= 1; y++)
     for (int x = -1; x <= 1; x++) {
       int j = (height * aa / 2 + 4 * y) * width * aa + width * aa / 2 + 4 * x;

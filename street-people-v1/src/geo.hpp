@@ -163,7 +163,7 @@ float noise(float x, float y) {
   };
   return mix(mix(h(i, j), h(i + 1, j), a), mix(h(i, j + 1), h(i + 1, j + 1), a), b);
 }
-enum Kind { Flesh = 14, Hair, Garment, Leather, Page, Frame, Flag, StoneTile, Soil, Trim, Gaze };
+enum Kind { Flesh = 14, Hair, Garment, Leather, Page, Frame, Flag, StoneTile, Soil, Trim, Gaze, Flame };
 V forward(float a) { return {sinf(a), cosf(a), 0}; }
 V rotate(V p, float a) {
   return X * (p.x * cosf(a) + p.y * sinf(a)) + Y * (p.y * cosf(a) - p.x * sinf(a)) + Z * p.z;

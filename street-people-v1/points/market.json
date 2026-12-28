@@ -26,6 +26,7 @@
   {
    "id": 0,
    "role": "sell",
+   "lamp": false,
    "lane": 0,
    "s0": 47.7,
    "side": 1,
@@ -54,6 +55,7 @@
   {
    "id": 1,
    "role": "buy",
+   "lamp": false,
    "lane": 0,
    "s0": 47.7,
    "side": 1,
@@ -82,6 +84,7 @@
   {
    "id": 2,
    "role": "door",
+   "lamp": false,
    "lane": 0,
    "s0": 49.9,
    "side": -1,
@@ -110,6 +113,7 @@
   {
    "id": 3,
    "role": "sell",
+   "lamp": false,
    "lane": 0,
    "s0": 51.8,
    "side": 1,
@@ -138,6 +142,7 @@
   {
    "id": 4,
    "role": "buy",
+   "lamp": false,
    "lane": 0,
    "s0": 51.8,
    "side": 1,
@@ -166,6 +171,7 @@
   {
    "id": 5,
    "role": "sell",
+   "lamp": false,
    "lane": 0,
    "s0": 53.7,
    "side": -1,
@@ -194,6 +200,7 @@
   {
    "id": 6,
    "role": "buy",
+   "lamp": false,
    "lane": 0,
    "s0": 53.7,
    "side": -1,
@@ -222,6 +229,7 @@
   {
    "id": 7,
    "role": "door",
+   "lamp": false,
    "lane": 0,
    "s0": 55.9,
    "side": 1,
@@ -250,6 +258,7 @@
   {
    "id": 8,
    "role": "talk",
+   "lamp": false,
    "lane": 0,
    "s0": 46.2,
    "side": -1,
@@ -278,6 +287,7 @@
   {
    "id": 9,
    "role": "talk",
+   "lamp": false,
    "lane": 0,
    "s0": 46.2,
    "side": -1,
@@ -306,6 +316,7 @@
   {
    "id": 10,
    "role": "sell",
+   "lamp": false,
    "lane": 0,
    "s0": 43.9,
    "side": 1,
@@ -334,6 +345,7 @@
   {
    "id": 11,
    "role": "buy",
+   "lamp": false,
    "lane": 0,
    "s0": 43.9,
    "side": 1,
@@ -362,6 +374,7 @@
   {
    "id": 12,
    "role": "sell",
+   "lamp": false,
    "lane": 0,
    "s0": 57.8,
    "side": -1,
@@ -390,6 +403,7 @@
   {
    "id": 13,
    "role": "buy",
+   "lamp": false,
    "lane": 0,
    "s0": 57.8,
    "side": -1,
@@ -418,6 +432,7 @@
   {
    "id": 14,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 25.98556,
    "side": 0,
@@ -446,6 +461,7 @@
   {
    "id": 15,
    "role": "walk",
+   "lamp": false,
    "lane": -1,
    "s0": 30.42643,
    "side": 0,
@@ -474,6 +490,7 @@
   {
    "id": 16,
    "role": "walk",
+   "lamp": false,
    "lane": -1,
    "s0": 34.03269,
    "side": 0,
@@ -502,6 +519,7 @@
   {
    "id": 17,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 38.49028,
    "side": 0,
@@ -530,6 +548,7 @@
   {
    "id": 18,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 42.51333,
    "side": 0,
@@ -558,6 +577,7 @@
   {
    "id": 19,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 46.64167,
    "side": 0,
@@ -586,6 +606,7 @@
   {
    "id": 20,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 50.77,
    "side": 0,
@@ -614,6 +635,7 @@
   {
    "id": 21,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 53.16,
    "side": 0,
@@ -642,6 +664,7 @@
   {
    "id": 22,
    "role": "wood",
+   "lamp": false,
    "lane": -1,
    "s0": 57.53253,
    "side": 0,
@@ -670,6 +693,7 @@
   {
    "id": 23,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 61.11651,
    "side": 0,
@@ -698,6 +722,7 @@
   {
    "id": 24,
    "role": "walk",
+   "lamp": false,
    "lane": -1,
    "s0": 65.78802,
    "side": 0,
@@ -726,6 +751,7 @@
   {
    "id": 25,
    "role": "walk",
+   "lamp": false,
    "lane": -1,
    "s0": 69.46781,
    "side": 0,
@@ -754,6 +780,7 @@
   {
    "id": 26,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 73.97452,
    "side": 0,
@@ -782,6 +809,7 @@
   {
    "id": 27,
    "role": "walk",
+   "lamp": false,
    "lane": -1,
    "s0": 77.96411,
    "side": 0,
@@ -810,6 +838,7 @@
   {
    "id": 28,
    "role": "fruit",
+   "lamp": false,
    "lane": -1,
    "s0": 82.61487,
    "side": 0,
@@ -838,6 +867,7 @@
   {
    "id": 29,
    "role": "walk",
+   "lamp": false,
    "lane": -1,
    "s0": 86.21135,
    "side": 0,
@@ -866,6 +896,7 @@
   {
    "id": 30,
    "role": "wood",
+   "lamp": false,
    "lane": -1,
    "s0": 91.23572,
    "side": 0,
@@ -894,6 +925,7 @@
   {
    "id": 31,
    "role": "walk",
+   "lamp": false,
    "lane": -1,
    "s0": 94.82343,
    "side": 0,
@@ -922,6 +954,7 @@
   {
    "id": 32,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 26.17951,
    "side": 0,
@@ -950,6 +983,7 @@
   {
    "id": 33,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 29.73545,
    "side": 0,
@@ -978,6 +1012,7 @@
   {
    "id": 34,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 34.06261,
    "side": 0,
@@ -1006,6 +1041,7 @@
   {
    "id": 35,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 38.23186,
    "side": 0,
@@ -1034,6 +1070,7 @@
   {
    "id": 36,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 42.8,
    "side": 0,
@@ -1062,6 +1099,7 @@
   {
    "id": 37,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 46.5,
    "side": 0,
@@ -1090,6 +1128,7 @@
   {
    "id": 38,
    "role": "escort",
+   "lamp": false,
    "lane": -2,
    "s0": 50.1,
    "side": 0,
@@ -1118,6 +1157,7 @@
   {
    "id": 39,
    "role": "child",
+   "lamp": false,
    "lane": -2,
    "s0": 50.1,
    "side": 0,
@@ -1146,6 +1186,7 @@
   {
    "id": 40,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 53.7,
    "side": 0,
@@ -1174,6 +1215,7 @@
   {
    "id": 41,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 58.24423,
    "side": 0,
@@ -1202,6 +1244,7 @@
   {
    "id": 42,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 61.84066,
    "side": 0,
@@ -1230,6 +1273,7 @@
   {
    "id": 43,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 65.85219,
    "side": 0,
@@ -1258,6 +1302,7 @@
   {
    "id": 44,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 70.33508,
    "side": 0,
@@ -1286,6 +1331,7 @@
   {
    "id": 45,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 73.96887,
    "side": 0,
@@ -1314,6 +1360,7 @@
   {
    "id": 46,
    "role": "wood",
+   "lamp": false,
    "lane": -2,
    "s0": 78.35482,
    "side": 0,
@@ -1342,6 +1389,7 @@
   {
    "id": 47,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 82.2344,
    "side": 0,
@@ -1370,6 +1418,7 @@
   {
    "id": 48,
    "role": "walk",
+   "lamp": false,
    "lane": -2,
    "s0": 86.38415,
    "side": 0,
@@ -1398,6 +1447,7 @@
   {
    "id": 49,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 90.89328,
    "side": 0,
@@ -1426,6 +1476,7 @@
   {
    "id": 50,
    "role": "fruit",
+   "lamp": false,
    "lane": -2,
    "s0": 94.47245,
    "side": 0,
@@ -1454,6 +1505,7 @@
   {
    "id": 51,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 1.49722,
    "side": 0,
@@ -1482,6 +1534,7 @@
   {
    "id": 52,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 5.81248,
    "side": 0,
@@ -1510,6 +1563,7 @@
   {
    "id": 53,
    "role": "walk",
+   "lamp": false,
    "lane": 1,
    "s0": 10.54098,
    "side": 0,
@@ -1538,6 +1592,7 @@
   {
    "id": 54,
    "role": "walk",
+   "lamp": false,
    "lane": 1,
    "s0": 14.00075,
    "side": 0,
@@ -1566,6 +1621,7 @@
   {
    "id": 55,
    "role": "wood",
+   "lamp": false,
    "lane": 1,
    "s0": 18.48557,
    "side": 0,
@@ -1594,6 +1650,7 @@
   {
    "id": 56,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 22.63378,
    "side": 0,
@@ -1622,6 +1679,7 @@
   {
    "id": 57,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 26.71978,
    "side": 0,
@@ -1650,6 +1708,7 @@
   {
    "id": 58,
    "role": "wood",
+   "lamp": false,
    "lane": 1,
    "s0": 30.76495,
    "side": 0,
@@ -1678,6 +1737,7 @@
   {
    "id": 59,
    "role": "walk",
+   "lamp": false,
    "lane": 1,
    "s0": 34.22456,
    "side": 0,
@@ -1706,6 +1766,7 @@
   {
    "id": 60,
    "role": "wood",
+   "lamp": false,
    "lane": 1,
    "s0": 38.79948,
    "side": 0,
@@ -1734,6 +1795,7 @@
   {
    "id": 61,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 42.34545,
    "side": 0,
@@ -1762,6 +1824,7 @@
   {
    "id": 62,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 46.38,
    "side": 0,
@@ -1790,6 +1853,7 @@
   {
    "id": 63,
    "role": "walk",
+   "lamp": false,
    "lane": 1,
    "s0": 49.78,
    "side": 0,
@@ -1818,6 +1882,7 @@
   {
    "id": 64,
    "role": "walk",
+   "lamp": false,
    "lane": 1,
    "s0": 54.024,
    "side": 0,
@@ -1846,6 +1911,7 @@
   {
    "id": 65,
    "role": "wood",
+   "lamp": false,
    "lane": 1,
    "s0": 58.69622,
    "side": 0,
@@ -1874,6 +1940,7 @@
   {
    "id": 66,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 62.26409,
    "side": 0,
@@ -1902,6 +1969,7 @@
   {
    "id": 67,
    "role": "walk",
+   "lamp": false,
    "lane": 1,
    "s0": 67.03587,
    "side": 0,
@@ -1930,6 +1998,7 @@
   {
    "id": 68,
    "role": "fruit",
+   "lamp": false,
    "lane": 1,
    "s0": 71.08666,
    "side": 0,
@@ -1958,6 +2027,7 @@
   {
    "id": 69,
    "role": "fruit",
+   "lamp": false,
    "lane": 2,
    "s0": 2.41431,
    "side": 0,
@@ -1986,6 +2056,7 @@
   {
    "id": 70,
    "role": "fruit",
+   "lamp": false,
    "lane": 2,
    "s0": 5.84266,
    "side": 0,
@@ -2014,6 +2085,7 @@
   {
    "id": 71,
    "role": "wood",
+   "lamp": false,
    "lane": 2,
    "s0": 9.88142,
    "side": 0,
@@ -2042,6 +2114,7 @@
   {
    "id": 72,
    "role": "walk",
+   "lamp": false,
    "lane": 2,
    "s0": 13.62824,
    "side": 0,
@@ -2070,6 +2143,7 @@
   {
    "id": 73,
    "role": "walk",
+   "lamp": false,
    "lane": 2,
    "s0": 17.56759,
    "side": 0,
@@ -2098,6 +2172,7 @@
   {
    "id": 74,
    "role": "walk",
+   "lamp": false,
    "lane": 2,
    "s0": 21.75396,
    "side": 0,
@@ -2126,6 +2201,7 @@
   {
    "id": 75,
    "role": "fruit",
+   "lamp": false,
    "lane": 2,
    "s0": 26.04552,
    "side": 0,
@@ -2154,6 +2230,7 @@
   {
    "id": 76,
    "role": "fruit",
+   "lamp": false,
    "lane": 2,
    "s0": 30.23485,
    "side": 0,
@@ -2182,6 +2259,7 @@
   {
    "id": 77,
    "role": "wood",
+   "lamp": false,
    "lane": 2,
    "s0": 33.84117,
    "side": 0,
@@ -2210,6 +2288,7 @@
   {
    "id": 78,
    "role": "walk",
+   "lamp": false,
    "lane": 2,
    "s0": 38.00287,
    "side": 0,
@@ -2238,6 +2317,7 @@
   {
    "id": 79,
    "role": "elder",
+   "lamp": false,
    "lane": 2,
    "s0": 41.76,
    "side": 0,
@@ -2266,6 +2346,7 @@
   {
    "id": 80,
    "role": "wait",
+   "lamp": false,
    "lane": 2,
    "s0": 45.47,
    "side": 0,
@@ -2294,6 +2375,7 @@
   {
    "id": 81,
    "role": "wood",
+   "lamp": false,
    "lane": 2,
    "s0": 48.57,
    "side": 0,
@@ -2322,6 +2404,7 @@
   {
    "id": 82,
    "role": "fruit",
+   "lamp": false,
    "lane": 2,
    "s0": 53.056,
    "side": 0,
@@ -2350,6 +2433,7 @@
   {
    "id": 83,
    "role": "walk",
+   "lamp": false,
    "lane": 2,
    "s0": 57.92893,
    "side": 0,
@@ -2378,6 +2462,7 @@
   {
    "id": 84,
    "role": "fruit",
+   "lamp": false,
    "lane": 2,
    "s0": 62.2794,
    "side": 0,
@@ -2406,6 +2491,7 @@
   {
    "id": 85,
    "role": "fruit",
+   "lamp": false,
    "lane": 2,
    "s0": 65.98723,
    "side": 0,
@@ -2434,6 +2520,7 @@
   {
    "id": 86,
    "role": "walk",
+   "lamp": false,
    "lane": 2,
    "s0": 70.94961,
    "side": 0,

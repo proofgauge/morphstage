@@ -61,10 +61,11 @@ def profiles(people, seed):
                 0 if veil or r == "child" else int(3 if old else rng.integers(0, 4)),
                 rng.integers(0, 6),
                 int(veil),
+                int(a["lamp"]),
             ]
         )
     table = np.array(rows, "f")
-    assert table.shape == (len(people), 38)
+    assert table.shape == (len(people), 39)
     return table
 
 
@@ -74,6 +75,8 @@ class Traffic:
         if far_stride not in (1, 8):
             raise ValueError("far_stride")
         self.lib = C.CDLL(str(ROOT / "work/libstreet.so"))
+        if self.lib.profile_size() != 39:
+            raise RuntimeError("rebuild with sh compile.sh")
         self.road = road
         self.sections = road.table()
         self.mode = mode
@@ -124,7 +127,8 @@ class Traffic:
         if cam.shape != (10,) or not np.isfinite(cam).all() or lens <= 0:
             raise ValueError("camera")
         img = np.empty((width * 9 // 16, width, 3), "B")
-        self.visible = np.zeros(self.n, "i")
+        coverage = np.zeros(self.n + 1, "i")
+        self.visible = coverage[:self.n]
         self.sight = np.zeros(9, "f")
         self.lib.picture.restype = None
         self.lib.picture(
@@ -141,9 +145,10 @@ class Traffic:
             len(img),
             aa,
             ptr(img),
-            C.c_void_p(self.visible.ctypes.data),
+            C.c_void_p(coverage.ctypes.data),
             ptr(self.sight),
         )
+        self.flame_samples = int(coverage[-1])
         return img
 
     def inspect(self):

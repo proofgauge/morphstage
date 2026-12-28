@@ -12,7 +12,7 @@ TITLES = ["水がめを運ぶ朝", "市の売り手と買い手", "家路を歩�
 WORDS = [
     "朝 水くみ 水がめ morning water carriers",
     "昼 かご 店 市 market shoppers",
-    "夕方 子ども 薪 家路 evening return",
+    "夕方 子ども 薪 家路 油皿 evening return lamps",
     "祭り 行列 小太鼓 procession festival",
 ]
 CALLS = ["make(7)", "make(12)", "make(18)", "make('feast')"]
@@ -37,6 +37,10 @@ def details(g):
         )
     stats, _ = g.inspect()
     span = stats[:, :, 3:6].max((0, 1)) - stats[:, :, :3].min((0, 1))
+    light = dict(sun=SUN.tolist())
+    lamps = [g.points[0, p["id"], 18].tolist() for p in g.people if p["lamp"]]
+    if lamps:
+        light["lamps"] = lamps
     return dict(
         name="street-" + g.mode,
         kind="act",
@@ -50,7 +54,7 @@ def details(g):
         ground="ground(x,y) -> z",
         stand=places,
         views=[dict(eye=view[0], look=view[1], lens=view[2], hour=HOURS[i], says=title)],
-        light=dict(sun=SUN.tolist()),
+        light=light,
         never=["接写の手指", "通り全体の夜景", "建物寸法の復元"],
         **{"from": "Code-generated pedestrians and road. MIT, see SOURCES.md."},
     )
@@ -61,7 +65,7 @@ def stand(g, marks, module):
     data = np.repeat(g.data[:1], len(marks), axis=0)
     data[:, 0:4] = [0, 2, 1.7, 1]
     data[:, 9] = 1
-    data[:, 35:38] = [0, 5, 0]
+    data[:, 35:39] = [0, 5, 0, 0]
     p = np.zeros((1, len(marks), 33), "f")
     base = []
     for i, (x, y, yaw) in enumerate(marks):

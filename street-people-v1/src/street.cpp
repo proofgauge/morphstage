@@ -53,6 +53,7 @@ struct Reading {
   float depth[2];
 };
 static_assert(sizeof(Reading) == 42 * sizeof(float));
+extern "C" int profile_size() { return sizeof(Person) / sizeof(float); }
 extern "C" void check(int n, int nf, Person *a, Pose *keys, int nr, Section *rows, Reading *out,
                       unsigned char *flags) {
   Street road{nr, rows};

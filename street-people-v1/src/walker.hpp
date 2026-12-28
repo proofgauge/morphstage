@@ -21,7 +21,7 @@ enum Role {
 struct Person {
   float role, level, height, bulk, phase, swing, style, trim, cut, interval, sign, peer;
   V skin, hairColor, whiskers, robe, mantle, band;
-  float width, bridge, chin, gap, line, beard, hair, veil;
+  float width, bridge, chin, gap, line, beard, hair, veil, lamp;
 };
 struct Anchor {
   V p;
@@ -35,7 +35,7 @@ struct Pose {
   float bow, lean, waveArm, gesture, voice, blink, breath, cycle;
   V contact;
 };
-static_assert(sizeof(Person) == 38 * sizeof(float) && sizeof(Pose) == 33 * sizeof(float));
+static_assert(sizeof(Person) == 39 * sizeof(float) && sizeof(Pose) == 33 * sizeof(float));
 struct Walker {
   const Person &a;
   const Pose &p;
@@ -70,9 +70,41 @@ struct Walker {
       v.push_back(c + forward(tau * i / n) * radius);
     m.tube(v, strand, strand, col, 5);
   }
+  // Use the free hand. The oil surface stays level as the torso turns.
+  V lampHand() const {
+    float lift = role == Door ? -.158f + .085f * p.gesture : -.232f + .032f * p.gesture;
+    return collar + (F * .357f - R * (.153f + .032f * sinf(a.phase)) + Z * lift) * h;
+  }
+  V oilLamp(int n) {
+    V foot = lampHand() + Z * (.044f * h);
+    V dir = unit(F * .68f - R * .74f);
+    V spout = foot + (dir * .109f + Z * .072f) * h;
+    V wick = spout + Z * (.027f * h);
+    if (!draw)
+      return wick;
+    V clay = rgb(0xa24520);
+    pot(foot, {{.001f, 0}, {.052f, 0}, {.098f, .038f}, {.106f, .070f},
+               {.092f, .081f}, {.037f, .087f}, {.034f, .057f}}, clay, n);
+    rim(foot + Z * .075f * h, .101f * h, .007f * h, rgb(0xe8a44e), n);
+    rim(foot + Z * .086f * h, .037f * h, .007f * h, rgb(0x5a3119), n);
+    m.stick(foot + Z * (.061f * h), spout, .044f * h, .026f * h, clay, 10);
+    m.stick(spout, wick, .010f * h, .008f * h, rgb(0x3c2015), 6);
+    // Constant output, with a slow lean against the direction of travel.
+    m.part = 9;
+    skin(m, 12, 10, Flame, [&](int i, int j) {
+      float t = .1f * j, r = .042f * sqrtf(t) * (1 - t) * (1.65f - t);
+      V center = wick + (Z * (.134f * t) - F * (.027f * t * t) +
+                         R * (.011f * p.gesture * t * t)) * h;
+      V fire = mix(V{9.f, 3.47f, .34f}, V{4.7f, .21f, .007f}, smooth((t - .28f) * 1.9f));
+      return Vertex{center + forward(tau * i / 12) * (h * r), {}, fire, 0};
+    });
+    return wick;
+  }
   V load() {
     V base = collar;
     int n = resolution(24, 14, 9);
+    if (a.lamp)
+      return oilLamp(n);
     if (role == Water) {
       base = chin + Z * (extent * .231f) + F * (.231f * extent * sinf(p.bow) - .012f);
       if (draw) {
@@ -280,6 +312,8 @@ struct Walker {
       delta.z = 0;
       hand = cane + delta + Z * sqrtf(max(.01f, sq(.922f * h) - dot(delta, delta)));
     }
+    if (a.lamp && j == 0)
+      hand = lampHand();
     V limb = hand - S;
     V cue = D * .33f - F * .38f - Z;
     if (role == Water && hand.z > S.z)
@@ -370,6 +404,17 @@ struct Walker {
     V base = load();
     limbs(0, base);
     limbs(1, base);
+    // A local warm contribution on the carrier, independent of the street lighting.
+    if (draw && a.lamp) {
+      V origin = base + Z * (.057f * h);
+      for (auto &v : m.v) {
+        if (v.part == 9)
+          continue;
+        V delta = origin - v.p;
+        float strength = sat(dot(v.n, unit(delta))) / (.018f + dot(delta, delta));
+        v.c += v.c * V{.22f, .059f, .006f} * strength;
+      }
+    }
     points[18] = base;
   }
 };

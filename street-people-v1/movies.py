@@ -47,7 +47,7 @@ def clip(k, width=960):
         for i in range(10 * FPS):
             start = perf_counter()
             pixels = g.frame(i, width, 2)
-            rows.append([i, round(perf_counter() - start, 6), *g.visible])
+            rows.append([i, round(perf_counter() - start, 6), *g.visible, g.flame_samples])
             enc.stdin.write(pixels)
             if i % 60 == 59:
                 print(k, i + 1, flush=True)
@@ -58,7 +58,7 @@ def clip(k, width=960):
     assert (fills[g.data[:, 1] == 0] <= 31).all()
     with (SHOW / (k + ".csv")).open("w") as f:
         writer = csv.writer(f, lineterminator="\n")
-        writer.writerow(["frame", "seconds"] + [str(i) for i in range(g.n)])
+        writer.writerow(["frame", "seconds"] + [str(i) for i in range(g.n)] + ["flame_samples"])
         writer.writerows(rows)
     print(k, g.n, (SHOW / (k + ".mp4")).stat().st_size, flush=True)
 

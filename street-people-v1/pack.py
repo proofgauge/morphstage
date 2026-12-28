@@ -48,6 +48,8 @@ def panel():
             label = LABELS[ROLES.index(a["role"])]
             if a["action"]:
                 label += "　" + ACTIONS[a["action"]]
+            if a["lamp"]:
+                label += "　油皿"
             if a["action"] == "pass":
                 focus = a["id"]
             actors.append([label, int(a["lane"])])
@@ -65,6 +67,38 @@ def panel():
     )
     SHOW.mkdir(exist_ok=True)
     (SHOW / "index.html").write_text(html)
+
+
+def cues(k, people, samples):
+    """Count only the visible part of each person in the final depth buffer."""
+    area = samples[:, 2:-1] / 4
+    large = area >= 1800
+    flame = samples[:, -1] / 4
+
+    def count(role):
+        return large[:, [p["id"] for p in people if p["role"] == role]].sum(1)
+
+    def pairs(role, lamp=False):
+        total = np.zeros(len(area), int)
+        for p in people:
+            if p["role"] == role and (not lamp or p["lamp"]):
+                total += large[:, p["id"]] & large[:, p["peer"]]
+        return total
+
+    # Compare the same combinations in every shot. No setting or time metadata is used here.
+    signals = np.column_stack([
+        count("water") >= 2,
+        pairs("sell") >= 1,
+        (pairs("escort", lamp=True) >= 1) & (count("wood") >= 1) & (flame >= 12),
+        (count("palm") >= 1) & (count("dance") >= 1) & (count("drum") >= 1),
+    ])
+    expected = np.array([k == name for name in MODES])
+    assert (signals == expected).all(), (k, np.where(signals != expected))
+    rows = []
+    for t in range(10):
+        window = slice(t * FPS, (t + 1) * FPS)
+        rows.append([k, t, *signals[window].sum(0), flame[window].min()])
+    return rows
 
 
 def verify(k):
@@ -92,10 +126,12 @@ def verify(k):
     assert size == (960, 540) and track["codec_name"] == "h264"
     people = json.loads((ROOT / "points" / (k + ".json")).read_text())["people"]
     samples = np.loadtxt(SHOW / (k + ".csv"), skiprows=1, delimiter=",")
-    assert samples.shape == (len(ts), len(people) + 2)
+    assert samples.shape == (len(ts), len(people) + 3)
+    assert np.array_equal(samples[:, 0], np.arange(len(ts)))
+    cues_by_second = cues(k, people, samples)
 
     def seen(roles):
-        visible = samples[:, 2:][:, [a["role"] in roles for a in people]]
+        visible = samples[:, 2:-1][:, [a["role"] in roles for a in people]]
         return int((visible > 150).any(1).sum())
 
     signals = {
@@ -138,13 +174,18 @@ def verify(k):
                 diff = d
             prev = data
     assert pipe.returncode == 0 and peak < 0.06 and flicker < 0.005, (k, peak, flicker)
-    return [k, len(people), *size, len(ts), frames, round(peak, 7), round(flicker, 7), src.stat().st_size]
+    return [k, len(people), *size, len(ts), frames, round(peak, 7), round(flicker, 7), src.stat().st_size], cues_by_second
 
 
 def archive():
     out = ROOT / "preview/street.zip"
     out.parent.mkdir(exist_ok=True)
-    rows = [verify(k) for k in MODES]
+    rows, cues_by_clip = zip(*(verify(k) for k in MODES))
+    write(
+        ROOT / "results/cues.csv",
+        "mode second water_carriers trade_pair family_lamp_wood procession min_visible_flame_px",
+        [row for clip in cues_by_clip for row in clip],
+    )
     write(
         ROOT / "results/video.csv",
         "mode n width height frames signature_frames peak_delta double_change bytes",

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>通りを歩く</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151c1b'/%3E%3Cpath d='M8 7q13 3 11 15' fill='none' stroke='%23ffce78' stroke-width='3'/%3E%3Ccircle cx='19' cy='22' r='5' fill='%23ffce78'/%3E%3Ccircle cx='24' cy='7' r='3' fill='%2379d6be'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 body{background:#151c1b;color:#fff5dd;font:16px/1.5 system-ui,sans-serif;margin:auto;max-width:1180px;padding:22px 3vw}
@@ -29,7 +30,7 @@ tr td:last-child{color:#ffd18d}
 </head>
 <body>
 <header><h1>通りを歩く</h1><small id="sequence"></small></header>
-<p id="guide">映像の中の人たちを見て、いつの様子かを選んでください。1本は10秒です。</p>
+<p id="guide">人の動きと持ち物から、いつの様子かを選んでください。1本は10秒です。答えは4本を見終わると出ます。</p>
 <main><video id="movie" controls playsinline muted preload="auto"></video><canvas width="420" height="860" id="map" hidden aria-label="通りを真上から見た位置図"></canvas></main>
 <nav aria-label="場面を選択"></nav>
 <section id="quiz">

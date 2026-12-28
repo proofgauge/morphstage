@@ -103,6 +103,14 @@ def activity(g, a):
         right = g.points[:, j, 9] + [0.03, 0, 0]
         hand.append(np.linalg.norm(left - right, axis=1).max())
     assert hand and max(hand) < 1e-6
+    lamps = [p for p in g.people if p["lamp"]]
+    assert len(lamps) == (len(hand) + 2 if g.mode == "home" else 0)
+    for p in lamps:
+        i = p["id"]
+        assert p["role"] in ("escort", "door")
+        offset = (g.points[:, i, 18] - g.points[:, i, 9]) * (1.72 / p["height_m"])
+        assert np.max(abs(offset[:, 2] - 0.143)) < 1e-5
+        assert np.max(abs(np.linalg.norm(offset[:, :2], axis=1) - 0.109)) < 1e-5
     steps, grade, tight = g.road.features(g.s)
     base = np.array([p["speed"] for p in g.people])
     moving = g.speed > 0.28
@@ -161,6 +169,7 @@ def main():
                         round(p["swing"], 4),
                         p["detail"],
                         p["interval"],
+                        int(p["lamp"]),
                     ]
                 )
             if g.n == 100:
@@ -178,7 +187,7 @@ def main():
     )
     write(
         out / "cast.csv",
-        "mode n actor role peer action tunic trim cut step_per_height lift_m swing_m detail interval",
+        "mode n actor role peer action tunic trim cut step_per_height lift_m swing_m detail interval lamp",
         roster,
     )
 

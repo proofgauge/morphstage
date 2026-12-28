@@ -139,6 +139,7 @@ def cast(road, mode, count, seed):
             dict(
                 id=i,
                 role=role,
+                lamp=mode == "home" and role in ("escort", "door"),
                 lane=lane,
                 s0=round(float(s), 5),
                 side=side,
