@@ -126,13 +126,13 @@ class Walk:
         }
         self.line = Line(path)
         self.sink = SINK[ground.material]
-        spacing = (
-            STRIDE
-            * 0.5
-            * w.scale
-            * (1 - 0.22 * w.old - 0.005 * person.load)
-            * (1 - 15 * self.sink)
-        )
+        dry = STRIDE * 0.5 * w.scale * (1 - 0.22 * w.old - 0.005 * person.load)
+        spacing = dry * (1 - 15 * self.sink)
+        if self.sink and self.line.length > dry:
+            # Keep a shorter step even when rounding both stride counts
+            # would otherwise produce an identical set of footprints.
+            count = int(np.ceil(self.line.length / dry)) + 1
+            spacing = min(spacing, self.line.length / (count - 1.0e-8))
         self.marks = marks if marks is not None else self.line.stations(ground, spacing)
         self.paired = sideways or (person.age >= 67 if paired is None else paired)
         self.spread = WIDTH * w.scale * (1 + 0.079 * w.old)
@@ -459,8 +459,8 @@ class Walk:
             spread = (
                 0.245
                 + 0.077 * w.bulk
-                + 0.22 * self.sideways
-                + 0.064 * self.sideways * sin(pi * u) ** 2
+                + self.sideways
+                * (0.33 - 0.76 * ((p[62] - p[58]) @ base[:, 0] - self.spread))
             )
             angle = opposition + 0.062
             upper = unit(V([s * spread, -cos(angle), sin(angle) - 0.163]))
@@ -473,12 +473,14 @@ class Walk:
                 target, hand = self.stick(i, u, frame, base)
                 grasp = (0.94, 0.77)
             if reach and s == 1:
-                touch = shelf + base @ V([-0.025, 0.025, -0.059]) * w.scale
+                touch = shelf + base @ V([-0.025, 0.031, -0.059]) * w.scale
                 target = mix(target, touch, reach)
                 hand = (
-                    base @ rx(-mix(angle + 0.273, pi / 2, reach)) @ ry(-1.524 * reach)
+                    base
+                    @ rx(-mix(angle + 0.273, pi / 2 - 0.124, reach))
+                    @ ry(-1.524 * reach)
                 )
-                grasp = (0.19 - 0.1 * reach, 0.1)
+                grasp = (0.19 - 0.063 * reach, 0.1)
             self.arm(frame, s, target, hand, grasp)
         if self.person.load:
             frame.pack = (p[3] + r[3] @ V([0.0, -0.04, -0.17]) * w.scale, r[3])
@@ -508,7 +510,16 @@ class Walk:
             mask = (abs(d[:, 0]) < 0.149) & (abs(d[:, 2]) < 0.158)
             if np.any(mask):
                 amount = ramp(lo - 14, lo - 4, f) * ramp(hi + 12, hi + 3, f)
-                q[mask, 1] -= min(0.025, d[mask, 1].min()) * amount
+                # Roll the thumb out from under the palm before loading it.
+                thumb = (w.labels[ids] >= 36) & (w.labels[ids] < 40)
+                travel = np.maximum(0.0, -(d[:, 1] - 0.008))
+                q[thumb, 1] += amount * travel[thumb]
+                q[thumb, 2] -= amount * 0.38 * travel[thumb]
+                on_top = mask & ~thumb & (w.labels[ids] >= 35)
+                if on_top.any():
+                    q[mask, 1] -= (
+                        np.clip(d[on_top, 1].min() + 0.002, -0.006, 0.012) * amount
+                    )
                 q[mask, 1] = np.maximum(q[mask, 1], shelf[1] + 0.0001)
                 v[ids] = q
         frame.skin = v
@@ -529,3 +540,8 @@ def walk(name="up", steps=6, person=Person(), gnm=None):
         brace=name == "rock",
         gnm=gnm,
     )
+
+
+def ground(x, y):
+    """Default horizontal coordinates in the card correspond to world X,Z."""
+    return float(Course("up")(x, y))

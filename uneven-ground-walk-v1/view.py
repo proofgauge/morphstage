@@ -210,11 +210,11 @@ def landscape(scene, w):
         at, axis, high = w.gate
         for s in (-1, 1):
             scene.box(
-                at + X * s * 0.713 + UP * (high - 0.82),
+                at + X * s * 0.838 + UP * (high - 0.82),
                 [0.129, 1.74, 0.104],
                 color=(132, 100, 72),
             )
-        scene.box(at + UP * (high + 0.061), [1.73, 0.122, 0.115], color=(160, 123, 83))
+        scene.box(at + UP * (high + 0.061), [1.946, 0.122, 0.115], color=(160, 123, 83))
     if w.brace:
         shelf = w.brace[0]
         x, y, z = shelf
@@ -311,3 +311,115 @@ def picture(t, f, centers, size=(896, 504), scale=2, frames=None):
     for i, (a, frame) in enumerate(zip(t.actors, frames)):
         actor(scene, a, frame, i)
     return scene.draw(centers[f], 2.247, t.angle, t.pitch, size, False, scale)
+
+
+def retarget(w):
+    """Control: retain level-ground weight shifts and add per-foot vertical IK."""
+    from rig import smooth
+
+    baseline = Walk(
+        Course("level"),
+        [(0.0, 0.0), (0.0, w.line.length)],
+        w.person,
+        gate=w.gate,
+        marks=w.marks,
+        schedule=w.schedule,
+    )
+    for i, swing in enumerate(baseline.moving):
+        for f, (root, pelvis, feet, contacts, yaw, u) in enumerate(baseline.steps[i]):
+            rise = {}
+            for s, j, arm in SIDES:
+                a = w.states[i][s].aim[1]
+                b = w.states[i + 1][s].aim[1]
+                rise[s] = a + smooth(u) * (b - a)
+                ankle, rot = feet[s]
+                ankle = ankle.copy()
+                ankle[1] += rise[s]
+                feet[s] = (ankle, rot)
+            root[1] = min(
+                w.level(s, j, feet[s][0], root, pelvis, 10.0) for s, j, _ in SIDES
+            )
+    return baseline
+
+
+def render(name, directory, scale=2):
+    target = Path(directory)
+    target.mkdir(exist_ok=True, parents=True)
+    t = take(name)
+    centers = follow(t)
+    pair = name == "climb"
+    if pair:
+        control = retarget(t.actors[0])
+    w, h = (592, 560) if pair else (960, 540)
+    full = (w * 2, h) if pair else (w, h)
+    number = CASES.index(name) + 1
+    path = target / f"{number:02d}_{name}.mp4"
+    cmd = [
+        "ffmpeg",
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-nostdin",
+        "-n",
+        "-f",
+        "rawvideo",
+        "-pixel_format",
+        "rgb24",
+        "-video_size",
+        f"{full[0]}x{h}",
+        "-framerate",
+        str(FPS),
+        "-i",
+        "pipe:0",
+        "-map_metadata",
+        "-1",
+        "-an",
+        "-vcodec",
+        "libx264",
+        "-threads",
+        "2",
+        "-pix_fmt",
+        "yuv420p",
+        "-preset",
+        "medium",
+        "-crf",
+        "16",
+        "-movflags",
+        "+faststart",
+        str(path),
+    ]
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as pipe:
+        for f in range(t.count):
+            pic = picture(t, f, centers, (w, h), scale)
+            if pair:
+                other = picture(t, f, centers, (w, h), scale, [control.sample(f, True)])
+                sheet = Image.new("RGB", full)
+                sheet.paste(other, (0, 0))
+                sheet.paste(pic, (w, 0))
+                pen = ImageDraw.Draw(sheet)
+                pen.line([(w, 0), (w, h)], fill=(24, 29, 32), width=2)
+                for letter, x in [("A", 21), ("B", w + 21)]:
+                    pen.text(
+                        (x, 15),
+                        letter,
+                        fill=(210, 217, 220),
+                        font=ImageFont.load_default(size=23),
+                    )
+                pic = sheet
+            pipe.stdin.write(pic.tobytes())
+        pipe.stdin.close()
+        if pipe.wait():
+            raise RuntimeError("encode failed")
+    print(path.name, t.count, path.stat().st_size, flush=True)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output")
+    parser.add_argument("--case", choices=CASES)
+    parser.add_argument("--scale", type=int, choices=[1, 2, 3], default=2)
+    args = parser.parse_args()
+    for name in ((args.case,) if args.case else CASES):
+        render(name, args.output, args.scale)

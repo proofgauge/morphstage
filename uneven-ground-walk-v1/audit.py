@@ -159,8 +159,8 @@ def export(directory, matrix_only=False):
             r = inspect(t, writer)
             results.append(r)
             if len(results) == 1:
-                csv.writer(dst).writerow(r)
-            csv.writer(dst).writerow(r.values())
+                csv.writer(dst, lineterminator="\n").writerow(r)
+            csv.writer(dst, lineterminator="\n").writerow(r.values())
             print(*r.values(), flush=True)
             dst.flush()
 
@@ -169,7 +169,7 @@ def export(directory, matrix_only=False):
                 record(t, None)
         else:
             with (output / "tracks.csv").open("w", newline="") as out:
-                writer = csv.writer(out)
+                writer = csv.writer(out, lineterminator="\n")
                 writer.writerow(
                     [
                         "case",

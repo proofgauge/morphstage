@@ -1,0 +1,35 @@
+{
+  "name": "uneven-ground-walk-v1",
+  "kind": "act",
+  "ja": "地面に合わせた歩行",
+  "words": [
+    "段を上る",
+    "下りる",
+    "でこぼこ道",
+    "横歩き",
+    "杖",
+    "砂",
+    "介助",
+    "足跡",
+    "stairs",
+    "rough ground",
+    "walking",
+    "cane"
+  ],
+  "module": "walk.py",
+  "call": "walk(name='up', steps=6)",
+  "ground": "ground(x,y) -> z",
+  "stand": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "never": [
+    "走行や跳躍",
+    "歩けない段差を越える動作",
+    "医療・安全の判定"
+  ],
+  "from": "Procedural motion (MIT). Timing from trial 020, doi:10.5281/zenodo.13030 (CC0 1.0). Requires a local Google GNM Body 4.0 runtime (Apache-2.0)."
+}
